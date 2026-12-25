@@ -1,0 +1,472 @@
+\chapter{The nonalternating factors of a series}\label{ch:series}
+\ifoutline\else
+Recall the lifting problem in Definition~\ref{def:interfaces-model-entry}. We have a normal subgroup $K$ of a permutation group $E$, with a compact action of $E/K$. When $K$ is low, the next task is to extend maps of the quotient while satisfying the conditions on the original permutations. We shall now show how to reach a low kernel. At entrance we can have $K=E$, with no restriction on the order beyond the given permutation action.
+
+We use the recursion on simple factors of \citet[Section~5 and Appendix~E]{HJSub26}. Roughly, one brings a large simple factor into the quotient and compares the part of the string on which this factor can be detected. This can enlarge the quotient by a group of log order $O_A(k^2)$. We need to control how often this happens. We will fix a normal series once and count the large factors appearing on one orbit in one interval of this series. A bound on the minimum degrees of simultaneous simple quotients of a transitive group will give both the length estimate for the series and the progress bound within an interval.
+
+This chapter gives the choices of coordinates and the comparisons attached to a single simple factor. They use the whole supplied group, including the inner automorphisms which are available independently on the different factors of a layer. The next chapter addresses the problem of realizing these choices together.
+\fi
+
+\section{High factors and their automorphisms}\label{sec:core-charts}
+\ifoutline\else
+
+In a layer consisting of a product of simple groups, call an individual factor an \emph{axis}. A chart for the axis identifies it with a classical group in its simple quotient form. It includes a small faithful permutation action on which we can test the automorphisms induced by actual conjugations.
+
+One operation will remember a whole chart in the quotient. Another will restrict all charts in a layer to small subgroups. We need these subgroups to meet every outer class, so we can impose the restrictions by correcting with inner maps. An absolute exponent in the size bound will keep the number of arguments in our predicates bounded.
+
+% PP Pseudo-Proofs/5_core/5_charts.md#5_core/5_charts::def::high
+\begin{definition}\label{def:core-charts-high}
+Recall Definition~\ref{def:basics-model-cuts}. Fix a retained faithful set $X$ of size at most $2^{Ak}$, with $A$ constant, and an inherited alternating section bound $2^{\eta k}$. We keep $k$ and the alternating bound throughout, including when we pass to a smaller action. In the recursion use $\eta\Le u\Le1$ and set
+\begin{equation*}
+    \lambda=D_{\mathrm{cut}}u^2k^2.
+\end{equation*}
+Call a simple group high if it is nonabelian, nonalternating and has log order greater than $\lambda$. Low groups at this cutoff have no such section and meet the alternating bound. Here $k$ is larger than a sufficiently high fixed polynomial in $2+1/u$, with constants allowed to depend on $A$. All domains called retained have size at most $2^{O_A(k)}$, with a fixed degree coefficient. A classical chart uses the parameter $q=p^f$, with matrix field of size $q^2$ in unitary type and $q$ otherwise. As before, $\mu(S)$ denotes the least proper subgroup index of a nonabelian simple group $S$.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/5_charts.md#5_core/5_charts::lem::sizes
+\begin{lemma}\label{lem:core-charts-sizes}
+Under the alternating bound, lowness is equivalent to the absence of high composition factors. It is closed under sections and extensions. A high simple section $S$ of a retained action has a computable large classical chart, and
+\begin{equation*}
+    \mu(S)> 2^{uk},\qquad
+    \log|S|=O_A(k^2),\qquad
+    d\log q=O_A(k),\qquad d\gg_A u^2 k,\qquad
+    \log q=O_A(u^{-2}),
+\end{equation*}
+for its natural dimension $d$. Its order exceeds any needed fixed power of the retained degree, and its minimum index exceeds any fixed constant. The tests, charts and lifts are obtained in polynomial time in the retained sizes. We use cutoffs on which the order comparison is effective as in Definition~\ref{def:basics-residual-cut}.
+\end{lemma}
+
+\begin{proof}
+Intersect a composition series with a subgroup surjecting onto a simple section and take images. Each image is subnormal in the simple group and thus trivial or full. The transition shows the section comes from one composition factor. A nonalternating factor below cutoff cannot supply a larger simple group by order.
+
+In an alternating group on $a\Le2^{\eta k}$ letters any nonabelian simple section has minimum degree at most $a$ by Proposition~\ref{thm:basics-groups-operations}. If nonalternating its log order is at most $D_{\mathrm{cut}}(\log a)^2\Le\lambda$ by \eqref{eq:cut-degree}. This proves the test. The same argument on a kernel and quotient proves extension closure, and transitivity of sections gives section closure.
+
+For the bounds use Lemma~\ref{lem:basics-classical-minimum} and Lemma~\ref{lem:basics-classical-replacement}. In a high section the minimum degree bound follows from $\log|S|\Le D_{\mathrm{cut}}(\log\mu(S))^2$. A faithful representation of retained degree exists by Proposition~\ref{thm:basics-groups-operations}. Thus the upper bounds on log order and $d\log q$ hold.
+
+At the polynomial threshold $\lambda/k$ can be made larger than any required constant depending on $A$. In particular the enumeration alternative of Lemma~\ref{lem:basics-classical-replacement} is excluded. Now $d^2\log q\Ge\frac12\log|S|$ gives both remaining estimates. All operations are those on the retained covers and the indicated natural charts.
+\end{proof}
+
+We will test the image of a stabilizer on an axis by looking at orbits of six letters in its chart. We include the almost simple case, where a subgroup might use outer automorphisms to match the given tuples.
+
+% PP Pseudo-Proofs/5_core/5_charts.md#5_core/5_charts::lem::probe
+\begin{lemma}\label{lem:core-charts-probe}
+Suppose $S$ is nonabelian simple with a faithful action on $Z$, and $S\Le F\Le\Aut(S)$ acts compatibly on $Z$, identifying $S$ with its inner group. Let $P\Le F$. If $Sv\subseteq Pv$ for every $v\in Z^6$, then $S\Le P$. In particular no proper subgroup of $S$ has its six-orbits. Even the unlabeled partition into six-orbits of a nontrivial proper subgroup of $S$ is not preserved by $S$.
+\end{lemma}
+
+\begin{proof}
+Take any nontrivial $S$-orbit $\Delta$. An element of $P$ matching a tuple there within $\Delta$ stabilizes $\Delta$ since it permutes the $S$-orbits. Hence every $S$-move on a six-tuple in $\Delta$ is matched by $P_\Delta$. In particular $P_\Delta$ and $D=\langle S,P_\Delta\rangle$ have the same six-orbits there. Take a nontrivial primitive quotient of $\Delta$ under $D$, using a maximal proper invariant equivalence.
+
+Its kernel misses $S$ by transitivity, hence intersects $S$ trivially and centralizes $S$. In $\Aut(S)$ the centralizer of the inner group is trivial, since commuting with all conjugations means fixing all elements. Thus this quotient action is faithful and its unique minimal normal subgroup is $S$.
+
+Equality of six-orbits passes to the primitive quotient by taking images. The induced $P_\Delta$ is primitive as well, since its invariant equivalences would be unions of the same pair orbits. Apply Lemma~\ref{lem:basics-primitive-closure} to obtain the same socle. Therefore $P$ contains $S$. Finally, if $S$ preserved the orbit partition for a nontrivial proper subgroup, its kernel on the parts would contain that subgroup, hence all of $S$ by simplicity. This would imply equality of six-orbits, just excluded.
+\end{proof}
+\fi
+
+\section{A small subgroup meeting every outer class}\label{sec:series-short-support}
+\ifoutline\else
+
+We construct the chart subgroups of \citet[Appendix~E.1]{HJSub26}. We use just a frame correction for the orthogonal groups. This gives one order bound for all the types without having to identify the individual outer classes in an orthogonal group.
+
+% PP Pseudo-Proofs/5_core/5_charts.md#5_core/5_charts::lem::short_support
+\begin{lemma}\label{lem:core-charts-short-support}
+Let $V$ be a quadratic space of sufficiently large dimension over a finite field, with nondegenerate polar form. Fix a hyperbolic splitting and put $V_0$ equal to the orthogonal sum of the last hyperbolic plane and the anisotropic remainder. Then $\dim V_0\Le4$. Any ordered hyperbolic frame of length equal to the number of pairs outside $V_0$ can be carried to those prescribed pairs by an element of $\Omega(V)$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:matrix-geometry-partners} on all but the last plane. By Lemma~\ref{lem:matrix-geometry-natural} the elementary group in this case is precisely $\Omega(V)$. The anisotropic remainder has dimension at most two by Lemma~\ref{lem:matrix-geometry-split}.
+\end{proof}
+
+% PP Pseudo-Proofs/5_core/5_charts.md#5_core/5_charts::lem::supplement
+\begin{lemma}\label{lem:core-charts-supplement}
+For a high simple section $S$ in its classical chart and a supplied group $S\Le F\Le\Aut(S)$ there is a constructible $W\Le F$ with
+\begin{equation*}
+    SW=F,\qquad |W|\Le q^{12}.
+\end{equation*}
+One may first use the full automorphism group, then restrict to $F$. Given a nontrivial proper subgroup of $S$ of retained index, the construction uses only retained permutation actions and gives actual inner corrections to every attained outer class.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Ambient automorphisms.} By the classical automorphism theorem of \citet[Section~2.1]{KL90classical}, in these dimensions the automorphisms are induced by semilinear similarities, with inverse transpose adjoined in linear type. The exceptional symplectic dimension four and orthogonal dimension eight do not occur by Lemma~\ref{lem:core-charts-sizes}. We construct a subgroup of these automorphisms meeting all inner cosets.
+
+\textup{(2)}\enspace \emph{Linear, unitary and symplectic types.} In linear type use all diagonal matrices with just the first entry free and nonzero, field maps, and inverse transpose. The latter two operations normalize this diagonal group, and the determinant accounts for every coset of the special linear group in the linear group. This costs at most $2f(q-1)$ elements. In a unitary orthonormal basis use first entries of norm one, together with all field maps of the matrix field.
+
+A linear similarity can be divided by a scalar whose norm equals the multiplier, leaving an isometry. Determinants of isometries have norm one. Thus this group of at most $2f(q+1)$ maps suffices. The basis and the norm assertion use Lemma~\ref{lem:matrix-geometry-split}. In symplectic type take all multipliers on one hyperbolic half and the field maps in that basis. After removing the multiplier a linear similarity is symplectic. This construction uses at most $f(q-1)$ maps.
+
+\textup{(3)}\enspace \emph{Orthogonal type.} Use $V_0$ of Lemma~\ref{lem:core-charts-short-support}. In the semilinear similarity group take all elements preserving $V_0$ and satisfying
+\begin{equation*}
+    e_i\mapsto e_i,\qquad h_i\mapsto \lambda_0 h_i,
+\end{equation*}
+on the remaining prescribed pairs, where $\lambda_0$ is the multiplier of the element. This is a subgroup by composition of semilinear similarities. For an arbitrary semilinear similarity of the whole space, the images of those pairs with second vectors divided by its multiplier form an ordered hyperbolic frame. By Lemma~\ref{lem:core-charts-short-support} a left correction in the natural perfect group brings it to the prescribed frame.
+
+The corrected similarity preserves the perpendicular complement $V_0$. This proves coverage, without needing to select a particular multiplier in advance. Fix the field automorphism and multiplier, with at most $f(q-1)$ choices. Write $d_0=\dim V_0\Le4$. After $j$ independent basis images in $V_0$ have been chosen, their prescribed polar pairings with the next one impose $j$ independent linear equations by nondegeneracy. Thus before checking the quadratic values the number of possible independent lists is at most
+\begin{equation*}
+    \prod_{j=0}^{d_0-1} q^{d_0-j}=q^{d_0(d_0+1)/2}\Le q^{10}.
+\end{equation*}
+Enumerate these lists by successive linear systems. Test the similarity law on the basis, quadratic values and polar pairings. These determine the form on all vectors, including in characteristic two. The total number of lists is at most $f(q-1)q^{10}\Le q^{12}$. All three bounds in step 2 and this bound are at most $q^{12}$.
+
+\textup{(4)}\enspace \emph{Actual subgroup and computations.} Denote the full supplement just constructed by $W_0$. Its elements are given on the simple group generators via the classical model and the maps of Lemma~\ref{lem:basics-classical-replacement}. Take $W=W_0\cap F$. For any $f_0\in F$ some $w\in W_0$ differs from $f_0$ by an inner map. Since $F$ contains the inner group, this $w$ belongs to $F$. This proves $SW=F$.
+
+Close a supplied nontrivial proper subgroup under inner conjugation and the listed automorphisms. This orbit has size at most its subgroup index times $|W_0|$, within the retained degree bound by Lemma~\ref{lem:core-charts-sizes}. It is faithful since a nontrivial proper subgroup of $S$ is not normal, and a normal kernel missing $S$ centralizes it. All needed automorphism maps on this action are computed on subgroup generators.
+
+Test equality by membership and construct the $F$-action there by its supplied generators. Enumerate the small $W_0$ and test membership in $F$ and agreement modulo inners by Proposition~\ref{thm:basics-groups-operations}. A word on inner generators supplies the actual correcting element of $S$. This uses no regular permutation action of $S$.
+\end{proof}
+\fi
+
+\section{The entering group and its normal series}\label{sec:core-series}
+\ifoutline\else
+
+We describe the two forms of the problem to which we will apply the same recursion. The distinction concerns how to specify a subgroup of the old kernel after restricting the acting group. In the literal problem we must keep the predicates recognizing this subgroup on the original letters throughout the calculation.
+
+% PP Pseudo-Proofs/5_core/6_series.md#5_core/6_series::def::state
+\begin{definition}\label{def:core-series-state}
+At entrance $E_0=K_0\Le\Sym(X)$ satisfies the alternating bound. In a current call $E\Le E_0$, $K\triangleleft E$, and $\pi:E\twoheadrightarrow H=E/K$ has a supplied faithful compact action. We call $H$ the \emph{parent} of this comparison. The query is on an explicit retained $E$-set $Y$. Keep the original $X$ and $k$. Cross-comparisons use a given identification and actual subgroup cosets. Equivalently use the two strings on a common $E$-set and the allowed group $E$, translating a target once. Both homogeneous sides are computed even if the cross fails.
+
+In the literal case $K$ is recognized on $X$ by predicates of bounded absolute arity with their original sorts and incidence, as for the literal input of Definition~\ref{def:interfaces-model-entry}, but lowness is only required at a terminal. For every $y\in Y$ there is a decoder, a partial $K$-equivariant map from tuples on $X$ to $Y$ having $y$ in its image.
+
+Different decoders can have separate role names. A tuple $v$ such that $K_v\Le K_y$ suffices, by defining $g v\mapsto g y$ on its orbit. All decoder lengths are bounded absolutely. In the example with $K_v\Le K_y$, if $gv=g^\prime v$ then $(g^\prime)^{-1}g$ fixes $y$, proving the decoder is well defined. A decoder whose domain and values are restricted to an invariant subfamily still works there.
+
+If a restriction of $K$ requires preservation of predicates on decoded values, add the pulled-back predicates on all tuples where the decoders are defined. Use a separate value outside the product of their domains, which is invariant under the old $K$. For example, for a relation $R$ on pairs and two decoders $d_1,d_2$, the test on tuples $v_1,v_2$ is $R(d_1(v_1),d_2(v_2))$ on their product domain. This gives exactly the restriction because the old $K$ is recognized, its members respect the decoders, and the required values have representatives.
+
+Multiple arguments use separate tuple copies. Only a bounded number of such arguments will occur per predicate. Recognition is needed for the kernel of the \emph{current} parent. The other case of the recursion uses generated groups without any literal or decoder requirement.
+\end{definition}
+
+From now on we keep one characteristic series of $K_0$ as in \citet[Appendix~E.2]{HJSub26}. To bound its length, consider a quotient consisting of a product of high simple groups. Instead of counting the factors by their orders, we use the product of their minimum degrees. This also gives a smaller bound for the number of steps we will take within each interval.
+
+% PP Pseudo-Proofs/5_core/6_series.md#5_core/6_series::lem::packing
+\begin{lemma}\label{lem:core-series-packing}
+Let $P\Le\Sym(\ell)$ map onto a product $T=\prod_{a\in I}S_a$ of nonabelian nonalternating simple groups. If $P$ is transitive, with $\ell\Ge1$, then
+\begin{equation}\label{eq:series-minimum}
+       \sum_{a\in I}\log\mu(S_a)\Le 2\log\ell,\qquad
+       \log|T|\Le4D_{\mathrm{cut}}(\log\ell)^2 .
+\end{equation}
+For arbitrary $P$ of retained degree and with all $S_a$ high, one has
+\begin{equation*}
+                   |I|\Le \ell\,2^{-uk/2}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For a transitive permutation group the product of the minimum degrees of simultaneous nonabelian simple quotients is at most the square of the degree, by \citet[Lemma~7.13]{YeChuLin}. This proves the first inequality with no transitivity assumption on the kernel. The second follows from \eqref{eq:cut-degree} by summing the squares and using the square of the sum as an upper bound.
+
+For arbitrary $P$, each projection to $S_a$ factors through the action on at least one orbit. Indeed the pointwise kernels in $P$ on the different orbits are normal and have trivial intersection. If all projected onto $S_a$, their iterated commutator, taken from the left, would still project onto $S_a$ by perfectness but lie in their intersection. Thus some kernel projects trivially, as required. With one orbit the kernel is trivial.
+
+Assign each high factor to one such orbit. All projections assigned to the same orbit descend jointly to its induced group, which still maps onto their product. Each $\log\mu(S_a)$ exceeds $uk$ by Lemma~\ref{lem:core-charts-sizes}. Thus by \eqref{eq:series-minimum} at most $O_A(1/u)$ factors are assigned to each orbit. An orbit used this way has size at least $\mu(S_a)>2^{uk}$ by Proposition~\ref{thm:basics-groups-operations}. There are at most $\ell\,2^{-uk}$ such orbits. At the chosen polynomial threshold the factor $O_A(1/u)$ is at most $2^{uk/2}$.
+\end{proof}
+
+In the order bound of \eqref{eq:series-minimum} the power of the logarithm is best possible, even with trivial kernel. For sufficiently large $h$ take the simple group $\GL_h(2)=\PSL_h(2)$ acting on the $2^h-1$ nonzero vectors, and take the identity quotient. Its order is
+\begin{equation*}
+    \prod_{j=0}^{h-1}(2^h-2^j),
+\end{equation*}
+between $2^{h(h-1)}$ and $2^{h^2}$. To see directly that this group is nonalternating for large $h$, observe that the exponent of $2$ in its order is $h(h-1)/2$. Since the exponent of $2$ in $m!$ is less than $m$, equality with $m!/2$ would force $m>h(h-1)/2$, making $m!/2>2^{h^2}$ for large $h$.
+
+For the series construction take the largest normal low subgroup, called the \emph{low radical}. We take this subgroup successively in different quotients. We also need it in subgroups of one of the intervals, where it may be larger than the visible part of the original radical.
+
+% PP Pseudo-Proofs/5_core/6_series.md#5_core/6_series::lem::radical
+\begin{lemma}\label{lem:core-series-radical}
+In a permutation section satisfying the alternating bound the largest normal low subgroup is characteristic and computable in polynomial time. Above it the quotient acts faithfully by conjugation on its socle, a product of high simple groups. The kernel of the action on the factors is solvable modulo the socle.
+\end{lemma}
+
+\begin{proof}
+The product of two normal low subgroups is low by extension closure in Lemma~\ref{lem:core-charts-sizes}. In the current quotient add a low minimal normal subgroup whenever one exists. If the solvable radical is nontrivial we can add this entire low characteristic subgroup. Otherwise list all minimal normal subgroups and test them. Use Proposition~\ref{thm:basics-groups-operations}. When this stops there is no nontrivial low normal subgroup, since it would contain a low minimal one. The preimage accumulated is therefore the unique largest one and is characteristic.
+
+Each remaining minimal normal subgroup is a product of isomorphic high simple groups. Their product is direct, since distinct minimal normal subgroups commute and each has trivial center. Its centralizer is trivial, since otherwise it contains a minimal normal subgroup, impossible by the trivial center of the socle.
+
+The kernel of the action on the list of simple factors is consequently a subgroup of the product of automorphism groups containing the inner product. Its quotient by the socle is solvable by Lemma~\ref{lem:basics-classical-outer}. All required actions are obtained by conjugating the computed factors and testing equality.
+\end{proof}
+
+The ambient group will shrink when we impose conditions on a single chart or on a list of charts. To be able to compare the progress in two successive groups, we keep the intervals of the initial series fixed. Within each we recompute the current radical and socle.
+
+% PP Pseudo-Proofs/5_core/6_series.md#5_core/6_series::def::intervals
+\begin{definition}\label{def:core-series-intervals}
+At entrance use a characteristic series
+\begin{equation*}
+    1=N_0\Le N_1\Le\cdots\Le N_d=K_0,
+\end{equation*}
+as follows. Starting in $K_0$, take the low radical, then the socle modulo that radical, then the additional kernel on the simple factors modulo this socle. Repeat in the permutation group on these factors, pulling the series back. Omit redundant terms. For a current kernel $K$ and $1\Le t\Le d$ put
+\begin{equation*}
+    M_t=K\cap N_t,\qquad B_t/M_{t-1}=\text{low radical of }M_t/M_{t-1},\qquad L_t/B_t=\soc(M_t/B_t)
+    =\prod_{a\in I_t} S_a.
+\end{equation*}
+Use $M_0=1$. With this notation the radical in $M_t/M_{t-1}$ has preimage $B_t$ in $M_t$. An empty product gives $L_t=B_t=M_t$. For $a\in I_t$ let $T_a\Le L_t$ be the preimage of the pure $S_a$. Use subscripts such as $E_a,K_a$ for setwise stabilizers of this factor name. Write $\theta_a(g):S_a\to S_{ga}$ for the actual isomorphism induced by conjugation. Thus $L_t$ fixes the names and acts on the simple groups as their independent inner product, with kernel $B_t$ on this product.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/6_series.md#5_core/6_series::lem::depth
+\begin{lemma}\label{lem:core-series-depth}
+One has $d=O_A(1/u)$. All current $M_t,B_t,L_t$ are normal in $E$. The intervals $N_t/N_{t-1}$ are low or products of fixed simple coordinates of log order $O_A(k^2)$ each. In every current interval $M_t/L_t$ is low. For each $M_t$-orbit $C$ in $I_t$ one has
+\begin{equation}\label{eq:series-factor-orbit}
+      \sum_{a\in C}\log |S_a|=O_A(k^2),\qquad |C|=O_A(u^{-2}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The constructions of Lemma~\ref{lem:core-series-radical} are characteristic, including the kernel of the action on the simple factors of the socle. The simple coordinates themselves can be permuted by the ambient group. Elements of the product interval keep their individual coordinates.
+
+At an iteration in a permutation group of degree $\ell$, the preimage of the socle maps onto its product of high factors. By Lemma~\ref{lem:core-series-packing} the next degree is at most $\ell\,2^{-uk/2}$. Starting at $2^{Ak}$ gives the length bound. Each individual order bound follows from Lemma~\ref{lem:core-charts-sizes}. Characteristic constructions and intersections with $K$ imply the required normalities.
+
+Each current interval $M_t/M_{t-1}$ embeds in its initial interval $N_t/N_{t-1}$ by intersection. In a nonlow interval consider any high chief factor of this subgroup or a quotient of it. Pull its numerator and denominator back to the subgroup. Intersect the numerator successively with the kernels of individual fixed coordinate projections and take the images in the chief factor.
+
+Those images are normal under the acting subgroup, so the drop from the entire chief factor to triviality occurs at one coordinate. More explicitly, let $D$ be the preceding intersection, let $\psi$ map it onto the chief factor and let $p_a$ be the next coordinate projection. The drop means $D\cap\ker p_a\Le\ker\psi$. Thus the chief factor is a quotient of $p_a(D)$ and its log order is $O_A(k^2)$. This also applies with an additional low normal base, since the image of that base in a high chief factor must be trivial.
+
+The simple factors in one minimal normal subgroup of $M_t/B_t$ form a single $M_t$-orbit, since the product of the factors in any such orbit is normal. The preceding bound on the whole product gives \eqref{eq:series-factor-orbit}, since each term exceeds $\lambda$. The factor action of $M_t$ thus embeds, after taking its image, into a product of symmetric groups of degree $O_A(u^{-2})$.
+
+Each of these symmetric groups has log order $O_A(u^{-2}\log(2+1/u))<\lambda$ at the polynomial threshold. Use the inherited alternating bound, Lemma~\ref{lem:core-series-radical} for the additional outer actions and extension closure to conclude that $M_t/L_t$ is low.
+\end{proof}
+\fi
+
+\section{Reading the factors on the original points}\label{sec:series-charts}
+\ifoutline\else
+
+It is useful to keep two different sets attached to a layer. The first, $\Sigma_t$, will give the arguments of our comparisons after factoring out $L_t$. The second will provide a faithful action of each chart group. We construct both sets on the original domain $X$ to keep control of the arities under iteration.
+
+% PP Pseudo-Proofs/5_core/6_series.md#5_core/6_series::def::charts
+\begin{definition}\label{def:core-series-charts}
+At $t$ use the $E$-set
+\begin{equation*}
+    \Sigma_t=(X^3/M_t)\sqcup I_t.
+\end{equation*}
+For $a\in I_t$ let $N(a)$ be the kernel of the projection $L_t\to S_a$. Use the list $\cU_a$ of distinct stabilizers in $S_a$ of nonfixed labels in $X^3/N(a)$. A name in this list includes its axis $a$. A label here is the $N(a)$-orbit of one triple. It is nonfixed when some member of $S_a=L_t/N(a)$ moves that orbit. On each $E$-orbit of axes use one common chart transported by actual maps from one reference axis.
+
+Thus each $\theta_a(g)$ is read in an actual group $F$ at the reference, the image of the reference-axis stabilizer in $\Aut(S)$, containing $S$. Use the same small supplement $W\Le F$ of Lemma~\ref{lem:core-charts-supplement} at all these axes. More precisely, choose an element $r_a$ taking the reference axis to $a$ and use its induced identification. In these coordinates the chart map of $g$ at $a$ is the automorphism induced by $r_{ga}^{-1}g r_a$. Thus it belongs to $F$ and intermediate identifications cancel in compositions. We also denote this group in its action at $a$ by $F_a$.
+
+A \emph{chart cut} at $t$ is the requirement $\theta_a(g)\in W$ in these coordinates for each axis, with the indicated supplement for its orbit. A cut through $t$ imposes the cuts for all intervals at most $t$ with their current data fixed before the cuts.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/6_series.md#5_core/6_series::lem::cut
+\begin{lemma}\label{lem:core-series-cut}
+The lists $\cU_a$ are nonempty sets of nontrivial proper subgroups. Their disjoint union and the axes admit equivariant partial decoders on $X^6$. The action on each list is faithful for its actual chart group. The set $\Sigma_t$ is fixed pointwise by $L_t$. A chart cut is computable, is literal on the kernel in the literal case, preserves the full image modulo $L_t$ and is proper when $I_t\ne\varnothing$. After a cut through $t$, writing $E'$ for the restricted group and $K'=K\cap E'$, one has
+\begin{equation*}
+    E'L_t=E,\qquad K'\cap M_t\text{ low}.
+\end{equation*}
+All these operations and their visible new domains cost a fixed power of the retained sizes.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Letters.} By Corollary~\ref{cor:basics-triples-single} the simple quotient $L_t\to S_a$ moves a triple orbit of $N(a)$, since $\mu(S_a)$ exceeds the absolute threshold by Lemma~\ref{lem:core-charts-sizes}. Every nonfixed label has proper stabilizer and its index is at most $|X|^3<|S_a|$, so the stabilizer is nontrivial. For a triple $x$ form the list $(N(b)x)_{b\in I_t}$. From a pair of triples $x,x'$ read $(a,U)$ when the two lists differ in just the coordinate $a$ \emph{and} $N(a)x$ is nonfixed by $S_a$. Take $U$ to be the stabilizer in $S_a$ of $N(a)x$.
+
+Every such letter is read, because a pure inner move at $a$ moving the first label has a lift in $L_t$ fixing all other labels. Conjugation transports this description. Forgetting $U$ decodes the axis. The other summand of $\Sigma_t$ has the ordinary triple decoder. Both summands of $\Sigma_t$ are fixed pointwise by $L_t$. The chart letters themselves may move.
+
+Here the list of distinct stabilizers is regarded as a set, with no order chosen on it. The inner action on $\cU_a$ is nontrivial, since a proper nontrivial subgroup is not normal in a simple group. It is faithful by simplicity. Any kernel for $F$ centralizes this inner group and is trivial in $\Aut(S)$. Use Proposition~\ref{thm:basics-groups-operations} for the triple stabilizers, subgroup equality and actual chart moves. The lists and their transported charts have retained sizes by the decoders and Lemma~\ref{lem:core-charts-supplement}.
+
+\textup{(2)}\enspace \emph{One cut.} Apply Lemma~\ref{lem:interfaces-paths-transport} to $L_t/B_t$ with these common charts and $W$. Indeed each chart map is a product of a member of $W$ and an inner map since $WS=F$. Thus an allowed generator can be corrected on the right by one lift of its entire tuple of required inner corrections. Add $B_t$ and lifts of the pure subgroups $W\cap S_a$ to the corrected generators.
+
+This gives exactly the new subgroup and covers every coset modulo $L_t$. In a comparison with separate sides the same correction is applied to the actual crossing representative in the prescribed reference coordinates. Properness for a nonempty layer follows from $|S_a|>|W|$ and independent inner actions.
+
+For literal recognition color all ordered tuples of length $22$ in each $\cU_a$ by their individual $W$-orbits in the common reference chart, using the same rule across each axis orbit. By Lemma~\ref{lem:interfaces-records-bases} there is a base of length at most $21$ and these colors force exactly one allowed $W$-map on a whole chart. Pull back using the six-coordinate decoders. The arity increase for this test is bounded by $6\cdot22$ original coordinates. Existing predicates are retained separately.
+
+\textup{(3)}\enspace \emph{A sequence of cuts.} Work in increasing interval order. Suppose the group $E_*$ after earlier cuts satisfies $E_*L_j=E$ for the last earlier layer $j<t$. Then $L_j\Le M_{t-1}\Le B_t$. For every $l\in L_t$ write $l=e_* l_j$ with $e_*\in E_*$ and $l_j\in L_j$. It follows that $e_*\in E_*\cap L_t$ and $e_*B_t=l B_t$.
+
+Thus $E_*\cap L_t$ still supplies all inner tuples at $t$, with kernel $E_*\cap B_t$. By step 2 the new group $E'$ satisfies $E'(E_*\cap L_t)=E_*$. Hence $E'L_t=E$. Starting with one cut proves the assertion by induction.
+
+On each layer the restricted kernel image inside $L_j/B_j$ lies in a product of the small $W$-groups. These have log order $O_A(u^{-2})<\lambda$, and the alternating bound is inherited on the restricted action. The layers below and above the socle part in that interval are low by definition and Lemma~\ref{lem:core-series-depth}. Induction using extension closure proves that $K'\cap M_t$ is low.
+\end{proof}
+
+As a first application suppose the query itself already has a low kernel image. The following reduction disposes of high factors acting trivially there. We will also use it on restrictions of the query.
+
+% PP Pseudo-Proofs/5_core/6_series.md#5_core/6_series::lem::invisible
+\begin{lemma}\label{lem:core-series-invisible}
+Suppose the image of $K$ on a supplied $E$-set $Y$ is low. One can restrict to $E'\Le E$ with $K\cap E'$ low while preserving the entire joint image on $Y$ and $H$. In the literal case the restricted kernel is again recognized by predicates of bounded arity. Restoring the kernel of the original joint action gives the full original preimage.
+\end{lemma}
+
+\begin{proof}
+Let $N$ be the joint kernel. Since $\pi$ has kernel $K$, this is the pointwise kernel of $K$ on $Y$. If $K$ is not low, $N$ cannot be low by extension closure. Refine an $E$-chief series through $N$ and take a high chief product inside $N$. For this product the two-triple decoder and one chart cut of Lemma~\ref{lem:core-series-cut} use just the normal numerator and denominator and independent inner images, so apply unchanged.
+
+The correcting subgroup is in $N$, whence both actions have the same joint image. The restriction is proper and is literally recognized in the stated sense. Repeat inside the attained group. There are at most $\log(|X|!)$ strict drops. Compute the original kernel directly from the two action maps by Proposition~\ref{thm:basics-groups-operations} and lift the projected answers with this kernel, by Proposition~\ref{thm:basics-model-answer}.
+\end{proof}
+\fi
+
+\section{Progress on the orbits of the query}\label{sec:core-progress}
+\ifoutline\else
+
+In the recursion of \citet[Appendix~E]{HJSub26} a simple factor can be visible on some orbits of the query and absent on others. Its \emph{star} collects the orbits on which the full factor can be recovered. Moving the chart of this factor to the parent quotient will then remove weight from every orbit used in the star comparison.
+
+At the first interval whose kernel is still nonlow, we therefore measure the maximum weight in a single orbit action. As long as the first interval stays fixed, restriction of the same query cannot increase this maximum. A new query could have larger weight, so for a comparison on a new domain we will arrange either to prove a decrease separately or to pass to a later interval or a low kernel.
+
+% PP Pseudo-Proofs/5_core/7_progress.md#5_core/7_progress::def::weight
+\begin{definition}\label{def:core-progress-weight}
+Use $\lambda=D_{\mathrm{cut}}u^2 k^2$. Put
+\begin{equation*}
+    w(P)=\sum_{S\text{ high in }P}\log|S|,
+\end{equation*}
+where composition factors are counted with multiplicity. In a current state take $i$ to be the first index with $M_i$ not low. If there is none, the kernel is low. Otherwise let $Y/M_i$ denote the set of $M_i$-orbits on the string domain and put
+\begin{equation*}
+    b_i=\max_{O\in Y/M_i}\bigl\lfloor w(M_i^O)/\lambda\bigr\rfloor ,
+\end{equation*}
+with value zero for an empty family. Here $M_i^O$ is the induced permutation group on the orbit $O$. Progress means increasing $i$ or, at the same $i$, decreasing $b_i$. A low kernel is terminal.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/7_progress.md#5_core/7_progress::lem::monotone
+\begin{lemma}\label{lem:core-progress-monotone}
+The weight is additive in normal series and nonincreasing on sections. For a subgroup restriction on the same query with the new kernel contained in the old one, the order of progress never goes backwards. This also holds when the new query is a union of orbits of the restricted group on the old domain.
+\end{lemma}
+
+\begin{proof}
+A composition series of the kernel concatenates with the lifted series of a quotient. Intersect a series with the chosen subgroup and refine. The part coming from a low simple factor contributes zero by Lemma~\ref{lem:core-charts-sizes}. The contribution coming from a high simple is at most its entire log order by the product of the sizes of the new layers.
+
+This proves the weight statements, including quotient monotonicity by additivity. A restricted $M_t$ lies inside the old one, so no earlier low interval becomes nonlow. If the first index is unchanged, each new orbit lies inside an old orbit and its image is a section of the corresponding old image. This gives the last assertion.
+\end{proof}
+
+Recall that we work with one fixed series, even as the domains of comparisons change. We can bound the weight on a transitive image directly from the factors of the current layer. The point is that a single orbit of $L_i$, potentially much smaller than the given orbit of $M_i$, will suffice to account for them.
+
+% PP Pseudo-Proofs/5_core/7_progress.md#5_core/7_progress::lem::orbit
+\begin{lemma}\label{lem:core-progress-orbit}
+At the first nonlow interval, $B_i$ is low. For every $M_i$-orbit $O$ of retained size,
+\begin{equation*}
+    w(M_i^O)=O_A(u^{-1}k^2),\qquad b_i=O_A(u^{-3}).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By minimality of $i$ the group $M_{i-1}$ is low, whence $B_i$ is low by extension. Write $L=L_i$ and $M=M_i$. For an $L$-invariant subset $D$ of $O$ put
+\begin{equation*}
+      R_D=\ker(L\to L^D),\qquad
+      J_D=\{a\in I_i:\text{ the projection of }R_D\text{ to }S_a
+                    \text{ is trivial}\}.
+\end{equation*}
+The image of $R_D$ in $L/B_i$ is normal, so it is the product of the factors outside $J_D$. Indeed a nontrivial projection is full, and commuting $R_D$ with $T_a$ then gives the entire pure factor in the image, by perfectness.
+
+Now $M/L$ is low by Lemma~\ref{lem:core-series-depth}. Thus $M^O/L^O$ is low, and removing the image of $B_i$ in $L^O$ leaves exactly the product on $J_O$. It follows that
+\begin{equation}\label{eq:series-orbit-weight}
+               w(M^O)=\sum_{a\in J_O}\log|S_a|.
+\end{equation}
+The set $J_O$ is $M$-invariant since $O$ is an $M$-orbit.
+
+Fix one $L$-orbit $\Delta$ in $O$. We claim that $J_\Delta\subseteq J_O$ meets each $M$-orbit $C$ in $J_O$. The inclusion follows from $R_O\Le R_\Delta$. If $J_\Delta$ missed $C$, the image of $R_\Delta$ would contain the product on $C$. Since $M$ permutes the $L$-orbits in $O$ transitively, the same would hold for the pointwise kernel on each such orbit. The iterated commutator of these kernels would still map onto the product on $C$ under that projection. But each kernel is normal in $L$, so this commutator is contained in their intersection $R_O$, a contradiction.
+
+Pick $a(C)\in C\cap J_\Delta$ for each $C$. The transitive group $L^\Delta$ maps onto the product of the $S_{a(C)}$. By \eqref{eq:series-minimum},
+\begin{equation*}
+         \sum_C\log\mu(S_{a(C)})\Le2\log|\Delta|=O_A(k).
+\end{equation*}
+Each term exceeds $uk$, so there are $O_A(1/u)$ classes $C$. The product on each $C$ is a minimal normal subgroup of $M/B_i$. Indeed any normal subgroup of $M/B_i$ within this product is a subproduct invariant under the transitive action on $C$. By \eqref{eq:series-factor-orbit} each such product has log order $O_A(k^2)$. Summing over $C$ in \eqref{eq:series-orbit-weight} proves the weight bound. Divide by $\lambda$ for the bound on $b_i$.
+\end{proof}
+
+In the notation of the proof, $a\in J_O$ precisely when the term for $a$ occurs in \eqref{eq:series-orbit-weight}. We will arrange to remove this term simultaneously on all such orbits.
+
+% PP Pseudo-Proofs/5_core/7_progress.md#5_core/7_progress::def::star
+\begin{definition}\label{def:core-progress-star}
+At the first nonlow layer $i$, say the action on an $M_i$-orbit $O$ sees axis $a\in I_i$ if the pointwise kernel of $L_i$ on $O$ projects trivially to $S_a$. This kernel maps to a normal subproduct in $L_i/B_i$.
+
+Equivalently, the projection $L_i\to S_a$ descends through the induced action $L_i^O$. Define the star $D_a$ to be the union of the orbits seeing $a$. The stars are determined by the group and the query action, before considering colors. The star at $a$ is preserved by $E_a$ and is carried to the star at $ga$ by $g$. Empty stars are allowed.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/7_progress.md#5_core/7_progress::lem::promotion
+\begin{lemma}\label{lem:core-progress-promotion}
+The action of $T_a$ on the complement of $D_a$ is low. To compare the colored star at $a$ to another prescribed star, first require an actual axis move from the source axis to the target axis. After pulling the target back by it, a nonempty star can be compared in an ordinary state with group $E_a$, kernel $K_a\cap\ker\theta_a$ and parent the attained image in $H\times F_a$.
+
+This advances the order of progress, adds only one retained chart to the parent domain and at most $O_A(k^2)$ to its log order. In the literal case the new kernel is again literally recognized and the star has the old decoders on its restricted domain.
+\end{lemma}
+
+\begin{proof}
+For an orbit $O$ outside the star the pointwise kernel of $L_i$ on $O$ has image containing pure $S_a$. Given $g\in T_a$ choose $v$ in this kernel with $v B_i=g B_i$. Then $v^{-1}g\in B_i$ acts as $g$ on $O$. This $v$ may depend on $O$. The whole off-star action embeds in a product of such low images of $B_i$ by Lemma~\ref{lem:core-progress-orbit}. It is low by closure.
+
+Compute the axis transporter and stabilizer on the retained set of axes. There is no condition on an empty star beyond the move itself. The kernel for a nonempty comparison is exactly the indicated kernel of the parent map on $E_a$. The parent acts faithfully on the disjoint union of the old parent domain and $\cU_a$.
+
+Its order bound follows from $|F_a|\Le |S_a|\,|\Out(S_a)|$ by Lemma~\ref{lem:core-charts-sizes} and Lemma~\ref{lem:basics-classical-outer}. Pinning the axis and each of the decoded chart letters individually recognizes the new kernel inside the old one by Lemma~\ref{lem:core-series-cut}. The star is invariant under the new group, so the old decoders may be restricted.
+
+For $O$ in the star the map $\theta_a$ on $(M_i)_a$ factors through its action on $O$. Indeed if $g$ in this stabilizer fixes $O$ pointwise, then $[g,L_i]$ lies in the pointwise kernel of $L_i$ there. Its projection to $S_a$ is trivial, so $\theta_a(g)$ fixes every element of $S_a$. The descended image contains the inner group supplied by $T_a$.
+
+Let $P_O$ be the image of $(M_i)_a$ on $O$ and $N_O$ the kernel there of the descended chart map. By additivity and Lemma~\ref{lem:core-progress-monotone},
+\begin{equation*}
+    w(N_O)\Le w(P_O)-\log|S_a|
+                   < w(M_i^O)-\lambda.
+\end{equation*}
+Every new $M_i$-orbit in the star lies in such an $O$ and its group is a section of $N_O$. Indeed the subgroup at the new interval is $(M_i)_a\cap\ker\theta_a$, and we take its induced group on the smaller orbit. Thus at fixed $i$ the integer $b_i$ drops by at least one. Alternatively the first nonlow index increases or there is no such index.
+\end{proof}
+
+There is another way to make progress when a comparison has already removed some candidate maps. In this case one can repeat the same problem on a smaller group. This distinction will matter when we count the cost, as we can afford many such repetitions provided we only have to continue on \emph{one} smaller group.
+
+% PP Pseudo-Proofs/5_core/7_progress.md#5_core/7_progress::lem::restart
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:core-progress-restart}
+Suppose a condition necessary for the current solution gives a coset $eE'$ in the current group $E$. If $E'<E$ and $K'=K\cap E'$ has the requisite literal recognition when applicable, the same query can be restarted in $E'$ after translating the target by $e^{-1}$. The new kernel is low or its first nonlow index is at least $i$. If the index remains $i$, then $b_i$ cannot increase. Between advances there are at most $\log(|X|!)$ such restarts on a path.
+\end{lemma}
+
+\begin{proof}
+A solution belongs to $eE'$ and its left translation by $e^{-1}$ satisfies the translated query. Conversely every solution there gives an actual solution on restoring $e$. The new parent is the image of $E'$ on the old parent domain. No intersection of two independently acting groups is being assumed. The new decoder requirement follows by restricting equivariance to $K'$.
+
+Apply Lemma~\ref{lem:core-progress-monotone} on the unchanged query and count proper subgroup drops on the faithful domain. If the coset is empty the cross fails. For full answers run the original homogeneous comparisons separately, since the stabilizer of a necessary condition alone need not be the required stabilizer.
+\end{proof}
+
+The qualification on the first index is necessary. Let $S=\GL_h(2)$ and $T=\GL_{2h}(2)$ for large $h$. Take the imprimitive action of $E=K=S^m\rtimes T$ on pairs $(v,w)$ of nonzero vectors in the two natural spaces, with one copy of $S$ per $w$, so $m=2^{2h}-1$. For $k=3h$ and a sufficiently small fixed $u=\eta>0$, both simple groups are high. The alternating bound follows from the orders of the two composition factor types $S$ and $T$.
+
+The base $S^m$ is minimal normal and has trivial centralizer in $E$. Thus it is the first nonlow term, with weight $\log|S|$ on each block. Now color $(v,w)$ by $v$. Preserving this coloring leaves exactly the subgroup $T$. Its first nonlow term is at the next index and the orbit weight there is $\log|T|$, which is larger.
+\fi
+
+\section{Comparisons on which the inner groups act trivially}\label{sec:core-above}
+\ifoutline\else
+
+There is a useful order in which to make the comparisons of \citet[Appendix~E.2--E.3]{HJSub26}. Before asking where a chart goes, we may match the axes, the parent and specified outer coordinates. The inner groups act trivially in these tests. We can therefore cut the charts temporarily, make progress and still recover all the answers in the original group. This leaves the inner corrections available for the later steps.
+
+% PP Pseudo-Proofs/5_core/8_above.md#5_core/8_above::def::calls
+\begin{definition}\label{def:core-above-calls}
+At a given state with first nonlow interval $i$, an advanced call is a comparison in the same format with a strictly greater first nonlow index, at the same index with strictly smaller orbit weight parameter, or at a low kernel. An invocation is charged as a subproblem with its own exact coset returned on the calling group. In statements about the number of calls, one call means one directed comparison. When a complete answer is needed, count the two homogeneous tasks and the cross task separately, even if the latter fails at an earlier alignment.
+
+Fix $t\Ge i$. A retained set \emph{above} $t$ is one on which $L_t$ acts trivially. For literal use, require partial decoders of bounded absolute arity on $X$ for the kernel left after a chart cut through $t$.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/8_above.md#5_core/8_above::lem::above
+\begin{lemma}\label{lem:core-above-above}
+Ordinary strings on such an above-layer set can be compared by one advanced call per direction and polynomial work in the retained sizes. We recover the complete answer in the current group. If the positions already have decoders for $K$, a necessary comparison of such strings supports a literal restart on a strict result.
+\end{lemma}
+
+\begin{proof}
+Take the chart cut through $t$ by Lemma~\ref{lem:core-series-cut}. The restricted group maps onto the current image modulo $L_t$, and hence onto the original joint image on positions and parent. Its kernel over the parent intersects $N_t$ in a low subgroup. The new call therefore has first nonlow index greater than $t$ or is terminal.
+
+Compare there and take the preimage from the joint action in the original group. This gives exactly the required coset because the test factors through that image. For an equivalent computation on positions alone, any map can first be corrected on the right into the cut by an element of $L_t$, which fixes all the data. In fact if $E_*$ denotes the cut group and $C_*$ the coset obtained there, the required set is $C_* L_t$. This is a coset when nonempty, since $L_t$ is normal. Its stabilizer description is obtained by adjoining $L_t$ to the subgroup of $C_*$.
+
+When the original $K$ already has decoders, preserving the prescribed colors on those positions gives literal recognition inside $K$ after a successful comparison and translation, by Definition~\ref{def:core-series-state}. Use Lemma~\ref{lem:core-progress-restart} for a strict restriction. In particular this applies to fixed-length tuples in $\Sigma_t$ and tests on boundedly many such tuples. A predicate on an invariant domain can be extended to a fixed product by a membership bit and a blank outside. If the domain depends on the side, compare the membership bit as well.
+\end{proof}
+
+For an outer condition we must also keep track of which automorphism is applied at a specified axis. We can do this by adjoining a copy of the small outer group, acted on by left multiplication. Keeping separate copies for the designated axes distinguishes the different arguments of the condition.
+
+% PP Pseudo-Proofs/5_core/8_above.md#5_core/8_above::def::oriented
+\begin{definition}\label{def:core-above-oriented}
+An occurrence $e$ uses a bounded ordered list of names in $\Sigma_t$, with fixed role names. Include every moving argument in the ordered list. It designates a bounded number of axes of $I_t$, included in its arguments. After aligning any required membership predicates, take a common invariant occurrence set of retained size, counting all fixed roles.
+
+In transported charts write $\sigma_e(g)$ for the tuple of outer classes of the chart maps on these axes. The corresponding product of outer groups is denoted by $O_e$. One can take the full outer groups, using the reference identifications within each orbit. The product is common on each occurrence orbit. The action on oriented occurrences is
+\begin{equation*}
+    g(e,\omega)=(ge,\sigma_e(g)\omega),
+             \qquad\omega\in O_e.
+\end{equation*}
+In particular the listed axes are ordered roles. For $g'$ after $g$ the product rule is $\sigma_e(g'g)=\sigma_{ge}(g')\sigma_e(g)$, with no permutation of the output slots. A local map requirement is supplied, within each possible orbit and on both sides, by empty sets or cosets
+\begin{equation*}
+    \Theta_{e,e'}\subseteq H\times O_e,
+\end{equation*}
+with identity, composition and inverse laws. Thus the local maps between two occurrences, each marked by its side, are closed under composition with compatible local maps and under reversal, and include the identity from each object to itself. The test on an actual map $g$ requires $(\pi(g),\sigma_e(g))\in\Theta_{e,ge}$ for every source occurrence. Transport of the list uses the original action on each entry in $\Sigma_t$. Take the fixed roles as separate sorts.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/8_above.md#5_core/8_above::lem::outer
+\begin{lemma}\label{lem:core-above-outer}
+All tests in Definition~\ref{def:core-above-oriented} can be imposed together in the actual comparison by retained group operations, compact occupied comparison and one advanced call per direction. This calculation does not assert literal recognition of the kernel of the resulting group.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Formal palette.} From $(e,\omega)$ to $(e',\omega')$ admit the parent elements $h$ with
+\begin{equation*}
+    (h,\omega'\omega^{-1})\in\Theta_{e,e'}.
+\end{equation*}
+Compute these cosets by the given projection to the small outer product, taking full fibers and then projecting to $H$. The projection is traversable since $|O_e|\Le2^{O_A(u^{-2})}$ by Lemma~\ref{lem:core-charts-supplement} and bounded length. These sets of parent arrows satisfy composition and inverse laws.
+
+Here we regard each oriented occurrence on either side as an object, and an allowed $h$ as an arrow. For a reference object in each connected class take its automorphism subgroup $U$ in $H$ and reference arrows $h_y$ to the oriented occurrences. The palette value there is $h_y U$, with the connected class as its type. In particular we never compare cosets from distinct classes even if the two subgroups $U$ agree. A parent element $h$ carries that value to the one at $y'$ exactly when $h_{y'}^{-1}h h_y\in U$, precisely the arrow condition.
+
+\textup{(2)}\enspace \emph{Actual assignment.} First align the occupied multiset of palette values with multiplicities by Lemma~\ref{lem:core-auxiliary-occupied} under the actual parent group. This is necessary because the original map permutes the oriented occurrences. Lift the full answer to $E$ and pull back the target by the actual representative, transporting both occurrences and palette.
+
+The remaining subgroup contains $K$ and acts on the common occupied palette. Compare the graphs of the assignments from oriented occurrences to these values, with the real joint action on both coordinates. Writing $c(e,\omega)$ for the assigned value, the comparison in the original coordinates imposes
+\begin{equation*}
+    \pi(g)c_{\mathrm s}(e,\omega)
+          =c_{\mathrm t}\bigl(ge,\sigma_e(g)\omega\bigr).
+\end{equation*}
+By step 1 this means $(\pi(g),\sigma_e(g))\in\Theta_{e,ge}$ since $(\sigma_e(g)\omega)\omega^{-1}=\sigma_e(g)$. Only the occupied palette is used in this graph.
+
+\textup{(3)}\enspace \emph{Advancement and decoding.} The graph domain is above $t$, since $L_t$ fixes $\Sigma_t$, supplies only inner changes there and lies in $K$. In a chart cut through $t$, a tuple decoding the occurrence and a short $W$-base in every participating chart has stabilizer in the restricted kernel fixing that occurrence's orientation. In fact the base forces identity on the whole chart by Lemma~\ref{lem:interfaces-records-bases}.
+
+The restricted kernel also fixes all palette names, as they are acted on through $H$. Thus for each orbit of the graph domain one can choose a representative and a tuple of bounded length with stabilizer fixing that representative. Use a separate decoder name for each orbit of this kernel, and take its orbit decoder by Definition~\ref{def:core-series-state}. The retained subgroup after the palette alignment has the same kernel $K$, so the chart corrections remain available. Use Lemma~\ref{lem:core-above-above} and restore the alignment and preimages.
+
+The oriented occurrences, occupied palette, assignment graph and decoder domains all have retained size. The auxiliary calculations inside the occupied comparison are charged as in Lemma~\ref{lem:core-auxiliary-occupied}. The palette multiplicities alone need not encode which value goes to which occurrence. This is why the last graph comparison uses the whole assignment.
+\end{proof}
+
+% PP Pseudo-Proofs/5_core/8_above.md#5_core/8_above::rem::use
+\begin{remark}\label{rem:core-above-use}
+A bare comparison on tuples of $\Sigma_t$ uses the final clause of Lemma~\ref{lem:core-above-above}. The result of Lemma~\ref{lem:core-above-outer} serves as an intermediate subgroup for a further lift. In a literal calculation a restart then uses recognition of the lifted condition on the original kernel. This distinction avoids assuming a bounded-tuple test for arbitrary outer classes of a simple group.
+\end{remark}
+
+At this point we can compare each star and impose conditions involving only the outer maps of several charts. The obstruction to combining the answers lies in the inner maps. A star comparison may force a particular subgroup on one chart, or it may force two chart maps to agree up to a particular identification of their simple groups. We turn to these relations next.
+\fi

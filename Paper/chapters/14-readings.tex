@@ -1,0 +1,574 @@
+\chapter{The action on records and paths}\label{ch:readings}
+\ifoutline\else
+Let $E$ act on two pairs of points. Suppose its only nonidentity element flips both pairs together. We want to match colors on one pair and fix the two points of the other pair. It may be possible to match the colors, and of course we can fix the points. Yet if matching the colors requires the flip, the two tasks are incompatible. We can see the reason by taking the action on the second pair as a quotient. We need a lift of the identity there, and the only such lift is the identity on both pairs.
+
+The same question arises when we specify part of a permutation of a much larger set. We will organize the set in a forest. Each of several comparisons may require its map to agree with the others down to a given level of this forest. We have to find all choices on those levels admitting \emph{simultaneous} lifts. In particular we cannot allow a new choice of lift each time a position is read.
+
+We use the common paths and changes of coordinates of \citet[Section~6 and Appendix~I]{HJSub26}. We first describe the information about the maps which we will use, and then construct the paths. We will be able to arrange that at an affine step the choice of a map in a quotient already prescribes the linear part. This will allow us to use linear equations for many of the remaining choices.
+\fi
+
+\section{The two inputs for lifting}\label{sec:interfaces-model}
+\ifoutline\else
+
+Theorem~\ref{thm:alternating-graph-graph} leaves a comparison in a group with bounded alternating sections. We still have to deal with its other nonabelian simple sections. When the large ones have been put in a quotient with an order bound, the problem is to compare a string over that quotient. Here we specify the inputs we will use at that stage. A small-cap request by itself need not have the required bounds on its nonalternating sections.
+
+We will use a second version of the lifting problem when comparing coefficients of equations. In both versions we are given the group in which we seek the answer. In the first version we also have relations defining a normal subgroup as their full group on the given letters. In the second version we are given that subgroup by generators and have a bound on the simple sections of the quotient as well.
+
+We use Definition~\ref{def:basics-model-transport} for both homogeneous comparisons and the comparison between the two sides. In particular $ba$ means first $a$, then $b$. Here $k$ denotes the scale at the start of the comparison, and $K$ in a group calculation will denote a kernel. On returning to graphs we will explicitly restore the graph size notation.
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::def::cut
+\begin{definition}\label{def:interfaces-model-cut}
+Fix the scale $k$, speed $x$, constants $D_{\mathrm{cut}},C_{\mathrm{test}}$ and cut parameters of Definition~\ref{def:basics-model-cuts}. In this chapter $a$ in a degree bound denotes an absolute retained degree coefficient. A \emph{retained} permutation domain has size at most $2^{ak}$ with an allowed absolute change in $a$ at a bounded number of constructions. A compact coordinate is a supplied faithful action from $\mathfrak C(k;a,c)$, where $c$ is at most a fixed polynomial in $x$. Here and below the inherited alternating bound is understood in each low class.
+
+The terms fine and medium are as in Table~\ref{tab:cuts}. We will use the following bounds. In the table the kernel over the compact coordinate includes any second low coordinate.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\small\centering\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Requirement & Literal input & Generated input\\
+\midrule
+Kernel over the compact coordinate & Low at $\rho$ & Fine\\
+Alphabet at a stationary step & Low at $\alpha$ & Fine\\
+Local comparison group & Medium & Fine\\
+Extra condition on the compact group & None & Medium\\
+\bottomrule
+\end{tabular*}
+\end{minipage}\par\medskip
+
+The threshold along a path is $u=\alpha$ for the literal input and $u=\gamma$ for the generated input. The word \emph{stationary} refers to a bound on sections of the group acting at a fixed parent. Points in such an alphabet can move. The bound concerns the action on the specified alphabet and gives no faithful retained action for an arbitrary quotient of that group.
+
+The \emph{auxiliary degree} counts the explicit permutation domain on which actual preimages are kept. It can be much larger. If this domain has size $m$, its log size coefficient is $\log(2+m)/k$. A table index in this domain is used in a retained comparison only when its retained alphabet has been specified separately.
+\end{definition}
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::def::entry
+\begin{definition}\label{def:interfaces-model-entry}
+There are permitted map groups $E$ on the two original sides and possibly an allowed coset between them. On a side one has a retained faithful action, a normal subgroup $K\triangleleft E$ given on it, and a specified quotient map
+\begin{equation*}
+    E\longrightarrow G\Le C\times L,\qquad \ker(E\longrightarrow G)=K.
+\end{equation*}
+Both projected domains are supplied faithfully. The factor $C$ is compact. The query is a string on retained positions in a specified action. We keep the actual incidence data defining these positions. An initial cross-map transports the specified domains, actions and kernels. All restrictions of a quotient are pulled back in full.
+
+In the \emph{literal} input $K$ and $L$ are low at $\rho$. The stipulated local relations on the faithful domain \emph{recognize} the kernel. More precisely, on that domain we require
+\begin{equation*}
+    K=\Aut(\text{designated sorts, incidences and defining tests}).
+\end{equation*}
+The right hand side includes every permutation of the given domain passing the tests. We keep all earlier defining tests of the ambient domain. The top at entry is the quotient $G$. Over each admitted top $g$ a single genuine lift $\widetilde g$ of $g$ therefore gives the entire fiber $\widetilde g K$.
+
+Alternatively, take the ordered lists of operands of the defining tests, including all their translates. On each such family use a separate color for each orbit of the kernel. A map preserving each such color preserves every original predicate, since each predicate is constant on these orbits. Normality makes equality of orbit colors equivariant under the whole input group. The defining tests can distinguish the kernel even when arbitrary maps of $E$ do not preserve their colors. We use the following \emph{padded input} convention.
+
+Every defining predicate has a list of absolutely bounded length consisting of actual operands on retained sorts. Decoded letters, admissible maps and chart tests keep their original incidence with these operands. A tuple on which a decoder is verified need not itself be a new retained alphabet. Added query positions are actual output sorts with their given $E$-action. The decoder graph in the kernel is equivariant there and forces their action.
+
+A selected table can have variable arity when each complete input is already an addressed retained entry with its separate ordered coordinate links. Raw enumeration slots keep their actual input addresses. Blank values, private and global copies, their incidence and pending identifications keep their own roles. A pending output equality does not identify two operands in the entering domain.
+
+Separate predicates can be numerous. At large $x$ assume that the initial auxiliary log degree coefficient and the logarithm of the total table length divided by $k$ are at most $2^{x^4}$. If any ordered index or marking words are supplied at entry, each such word has length at most $2^{x^4}$, counting its successive letters. The number of distinct entries is counted in the table length. For instance a family of bounded-arity predicates can have many entries and use no such words. These requirements are in addition to the retained degree and compact order bounds.
+
+Words supplied with the input are data of these addressed predicates. Each moving entry must already have its stipulated retained address and links. There is no pending comparison with a separate private witness for each such word at this entrance. In the application all original defining arities and decoder arities are bounded.
+
+In the \emph{generated} input $C$ is medium, $K$ is fine and we may take $L=1$. If a fine second coordinate is supplied, project onto $C$. The enlarged kernel is an extension of $K$ by a subgroup of the second coordinate and is again fine. A subgroup restriction replaces $K$ by its intersection with the subgroup, namely the kernel of its restricted projection. This case permits an arbitrary supplied retained string action and requires no literal recognition. Its normal kernel is specified by generators only.
+
+The objective in either case is the complete answer in the entering permitted maps, with every required preimage on the original letters.
+\end{definition}
+
+The two projections will be used on retained domains. This is automatic for $C$. In the generated case we have already seen how to remove $L$. There is a useful reduction in the literal case even if the given faithful domain for $L$ is larger.
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::lem::low_cover
+\begin{lemma}\label{lem:interfaces-model-low-cover}
+A literal input can be replaced in polynomial time in the input length by one in which the second coordinate acts faithfully on a retained domain. The compact coordinate and its action stay unchanged. The original kernel acts as before and fixes one extra copy of the faithful domain pointwise. The two initial log size coefficients may increase by $O_a(1)$. The supplied word lengths do not increase. Projection of the complete answer gives the complete answer to the original problem.
+\end{lemma}
+
+\begin{proof}
+Write $X$ for the faithful set of $E$, and $\pi:E\to C$, $\lambda:E\to L$ for the two projections. By Lemma~\ref{lem:basics-groups-supplement} choose $S\Le E$ such that
+\begin{equation*}
+               \lambda(S)=\lambda(E),\qquad
+               S\cap\ker\lambda\text{ is nilpotent}.
+\end{equation*}
+Then $S$ is low at $\rho$. Indeed a surjection from a subgroup of $S$ onto a nonabelian simple group kills its intersection with this nilpotent kernel. Thus the simple section already occurs in $L$. We have a faithful action of $S$ on $X$.
+
+On two disjoint copies of $X$ take the group
+\begin{equation*}
+           \widehat E=\{(e,s)\in E\times S:\lambda(e)=\lambda(s)\}.
+\end{equation*}
+Use the joint map $(e,s)\mapsto(\pi(e),s)$ to $C\times S$. Its kernel is $K\times1$. Keep the old predicates on the first copy and distinguish all points of the second copy by separate unary colors. Together with the distinction between copies these tests recognize exactly the new kernel. Use the old query and the first projection $\widehat E\to E$ for its action, with all old incidences and decoders. No new word is needed. The extra domain and its singleton colors have retained size. They can be supplied by their point indices, adding at most $O_a(1)$ to the initial log size coefficients.
+
+For each generator $e$ of $E$ find one $s\in S$ with the same $\lambda$-image. The resulting pairs and generators of $1\times(S\cap\ker\lambda)$ generate $\widehat E$, by surjectivity on the first coordinate. Use Proposition~\ref{thm:basics-groups-operations} on the given explicit actions for these calculations. The original domain for $L$ is needed only in the preprocessing.
+
+For a cross-comparison first identify the sides by the given map and transport the new copy by the same identification. Every allowed first map has a lift, and success depends only on that first map. Project the answers, including both homogeneous groups, and restore the identification. This returns every original solution.
+\end{proof}
+
+In what follows we use this normalization at entry. The extra summand in the size coefficients is absorbed in $O_a(2^{x^4})$. In the terminal graph applications the second group is already trivial.
+
+For example, let $E$ be the affine group on $\F_p$ and let $K$ be its translations. Give $(v,w)$ the color $w-v$. All these colors together recognize $K$, since the images of $(0,w)$ determine every image from that of zero. An affine map of multiplier $\lambda$ multiplies the names of the colors by $\lambda$. It transports the partition into color classes, and over a prescribed multiplier all the maps differ by translations. This is how we will use tests recognizing just the kernel of a projection.
+
+A list of six-tuples used to define a new set of letters gives a different example of padding. If the letters themselves are queried, we include them and their action. On the old points a tuple need only be an input of the relation giving its letter. There may be many tuples for one letter. The letter has a single image, which all its tuples have to give.
+\fi
+
+\section{The shared map and its kernels}\label{sec:readings-roles}
+\ifoutline\else
+
+Imagine the positions as the leaves of a rooted tree. A map of the tree can be specified by a map on the root followed by bijections on successive sets of children. In a permutation group on the leaves we already know some tuples of such bijections which are allowed, for instance those induced by the generators. To work back from the root we must keep track of which tuples occur. We specify the local data before giving the construction of the tree.
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::def::roles
+\begin{definition}\label{def:interfaces-model-roles}
+Present an original family of positions by a rooted forest of height $H$. It may use several leaves to represent a position. At height zero the root names move by the higher action, called the \emph{top}. Children at a level over an occupied parent are of one of two kinds.
+\begin{itemize}[leftmargin=1.8em]
+\item A stationary alphabet carries the whole bijection of its letters. Its automorphism group at a fixed parent is stationary at the chosen cut.
+\item An affine alphabet is a prime-field vector space. Its transport is $v\mapsto Lv+t$. The transported linear part is specified by the top and the indicated parent data. At top identity and a fixed parent the linear part is identity, so the remaining action is by translations. Once source and destination of one actual child are prescribed, $t$ is determined by $L$.
+\end{itemize}
+Each occurrence of a position designates its ancestor path with the ordered incidences. A \emph{decorated path} retains the actual whole maps down the path. For stationary alphabets this specifies all child images. For affine alphabets it specifies the prescribed linear part and the image of the indicated child. All isomorphic copies have actual interpretation maps on the original letters.
+
+A \emph{role} specifies an occurrence and what is to be read there. For example, at one parent we can ask for the image of a given child or for the whole action on the child alphabet. An \emph{address} consists of an occupied path endpoint and the required qualifiers, including its original sort. A fixed number of additional retained descriptors can occur. They are genuine endpoints, incidences, sibling indices, or coefficient and frame labels. A bare address does not list the possible values of an alphabet map. Different addressed occurrences have different slots even when their queried colors are identical.
+
+Through height $s$ the shared data are the full action on the designated reference forest down to that height, including ancestors. A prefix ending at an earlier parent carries the corresponding restriction. We count these parent sets on the original forest. An auxiliary copy of a comparison does not enlarge this set of active parents.
+\end{definition}
+
+In a comparison we may have already imposed an equation on one of the maps. If we temporarily drop that equation, the set of maps increases. We use a second group to say precisely which restrictions we keep. In particular we must distinguish the kernel that fixes all the shared data from the one that just fixes the top.
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::def::system
+\begin{definition}\label{def:interfaces-model-system}
+Use $\Gamma$ for the actual permitted maps after the restrictions already imposed. Its shared map and top have the form
+\begin{equation*}
+    \Gamma \xrightarrow{\ h\ } \Lambda \longrightarrow G,\qquad
+    \nu:\Gamma\longrightarrow G.
+\end{equation*}
+Use the same letters for maps on each side and between the sides, writing the kernels on a homogeneous side. The top at a particular call can include stipulated projected maps at fixed positions. It always retains the original compact coordinate, denoted by $c$ when taking a value there.
+
+Here $\nu$ is the composition of the two displayed arrows. The shared map includes the entire top, all shared paths through $s$, and every additional map already required to be common.
+
+In a literal computation keep a second group of maps $\Gamma^\circ$ on the same actual comparison, called its \emph{literal envelope}. It contains $\Gamma$ and has the same attained top image. Its shared image may be larger. Its kernel at the top is recognized by the actual relations with their interpretations and any already completed witness conditions. These conditions require the existence of the maps already asked for in earlier comparisons. At any admitted top it uses a true lift and this entire top-identity kernel. In particular it is equivariant under true transports. In a generated computation take $\Gamma^\circ=\Gamma$.
+
+We also write $h$ and $\nu$ for the shared and top maps on $\Gamma^\circ$. Their restrictions to $\Gamma$ are the maps above. We compare shared values in the same ambient space. On a homogeneous side write
+\begin{equation*}
+    V=\ker(\nu|_\Gamma),\quad T=\ker(\nu|_{\Gamma^\circ}),\quad A_0=\ker(h|_\Gamma),
+    \quad B=\ker(h|_{\Gamma^\circ}).
+\end{equation*}
+Thus $A_0\Le V\Le T$, $A_0\Le B\Le T$, and $V\cap B=A_0$. For $a\in\Gamma$ the four fibers are
+\begin{equation*}
+    \begin{array}{c|cc}
+     & \nu=\nu(a) & h=h(a)\\ \hline
+     \Gamma & aV & aA_0\\
+     \Gamma^\circ & aT & aB.
+    \end{array}
+\end{equation*}
+For example, witnesses in the envelope agreeing just on their top can differ by an arbitrary element of $T$. After agreement of the whole shared map their difference belongs to $B$. The same notation is used with auxiliary copies, always on the actual group at the stated moment.
+
+We use the term \emph{pure translation} when $B$ acts by translations on the coefficients being tested. At such an entrance we also require every additional common value to be determined by the whole top and the original shared paths. If a mark awaits a comparison in an enclosing problem we keep it outside this shared map.
+
+A literal computation can keep an ordered list of affine point conditions on \emph{one designated reference}, the copy used to supply the common values. Each condition requires a specified affine action to carry one prescribed point to another. The domain of a condition is the group left by its predecessors, with its own recorded projections. The envelope omits those point conditions only.
+
+Earlier literal predicates, actual incidences, completed projections with their witness conditions, attained top and all stipulated narrowings remain. Imposing this ordered list on the envelope recovers the true comparison. This last statement is on the designated joint observations of the comparison. It does not identify the two shared images before imposing the conditions.
+\end{definition}
+
+Here is a small example in which all four kernels have different orders. Let $\Gamma^\circ$ be the translations on $\F_p^4$ with translation vector $(r,s,t,u)$. Let $\Gamma$ require $t=u=0$, a point condition on the last two coordinates. Use the trivial top and share the value of $r$. Then $T$ is the full translation group, $B$ is given by $r=0$, $V$ has free coordinates $r,s$, and $A_0$ has just $s$. If we also share $t$, the shared images differ in the two groups, even though their images at the top are the same.
+\fi
+
+\section{Reading a map at one or more positions}\label{sec:readings-reading}
+\ifoutline\else
+
+Suppose the point at $i$ has children in an alphabet $X_i$. We can follow the image of one specified letter, or keep the entire bijection $X_i\to X_{ai}$. The second observation still uses just the alphabet $X_i$ at the source. For instance the observation for two alphabets of size $b$ can be represented on $2b$ points even when there are $(b!)^2$ possible maps.
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::def::reading
+\begin{definition}\label{def:interfaces-model-reading}
+A reading records a source occurrence, its actual destination, the relevant top, the specified paths with decorations, and the required local maps $x_i$. A pair reading takes the two occurrences together in the same map. We include all roles and their types. A reading used as an action is compatible with composition. Writing $x_i(a)$ for the induced map between the indicated alphabets, we have
+\begin{equation*}
+    x_i(ba)=x_{ai}(b)x_i(a).
+\end{equation*}
+In particular $x_i$ gives a homomorphism on the stabilizer of $i$. A scalar read from an affine map can instead be a value of a function of these observations.
+
+At a fixed source and destination, identify the corresponding alphabets using one actual transport when available. A \emph{fixed-role table} carries the complete maps at this reading, together with the projected subgroup and coset of higher maps. On a stationary alphabet keep its actual permutation action.
+
+For a prescribed affine child and its image use the common linear part. Extra linear readings use their specified generating maps and preimage kernels, with a separate faithful representation when required for a cost bound. We do not index a permutation domain by all possible values of a whole map.
+
+A \emph{legal table} is a subgroupoid of the actual map table on occurrences. Thus it contains the identity at each occurrence, is closed under inverses and composition, and between two occurrences with legal maps it specifies a full coset between the two legal automorphism groups. The table may separate previously connected classes. In computing a restriction, every new entry is intersected with its old permitted entry.
+\end{definition}
+
+The formula for composition explains why we record destinations. For example, suppose $a$ interchanges the two copies of an alphabet and $b$ applies a permutation only in the second copy. On the first copy $ba$ uses that permutation. Looking up the first copy for both operations would miss it.
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::def::joint
+\begin{definition}\label{def:interfaces-model-joint}
+At a role that will be used, retain the true projected action on its whole reading. At a pair that will be used, retain the simultaneous true projection on its two readings. In particular retain the pair of one local endpoint with each designated shared path and with every extra shared reading. In a test on a coefficient this includes the two indicated endpoints of the test before the new pin is imposed.
+
+A \emph{narrowing} on one such observation requires the envelope reading to be attained by the true maps there. Always include the same higher map in that projection and specify the occurrence move. A bounded observation may have several operands. If it is narrowed as a whole, that projection uses one common true lift. Individual projections do not certify the projection on a larger observation. To restrict the entire group use the table on all transported sources. For one prescribed move work in its stabilizer coset.
+
+For a fixed decorated role $i$, let $F_i$ be the true automorphism image there including the specified top. After narrowing the envelope image there is the same. Write $A_i,B_i$ for the images of $A_0,B$ on that role. We use this notation where shared identity fixes the role and its higher path. It follows that
+\begin{equation*}
+    A_i\Le B_i,\qquad A_i\triangleleft F_i,\qquad B_i\triangleleft F_i.
+\end{equation*}
+Indeed the stabilizers at $i$ in the two groups both project onto $F_i$, and each image is normal using its own source group. No normality of $A_0$ in $\Gamma^\circ$ is required. In forming $A_i$, first take the kernel of the \emph{entire} shared map in $\Gamma$, then project. A local image with trivial displayed part of the shared map may still require a lift moving a path outside that display.
+
+Return to the two pairs at the start of the chapter. Take $\Gamma$ to be the group flipping them together. This time let the top be trivial and $h$ be the action on the first pair. At a role displaying just the second pair the nontrivial flip occurs at top identity. Yet $A_i=1$, since fixing the first pair pointwise forces both pairs fixed.
+\end{definition}
+
+Even asking for all pairs need not determine a triple. On three pairs of points allow the choices of flips
+\begin{equation*}
+             (e_1,e_2,e_3)\in\F_2^3,\qquad e_1+e_2+e_3=0 .
+\end{equation*}
+Any two choices are possible, and all three choices equal to one are impossible. Narrowings on pairs say exactly which pairs lift. Recovering larger projections from pairs needs a separate argument.
+\fi
+
+\section{The comparisons on a path}\label{sec:readings-task}
+\ifoutline\else
+
+There are three ways we will use the data. We can impose a table of allowed maps at each position. We can impose affine equations on the maps. We can also have several affine equations whose linear parts are required to come from the same earlier map. This last requirement arises when two children refer to the same parent.
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::def::task
+\begin{definition}\label{def:interfaces-model-task}
+An active list $I$ uses the designated positions at this height, retaining all its indicated roles even if a later group restriction splits the list into orbits. Include blanks explicitly when needed. Each operation asks for both homogeneous answers and every allowed comparison between the two sides.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item \emph{Local maps.} At each occurrence require its actual tuple $(g,i\mapsto i',x_i)$ to be legal. Here $g$ is the top value. A comparison of colors is included by requiring the transported terminal colors to agree. An extra one-letter stationary step is allowed for this convention.
+\item \emph{Affine point conditions.} Use chosen origins on the two sides. On the transported coefficient spaces over one prime field $\F_p$ the action is
+\begin{equation*}
+    v\longmapsto m(a)v+d(a),\qquad
+    d(ba)=d(b)+m(b)d(a).
+\end{equation*}
+In this formula $a$ denotes the full map being tested and $m$ includes permutation of the summands. Require $d=0$ for the specified origins. In a \emph{translation} (or \emph{pure translation}) call $m(B)=1$ on the coefficient space now being compared. Thus $d|_B$ is additive. Its image can be larger than $d(A_0)$. In a general affine call the true kernel can act nontrivially. Multiple primes are processed successively on the attained restrictions.
+\item \emph{Shared linear maps.} For occurrences $(i,j)$ with a displayed immediate sibling $j$, the linear part for all $j$ at $i$ is read from one common tuple $(g,i\mapsto i',x_i)$. The offset may additionally use the indicated map at $(i,j)$. The tuple at $i$ is shared across all its incidences. A test specifying the common map is not a prescription of an independent offset witness.
+\end{enumerate}
+Only the affine actions arising from actual path comparisons, stationary normal sections and their retained coefficient operations are needed. In particular an arbitrary new unbounded-support linear functional is not an extra literal operand.
+\end{definition}
+
+Decorations serve a group theoretic purpose. A point stabilizer can fail to be normal, and can even be a maximal subgroup with trivial normal core. In the kernel of the top we can get a chain of normal steps by fixing the whole map whenever we pass a stationary alphabet.
+
+% PP Pseudo-Proofs/3_interfaces/1_model.md#3_interfaces/1_model::lem::kernel_order
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:interfaces-model-kernel-order}
+In the kernel of the top, the subgroup fixing a decorated path is subnormal, meaning that it is reached by a chain of subgroups each normal in the preceding one. The same holds if one next takes the kernel on a designated stationary reading or its indicated linear image at that path. This conclusion persists for intersections of such fixed lists, restrictions to subgroups, and images under homomorphisms.
+\end{lemma}
+
+\begin{proof}
+Order the requirements along the path. Once the parent and its preceding readings are fixed, identity on its stationary alphabet is a kernel of a permutation action. At an affine parent the remaining action is by translations. These act freely unless trivial, so fixing one child is the translation kernel. At a fixed decorated endpoint a further map requirement of the stated kind is another kernel. Each subgroup is therefore normal in its predecessor.
+
+Intersection with a subgroup preserves this chain of normalities. If $U,W$ are subnormal in $H$, intersect a chain from $H$ to $U$ with $W$ and concatenate with a chain from $H$ to $W$. This proves the finite intersection claim. A homomorphism sends each normal step to a normal step on its image. This argument does not apply to an arbitrary point stabilizer on a stationary alphabet.
+\end{proof}
+
+For example, in the natural action of $\Sym(3)$ the stabilizer of one point has order two. It lies in no intermediate proper subgroup and is not normal. Fixing the full alphabet gives the trivial subgroup in one normal step.
+\fi
+
+\section{Testing the maps on a bounded list of operands}\label{sec:interfaces-records}
+\ifoutline\else
+
+We use two constructions from \citet[Appendix~J]{HJSub26} for tests at an occurrence. In one we color short tuples in the alphabet. We will use this for a subgroup of automorphisms of a classical simple group $S$. The letters at which we observe $S$ are themselves subgroups of $S$. In the other we form one record of several observations, keeping each of the alphabets on which they are made.
+
+We give the numerical bound we will need in Chapter~\ref{ch:series}. There the subgroup to be tested will meet every prescribed outer class. The small order of the subgroup will allow us to use a base of bounded length even when the ranks of the classical groups are unbounded.
+
+% PP Pseudo-Proofs/3_interfaces/2_records.md#3_interfaces/2_records::lem::bases
+\begin{lemma}\label{lem:interfaces-records-bases}
+Let $S$ be a simple classical group as in Definition~\ref{def:basics-classical-models}, with form parameter $q$ (matrix field of order $q^2$ in the unitary case). Exclude the alternating simple groups, the two-dimensional linear groups and $\PSp_4(3)$. Let
+\begin{equation*}
+    S\Le F\Le\Aut(S),\qquad W\Le F,\qquad |W|\Le q^{12}.
+\end{equation*}
+A base for $W$ is an ordered tuple with trivial pointwise stabilizer in $W$. On a supplied $F$-invariant set of subgroups of $S$ containing the conjugacy class under $S$ of a proper nonidentity subgroup, $W$ has a base of length at most $21$ in this orbit. Membership of a permutation of the entire set in the induced $W$-action is equivalent to preserving each $W$-orbit color on ordered tuples of length $22$. The base and the orbit colors are computable in polynomial time in the size of the supplied set and the permutation data.
+\end{lemma}
+
+\begin{proof}
+Let $\Delta$ be that inner orbit. If $w\in W$ does not preserve it setwise, it has no fixed point on $\Delta$, since $w$ carries inner orbits to inner orbits. If it does preserve it, then $D=\langle S,w\rangle$ acts transitively there. The $S$-action is nontrivial since a proper nonidentity subgroup of $S$ is not normal, and is faithful by simplicity. The kernel for $D$ therefore centralizes $S$ and is trivial, since an automorphism of $S$ centralizing all inner automorphisms fixes every element.
+
+Let $P$ be a point stabilizer in $D$ and $R$ a maximal proper subgroup containing $P$. As $SP=D$, $R$ does not contain $S$. The action on $D/R$ is again faithful by the same argument, and is primitive. The maximal subgroup $R$ is self-normalizing, since it is not normal. Hence the action on $D/R$ is the action on the conjugates of $R$. The projection $D/P\to D/R$ has equal fibers. Every fixed point upstairs maps to a fixed point downstairs, so
+\begin{equation*}
+    \frac{|\operatorname{Fix}_{D/P}(w)|}{[D:P]}
+    \ \Le\ \frac{[R:P]\,|\operatorname{Fix}_{D/R}(w)|}{[D:P]}
+    \ =\ \frac{|\operatorname{Fix}_{D/R}(w)|}{[D:R]}.
+\end{equation*}
+The fixed-point ratio estimate of Liebeck and Saxl as recorded by \citet[Theorem~2.3]{GK00} applies to this almost simple group with socle $S$. Thus a nonidentity $w$ fixes at most the fraction $4/(3q)$ of $\Delta$. For $21$ independent uniform choices with repetition, the probability that any nonidentity $w$ fixes all the points is at most
+\begin{equation*}
+    (|W|-1)\bigg(\frac{4}{3q}\bigg)^{21}
+     \Le q^{12}\bigg(\frac{4}{3q}\bigg)^{21}
+     \Le \frac{2^{33}}{3^{21}}<1 .
+\end{equation*}
+A base therefore exists and can be found by deterministic tuple enumeration and stabilizer tests. When $W=1$ any single point suffices.
+
+Let $B$ be a base padded by repetitions if needed. A color-preserving permutation agrees with some member of $W$ on $(B,y)$ for every $y$, and the member agreeing on $B$ is unique. Thus it agrees with one member on the whole set. The converse is immediate. Compute all colors by orbit traversal on the fixed tuple power.
+\end{proof}
+
+For an equation on different alphabets a more direct construction is possible. Suppose the equation says that $z=f(x,y)$ for two readings $x,y$, and $z$ is a third reading. We can require the equation on one record carrying all three readings, and require the value in each of its three places to be the one at the original operand. The advantage is that we can use the same operand in many equations without changing its alphabet.
+
+% PP Pseudo-Proofs/3_interfaces/2_records.md#3_interfaces/2_records::def::packet
+\begin{definition}\label{def:interfaces-records-packet}
+A \emph{clause} is one specified condition on a bounded list of addressed operands and their indicated readings. Instances are transported, including their occurrence and copy labels. An operand can carry a whole permutation between designated alphabets. A \emph{packet} for a clause is the ordered list of its operands with the actual incidences and the kind of reading (the \emph{mode}) at each one.
+
+Its bare destination is determined by the destinations of the operands. Its alphabet is the disjoint union of the indicated old alphabets, tagged by ordinal and mode. An occurrence of an already addressed relation can retain all its ordered links by separate incidences to its operands.
+
+When an address is transported, a packet asks for the indicated joint images at that address. An alternative reading of the same output uses its own actual packet, with equality on the specified overlap. The carrier of a whole permutation is its original tagged alphabet. For instance a packet reading maps on $X$ and $Y$ carries the two maps on
+\begin{equation*}
+    (\{1\}\times X)\ \sqcup\ (\{2\}\times Y).
+\end{equation*}
+Testing equality after an identification of $X$ with $Y$ uses these two tagged sets, even if the two operands happen to use the same alphabet. A requirement of identity on one operand concerns just its part of the packet.
+\end{definition}
+
+% PP Pseudo-Proofs/3_interfaces/2_records.md#3_interfaces/2_records::lem::recognition
+\begin{lemma}\label{lem:interfaces-records-recognition}
+On either homogeneous side, replacing each clause by its packet test and the individual incidences with the old operands gives exactly the original action on those operands, with a unique compatible extension. The construction commutes with transport, including the transport of simultaneous projections. An optional test for equality of two readings needs just their ordered union with the overlap specified.
+\end{lemma}
+
+\begin{proof}
+Adjoin one record for each occurrence of the clause in its transported family. For an old solution the ordered operand images determine the record image. They also give the map on the tagged disjoint union. Require each incidence to agree on both its endpoint and its entire specified map. The packet test on this map is exactly the old predicate, so every old solution extends.
+
+Conversely, the incidences force the record image and its map from the proposed old images. The packet test therefore enforces the original clause. Occurrences with identical operand values but different addresses or modes retain their distinguishing labels. This proves uniqueness. The same proof with two lists uses a single candidate for the ordered union and hence preserves joint projections. A simultaneous projection cannot in general be replaced by a product of its separate images.
+\end{proof}
+
+% PP Pseudo-Proofs/3_interfaces/2_records.md#3_interfaces/2_records::lem::input_addresses
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:interfaces-records-input-addresses}
+In the padded input, a packet for an original defining clause, its ordered incidences or an original comparison of two readings has a bounded list of retained address descriptors. Its bare orbit has log size $O_a(k)$, also before any pending output comparison is imposed. This statement includes an entry of a variable-arity selected table supplied with its separate ordered links.
+\end{lemma}
+
+\begin{proof}
+An ordinary predicate has bounded arity by the input condition. This condition is preserved by a fixed number of bounded-length chart decoders. For instance a tuple-color test from Lemma~\ref{lem:interfaces-records-bases} on letters given by six-coordinate decoders uses at most $6\cdot22$ old coordinates in that one test. Tests at different stages are separate predicates. One does not recursively substitute every earlier defining clause into a later predicate.
+
+For a selected entry, the entry itself is already a retained position. Its $j$-th link uses this one entry and the indicated $j$-th endpoint. Every link uses the same entry in a proposed map. A separate slot or output position is counted as another operand, even if eventually identified with an earlier one.
+
+This argument applies to every raw record before any deletion of inactive outputs. The role, the ordinal of a link and any fixed names are transported as specified. They do not contribute new choices of destination. The number of descriptors in one scope or in two such scopes is bounded absolutely. Each has at most $2^{O_a(k)}$ possible destinations, so successive stabilizers give the claimed log bound.
+\end{proof}
+\fi
+
+\section{Building the levels from the bottom up}\label{sec:interfaces-paths}
+\ifoutline\else
+
+We now construct the forest. Take one transitive family of positions of the original action. All positions in one orbit of the original kernel will be below the same root. We first seek a single stationary alphabet containing the given position and as many others as possible. We will see that this is well defined. If we still have more than one such alphabet in the orbit, we will obtain a vector space in the next step.
+
+In this construction $E,K$ always refer to the original group and kernel or their induced images. We keep the forest even after passing to a subgroup. Use the parameters of Definition~\ref{def:interfaces-model-cut} and take $k$ above a sufficiently large fixed polynomial in $2+x$. As in Definition~\ref{def:basics-residual-cut}, require a polynomial time comparison of a given log order with $D_{\mathrm{cut}}u^2k^2$. In particular $u\Ge\eta$, and uniformly as $k$ grows we have
+\begin{equation*}
+   k\log(2+k)=o(u^2k^2).
+\end{equation*}
+Indeed $u^{-1}=O(x^3)$ and we can take the degree of the polynomial greater than six.
+
+% PP Pseudo-Proofs/3_interfaces/3_paths.md#3_interfaces/3_paths::lem::stationary
+\begin{lemma}\label{lem:interfaces-paths-stationary}
+Work on one transitive orbit of $E$, or on a quotient by an invariant equivalence on that orbit. Write $K$ for the image of the original normal kernel. Among the $E$-invariant equivalences refining the $K$-orbit relation there is a greatest one for which every class stabilizer in $E$ induces a low group at $u$ on the class. It is computable in polynomial time on the given domains.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Testing the actions.} The alternating exclusion holds on $E$. For the compact factor, an alternating section of degree above $2^{\eta k}$ would have order larger than $2^{c k^2}$ since $\eta\asymp x^{-3}$, $c=x^{O(1)}$ and $k$ is above a sufficiently large polynomial in $x$. The other factors satisfy the exclusion by hypothesis. A simple section of an extension is a section of the kernel or of the quotient. Indeed, in a subgroup mapping onto the simple group the image of its intersection with the kernel is normal, hence trivial or full. Thus the exclusion persists on induced actions.
+
+With this exclusion it suffices to inspect the orders of nonalternating simple composition factors. Indeed a nonalternating section inside a nonalternating simple factor has no larger order. A nonalternating nonabelian simple section $S$ inside an alternating factor of degree $b$ has $\mu(S)\Le b$. To see this, take a subgroup mapping onto $S$, stabilize the $b$ points successively and use the first step where the image becomes proper. Its index in $S$ is at most the point-orbit size. Hence
+\begin{equation*}
+    \log |S|\Le D_{\mathrm{cut}}(\log b)^2\Le D_{\mathrm{cut}}\eta^2 k^2\Le D_{\mathrm{cut}}u^2 k^2,
+\end{equation*}
+by Definition~\ref{def:basics-model-cuts}. The extension argument then proves the assertion for a composition series. The group and factor tests use Proposition~\ref{thm:basics-groups-operations}.
+
+\textup{(2)}\enspace \emph{Joining classes.} An invariant refinement of a successful equivalence is successful by restriction. For a join of two successful relations, connect all pairs belonging to a class of either. Let $B$ be a component and $v\in B$. In the stabilizer of $v$, fix the successive distance balls about $v$ pointwise. The pointwise stabilizer of a ball preserves each class of either relation meeting the ball. Its action on the next ball is a subgroup of a product of the indicated low actions, since those classes cover the next shell. The kernel of the final restriction fixes $B$ pointwise. Taking extensions shows that $E_v$ induces a low group on $B$.
+
+Write $E_B,K_B$ for setwise stabilizers. Since $B$ lies in a single $K$-orbit, any element of $E_B$ sends $v$ to some $zv$, $z\in K$. This $z$ preserves $B$, as the translates of $B$ partition the orbit. Thus $E_B=K_B E_v$. Here $K_B=K\cap E_B$ is normal in $E_B$ and is low by the hypothesis on the original kernel. Modulo its image on $B$ the class action is a quotient of the action of $E_v$ there. Thus the full action of $E_B$ on $B$ is low.
+
+\textup{(3)}\enspace \emph{Constructing the relation.} For each pair of points lying in a common $K$-orbit take the equivalence generated by its $E$-translates, test its class actions and join all successes. Every admissible relation is included by the refinement property. Orbits of pairs and connected components are polynomial on the retained domain.
+\end{proof}
+
+Suppose the greatest equivalence just found has more than one class in each $K$-orbit. A next level inside a kernel orbit must have a group above the cutoff. At the same time it must admit a low transitive normal subgroup. These two requirements rule out every primitive case with nonabelian socle.
+
+% PP Pseudo-Proofs/3_interfaces/3_paths.md#3_interfaces/3_paths::lem::primitive
+\begin{lemma}\label{lem:interfaces-paths-primitive}
+If the greatest stationary equivalence is strictly finer than the $K$-orbit relation, take a minimal strictly coarser invariant relation inside that orbit relation. In each new class the action on its stationary children has the form
+\begin{equation*}
+    G_w=V\rtimes C_1,\qquad N_w=V\rtimes M,\qquad
+       V=\F_p^d,\quad M\triangleleft C_1\Le\GL(V).
+\end{equation*}
+Here $G_w$ and $N_w$ are the images of the new class stabilizers in $E$ and $K$, respectively. The first is primitive and above the $u$ cut, the second transitive and low, and $C_1$ is irreducible.
+\end{lemma}
+
+\begin{proof}
+The next relation can again be found by adjoining a pair and testing minimality. Indeed every strict coarsening contains the relation obtained by adjoining one of its new pairs and taking invariant equivalence closure. A nontrivial intermediate system of imprimitivity in one new class would transport to all classes, contrary to minimality. The stabilizer in $K$ is transitive by the same block argument as in Lemma~\ref{lem:interfaces-paths-stationary}. The kernel on the stationary children restricts on their union to a subgroup of the product of their low actions. A low induced action on these children would make the enlarged relation stationary. Thus $G_w$ is above the cut.
+
+Let $m$ be the number of children. Every nontrivial normal subgroup of a faithful primitive group is transitive, by its orbit partition. Suppose a minimal normal subgroup $R$ is a product of $b$ copies of a nonabelian simple group $S$. Then $R\Le N_w$ or $[R,N_w]=1$. In the second case a permutation centralizing a transitive group is determined by its value at one point, so $|R|\Le m$. In either case $S$ is low. Here $\log m\Le ak$ is smaller than the order cutoff at the stated floor.
+
+Let $H$ be a point stabilizer in the transitive $R$. Apply Lemma~\ref{lem:two-projections} to $H\Le R$. No pure factor can lie in $H$, by normality in $R$ and faithfulness. Hence every $D_i$ in that lemma is proper by perfection of $S$. Thus \eqref{eq:projections} gives
+\begin{equation*}
+       2^b\Le \prod_{i=1}^b [S:D_i]\Le[R:H]^2=m^2.
+\end{equation*}
+This argument includes diagonal stabilizers, where each individual projection of $H$ can be onto.
+
+The centralizer of $R$ in $G_w$ has size at most $m$, and the group modulo this centralizer embeds in
+\begin{equation*}
+    \Aut(S)^b\rtimes\Sym(b).
+\end{equation*}
+The outer group is solvable by the finite simple group facts (see Lemma~\ref{lem:basics-classical-outer}). As $b\Le 2\log m$, the log order of the last symmetric group is $O_a(k\log(2+k))$, below the path cutoff. Hence $G_w$ would be low, a contradiction.
+
+We obtain a transitive elementary abelian minimal normal subgroup $V$. Its action is regular, since a point stabilizer in a transitive abelian group is the kernel. A permutation commuting with it is a translation, so $C_{\Sym(m)}(V)=V$. Hence $V$ is the unique minimal normal subgroup and lies in $N_w$. Choose an origin.
+
+Point stabilizers give the asserted decompositions and normality of $M$. A proper nonzero $C_1$-invariant subspace would supply an invariant block system. This proves irreducibility. All constructions use the primitive action, its minimal normal subgroup and elementary coordinates, available by Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+\fi
+
+\section{The linear ambiguity at a parent}\label{sec:readings-commutant}
+\ifoutline\else
+
+In the previous lemma the top determines a coset of linear parts at $w$, with ambiguity $M$. In order to specify a linear part from the top, we will use vectors with trivial stabilizer in $M$. Here we show that we can find such vectors by looking at the multiplicities of simple modules. We will also need the product of the orders of the groups $M$ along one path.
+
+% PP Pseudo-Proofs/3_interfaces/3_paths.md#3_interfaces/3_paths::lem::commutant
+\begin{lemma}\label{lem:interfaces-paths-commutant}
+On the successive affine levels of one original path,
+\begin{equation*}
+    \begin{gathered}
+        \sum d\log p\Le ak,\quad d^2\log p>D_{\mathrm{cut}}u^2 k^2,\\
+        \#\{\text{affine levels}\}=O_a(1/u),\quad \log p=O_a(u^{-2}),\quad \sum\log|M|=O_a(u^{-2}).
+    \end{gathered}
+\end{equation*}
+At each level $M$ has a free orbit of vectors. These statements hold for $k$ above a fixed polynomial in $2+x$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The number of levels.} Each direction consumes $\log|V|=d\log p$ in log degree. The product of all child counts on the path is bounded by the transitive family size. The order gap of Lemma~\ref{lem:interfaces-paths-primitive} must occur in $C_1$, so $d^2\log p$ is above the cutoff. It follows that each $d\log p$ is $\Omega_a(uk)$ and that
+\begin{equation*}
+    \log p=\frac{(d\log p)^2}{d^2\log p}=O_a(u^{-2}).
+\end{equation*}
+
+\textup{(2)}\enspace \emph{The commuting actions.} The irreducible $C_1$ has trivial normal $p$-core, since a nonzero module of a $p$-group in characteristic $p$ has a nonzero fixed vector and the normal core has an invariant fixed space. By the index part of Lemma~\ref{lem:basics-linear-components}, in $C_1$ there is a normal central product of defining-characteristic quasisimple components with log index
+\begin{equation*}
+    O(d\log(2+d)+d\log p)=O_a(k\log(2+k)).
+\end{equation*}
+Retain the product $R$ of the components whose simple quotients are above the path cutoff. It is normal and nontrivial. Indeed all omitted components and the small-index remainder are low. Since $M$ is low, its intersection with $R$ maps trivially to each retained simple quotient. Indeed that image is normal in the simple group and a full image is excluded by the cutoff. It follows that $[M,R]\Le Z(R)$, and a central commutator with a fixed element of $M$ is a homomorphism on the perfect group $R$. Consequently $M$ centralizes $R$.
+
+\textup{(3)}\enspace \emph{Counting the multiplicities.} The restriction of $V$ to $R$ is semisimple. The sum of its simple $R$-submodules is invariant under $C_1$ and nonzero, and the isotypic spaces form one orbit by irreducibility. On every simple type the image of $R$ is above the cutoff. Otherwise by transitivity all the images would be low, and their product would contain the faithful action of $R$. For a type write $b_i$ for its multiplicity, $\F_{p^{f_i}}$ for its commuting field and $m_i$ for its simple dimension over that field. Put $v_i=b_i f_i m_i\log p$. We have
+\begin{equation*}
+    f_i m_i^2 \log p> D_{\mathrm{cut}}u^2k^2,\qquad \log |M|\Le \sum_i f_i b_i^2\log p
+    \Le \frac{\sum_i v_i^2}{D_{\mathrm{cut}}u^2k^2}.
+\end{equation*}
+The first inequality compares the image on one simple copy with its general linear group. For the second, the commutant on the $i$-th isotypic space is $\Mat_{b_i}(\F_{p^{f_i}})$. Its units act on the multiplicities as $\GL_{b_i}(p^{f_i})$, and
+\begin{equation*}
+    f_i b_i^2\log p=\frac{v_i^2}{f_i m_i^2\log p}.
+\end{equation*}
+Across all levels together the $v_i$ sum to $\sum d\log p\Le ak$. Hence the sum of their squares is at most $a^2 k^2$, proving the required bound without a further factor for the number of levels.
+
+\textup{(4)}\enspace \emph{A vector with trivial stabilizer.} In fact the whole group of invertible maps commuting with $R$ has a free orbit. For each type,
+\begin{equation*}
+             \frac{m_i}{b_i}
+                =\frac{f_i m_i^2\log p}{v_i}
+                >\frac{D_{\mathrm{cut}}}{a}u^2k>1 .
+\end{equation*}
+Identify the $b_i$ copies of one simple module and choose the components of a vector in them to be linearly independent over the commuting field. If a multiplicity matrix fixes this vector, every row is forced to be the corresponding row of the identity matrix. Doing this on all types gives the assertion, and in particular a free orbit for $M$. We can find all the free $M$-orbits by traversal on the actual vector set and comparison of the orbit sizes with $|M|$.
+\end{proof}
+\fi
+
+\section{Displaying the affine coordinates}\label{sec:readings-paths}
+\ifoutline\else
+
+Suppose for a moment that we had a whole group of linear parts $M$ at one parent, without any top action. We could use a different copy of the children for each $\sigma\in M$, displaying the child $v$ in that copy by its coordinates $\sigma v$. Under an old linear move $L$ send the copy $\sigma$ to $\sigma L^{-1}$. Then the coordinates of the displayed child stay fixed. An old translation would act by a translation in the new coordinates.
+
+In the actual problem the top may move the parent and the alphabet. A choice of representatives of the linear cosets need not respect multiplication. To resolve this we use a whole family of representatives indexed by free orbits, and let the top move the indices.
+
+% PP Pseudo-Proofs/3_interfaces/3_paths.md#3_interfaces/3_paths::lem::paths
+\begin{lemma}\label{lem:interfaces-paths-paths}
+Before restrictions, one original transitive family admits a retained path presentation in which the top is the original quotient, all affine linear parts are prescribed by that top at the corresponding parent, and the map on old letters has a unique expansion. One can use the same construction in generated mode. When a cross-map is supplied, the path presentation can be transported to the other side.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The old levels.} Iterate Lemma~\ref{lem:interfaces-paths-stationary} and Lemma~\ref{lem:interfaces-paths-primitive} until the original kernel orbits are the roots. Use the stationary equivalence to give stationary children and the next coarsening to give affine children. Continue on the induced quotient. If there is no coarsening, just take the remaining stationary step.
+
+The top acts on the roots. Keep these levels from now on. When there is an admitted cross, transport the entire choice across it, including any arbitrary minimal coarsenings. Different admitted crosses differ by automorphisms preserving these choices. With no cross the two systems can be built independently.
+
+\textup{(2)}\enspace \emph{The linear cosets.} Every genuine map on the old levels carries the unique minimal normal subgroup of an affine step to the corresponding subgroup on the other side. This preserves the prime and gives a linear isomorphism of the translation groups over the prime field. In coordinates using any choice of origins the map on the children is therefore affine.
+
+For an orbit $I$ of parents under the original $K$, choose one reference parent. Choose an origin there and use genuine $K$-transports to carry it to the other parents and to identify the direction spaces with $V_I$. Since $N_w$ contains all translations, we can also adjust a transport to carry the origin to any specified origin without changing its linear part. This determines the reference linear group $M_I$. If a map $e$ over $g\in G$ carries $w\in I$ to $ew$, transport it back to the two reference parents.
+Write $k_w$ and $k_{ew}$ for the chosen transports to the two parents. In reference coordinates the affine map is induced by $k_{ew}^{-1}e k_w$. If its linear part is $L$, all possible linear parts over $g$ form one coset
+\begin{equation*}
+    L M_I=M_{gI}L.
+\end{equation*}
+For any two such transported maps $f_1,f_2$ over the same $g$, the ratio $f_1^{-1}f_2$ lies in $K$ and fixes the reference parent of $I$. Conversely we can use the whole linear image of its stabilizer in $K$. At the target reference parent, $f_2f_1^{-1}$ gives the description $M_{gI}L$. This describes the projection at a single parent. Linear parts at two parents can still constrain one another.
+
+\textup{(3)}\enspace \emph{Choosing representatives.} Take the free $M_I$-orbits of vectors and choose one representative $s_j$ for each. They are nonempty by Lemma~\ref{lem:interfaces-paths-commutant}. All members of the coset take the orbit of $s_j$ to the same free orbit, so the top transports these orbit labels. We denote the resulting label by $gj$, with the parent orbit understood. The coset over $g$ has a unique member $\ell_{g,I,j}$ sending $s_j$ to $s_{gj}$.
+
+The linear cosets compose, by cancellation at the intermediate reference parent. It follows that
+\begin{equation*}
+    \ell_{g_2g_1,I,j}=\ell_{g_2,g_1 I,g_1j}\ell_{g_1,I,j}.
+\end{equation*}
+Both sides belong to the same coset and take $s_j$ to $s_{g_2g_1j}$. Freeness gives the equality. For each root make a copy of its subtree for each tuple of choices of $j$ for its successive affine levels. Each required orbit of parents is determined by that root, since the images of the descendants of an original $K$-orbit form one $K$-orbit at each intervening level.
+
+\textup{(4)}\enspace \emph{The tag.} In the copy for $j$, insert a stationary alphabet of tags $\sigma\in M_I$ immediately before the affine child. Under each tag place a copy of the old child alphabet, displaying $v$ by $y=\sigma v$. Suppose the old action in the indicated charts is $v\mapsto Lv+t$. Write $\ell=\ell_{g,I,j}$. We claim that the required new action is
+\begin{equation}\label{eq:readings-tag}
+          \sigma'=\ell\sigma L^{-1}\in M_{gI},\qquad
+          y'=\ell y+\sigma't .
+\end{equation}
+Indeed, $\ell\sigma\in M_{gI}L$, and matching the two linear parts forces $\sigma' L=\ell\sigma$. Applying $\sigma'$ to the old image then gives $y'$, as in Figure~\ref{fig:readings-tag}. The formulas compose, by composition of $\ell$ and of the old affine maps.
+\begin{figure}[htbp]
+    \centering
+    \input{figures/paths}
+    \caption{The old child displayed under a tag. Vertical arrows change coordinates at source and target.}
+    \label{fig:readings-tag}
+\end{figure}
+
+At top identity we have $\ell=1$, by freeness. The kernel can still change the tag by $\sigma'=\sigma L^{-1}$, but the displayed map is the translation $y\mapsto y+\sigma't$. At a fixed parent of the tag alphabet the permutations of the tags lie in the group generated by the automorphisms and the right translations of $M_I$. Indeed the tag map is conjugation by $\ell$ followed by right multiplication by $\ell L^{-1}$. As $M_I$ has a generating list of length at most $\log|M_I|$, the log order of this group is at most
+\begin{equation*}
+                 \log|M_I|+(\log|M_I|)^2=O_a(u^{-4}).
+\end{equation*}
+This is below the cutoff at the polynomial floor, and the alternating bound on the induced tag group is inherited from the old group.
+
+\textup{(5)}\enspace \emph{Literal tests.} Retain the old defining tests and incidences. Include the links identifying each class with its old members. On copies keep the parent links and the links of interpretation on old positions. At the top identity require every root copy to be fixed. At a stationary step on the old levels the ordered incidences with the old objects already force the map on the children.
+
+At a tag step keep the graph of $v=\sigma^{-1}y$ specifying the interpretation of each displayed child. Give each ordered pair of children $y,z$ of that tag the color $(I,j,z-y)$ in the reference coordinates. Use these same names throughout the $K$-orbit $I$ of old parents. A kernel map carrying the tag to $\sigma'$ has old child map $v\mapsto Lv+t$. On the entire displayed alphabet the interpreting graph forces its action to be
+\begin{equation*}
+                    y\longmapsto \sigma' L\sigma^{-1}y+\sigma't .
+\end{equation*}
+The pair colors require this map to preserve differences. Hence $\sigma' L\sigma^{-1}=1$, forcing both parts of \eqref{eq:readings-tag} at top identity. Conversely that formula passes all of these tests. The higher map $g$ transports this partition of pairs since the corresponding new color is $(gI,gj,\ell_{g,I,j}(z-y))$.
+
+Starting at the roots, this proves by induction that each old kernel map has exactly one extension. The tests use a bounded number of actual operands at a time, even when the path is long. At an admitted top value take one true lift followed by the entire kernel. In the generated input we simply induce the action on the generators, preserving their original permutations as well.
+
+\textup{(6)}\enspace \emph{Independence of the charts.} We allow different reference transports, origins and free representatives on the same old partition systems. Write $v\mapsto A_wv+t_w$ for a coordinate change at $w$ and put $A_I=A_w$ at one chosen parent in $I$. Comparing a genuine kernel transport between this parent and $w$ in both sets of coordinates gives
+\begin{equation*}
+                M_I'=A_I M_I A_I^{-1},\qquad A_w A_I^{-1}\in M_I'.
+\end{equation*}
+In fact the linear part of the transport in the old coordinates belongs to $M_I$, and in the new coordinates it belongs to $M_I'$. The first equality follows by taking the whole stabilizer at the chosen parent.
+
+Set $j'=[A_I s_j]$ and choose the unique $D_{I,j}\in A_I M_I$ with $D_{I,j}s_j=s'_{j'}$. For the new coordinates use
+\begin{equation*}
+             \tau=D_{I,j}\sigma A_w^{-1}\in M_I',\qquad
+             y_{\mathrm{new}}=D_{I,j}y+\tau t_w .
+\end{equation*}
+Indeed $\tau^{-1}y_{\mathrm{new}}=A_w\sigma^{-1}y+t_w$, so the interpretation is carried to the new one. The new prescription for the linear part is $D_{gI,gj}\ell_{g,I,j}D_{I,j}^{-1}$ by its value at the chosen free representative. This gives precisely the action in the new displays, by the uniqueness of the tag and child images. Applying the change at successive levels intertwines the entire actions. Subsequent restrictions keep the same presentations. Recomputing a stationary relation with a smaller kernel could change the paths.
+\end{proof}
+
+% PP Pseudo-Proofs/3_interfaces/3_paths.md#3_interfaces/3_paths::lem::cost
+\begin{lemma}\label{lem:interfaces-paths-cost}
+The resulting forest has height $H=O_a(1+1/u)$, total retained size $2^{O_a(k)}$, and the same bound on the degree of its action with a genuine covector alphabet at a specified affine parent. Its construction takes polynomial time on these supplied and expanded domains.
+\end{lemma}
+
+\begin{proof}
+Each affine level uses only a bounded number of stationary, tag and affine levels. Root duplication has factor at most $\prod|V|\Le 2^{ak}$. Along a path the product of all tag sizes is at most $2^{O_a(u^{-2})}$ by Lemma~\ref{lem:interfaces-paths-commutant}. This is absorbed in a fixed power of retained degree. The number of ancestors of one endpoint is at most $H+1$. A covector alphabet has the same size as its direction. On covectors use the inverse transpose of the prescribed linear part, on the whole dual. The resulting action distinguishes any two linear parts with the same source and target. The original positions are still present. On each generator of the original group we know the action on root orbits and on the old parents. Determine the corresponding $gj$ by one application of $L$ to $s_j$ and find $\ell$ by transport within the resulting orbit. Thus no enumeration of the top group is used. The group and vector operations use Proposition~\ref{thm:basics-groups-operations} and traversal on these explicit domains.
+\end{proof}
+\fi
+
+\section{Normalizing simple factors}\label{sec:readings-transport}
+\ifoutline\else
+
+There is a second use of a reference chart in lifting permutations. An action on a nonabelian simple group $S$ can use inner and outer automorphisms. Suppose a small subgroup $W$ of $\Aut(S)$ meets each outer class we need. We can correct a map to lie in $W$ by multiplying it by an inner automorphism. We have to specify which other data can survive this correction.
+
+For instance, the inner group of $\Alt(b)$, $b\Ge7$, has a supplement generated by a single transposition acting by conjugation. If the only further datum is a sign, correction by an inner automorphism does preserve it. If there is a colored letter whose image is also prescribed, a correction can violate that prescription. We distinguish preserving an entire quotient from recovering the answers to a query.
+
+% PP Pseudo-Proofs/3_interfaces/3_paths.md#3_interfaces/3_paths::lem::transport
+\begin{lemma}\label{lem:interfaces-paths-transport}
+Suppose a family of permitted maps carries charts of nonabelian simple groups $S_i$, with a normal section $L/B=\prod_i S_i$ on each side. Here $B$ is the denominator of this section. Elements of $L$ preserve the indices and this quotient gives exactly their independent inner actions, with kernel $B$. The admitted crosses transport these data. The chart at each index has a supplied faithful action including all inner maps.
+In reference coordinates let $F_i$ be the automorphism image of the index stabilizer. In the same reference coordinates suppose one has a computable supplement $W_i\Le F_i$ to the inner group and outer-class representatives in it. Use a single choice in each connected family of transported charts, with the indices denoting its copies. Thus $F_i=S_i W_i$ in the reference chart.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Requiring the chart maps in transported coordinates to lie in these supplements is a subgroupoid restriction. It preserves the whole image modulo $L$ and can be constructed by lifting inner corrections. When the supplements have the short bases of Lemma~\ref{lem:interfaces-records-bases}, this restriction has a bounded-arity literal test on chart letters. With bounded-arity decoders it gives a bounded-arity test on the original operands.
+\item A prescribed \emph{joint image} is unchanged if the corrections can be made in its kernel. This holds when the required motions in $L$ on the joint data form a quotient of $L$ with no section isomorphic to any $S_i$.
+\item For a query, assume the correcting right factors can be chosen in a given subgroup of genuine source query automorphisms, at least for maps solving the query. From the normalized answers and this correcting subgroup one recovers the entire solution coset and the two automorphism groups.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Actual charts and generators.} Use the connected components of the graph of chart indices under homogeneous generators and the admitted cross and its inverse when available. In each choose a reference and one actual map $r_i$ from the reference to $i$. An arrow taking $i$ to $j$ reads on the reference chart as
+\begin{equation*}
+    r_j^{-1}\theta_i(g)r_i ,
+\end{equation*}
+where $\theta_i(g)$ is its genuine factor isomorphism. These expressions compose because the intermediate charts cancel. For an imposed move of an index first take its actual stabilizer coset, so the reference coordinates describe genuine arrows. If a supplement $W_0$ was built in the full automorphism group, we may take $W=W_0\cap F$ at the reference. Indeed a representative of the outer class of $f\in F$ differs from $f$ by an inner element, all of which are in $F$. This intersection still covers the required outer classes. In our applications the list $W_0$ can be enumerated and we can test its elements for membership in $F$ on a common faithful permutation domain.
+
+Write $f_i$ for the map of a candidate in the indicated reference coordinates at $i$. For a chosen representative $w_i$ in its outer class we have
+\begin{equation*}
+    f_i(f_i^{-1}w_i)=w_i,\qquad f_i^{-1}w_i\in S_i.
+\end{equation*}
+The right ratios form \emph{one tuple} of source inner elements. Lift this tuple through $L$, and correct the map by this one lift. Every map is therefore represented modulo $L$ by a normalized one. For a homogeneous group, correct its generators.
+
+The normalized kernel in $L$ is the preimage of $\prod_i (W_i\cap S_i)$ in the reference charts. To compute $W_i\cap S_i$ take the kernel of the specified projection $W_i\to F_i/S_i$. Adjoining $B$ and lifts of generators of this product to the corrected generators gives the full normalized group by the quotient rule in Proposition~\ref{thm:basics-model-answer}. Correct an admitted cross in the same way. These operations use Proposition~\ref{thm:basics-groups-operations} and the supplied quotient lifts.
+
+To implement the test literally, under the short-base hypothesis carry the orbit labels of $W$ in the reference chart and compare these labels on every ordered base-plus-one tuple. The proof of Lemma~\ref{lem:interfaces-records-bases} forces exactly one supplement map on a whole chart. Pull back the test along the actual bounded decoder incidences. This transports outer choices as well as inner maps.
+
+\textup{(2)}\enspace \emph{Joint preservation.} A correction in the kernel of the joint data leaves their image unchanged. For the sufficient condition, write $N$ for this kernel inside $L$. Its image in $L/B$ is normal. The quotient by this image is simultaneously a quotient of $L/N$ and of $\prod S_i$. A nontrivial quotient of the latter has one of those simple sections. The exclusion gives $NB=L$, so all the tuples in part 1 lift through $N$. Upon comparing only the preserved joint image take its full preimage in the original permitted group. The kernel restored is the original joint kernel.
+
+\Needspace{9\baselineskip}
+\textup{(3)}\enspace \emph{Query restoration.} Denote the solution sets by $\cS_{ab}$ and the normalized maps by $\cN_{ab}$. Let $Q_a$ be the supplied source automorphism subgroup in the corresponding comparison. By hypothesis, every solution can be right corrected into the normalized solutions. Conversely every product of a normalized solution with a source automorphism solves the query. Hence
+\begin{equation*}
+    \cS_{01}=(\cS_{01}\cap\cN_{01})Q_0,\qquad
+    \cS_{aa}=\langle\cS_{aa}\cap\cN_{aa},Q_a\rangle.
+\end{equation*}
+This argument applies when the correctors are obtained by multiplying pure-factor lifts known to preserve the \emph{whole} query. Correctors for separate marginals would require a further argument. The homogeneous computations use their own groups even if there is no cross.
+\end{proof}
+
+We will use normalization on the original charts, where the simultaneous inner lifts are supplied by a section. After a restriction to a smaller group, all the readings in this chapter are taken on its actual elements. In the next chapter we will work out what happens to those readings when a comparison has several private choices over the same shared map.
+\fi

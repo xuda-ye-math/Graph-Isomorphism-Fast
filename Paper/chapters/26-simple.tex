@@ -1,0 +1,332 @@
+\chapter{Comparing maps at a nonabelian section}\label{ch:simple}
+\ifoutline\else
+We continue with a nonabelian chief section as in Definition~\ref{def:literal-frames-incidence}. We have one elementary operation at our disposal. At any vertex we can change a candidate frame map by an arbitrary inner automorphism, making the very same change at every display of the vertex. We can do this independently at the different vertices. But a change serving one display need not serve all the others.
+
+In this chapter we follow the two cases of \citet[Appendix~J.6]{HJSub26}. If the legal part of the shared kernel at a display induces a proper subgroup of its frame image, we seek a restriction respected at all the displays of that vertex. We shall find one by asking which legal maps at a single occurrence have witnesses satisfying a condition at every display. In the other case the legal part has full image at each display separately. Then a restriction comes from two displays together. We encode these restrictions by a graph whose edges carry isomorphisms.
+
+At every step we will distinguish a necessary test on the permanent tables from a restriction already imposed on the candidate group. Both kinds of progress count in the bound for solving a local-map task. The chapter concludes the reduction of the comparisons at one height to the operations of the previous chapter.
+\fi
+
+\section{When each image is proper}\label{sec:literal-proper}
+\ifoutline\else
+
+Use the chief section $N_i=U_i/W_i$ at a role $i$, and write $A_i/W_i=N_i R_i$ with $R_i=W_i S_i/W_i$ as before. Here $A$ is the true shared kernel, $A_i$ is its image at $i$ and $S_i=A_i\cap\cL_{ii}$. We first ask how large the action of $S_i$ is at a single incidence. Recall that an incidence specifies an $A$-orbit of factors at one role. It displays a vertex, which is an $A$-orbit of strips common to all its displays.
+
+% PP Pseudo-Proofs/6_literal/5_proper.md#6_literal/5_proper::def::proper
+\begin{definition}\label{def:literal-proper-proper}
+Use the original common frames of Lemma~\ref{lem:literal-frames-inner}. For each incidence $\beta$ at $i$ let $H_\beta$ be the image of $R_i$ in $D_\beta$. Equivalently, take the action on its frame of $S_i=A_i\cap\cL_{ii}$. Since $\overline A_i=N_i R_i$ and $N_i$ induces all inner changes on that frame, $J_\beta H_\beta=D_\beta$. At a vertex $v$ identify its groups $D,J$ using the common frame, and put
+\begin{equation*}
+    P_v=\langle H_\beta:\beta\text{ displays }v\rangle.
+\end{equation*}
+An actual tuple factors as $x_i=b y_i$ with $b\in U_{i'}$ and $y_i$ legal. The correction by $b$ acts by an inner automorphism on each relevant simple factor and fixes the incidence names. Hence the destination incidence is the one given by the legal part, and the frame map differs from that of the legal part by an inner. Legal transports carry the corresponding $H_\beta$ by conjugation. The incidence list is transitive. It follows that either all $H_\beta$ are proper in $D_\beta$ or all are full. We work first under the hypothesis that all are proper. The dichotomy is applied to one transitive family, separately on each side if the cross is empty.
+
+Under the assumptions of Definition~\ref{def:literal-packets-packet}, use the fixed-address operations and the comparisons of Lemma~\ref{lem:literal-prefix-blind} and Corollary~\ref{cor:literal-prefix-pairs}. Use the true whole positions and the original permanent legal tables. Necessary tests on those tables are imposed on both sides and the crosses. After a strict loss restart with these smaller tables. The current group of candidates is kept until an actual group restriction is imposed.
+\end{definition}
+
+Even when all $H_\beta$ are proper, the subgroup they generate could be $D$. For example, if $D=J$ is one nonabelian simple group, the supplements of $J$ include every cyclic subgroup of $D$. For the particular subgroups obtained here we can rule out such generation after testing the local tables.
+
+% PP Pseudo-Proofs/6_literal/5_proper.md#6_literal/5_proper::lem::anchor
+\begin{lemma}\label{lem:literal-proper-anchor}
+There are necessary tests on each permanent local table using only a pinned actual role, fixed-address operations and the comparisons of Lemma~\ref{lem:literal-prefix-blind}. If they give no table loss, then $P_v<D$ at every vertex.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The coset action.} Fix a vertex $v$. Use, for the argument only, the product
+\begin{equation*}
+    X_v=\prod_{\beta\text{ at }v}D/H_\beta,\qquad
+    b_v=(H_\beta)_\beta.
+\end{equation*}
+For a map $x$ and incidence $\beta$ write its local map as $x_i=b y_i$ with $b\in A_{i'}$ and $y_i$ legal. Denote by $d$ the image of $b$ in the destination group of the displayed vertex and by $\phi_y$ the frame isomorphism on the source group induced by $y_i$. Send a coset in this coordinate by
+\begin{equation*}
+    a H_\beta\longmapsto d\,\phi_y(a) H_{x\beta}.
+\end{equation*}
+The denominator is transported by the legal part. In another factorization the legal part has the form $s y_i$ with $s\in S_{i'}$. Let $\bar s\in H_{x\beta}$ be its frame image at this display. The new formula gives
+\begin{equation*}
+    d\bar s^{-1}\bigl(\bar s\phi_y(a)\bar s^{-1}\bigr)H_{x\beta}
+         =d\,\phi_y(a)H_{x\beta}.
+\end{equation*}
+Thus it is well defined. For composition use the product of the two legal parts and conjugate the earlier correction by the later legal part. This is exactly the composition of the displayed maps. In particular the action of $A$ on $X_v$ is the common diagonal left $D$-action.
+
+If $x$ stabilizes the vertex, then its action satisfies
+\begin{equation*}
+    x (a b)=\phi_x(a)\,(x b)
+    \qquad (a\in D,\ b\in X_v),
+\end{equation*}
+where $\phi_x$ is the actual conjugation by its common frame transport. This follows in every coordinate from $\phi_x=\operatorname{Int}(d)\phi_y$. A stabilizer trivial on the frame commutes with the $D$-action, even if it permutes displays.
+
+\textup{(2)}\enspace \emph{The anchor.} At each displaying incidence prescribe its source and destination. Keep the actual local tuple $x_i$ as a higher coordinate, with $(h,x_i)$ as shared motion. The tuple varies over the projected coset for that alignment. We do not enumerate its values. Ask for an actual lift carrying $b_v$ to $b_{xv}$. Every solution supplies such a lift. Although $X_v$ can be large, the test at any one coordinate of $b_v$ is a coset test on a local reading. We compute the witness table as follows. At each display $\xi$ at $r$, including the anchor, for an indicated move $\xi\mapsto\xi'$ over $r\mapsto r'$ let $H^+_{\xi'}$ be the preimage of $H_{\xi'}$ under the frame map of $A_{r'}$ at its destination. Impose the coset condition
+\begin{equation*}
+    x_r\in H^+_{\xi'}\cL_{rr'}(\xi\mapsto\xi').
+\end{equation*}
+This is a test on one displayed map and its prescribed move.
+
+Indeed at this coordinate $x b_v=b_{xv}$ asks exactly that the correction $d$ belong to $H_{x\xi}$. These entries form a subgroupoid because legal transports carry the $H$ groups. Compute it using their preimages and the legal generators. Use the real vertex alignment and all its displays as transported positions. A role has at most one display at this vertex by Lemma~\ref{lem:literal-frames-inner}. Hence after the pin a move $r\mapsto r'$ of displaying roles already prescribes $\xi\mapsto\xi'$ on that vertex. Use the narrowed tuple at $r$ with the pin included in its top.
+
+At identity of the new shared motion the true kernel fixes the common frame of $v$ by the anchor. Its maps are invisible in the displayed coset conditions by the diagonal action just proved. Hence Lemma~\ref{lem:literal-prefix-blind} applies after the true narrowings. The shared data here are just the augmented higher data and the earlier paths, and the projection at the anchor retains the whole tuple throughout this test. This uses a genuine vertex stabilizer, leaving the other displays movable. Project to the anchored tuple and intersect its preimages with the permanent legal tables. Several incidence requirements at one role are joined by Definition~\ref{def:literal-prefix-fixed} through the same tuple.
+
+\textup{(3)}\enspace \emph{The stabilizer of the coset point.} Suppose there is no loss. On a homogeneous side write $N\Le V$ for the true maps at top identity fixing the vertex $v$ and its frame pointwise. For $d\in H_\beta$ take a tuple in $S_i=A_i\cap\cL_{ii}$ at that display inducing $d$. It is the local image of some $a\in A$. The anchor supplies a true $t$ at the same local tuple sending $b_v$ to itself. Its top is identity, and $a,t$ have the same frame map there. Consequently $n=a t^{-1}\in N$ fixes that decorated role with its whole map and satisfies
+\begin{equation*}
+    n b_v=d b_v.
+\end{equation*}
+Here the anchor at the given tuple prescribes its top, but it can choose the other shared data of $t$. We use $n\in V$ and do not need $n\in A$. We now have, for every $d\in H_\beta$, an element $n$ commuting with $D$ and taking $b_v$ to $d b_v$. Consequently the point stabilizer in $D$ satisfies
+\begin{equation*}
+              D_{b_v}=D_{n b_v}=D_{d b_v}=d D_{b_v}d^{-1}.
+\end{equation*}
+
+\textup{(4)}\enspace \emph{A regular action.} Suppose for a contradiction that $P_v=D$. The groups $H_\beta$ then generate $D$. The displayed identity proves that $D_{b_v}$ is normal in $D$. It lies in each proper supplement $H_\beta$. A nontrivial normal subgroup would contain $J$ by Lemma~\ref{lem:literal-frames-inner}, forcing $H_\beta=D$. Thus $D_{b_v}=1$.
+
+Identify the regular orbit $D b_v$ with $D$ by $a b_v\mapsto a$. The subgroup $N_1\Le N$ preserving this orbit acts by right translations, since it commutes with the left action. In fact, whenever $n b_v=d b_v$ we have
+\begin{equation*}
+                n(a b_v)=a d b_v\qquad(a\in D).
+\end{equation*}
+Each of the elements $n$ just constructed therefore lies in $N_1$ and supplies right translation by its prescribed $d\in H_\beta$. These translations generate the whole right regular group since $P_v=D$.
+
+Inside $N_1$ fix the decorated address and entire local map at one incidence $\beta$. This subgroup is subnormal by Lemma~\ref{lem:interfaces-model-kernel-order}. For a right translation by $d$, its image of $b_v$ has coordinate $dH_\beta$. Fixing the displayed map makes this coordinate $H_\beta$, so the right-translation image is contained in $H_\beta$. The preceding $n=a t^{-1}$ shows that every member of $H_\beta$ occurs.
+
+Hence $H_\beta$ is subnormal in $D$, identifying the right regular group by inversion. A proper subnormal supplement of $J$ is trivial. Indeed it lies in a proper normal subgroup in a subnormal chain, and this normal subgroup still supplements $J$. If nontrivial it would contain $J$ and be all of $D$. Thus all the $H_\beta$ are trivial, contradicting $P_v=D$.
+\end{proof}
+\fi
+
+\section{A condition at every display of a vertex}\label{sec:simple-partition}
+\ifoutline\else
+
+Now suppose the tables have passed the anchor test. Every solution transports $P_v$ by conjugation on the common frame, since it carries every $H_\beta$ to the corresponding subgroup. We need a condition on the frame with two features. Every solution must transport it, and some inner automorphism must fail to do so. We start with the case where $P_v$ contains a nonidentity inner.
+
+% PP Pseudo-Proofs/6_literal/5_proper.md#6_literal/5_proper::lem::partition
+\begin{lemma}\label{lem:literal-proper-partition}
+Suppose $P=P_v<D$ and $K=P\cap J\ne1$. On the tagged frame of the vertex let $\cP$ be the partition of ordered six-tuples into $K$-orbits. Completing the frames under any diagonal identifications needed for $K$, we have
+\begin{equation*}
+    \Stab_J(\cP)<J.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The factor names are transitive under $P$ since $PJ=D$ and $J$ fixes them. As $K\triangleleft P$ is nontrivial, it projects nontrivially on every simple factor. Its normal closure in $J$ is therefore $J$, since a normal subgroup of this product contains each factor to which it projects nontrivially.
+
+First the orbit partitions of $K$ and $J$ differ. If some coordinate projection is proper, use Lemma~\ref{lem:core-charts-probe} on that faithful factor frame and take tuples there. If all are full, $K<J$ is subdirect and Lemma~\ref{lem:literal-frames-subdirect} gives a nontrivial diagonal between two factors.
+
+Include these diagonal isomorphisms and close the frame lists under all actual transports by Lemma~\ref{lem:literal-frames-frames}. On a nontrivial inner orbit, $K$ keeps corresponding letters paired, while an independent inner in $J$ can move just the second. Repeating letters gives ordered six-tuples witnessing the difference.
+
+If $J$ preserved the partition, its permutation kernel on the parts would contain $K$ and hence all of $J$ by normal closure. It would follow that its orbits equal the $K$-orbits, contrary to the difference just shown.
+\end{proof}
+
+If a permutation of the frame is required to carry this partition to another partition, give a pair of six-tuples one of two colors according as the tuples lie in the same part or not. We will test equality of these colors on the actual frame actions. The parts have no names.
+
+% PP Pseudo-Proofs/6_literal/5_proper.md#6_literal/5_proper::prop::proper
+\begin{proposition}\label{prop:literal-proper-proper}
+There is a strict necessary restriction of the candidate group or a strict necessary refinement of the permanent legal tables in the proper case. It uses only the fixed-address operations, the comparisons of Lemma~\ref{lem:literal-prefix-blind} and Corollary~\ref{cor:literal-prefix-pairs}, and actual inner corrections.
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:literal-proper-anchor}. If there is no loss, distinguish at each vertex the cases $P=1$, $P\ne1$ with $P\cap J=1$, and $P\cap J\ne1$. Every solution transports the case, because all its displays are legal and hence carry the generating subgroups of $P$. Require this transport at each permanent legal table. It is a comparison of colors on incidence names under their true action. After a strict loss restart. Otherwise every candidate carries the case by its legal factorization, since the difference there is an inner fixing the incidence names.
+
+\textup{(1)}\enspace \emph{A nontrivial complement.} Suppose $P\cap J=1$ and $P\ne1$. Each $H_\beta$ equals $P$, since it lies in $P$ and surjects onto $D/J$. Therefore every legal display transports the marker $P$. The inner changes preserving it are $N_J(P)=C_J(P)$. Indeed commutators of a normalizing inner with $P$ lie in $P\cap J$.
+
+The centralizer is proper by Lemma~\ref{lem:literal-frames-inner}. Compute it by preserving the graph of every supplied generator of $P$ on the frame, by Definition~\ref{def:literal-prefix-fixed} in $J$. A legal part of any candidate gives one marker-preserving transport differing from its frame by an inner.
+
+\textup{(2)}\enspace \emph{A nontrivial inner intersection.} Use the marker of Lemma~\ref{lem:literal-proper-partition}. A solution transports the partition, including its unnamed parts. Impose this first on the permanent legal tables, as the equivalence relation on pairs of six-tuples. Its domain is a fixed power of the retained frame. Use the actual maps at each role with incidence names, and restart on a loss. Otherwise a legal part of each candidate gives one transporting frame differing by an inner. The stabilizer among inner changes is computed on the same relation and is proper by Lemma~\ref{lem:literal-proper-partition}.
+
+\textup{(3)}\enspace \emph{Trivial $P$.} Here $D=J$ and all $H_\beta=1$. At a display define the mark of a candidate to be the actual frame map of a legal part. A change of legal part is invisible since the difference belongs to $S_i$ with trivial frame image here. These marks compose by using products of legal parts. They are invisible to $A$ by choosing the identity legal part for a map at shared identity.
+
+On actual generators compute a legal part by intersecting the legal table with $A_{i'} x_i$ for a map $x_i$ into role $i'$. Test equality of the marks over all pairs of displays of a vertex via Corollary~\ref{cor:literal-prefix-pairs}. This retains every valid solution. A strict candidate restriction allows a restart. At agreement there is one common prescribed map differing from the candidate map by an inner. The only inner preserving this prescription is identity.
+
+\textup{(4)}\enspace \emph{The simultaneous correction.} In all cases correct the representative and generators to the transported markers or the common prescription, using Lemma~\ref{lem:literal-frames-correction} and the independent inner image of $A_*$ in Lemma~\ref{lem:literal-frames-inner}. At the first two kinds of vertices take any display at $i$ and use Definition~\ref{def:literal-prefix-fixed} to compute
+\begin{equation*}
+                  y_i\in\cL_{ii'}\cap U_{i'}x_i.
+\end{equation*}
+The intersection is nonempty by Lemma~\ref{lem:literal-packets-chief}. This choice makes $x_i y_i^{-1}$ inner on the displayed frame. The larger coset $A_{i'}x_i$ used in part \textup{(3)} suffices there since $D=J$. When $P=1$, compose the common prescribed frame map with the inverse of the candidate frame map to get the unique destination inner correction.
+
+In the correcting subgroup retain the exact preimage of the product of the indicated stabilizers. The conditions are necessary for every solution and are literal on the actual displayed maps. At least one nontrivial inner change is excluded at a vertex by these proper stabilizers, so the attained restriction is strict.
+\end{proof}
+\fi
+
+\section{Equations between frames}\label{sec:literal-links}
+\ifoutline\else
+
+We turn to full incidence projections. The subgroup $R_i$ is still proper in $A_i/W_i$, although at any one incidence its image is full. We will join two vertices by an edge carrying an isomorphism from the simple product at the tail to the product at the head. Every solution will have to transport the edge and the isomorphism together. We use oriented edges in both directions and allow parallel edges from different displays.
+
+% PP Pseudo-Proofs/6_literal/6_links.md#6_literal/6_links::def::link
+\begin{definition}\label{def:literal-links-link}
+Consider the full case $H_\beta=D_\beta$ of Definition~\ref{def:literal-proper-proper}. Use the common vertices and frames of Lemma~\ref{lem:literal-frames-inner}, allowing more than one action on the same factor list. An oriented edge $e:v\to w$ has a displaying role and a specified isomorphism between the products of simple groups at $v,w$, with induced frame bijection $F_e$. Include the reverse edge with the inverse bijection. Each edge is named at a role by its incidence data. We use the term \emph{packet names} for the labels of the indicated groups of factors, including their assignments to incidences and edges at this role. The actual displayed tuples induce the movement of these names. The equation is
+\begin{equation}\label{eq:simple-links}
+    \theta_w(x) F_e=F_{xe}\theta_v(x),
+\end{equation}
+where $\theta_v(x)$ is the actual frame map from $v$ to $xv$. Both sides go from the frame at $v$ to the frame at $xw$. These equations have the identity, inverse and composition laws. For a walk $P$ write $F_P$ for the composition along its successive edges. The composition on a closed walk is an automorphism of the starting product.
+\end{definition}
+
+In the right panel of Figure~\ref{fig:simple-transport}, suppose $v$ and $w$ carry copies of a nonabelian simple group $S$, with parallel edges carrying $\id$ and $\operatorname{Int}(d)$ for $1\ne d\in S$. Consider a map $x$ fixing each of the edges. The first equation requires $\theta_v(x)=\theta_w(x)$. The second requires this common map to commute with $\operatorname{Int}(d)$, or equivalently to fix $d$ since the center is trivial. The walk along the second edge and back along the first has nonidentity composition. Yet the identity map satisfies both equations. The closed walk restricts the possible frame maps at the root.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/transport}
+    \caption{The edge equation and an example with two fixed edge names.}
+    \label{fig:simple-transport}
+\end{figure}
+
+We first show how the graph arises from the permanent tables. The subgroup $R_i\cap N_i$ decides which of two constructions to use. In one case edges come from a diagonal of that subgroup. In the other case we use the same factor list twice, with a different action on the second copy.
+
+% PP Pseudo-Proofs/6_literal/6_links.md#6_literal/6_links::lem::construction
+\begin{lemma}\label{lem:literal-links-construction}
+In the full case the condition $W\cL$ of Lemma~\ref{lem:literal-packets-chief} is equivalent to a transported family of equations of Definition~\ref{def:literal-links-link}. At least one of them joins distinct vertices. Each edge separately satisfies the equation up to a destination inner change for every candidate. The edge and incidence packet names are fixed by $A$, and their moves are readable on their displaying tuples. All the required actions have retained frames and the fixed-role frame actions are stationary.
+\end{lemma}
+
+\begin{proof}
+At a role use the quotient by $W_i$ as in Definition~\ref{def:literal-frames-incidence}. Put $K_i=R_i\cap N_i$. Its projection to the inner group at an incidence $\beta$ is normal under the image of $R_i$ there, which is $D_\beta$. It is therefore either $1$ or $J_\beta$ by Lemma~\ref{lem:literal-frames-inner}. This alternative is the same throughout the transitive family. Indeed legal maps carry the $R_i$ and the $N_i$, while the correction in the factorization by $U_{i'}$ is inner and does not change the incidence names.
+
+\textup{(1)}\enspace \emph{Full projection of $K_i$.} In this case the subgroup $K_i$ is subdirect and is a product of diagonals by Lemma~\ref{lem:literal-frames-subdirect}. At a fixed incidence its projections onto the whole simple product are full, so two coordinates of that incidence never belong to a common diagonal. Between two distinct incidences, pair the factors that occur in a common diagonal. This is a partial matching and must be either empty or a full bijection. In fact $R_i$ normalizes $K_i$ and acts transitively on the factors of each of these two incidences. A nonempty partial matching is invariant under this action, hence has full domain and range.
+
+The normalizer of $K_i$ inside $N_i$ is just $K_i$. On a diagonal block an element normalizing the diagonal must conjugate by the same inner in the identified simple groups. The centers are trivial, so the element belongs to the diagonal. This works independently on each block.
+
+The pairwise identifications specify membership in each diagonal block, so their transport is equivalent to transport of $K_i$. In the factorization $x_i=b y_i$ with $b\in U_{i'}$ a legal $y_i$ already transports $K_i$.
+Thus $x_i$ transports $K_i$ exactly when the image of $b$ modulo $W_{i'}$ lies in its destination normalizer inside $N_{i'}$, namely $K_{i'}$ itself. This is equivalent to $x_i\in W_{i'}\cL_{ii'}$ since $K_{i'}$ is the image of $U_{i'}\cap W_{i'}S_{i'}$.
+
+Use the matching between each indicated pair as a product isomorphism and its inverse, in the common strip identifications. The resulting edges join distinct vertices by Lemma~\ref{lem:literal-frames-inner} for two incidences of one original role. There must be a match, since otherwise $K_i=N_i$ and $R_i=\overline A_i$. Legal maps transport the product isomorphisms, and the inner corrections fix the factor names. Hence every candidate satisfies each individual equation modulo inners.
+
+\textup{(2)}\enspace \emph{Trivial projection of $K_i$.} Now $K_i=1$. In the quotient by $W_{i'}$ every candidate $x:i\to i'$ has a unique legal part in a factorization $x_i=b y_i$ with $b\in U_{i'}$. Indeed two choices of $y_i$ have ratio both legal and in $U_{i'}$. Its image lies in $R_{i'}\cap N_{i'}=1$. In particular the image $d_x$ of $b$ in $N_{i'}$ is unique.
+
+Use two actions on the same list of simple factors. One is given by the actual candidate and the other by its legal part. In the original group coordinates they are
+\begin{equation*}
+    \theta^L(x)=\theta(x),\qquad
+    \theta^R(x)=\theta(y_i)=\operatorname{Int}(d_x^{-1})\theta(x).
+\end{equation*}
+Here $\theta$ is conjugation on the chief product, so changing a lift by $W_i$ at the source or $W_{i'}$ at the destination has no effect. The right action composes because the product of two legal parts is a legal part of the product. Indeed the later legal map carries the earlier correcting group onto the later one. The two actions have the same permutation of factors and packets. They coincide precisely for $d_x=1$ by centerlessness. This is exactly $W\cL$ on the role.
+
+Take both actions as displays. At each incidence the left action of $A$ has image $D_\beta$, and the right action there has image equal to the image of $R_i$, also $D_\beta$. At a corresponding pair, inner changes are available independently, as can be seen at this one role. In the pair of actions the image of $N_i$ gives all left inners with right identity. Every right inner is available from $S_i=A_i\cap\cL_{ii}$, whose image is full and on which the two actions agree, and its left change can then be canceled. Apply Lemma~\ref{lem:literal-frames-inner} to the doubled list.
+
+No corresponding left and right factors can share a strip. For precision, at a corresponding pair the image of $A$ contains the whole product of the two inner groups. Its conjugation normalizes the paired $A_*$-image. A diagonal joining the two sides would fail invariance under a nontrivial inner in just one of its coordinates. Thus the two incidences use distinct vertices. This argument makes no independence assertion between different right actions at the same role.
+
+Join each left incidence to its corresponding right incidence. The identity of their products in the original factor coordinates is the required edge isomorphism. Use its transported isomorphism after the common strip identifications. Since $d_x$ is inner the individual equation holds modulo inners. As in the first case the edge names are transported by the packets and are fixed by $A$.
+
+\textup{(3)}\enspace \emph{Implementation.} Compute all factor maps on actual generators, using subgroup kernels and lifts for the diagonals, and actual legal factorizations from Definition~\ref{def:literal-prefix-fixed} for the right action. To compute $\theta^R(x)$ choose $y_i\in\cL_{ii'}\cap U_{i'}x_i$ as in the simultaneous correction above. In the doubled case the additional action at a prescribed role lies in the extension of the original stationary frame action modulo inners by the product of the actual inner groups.
+
+This product is stationary, so the new action is stationary too. Complete the frames under all the edge maps using Lemma~\ref{lem:literal-frames-frames}. Counts of edges, roles and frames are bounded by fixed powers of the corresponding retained sizes.
+\end{proof}
+\fi
+
+\section{Extending a map along edges}\label{sec:simple-weak}
+\ifoutline\else
+
+If a solution has already been specified at the tail of an edge, then \eqref{eq:simple-links} forces its frame map at the head, once the image of the edge is known. This suggests an extension test. Start at one vertex and try to satisfy all the equations in its component. For the test we need the tail frame map of one edge and the action on names at its role. Prescribing the entire tuple at that role could also prescribe an inner automorphism at another vertex, which we must leave free to correct.
+
+% PP Pseudo-Proofs/6_literal/6_links.md#6_literal/6_links::def::weak
+\begin{definition}\label{def:literal-links-weak}
+We use a \emph{partial anchor}. Fix an oriented source edge and a possible destination edge. In this comparison keep the top, the actual alignment of its decorated address, the induced action on its incidence and edge packet names at that role, and the actual tail frame map. Keep the whole induced map on the list of those names, so at a fixed decorated address requesting identity on them is a kernel condition.
+
+The list of incidence and edge packet names is fixed pointwise by $A$. In the anchored comparison include the retained maps in the higher data and in the shared movement, retaining the old $h$. The anchor fixes only the specified projections of the terminal action at that role. In particular a movement among individual factors need only obey the retained frame prescriptions and packet names.
+
+The \emph{partial anchor test} asks which such retained maps extend to a true map satisfying every equation of the indicated component. The projected answer is a table on the retained data. This projection forgets the other components of $h$, so a witness at top identity can have nonidentity shared movement. For a pair of roles, pull the entries back to the actual tuples for the indicated moves of edge names. Use Definition~\ref{def:literal-prefix-fixed} on these names to intersect with the permanent legal table. The same tuple $x_i$ must pass the entry for $e\mapsto x_i e$ for every indicated $e$. Different edges can have different extension witnesses. These entries compose and invert by composition and inversion of the component witnesses.
+\end{definition}
+
+In the two-edge example of Figure~\ref{fig:simple-transport} the map proposed at $w$ using $e$ is $\theta_v(x)$, and that proposed using $f$ is its conjugate by $\operatorname{Int}(d)$, for an $x$ fixing the edge names. The first comparison at $w$ is between these two proposals. Only afterwards need we change the actual frame map at $w$.
+
+% PP Pseudo-Proofs/6_literal/6_links.md#6_literal/6_links::lem::arrival
+\begin{lemma}\label{lem:literal-links-arrival}
+The test of Definition~\ref{def:literal-links-weak} reduces to fixed-address comparisons, the pair comparison of Corollary~\ref{cor:literal-prefix-pairs} and actual inner corrections. It returns exactly the projected maps with full witnesses.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Proposing the next maps.} Prescribe the actual edge alignment, retaining its full preimages. All candidate maps already carry incidence and edge names with their endpoints. Use the entering true group at this pin. Start the reached set at the tail. At each round keep all the link equations attained in earlier rounds.
+
+The current shared kernel acts trivially on the frames at reached vertices. This holds at the start because the tail map is retained, and afterwards by the equations along the reached paths. The kernel also fixes all edge and incidence packet names since it is contained in the original $A$.
+
+From every reached vertex $v$ take all outgoing edges. For an edge $e:v\to w$ its proposed arrival at $w$ is
+\begin{equation*}
+    a_e(x)=F_{xe}\theta_v(x)F_e^{-1}.
+\end{equation*}
+At each reached $w$ include the actual map $\theta_w(x)$ as a further arrival, with all its displays. These formulas use only frame maps at reached vertices. In particular for the displaying role of $e$, $\theta_v(x)$ is its actual tail map and the names determining $F_{xe}$ are read there. For a transport $y$ following $x$,
+\begin{equation*}
+    a_{xe}(y)a_e(x)=F_{yxe}\theta_{xv}(y)F_{xe}^{-1}F_{xe}\theta_v(x)F_e^{-1}=F_{yxe}\theta_v(yx)F_e^{-1}=a_e(yx).
+\end{equation*}
+The proposed maps and their incidence designations are therefore transported readings, invisible to the current true shared kernel.
+
+\textup{(2)}\enspace \emph{Agreement.} Impose equality of all arrivals at a vertex by Corollary~\ref{cor:literal-prefix-pairs}. For a fixed pair of underlying roles group the designated arrivals by the actual induced name action. If a role displays several right actions, read them all through the same actual tuple at that role. The simultaneous target at which the arrivals must agree is transported because every candidate transports the graph.
+
+At the prescribed anchor the two homogeneous sides and any cross carry their reached sets by the current alignment. The position sets at each pair are therefore transported on the actual projected table. This step asks for agreement of proposed maps. No actual map of a new vertex occurred in computing them.
+
+\textup{(3)}\enspace \emph{Correcting at the new vertices.} When the arrivals agree at a new vertex $w$, the forced map differs from the present $\theta_w(x)$ by a destination inner by Lemma~\ref{lem:literal-links-construction}. Use the subgroup of $A_*$ giving identity inners at all previously reached vertices. It still gives all independent inners at the new vertices by Lemma~\ref{lem:literal-frames-inner}. Its generators preserve the partial anchor, since they fix the packet names, the shared movement and the initial tail frame.
+
+They preserve the earlier links because both endpoints of every such link are reached. They also preserve all the arrival equalities just imposed, since these use only the edge names and the maps at reached vertices. Thus this is a correcting group in the current domain. It is transported since the reached sets are transported. Correct all new vertices together, using Lemma~\ref{lem:literal-frames-correction}. The successful subgroup inside the correcting group gives identity at each new vertex, with full kernel elsewhere.
+
+\textup{(4)}\enspace \emph{Returning the table.} The attained equations imply the tested arrival equalities. Keep the actual equations on their displays, enlarge the reached set and continue. The last round includes outgoing edges between already reached vertices, so it also enforces any still untested internal equations. Every round with new vertices increases the reached set, and every imposed condition was necessary for the original component equations. After the last round the full component satisfies them. Project this complete comparison to the partial anchor with its original preimages.
+\end{proof}
+\fi
+
+\section{Closed walks and strict progress}\label{sec:simple-walk}
+\ifoutline\else
+
+Suppose we have imposed all the preceding tests on the permanent tables with no loss. From the test at one edge we can now realize every inner automorphism at its tail while fixing that edge. A closed walk requires the same realization at all its edges. This is where we use the common image of subnormal subgroups.
+
+% PP Pseudo-Proofs/6_literal/6_links.md#6_literal/6_links::lem::walk
+\begin{lemma}\label{lem:literal-links-walk}
+If every intersection with the permanent legal tables in Definition~\ref{def:literal-links-weak} leaves those tables unchanged, every closed-walk composition is the identity on each side.
+\end{lemma}
+
+\begin{proof}
+Work on one homogeneous side and one component. Let $P$ consist of the maps in the true top kernel $V=\ker\nu$ that preserve the component and satisfy all its equations. Their shared movement may be nonidentity. For each oriented edge $e:v\to w$ take $P_e\Le P$ fixing its decorated address and the indicated packet names at its role. This subgroup is subnormal in $P$. The decorated address has a chain of successive kernels by Lemma~\ref{lem:interfaces-model-kernel-order}, and the whole induced permutation of the names is another kernel at that address. The edge and both endpoint vertices are fixed by $P_e$. Its elements can still move other edges of the component.
+
+For any prescribed inner at the tail choose a tuple in $S_i=A_i\cap\cL_{ii}$ inducing it there. This is possible by $H_\beta=D_\beta$, and on a doubled edge the two actions agree on legal maps. The tuple has identity decorated address and packet names since it comes from the image of $A$. Unchanged permanent tables mean its retained partial anchor is achieved by a map in $P_e$, including the indicated tail inner. Thus $P_e$ induces all inners at the tail and also at the head by the equation.
+
+Intersect these subgroups along a list of edges, each new edge having an endpoint among the preceding vertices. Inductively suppose the intersection so far covers every inner group at those vertices, in the sense of surjectivity at each vertex separately. At a common vertex $v$, both the preceding intersection and the new subgroup are subnormal in $P$ and fix $v$. Work in
+\begin{equation*}
+    P(v)=\{x\in P:xv=v,\ \theta_v(x)\in J_v\}.
+\end{equation*}
+Use the homomorphism $\theta_v:P(v)\to J_v$. Intersect each of the two subgroups with $P(v)$. The intersections are subnormal there, and both still cover $J_v$ because the restriction retains every lift of an inner.
+
+By Lemma~\ref{lem:literal-prefix-joint-image} their intersection covers $J_v$, since this group is perfect. For each fixed edge, equation \eqref{eq:simple-links} transports an inner at one endpoint to its conjugate by the edge isomorphism at the other. Along the fixed edges this gives all inners at any specified old vertex or at the new endpoint. Induction proves that the intersection for the ordered edges of a closed walk fixes those edges and realizes every inner at its start.
+
+Composing \eqref{eq:simple-links} around the walk now shows that the closed-walk automorphism $\phi$ commutes with every inner of the initial simple product. Thus $\operatorname{Int}(\phi(a))=\operatorname{Int}(a)$ for every element $a$ of that product. Its center is trivial, so $\phi=1$. The reasoning uses only the stated projections on the respective homogeneous side.
+\end{proof}
+
+Thus a closed walk with nonidentity composition guarantees progress of the partial anchor tests. In the absence of such a walk, one can make all the frame corrections at once. This latter possibility is the reason we have used equations for the entire condition $W\cL$.
+
+% PP Pseudo-Proofs/6_literal/6_links.md#6_literal/6_links::prop::full
+\begin{proposition}\label{prop:literal-links-full}
+In the case of full incidence projections there is a strict necessary permanent table refinement or an exact strict solution of $W\cL$. The operations have polynomially many rounds and tables on the retained frames, besides the fixed-address operations and comparisons of Definition~\ref{def:literal-proper-proper}, the shorter operations and the original group calculations.
+\end{proposition}
+
+\begin{proof}
+Construct the graph by Lemma~\ref{lem:literal-links-construction}. Test closed-walk compositions on both sides using one spanning forest. At a vertex $w$ the tree path $P_w$ from its root gives an identification $F_{P_w}$. If for every oriented edge $e:v\to w$ one has $F_e F_{P_v}=F_{P_w}$, then compositions along all paths telescope and every closed walk has identity composition. A failure gives a nonidentity closed walk along $P_v$, then $e$, then the reverse of $P_w$. The chosen forest is used only for this check and for computing corrections.
+
+If a closed walk is nonidentity apply Lemma~\ref{lem:literal-links-arrival} on the partial anchors and intersect the returned tables with the permanent legal tables. Every solution projects into them. By Lemma~\ref{lem:literal-links-walk} at least one intersection is strict. Restart there. This implication makes no rejection based solely on the closed walk.
+
+Otherwise, for an actual candidate $x$, in every component keep its given root frame map and prescribe at $w$ the map
+\begin{equation*}
+    F_{xP_w}\theta_{\mathrm{root}}(x) F_{P_w}^{-1}.
+\end{equation*}
+Here $xP_w$ is the walk of image edges, starting at the image of the source root. This prescription is independent of the chosen path by the closed-walk condition on the two sides. In particular one can use the path $P_v$ followed by $e:v\to w$ as the path to $w$. This gives exactly the edge equation. The image of the chosen root need not be the chosen root of the target component. Transport of an inner by an isomorphism is inner. Thus the difference from $\theta_w(x)$ is a destination inner by induction along the path and the individual-edge assertion of Lemma~\ref{lem:literal-links-construction}. Correct simultaneously by $A_*$ using Lemma~\ref{lem:literal-frames-correction}.
+
+For the homogeneous correcting group retain the preimage of the group of one arbitrary inner per component at its root and its forced transports at the other vertices. This is exactly its successful subgroup by the path formula. Its generators lift through the independent inner image of Lemma~\ref{lem:literal-frames-inner}.
+
+The equations now give $W\cL$ exactly. The homogeneous equations exclude an independent nonidentity inner on one endpoint of an edge between distinct vertices, so the restriction is strict. The alignments are ordered pairs of oriented edges. The decorated readings, the map on the names and the tail frame map remain variable coordinates. For a component with $b$ vertices, at most $b$ rounds add a vertex or check the last internal edges, using pairs of arrivals on the actual frame data. This proves the stated count with the stipulated operations.
+\end{proof}
+\fi
+
+\ifoutline\else\Needspace{13\baselineskip}\fi
+\section{Completing the local comparison}\label{sec:simple-progress}
+\ifoutline\else
+
+In counting the changes of tables, we return to their original domain after each temporary computation. This is important because the temporary computations themselves can add many formal positions, for instance by taking fixed powers of small frames.
+
+% PP Pseudo-Proofs/6_literal/6_links.md#6_literal/6_links::cor::progress
+\begin{corollary}\label{cor:literal-links-progress}
+Given the fixed-address operations, pure translations, shorter comparisons and the affine operations and data in Definition~\ref{def:literal-packets-packet}, the local-map comparison of Lemma~\ref{lem:literal-packets-chief} is solved on its original domain with no call to an unrestricted shared-linear task at this height. With this result the general shared-linear task is also solved at the same height. The number of successive strict transitions on a fixed domain is polynomial in its description.
+\end{corollary}
+
+\begin{proof}
+Intersect the current table with actual projected maps, impose its $A$-saturation and update it on the attained group as in Lemma~\ref{lem:literal-packets-chief}. If not solved, take one critical orbit. For an elementary section use Proposition~\ref{prop:literal-packets-active} in its chief version.
+
+For a nonabelian section use Proposition~\ref{prop:literal-proper-proper} or Proposition~\ref{prop:literal-links-full} according to its actual incidence images. In each case a strict transition is obtained, with every solution preserved. On a cross loss retain the two self-comparisons. Every tested role is kept in the list even if the group becomes intransitive. Recompute the current orbits at each restart.
+
+Write $\Gamma_0,\Gamma_1$ for the two current homogeneous groups. Use as a decreasing integer bound
+\begin{equation*}
+    \lfloor\log|\Gamma_0|\rfloor+\lfloor\log|\Gamma_1|\rfloor
+         +\sum_{\cL_{ij}\ne\varnothing}
+                      (1+\lfloor\log|\cL_{ij}|\rfloor),
+\end{equation*}
+over all nonempty permanent entries on both sides and between them. A strict subgroup or nonempty coset reduction divides the previous size by at least two. An emptied entry loses at least one. A lost cross may be charged once separately. All entries live on the same retained projections, or equivalently their original preimages there.
+
+For a permutation group on $m$ letters the logarithm of its order is at most $\log(m!)\Le m\log m$. Apply this to the actual entering groups and the groups defining the entries. The number of permanent entries is bounded by the square of the number of roles, with both sides included. Thus the initial bound is polynomial in the explicit description. Temporary tables, tests and frame identifications are not new permanent role domains. At the end every role is solved, so the full current maps are exactly the required maps. Finally Proposition~\ref{prop:literal-packets-active} with this local-map operation solves the shared-linear task, with the additional strict decreases of its remaining dimension.
+\end{proof}
+
+We have counted strict changes on fixed domains. It remains to show that the successive comparisons have admissible domains, that we can supply all the data required by the affine operations, and that keeping enough information for the return does not cost too much. We next put the operations in order, keeping track of the original positions used by each of them.
+\fi

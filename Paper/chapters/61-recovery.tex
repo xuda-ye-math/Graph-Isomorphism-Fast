@@ -1,0 +1,494 @@
+\chapter{Equations on the original domains}\label{ch:recovery}
+\ifoutline\else
+We return to the two actions of Chapter~\ref{ch:measurements}. Fix a comparison at which the algorithm needs a list of subsets. The equations defining the list concern \emph{all} slots at that comparison. We must prove the row condition before choosing any of the subsets. We may already have used other lists in forming this same comparison.
+
+Our first task is to construct the two trees of Chapter~\ref{ch:schedule}. The component tree records where one may have to change a witness by a private correction. The physical tree records where one reads the maps, including the maps inside these witnesses. We construct them on the original system and then take orbits. We shall need the size of an orbit conditional on the path to a reading.
+
+Our second task is recognition. A test at one position can use a different representative from a test at another. We shall obtain one map on the original positions that gives the prescribed displacement. The map need only belong to the kernel of the shared action in the envelope. The displacement, being invariant, will then have a lift to the smaller group used for the measurements.
+
+This will give the input to Chapter~\ref{ch:earlier} and complete the proof of the field operation stated in Chapter~\ref{ch:entrance}.
+\fi
+
+\section{The groups before taking orbits}\label{sec:paths-components}
+\ifoutline\else
+
+We use the earlier comparisons as in \citet[Appendices~W.4 and~X.1--3]{HJSub26}. A complete earlier word can require a private witness for a whole family of slots. A prescribed part of that witness is visible outside its copy. One choice over this exterior has to supply the required shifts at \emph{all} the slots simultaneously. For a marked family in the present characteristic we shall use a single new component for this correction. A family in a different characteristic will require no such component.
+
+We use $C$ for the centralizer in a Sylow group as in Definition~\ref{def:return-measured-plane}, and $E$ for the space of measured rows. We write $E_{\mathrm{loc}}$ for the numerical reserve denoted by $E$ in Chapter~\ref{ch:radii}.
+
+% PP Pseudo-Proofs/12_paths/9_components.md#12_paths/9_components::def::actual
+\begin{definition}\label{def:paths-components-actual}
+Take one homogeneous literal envelope at a producing translation, before its selected subsets are imposed. Include also the version measured on the old pre-merge system using a later compatible subgroup. Use the entire joint representation of Proposition~\ref{prop:literal-field-representation} with the earlier private witnesses exposed.
+Use its top kernel $T$, shared kernel $B$, displacement $d$ on $B$, and all its actions on the original and earlier data. In particular $B\Le T$ as in Definition~\ref{def:interfaces-model-system}. The ordered affine point tests omitted from the designated reference of the envelope have their own prescribed earlier domains. We will make no claim of recognizing their kernels by tests on private copies.
+
+Use either choice in Definition~\ref{def:return-measured-plane} of $\Pi,A,C,\widetilde G,\bar G$. Put $I_{\mathrm{out}}=\bar I=I/A$ and $N_i=\cN_i$ for $i\in I_{\mathrm{out}}$. The class $i$ denotes an orbit of slots, with the simultaneous invariant summand on that orbit. At an arbitrary request $(W,H')$ in Definition~\ref{def:return-measured-query} choose $H_1\Le H'$ minimal above the same supported scalar. As in \eqref{eq:operating-groups} use
+\begin{equation*}
+    G_0=CH_1,\quad P_0=\ker(\pi|_{G_0}),\quad
+    K_0=C\cap B.
+\end{equation*}
+Here $C$ and its subgroups are taken before dividing by $A$ and identified with their embedded images. Write $\widetilde G_0$ for the full preimage of $G_0$ in $\widetilde G$.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/9_components.md#12_paths/9_components::lem::outside
+\begin{lemma}\label{lem:paths-components-outside}
+In Definition~\ref{def:paths-model-entrance} the covers satisfy part (1) and the initial output with the indicated root actions satisfies part (3). Moreover
+\begin{equation*}
+    d(K_0)=d(B)^A,\qquad
+    (d(K_0))^\perp=E,
+\end{equation*}
+in the measured coordinates of the row query.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:return-system-public} and Lemma~\ref{lem:return-system-compatible} this is a permitted joint representation, also in a compatible later test. Use Lemma~\ref{lem:return-measured-measure} and Lemma~\ref{lem:return-measured-raw}. In particular $C=C_\Pi(A)$ is normalized by $\widetilde G_0$, centralizes $A$ and intersects it trivially. The high rank is $h-O_A(w)$, and $H_1$ is perfect by Lemma~\ref{lem:return-sizes-minimal}.
+
+The shared identity is invariant under conjugation on this representation, so $K_0$ is normal in $G_0$. The action of $K_0$ on the original output is by translations with all slot positions fixed. Conjugation transports a translation vector by the linear part of the affine action. On $K_0$ these vectors are $A$-fixed. Take the full image by Lemma~\ref{lem:interfaces-hall-centralize} \emph{before} the quotient. This gives the first identity and Lemma~\ref{lem:return-measured-measure} gives the second.
+
+At an initial position the original log orbit is $O_A(k)$ by Lemma~\ref{lem:literal-field-rank}, and passing to the $A$-orbit cannot enlarge it. Take the minimal high signed mark with point coverage furnished by Lemma~\ref{lem:return-labels-broad} and Corollary~\ref{cor:chart-frames-minimal-mark}. Its size is $O_A(w)$. By Lemma~\ref{lem:return-measured-tower} the corresponding perfect terminal acts trivially on the invariant coefficient. Every supported perfect group in the stabilizer fixing the projections of these columns lies in that terminal, by Lemma~\ref{lem:chart-frames-restriction}. Thus the required coefficient action holds.
+\end{proof}
+
+In particular the coefficient at one orbit of slots is an invariant subspace of their sum. A test comparing a proposed displacement with a value in this coefficient may evaluate the value at a real slot of the orbit. To see that the tests are sufficient we shall have to recover the values at all real slots of all the orbits together.
+\fi
+
+\section{The edges of the component tree}\label{sec:recovery-index}
+\ifoutline\else
+
+At an old marked comparison we must vary the part of a witness that has been projected away. There are two different sets of indices involved. The private kernel is defined using the entire collection of attachments of the indicated type, so that this kernel will be normal. The displacement of a particular witness is tested only on the selected slots in the eligible attachments.
+
+% PP Pseudo-Proofs/12_paths/9_components.md#12_paths/9_components::def::index
+\begin{definition}\label{def:paths-components-index}
+Begin with the root component. In the physical placement use the following steps.
+\begin{itemize}[leftmargin=1.8em]
+\item For a completed marked family whose old characteristic equals the current $p$, make an edge $e:u\to v$ when testing the copy belonging to a selected \emph{whole} word $F$ over its earlier exterior. Use the earlier system just before zero, with all its prior predicates. Retain all attachments of this same type over the current index. The edge test is on all the eligible selected slots of these attachments together.
+\item Keep the current component through a completed marked family in another characteristic and through a completed augmented family. Each keeps its own physical blocks. Keep the component through ordinary copies too. A required pre-zero existence with no selected zero needs no ratio edge.
+\end{itemize}
+The index of a new component retains its parent index, the history of construction types and all complete marked words used along this part of the path, including intervening marked words in other characteristics. An augmented anchor stays a bare address. The component index does not single out a moving bare attachment.
+
+Use each independent product occurrence with its own construction type, allowing transports of the attachments of that type. If two indices agree, use their common transported collection. Retain coupled constraints together. At a repeated construction the history specifies the occurrence in the original program, independently of the index values on its transported copies.
+
+For an edge of type $i$, take the whole private kernel $K_i$ of Lemma~\ref{lem:literal-physical-words} and use
+\begin{equation*}
+    L_e=C\cap K_i.
+\end{equation*}
+The collection here is closed under the full homogeneous group of the joint representation, before imposing the eligibility of any particular $F$ or the earlier selectors recorded in the index. Eligibility still determines which slots are tested. For a child retaining a smaller indicated set of the independent copies, the other copies of this type remain in the kernel definition.
+\end{definition}
+
+Figure~\ref{fig:addresses} allows two labels at one address to share a child component. Here two \emph{different complete words} at a step requiring a new component give separate indices. One index can still serve many attachments. Two different words need never share a private change under this convention.
+
+% PP Pseudo-Proofs/12_paths/9_components.md#12_paths/9_components::lem::kernels
+\begin{lemma}\label{lem:paths-components-kernels}
+The private groups $L_e$ are normal in $G_0$ and the same at transported edges. All component indices transport by the action on the indicated old labels, with $P_0$ acting trivially. On each edge the private group fixes the bare data and observations required outside that collection, including all earlier entry addresses. On the eligible subfamily $K_i$ realizes the full joint direction and $L_e=C\cap K_i$ realizes exactly its $A$-fixed part.
+\end{lemma}
+
+\begin{proof}
+The private kernel is a kernel in the top-identity group on the entire outside action by Lemma~\ref{lem:interfaces-products-private}. By Lemma~\ref{lem:literal-physical-words} the whole collection is preserved under the full homogeneous group. In particular $K_i\trianglelefteq T$, so $\Pi\cap K_i$ is Sylow in $K_i$. Conjugation by $\widetilde G_0$ preserves both $K_i$ and $C$. Consequently $\widetilde G_0$ normalizes $C\cap K_i$, and $C\cap K_i$ embeds under the projection with kernel $A$. This gives the asserted normality even if the underlying single attachments are permuted. In particular $L_e$ need not be contained in $K_0$.
+
+The top coordinate acts on the labels in their original branch, including transfers between attachments, by Proposition~\ref{prop:literal-field-representation}. At compact identity that action is trivial. Thus $A,\Pi$ fix the labels, and the action of $\widetilde G_0$ on them descends to $G_0$. The assertion for $P_0$ follows from Lemma~\ref{lem:return-labels-kernel}. The index retains all earlier selector values, so the descendant's destination needs no new choice of transporter at a bare attachment.
+
+At outside identity the independent attachments have product fibers, and the private kernel fixes everything displayed outside this collection, by Lemma~\ref{lem:interfaces-products-independence} and Lemma~\ref{lem:literal-physical-words}. The positions used to enter this copy are among such outside data. A direction on the indicated slots is therefore exactly the image of $K_i$ there.
+In a coupled attachment it is the image on the \emph{joint} comparison. The $A$-fixed part of this direction is attained from $C\cap K_i$ by Lemma~\ref{lem:interfaces-hall-centralize}, since the slot subfamily at a fixed index is $A$-invariant. Thus enlarging the collection for normality introduces no spurious joint translation on the selected slots.
+\end{proof}
+
+We give two examples of the distinction between the collection and the selected family. For a simple illustration of normality before any field restriction, take $\F_p^2\rtimes\Sym(2)$ on two copies, each with one translation coordinate. Let the transposition interchange both the copies and their two selectors. The subgroup translating the first copy alone can fail to be normal. A selector can test the first coordinate on an edge transported to one testing the second. The full kernel projects onto the required direction in each case.
+
+For the second example suppose two slots in one copy have joint direction
+\begin{equation*}
+          \{(a,a):a\in\F_p\}\ \Le\ \F_p^2.
+\end{equation*}
+Each coordinate admits every translation. If both are selected, the correction must preserve the difference of the two coordinates. This is why we use the whole displacement image at the edge.
+\fi
+
+\section{Affine transports on an edge}\label{sec:recovery-affine}
+\ifoutline\else
+
+Take first an edge of the component tree. The old characteristic is $p$. Although the selected family can move under an operating transport, it is fixed as a set by $A$. The affine origin used to pass to invariant coordinates must be chosen before we divide by $A$.
+
+% PP Pseudo-Proofs/12_paths/9_components.md#12_paths/9_components::lem::affine
+\begin{lemma}\label{lem:paths-components-affine}
+For every edge $e$ there is a finite abelian $p$-group $M_e$ and a transported affine action on the indicated groups, with linear part $m_e(g)$ and rebased displacement $d_e(g)$ at source edge $e$, for $g\in G_0$. Its restriction to $C$ is an affine action on $M_e$ and satisfies
+\begin{equation*}
+    m_e(L_e)=1,\qquad
+    d_e(C)\subseteq d_e(L_e).
+\end{equation*}
+For every $g\in G_0$ there is $\ell\in L_{ge}=L_e$ with $d_e(\ell g)=0$.
+\end{lemma}
+
+\begin{proof}
+On the full pre-zero family average the old affine translates of zero by $A$, as in Lemma~\ref{lem:interfaces-hall-origins}. For each index $e$ let $\cM_e$ denote the original direct sum over its actual selected slots, $U_e$ the joint direction, and $o_e$ the projection of that average. Each $o_e$ belongs to $U_e$. It is an affine fixed point for $A$ there. With $d_e^0$ denoting original displacements put
+\begin{equation*}
+    M_e=\cM_e^A,\qquad
+    d_e(g)=m_e(\tilde g)o_e+d_e^0(\tilde g)-o_{ge},
+\end{equation*}
+for any lift $\tilde g\in\widetilde G_0$. In this formula $m_e(\tilde g)$ denotes the original linear transport from $\cM_e$ to $\cM_{ge}$, including its permutation of slots. The difference lies in $U_{ge}^A$ by Lemma~\ref{lem:interfaces-hall-origins}, since all these genuine maps already satisfy the projected condition and normalize $A$. The linear maps take invariants to invariants. Changing the lift by a left factor in $A$ fixes the target affine origin and acts trivially on its invariant differences. Thus both maps descend. In particular the affine action from $M_e$ to $M_{ge}$ is
+\begin{equation*}
+    v\longmapsto m_e(g)v+d_e(g).
+\end{equation*}
+The displacements obey
+\begin{equation*}
+    d_e(gh)=d_{he}(g)+m_{he}(g)d_e(h),
+\end{equation*}
+by composition with the intervening origin.
+
+The indices are fixed by $C$ by Lemma~\ref{lem:paths-components-kernels}. For $\ell\in L_e$ we have $m_e(\ell)=1$ and $d_e(\ell)=d_e^0(\ell)$, since changing the origin does not affect a translation. Lemma~\ref{lem:paths-components-kernels} gives $d_e(L_e)=U_e^A$. Given $g$, choose $\ell\in L_{ge}$ with $d_{ge}(\ell)=-d_e(g)$. Then
+\begin{equation*}
+       d_e(\ell g)=d_{ge}(\ell)+d_e(g)=0.
+\end{equation*}
+Taking $g\in C$ gives the stated inclusion. The assertion permits a different left factor at a different edge, including different selectors on overlapping slot sets.
+\end{proof}
+
+The two groups acting on a physical presentation have different root maps. The group $\cT$ supplies witnesses, and the group $\cJ$ transports the tests. The latter may permute components.
+
+% PP Pseudo-Proofs/12_paths/9_components.md#12_paths/9_components::lem::tree
+\begin{lemma}\label{lem:paths-components-tree}
+With these indices and tests, the passing tuples and operating transports satisfy the group conditions in part (2) of Definition~\ref{def:paths-model-entrance}. Their actions on records come from actual component maps in $G_0$.
+\end{lemma}
+
+\begin{proof}
+Take an arbitrary root value $t_0\in K_0$ and require all components to lie in $C$. At a child $v$ with edge $e:u\to v$ take $t_v=\ell t_u$ with $\ell\in L_e$ clearing $d_e(t_v)$. Such choices exist one edge at a time by Lemma~\ref{lem:paths-components-affine}. This is the tree of Definition~\ref{def:chart-tuples-tree}. Every component index is fixed by such maps. They give $\cT$ by Lemma~\ref{lem:chart-tuples-tuple-group}, with all root values in $K_0$ attained.
+
+For $\cJ$ let $a_0\in H_1$ be arbitrary. Use its indicated action on component indices. At every child choose
+\begin{equation*}
+    a_v a_u^{-1}\in L_{ae}=L_e,\qquad d_e(a_v)=0.
+\end{equation*}
+These choices extend all the way down by Lemma~\ref{lem:paths-components-affine}. Each component map has the same scalar and sends every index to its prescribed destination by Lemma~\ref{lem:paths-components-kernels}. Use all choices with the multiplication $(ab)_v=a_{bv}b_v$. On the edge $e:u\to v$ the new ratio is
+\begin{equation*}
+    (a_{bv}a_{bu}^{-1})\,
+          a_{bu}(b_v b_u^{-1})a_{bu}^{-1}\in L_{abe},
+\end{equation*}
+by normality. The zero condition composes by the transported affine law. Inversion takes the inverse transport at the corresponding destination and also respects the ratios. These formulas give a finite group. The kernel over root identity fixes the indices, so it embeds by its component maps in a product of copies of $C$ and is a $p$-group. The scalar kernel of $\cJ$ is then a $p$-group by the corresponding assertion for $H_1$.
+
+For $g\in C$ the transport $a_v$ carries the origin in $M_e$ to the origin in $M_{ae}$. Hence
+\begin{equation*}
+   d_{ae}(a_v g a_v^{-1})=0
+        \quad\Longleftrightarrow\quad d_e(g)=0.
+\end{equation*}
+The output is equivariant by Lemma~\ref{lem:paths-components-outside}. This proves the operating conditions of Definition~\ref{def:chart-tuples-transports}.
+
+To interpret an element in actual observations, choose a lift of its root in $\widetilde G_0$ and then multiply on the left by the unique genuine elements of the indicated $L_e$ giving the successive ratios.
+A change of that lift by a left factor in $A$ changes all component representatives by the same left factor, because $[A,C]=1$. Thus the action on the orbit records is well-defined. We use this independence only on orbit records. A change of lift can move an individual attachment.
+\end{proof}
+
+Two further kinds of comparisons retain the same component. For the first kind the group used for averaging changes. The second kind does not require averaging.
+
+% PP Pseudo-Proofs/12_paths/9_components.md#12_paths/9_components::lem::other
+\begin{lemma}\label{lem:paths-components-other}
+At an old marked test in characteristic different from $p$ use the old pre-zero comparison at the parent component and the original slot readings. At a completed augmented test use the actual retained comparison including its selected zero equations. Both choices are compatible with the operating action.
+\end{lemma}
+
+\begin{proof}
+In the first case average the old affine translates of zero over $\Pi$ by Lemma~\ref{lem:interfaces-hall-origins}. For the old prime $\ell$ we have $\gcd(\ell,|\Pi|)=1$, so the average is defined. Each projected origin is in the old joint direction and every $C$-map preserves the rebased equality there since $C\Le\Pi$. The tests we take on the assignment are agreements with true $C$-maps on the real operands. These agreements transport under $\cJ$ since it acts by genuine normalizing maps on $C$ at the indicated components. The transported test again has a true $C$-representative and hence satisfies its own rebased equality. No invariance of this particular $\Pi$-origin under $\cJ$ is required. The equality is used for recognition at the original operands, where it follows from the agreement.
+
+For an augmented comparison keep the genuine child as in Lemma~\ref{lem:literal-physical-suffixes}. Each component map is a map of the joint representation with the original anchors and tests transported together by Proposition~\ref{prop:literal-field-representation}. Thus its restriction already gives the actual equations of this child on its original selected slots. These slots are not selected anew after taking a subgroup.
+\end{proof}
+\fi
+
+\section{The orbits of the physical blocks}\label{sec:paths-addresses}
+\ifoutline\else
+
+To use the groups on the tree of Chapter~\ref{ch:tree} we take simultaneous orbits, as in \citet[Appendix~X.3]{HJSub26}. Each physical block has an address. We need the orbit of the path to the address together with the fresh reading. Its projections include all the earlier addresses.
+
+% PP Pseudo-Proofs/12_paths/10_addresses.md#12_paths/10_addresses::def::points
+\begin{definition}\label{def:paths-addresses-points}
+Use the placement of Theorem~\ref{thm:literal-physical-placement} on the auxiliary representation of Definition~\ref{def:paths-components-actual}. Record every complete old selector on entry to its own copy, before any reading that needs its private choice. A completed comparison using only an exterior is represented on that entire exterior. The placements before and after a displayed value has been made common are those of Lemma~\ref{lem:literal-physical-suffixes}.
+
+Take the $A$-orbits of physical blocks. Write $\beta$ for such an orbit and $t$ for the full bare path of a representative of $\beta$. Put $b_\beta=[t]$, with the complete selector values and fixed types retained separately. Use the last component of Definition~\ref{def:paths-components-index}. When no new bare position is needed, use the old path, extended by a dummy point. Take as fresh points the orbits of all indicated bare readings at this attachment, each with its path. Include all the real operands of a packet jointly when a reading requires that packet. Use a designated fresh bare point also for each next address.
+
+In interpreting these points, the underlying bare domain is the one before conditioning on the complete earlier selectors. Indicate eligibility at an address by its actual transported relation to those labels. Away from a particular eligible copy the same earlier pre-zero system can be used to transport the bare data. This is the domain of the high action on the bare points. An already prescribed earlier higher map is a reading. An actual anchor, including an old augmented anchor, is an address whenever it distinguishes attachments.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/10_addresses.md#12_paths/10_addresses::lem::physical_action
+\begin{lemma}\label{lem:paths-addresses-physical-action}
+These are physical blocks with the indicated actions and path projections. The action is through the last component on every fresh point, with the actual projections to all earlier addresses preserved. In particular the designated destination rule of Definition~\ref{def:paths-model-blocks} holds.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Tree.} The $A$-action respects the path projections by Theorem~\ref{thm:literal-physical-placement}. The parent orbit of any block orbit is well-defined and the depth is unchanged. The root orbit is a singleton. A block in the original tree is determined by its bare path, types and actual selector values. Since $A$ fixes these labels, its orbit is determined by the orbit of the bare path and the same labels. Taking the orbit of the full path retains the incidences which would be lost on replacing each entry separately by an orbit. The component assignment is constant on the orbit. It stays the same or advances by an edge on entering a child.
+
+\textup{(2)}\enspace \emph{Maps.} Take a passing tuple or an operating transport as in Lemma~\ref{lem:paths-components-tree}. At a physical block apply the genuine lift of its last component to the original bare records. This respects the eligible domain with its transported indices by Lemma~\ref{lem:literal-physical-words}. It gives well-defined maps on the orbits since the lift normalizes $A$.
+On a child with no change of component the maps agree at the address. At a component change the ratio belongs to $L_e$. The \emph{whole group} $L_e$ fixes the entering bare address, every earlier bare projection and the common exterior readings at that entrance. This holds also at the transported entrance, since the kernel was taken on the whole transported family by Lemma~\ref{lem:paths-components-kernels}. In symbols, if $\delta$ is a child of $\beta$ and $a$ is the transport, then
+\begin{equation*}
+     a_{v_\delta}b_\delta
+       =(a_{v_\delta}a_{v_\beta}^{-1})a_{v_\beta}b_\delta
+       =a_{v_\beta}b_\delta.
+\end{equation*}
+The labels move by the root value, independently of the left ratios. They are fixed for a passing tuple.
+
+\textup{(3)}\enspace \emph{Composition.} These rules respect composition at the indicated destinations by the component formulas of Lemma~\ref{lem:paths-components-tree} and by the parent-child agreement. They give bijections using inverses. Conjugating the passing action by an operating transport gives the tuple action of Lemma~\ref{lem:chart-tuples-tuple-group}, so they give the required action of $\cA$. This construction did not use an action of the quotient $\bar G$ on individual representatives of $[t]$.
+\end{proof}
+
+For the size estimate we can work at the actual address, even though we only require its orbit to be fixed. In the next lemma the groups act on the full bare domains.
+
+% PP Pseudo-Proofs/12_paths/10_addresses.md#12_paths/10_addresses::lem::conditional
+\begin{lemma}\label{lem:paths-addresses-conditional}
+At a physical block the orbit of any fresh point, including a next address, under the \emph{high} stabilizer of the joint bare address has log size $O_A(k)$. More precisely, for a bare path $t$ and additional data $u$ put $A_t=A\cap\widetilde G_t$. Then
+\begin{equation*}
+    |\bar G_{[t]}\cdot[(t,u)]|
+       =\frac{|\widetilde G_t\cdot u|}{|A_t\cdot u|}.
+\end{equation*}
+The denominator is prime to $p$. The physical and component heights are $O_A(1+H)$.
+\end{lemma}
+
+\begin{proof}
+The projection $\widetilde G_t\to\bar G_{[t]}$ is onto. If $gt$ lies in $At$, choose a single $a\in A$ with $agt=t$. This choice corrects the entire path.
+
+The map $u'\mapsto[(t,u')]$ from $\widetilde G_t\cdot u$ to the displayed orbit is therefore onto. Its fibers are exactly the $A_t$-orbits. Since $A_t$ is normal in $\widetilde G_t$ by Lemma~\ref{lem:return-measured-measure}, each fiber has size $|A_t\cdot u|$, which divides $|A|$. This proves the equality, also for a dummy entry.
+
+For a path $t'=t_j$ extending $t=t_0$ by $t_i=(t_{i-1},u_i)$, orbit-stabilizer gives
+\begin{equation*}
+    \prod_{i=1}^j |A_{t_{i-1}}\cdot u_i|=[A_t:A_{t'}],\qquad
+    \prod_{i=1}^j |\widetilde G_{t_{i-1}}\cdot u_i|
+              =[\widetilde G_t:\widetilde G_{t'}].
+\end{equation*}
+The quotient gives the whole index of the stabilizer of $[t']$ in the stabilizer of $[t]$.
+
+The action on the new data $u$ with $t$ fixed exists without specifying the moved complete words by Lemma~\ref{lem:literal-physical-words}. The log size of the orbit $\widetilde G_t\cdot u$ is $O_A(k)$ by Lemma~\ref{lem:literal-field-rank} and Theorem~\ref{thm:literal-physical-placement}. A newly released sibling or anchor uses its own genuine descriptor. A carried fixed pin has one destination once its stipulated attachment is fixed. A prior predicate keeps its roles and counts the common attachment only once. A complete table at a role adds no factor equal to the number of its possible values.
+
+The original path has the depth bound of Lemma~\ref{lem:literal-physical-depth}. Taking orbits preserves it. Component changes are only among those entries. The projection $[(t,u)]\mapsto[t]$ is equivariant under $\bar G$ on the uncut high domains, since the action on both orbits is by a common lift. Each component history is realized by at least one eligible physical path, since we included precisely the histories required for the tests. Hence its length satisfies the same bound.
+\end{proof}
+
+For example, consider just the orbit formula with $p=2$ and the group of all permutations of $\F_3$. Let $A$ consist of the translations. The first point $0$ has three images before division and one after, since the denominator is three. For the second point $1$ with $0$ fixed, the numerator is two and the denominator one. The two joint orbits are distinguished by the differences $1$ and $-1$. Taking the two one-point orbits separately would give only one destination. The two joint orbits account for the full index $6/3$.
+\fi
+
+\section{What a whole map determines}\label{sec:recovery-qualify}
+\ifoutline\else
+
+The estimate of the last lemma is \eqref{eq:schedule-conditional}. We must next check that the terminal determined from such a point can be used to read the required maps. A representative of an arbitrary coset of $A$ may move the underlying point. We need the stronger conclusion about the actual readings only on $C$.
+
+% PP Pseudo-Proofs/12_paths/10_addresses.md#12_paths/10_addresses::lem::qualify
+\begin{lemma}\label{lem:paths-addresses-qualify}
+The requirement of Definition~\ref{def:paths-model-readout} holds for every original principal record, for each entering bare address and for every reading of the initial translation. One can use the least signed high mark of the actual joint bare point. In particular a projected whole map on a scheduled variable at its reading terminal determines the corresponding actual $C$-reading on \emph{every} represented source operand.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Bare point.} The log orbit of a whole addressed point in the high cover is $O_A((1+H)k)$ by the successive stabilizer indices in Lemma~\ref{lem:paths-addresses-conditional}. Take the high point mark by Lemma~\ref{lem:return-labels-broad} and Corollary~\ref{cor:chart-frames-minimal-mark}. Its size is $O_A((1+H)w)=O_A(M)$ and the choice is intrinsic. Two $C$-elements in the same whole map class at that terminal differ on the right by a member of $C$ fixing the orbit. Such a difference fixes the actual points by Lemma~\ref{lem:interfaces-hall-decode}. In fact its action on this orbit commutes with the transitive action of $A$. A permutation commuting with that action and fixing one point fixes all of them. Thus its cyclic group on the orbit acts freely, and the order of the induced permutation divides both a power of $p$ and the size of the orbit. In particular the ordinary address terminal requires no choice of extra columns for reading its bare image.
+
+\textup{(2)}\enspace \emph{Maps at the point.} The principal readings of Lemma~\ref{lem:literal-physical-scopes} and Lemma~\ref{lem:literal-physical-higher} have their necessary tags and qualifying real operands in this same point. The low part of the original top, whole stationary and frame actions at their indicated parents, and linear actions in other characteristics are successive observations of Lemma~\ref{lem:return-measured-tower}.
+Apply it at the high point terminal $\bar D_\xi$ of the joint point $\xi$. The compact value is already the identity on $C$. On the genuine $C$-intersection, the original affine data in the present characteristic use the tag interpretation or the small conjugation ambiguity and occupied child of Lemma~\ref{lem:literal-physical-old-affine}. In particular an observation which was a different-characteristic matrix at its birth can be a same-characteristic one now. On $C\cap\bar D_\xi$ those conjugation and child tests still give the actual whole reading.
+
+\textup{(3)}\enspace \emph{Prior top and packet.} Read the composite higher coordinates in the order prescribed on these real operands, as in part (2) of Lemma~\ref{lem:return-measured-tower}. A legal table uses that value on its indicated reference, including any inherited pins there. It must agree with each of the actual readings supplying it. A shared action on a large collection of independent paths is retained at all of their separate positions.
+A packet test uses its original marked operands and incidence maps by Lemma~\ref{lem:interfaces-records-recognition}. The slot displacements and any specified coefficient transports are read from their real operands by Lemma~\ref{lem:literal-state-coefficients}. Thus all readings required at each point are constant on its indicated whole classes. This argument applies at each representative of its orbit. No passage to a quotient of a whole same-characteristic linear group by an arbitrary stabilizer was used.
+
+In particular the marks can be taken on the joint bare point, before any selector-specific test of its values. If fixed observation types are used, they transport together with that bare data. The inheritance and inclusion at the projected terminal $D_\xi$ in \eqref{eq:schedule-terminal} now follow by Lemma~\ref{lem:paths-model-records}. In particular $C\cap D_\xi$ still acts trivially on the readings at the indicated source.
+\end{proof}
+
+It remains to fix the additional labels of a child. We pay for an earlier selector at the depth where a complete word is required, including when the entry leaves the component unchanged.
+
+% PP Pseudo-Proofs/12_paths/10_addresses.md#12_paths/10_addresses::lem::labels
+\begin{lemma}\label{lem:paths-addresses-labels}
+At an original producer $v$, use the uncut placement. For each $d\Ge1$ take $\cC_d$ to consist of the earlier producers $c$ whose nonfixed complete selectors are newly required on some physical edge entering depth $d$. Use the lengths in \eqref{eq:earlier-lengths} and set
+\begin{equation*}
+    B(c)=B_{s(c)},\qquad L_d=\max(\{0\}\cup\{B(c):c\in\cC_d\}).
+\end{equation*}
+With the high-rank margin for these lengths, these bounds hold even in each compatible later measurement.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item For every $c\in\cC_d$ one has
+\begin{equation*}
+    s(c)>s(v),\qquad d\Le C_A(1+s(c)-s(v)).
+\end{equation*}
+\item The label condition of Definition~\ref{def:paths-model-blocks} holds with
+\begin{equation*}
+    \Lambda_d\Le(2+x)^{C_A}(1+L_d).
+\end{equation*}
+No earlier label in the index of this component needs to be included again.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Locate the actual occurrence.} Use Lemma~\ref{lem:literal-physical-depth} before taking the orbits. An edge with a complete word enters its pre-zero copy after the public readings required outside it have been displayed. This applies also to a choice inside an open prefix, with the immediate sibling kept separately. A completed word in another characteristic still has this edge even when its component does not change.
+
+The group $A$ preserves depths and the construction of the products. In particular taking its orbits preserves the entering edge, with the same word, even where several bare attachments give one orbit. By Lemma~\ref{lem:paths-addresses-physical-action} the projection to every earlier block remains defined. This proves the depth inequality for every occurrence in the union over this level.
+
+\textup{(2)}\enspace \emph{Fix the indicated labels.} By Proposition~\ref{prop:literal-field-representation} the words use the original compact action. Individual letters in it satisfy Definition~\ref{def:return-labels-letters} by Lemma~\ref{lem:literal-field-rank} and Lemma~\ref{lem:return-measured-raw}. Use Lemma~\ref{lem:return-labels-word} on each word newly required for the chosen child. The total ordinary dimension of its two signed spaces is $O_A(w B(c))$. Every lift off a completion fixes the word, since $P_0$ fixes all its letters. The same assertion holds at a narrower support using the projections.
+
+A single step uses a bounded number of new complete words. Sum their spaces separately in the two signs. The single sibling still open for comparison was included in the bare estimate of Lemma~\ref{lem:paths-addresses-conditional}. A prescribed earlier pin already has its required move at the indicated attachment. Fixed types use no new columns. Now $w=O_A(\sqrt x)$ by Lemma~\ref{lem:return-sizes-margins}, proving the bound for a single child, uniformly over every child at this depth.
+
+A later component index in Definition~\ref{def:paths-components-index} can repeat the whole path of earlier selector values. When entering that component the operating group is already a subgroup of the stabilizer of the preceding path. The earlier labels are fixed by the very same compact action, since each ratio has trivial compact coordinate. The omitted columns from their selections also project to zero on every subsequent support by Lemma~\ref{lem:paths-visibility-child}. Neither the copies of their names nor the old incidence restrictions add to $\Lambda_d$.
+
+At a later measurement return to the original system at $v$ by Lemma~\ref{lem:return-system-compatible}. Use the original placement and make the signed-space calculation afresh over the new measured group. The families $\cC_d$ include syntactically variable choices even when some measured group happens to fix them. The estimate therefore does not rely on any fixation in a previous measurement.
+\end{proof}
+\fi
+
+\section{A single assignment on the original domains}\label{sec:paths-recovery}
+\ifoutline\else
+
+We now go back from orbit records to a permutation of each of the original domains. A test may have a long augmentation. Its principal entries, however, have to fit within the absolute bound used for the rank calculation. We specify that bound here. We shall use it to reconstruct the maps in the order of Lemma~\ref{lem:literal-physical-recognize}.
+
+% PP Pseudo-Proofs/12_paths/11_recovery.md#12_paths/11_recovery::def::length
+\begin{definition}\label{def:paths-recovery-length}
+Choose the absolute length $l\Ge2$ in Definition~\ref{def:paths-schedule-lists} large enough for each of the following lists.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Use all the readings of any one test of Lemma~\ref{lem:literal-physical-scopes}. Include the entire designated higher reading on a reference whenever needed, in particular for a legal table or for the comparison with any one projection of that higher reading.
+\item Include both ends of each equality joining a repeated reading to its designated value, as in Lemma~\ref{lem:literal-physical-public}. For each original slot include together its indicated affine displacement and linear readings, with a principal initial entry when comparing to an output value.
+\item Permit any two such lists on the same path together. Also allow a pair of arbitrary bare positions at one attachment.
+\end{enumerate}
+Each principal record uses its reading terminal. Several roles can use the same variable repeatedly. Use this one $l$ and the corresponding rank cap on the entire physical tree.
+\end{definition}
+
+The bound exists by Theorem~\ref{thm:literal-physical-placement} and Lemma~\ref{lem:literal-physical-higher}. A whole earlier reading has one position even if there are many tests relating it to its projections. Only the operands of one projection test have to accompany it on the list for that test. The number of prerequisites then added to such a list plays no part in $l$.
+
+% PP Pseudo-Proofs/12_paths/11_recovery.md#12_paths/11_recovery::lem::decode
+\begin{lemma}\label{lem:paths-recovery-decode}
+From a witness on the uncut system one obtains complete readings on the original positions of every indicated occurrence. All repeated uses of one displayed value have consistent destinations, tags and whole maps. On each prescribed bounded list along a path they agree with the readings of one passing tuple, using its indicated components. All original bounded predicates and exterior agreements follow at these readings, with the following interpretation at a marked family. There one first obtains the pre-zero readings and the tests at the rebased origins. The projected zero requirement is dealt with separately.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Readings at real points.} At a reading variable in component $v$ take the representative of its singleton test. Project its $v$-coordinate in $C$ onto each real operand represented there. The result is independent of this representative by Lemma~\ref{lem:paths-addresses-qualify}. In particular the actual point map on a whole $A$-orbit for a $C$-element is uniquely determined by its destination orbit, by Lemma~\ref{lem:interfaces-hall-decode}. A child at a specified parent is read from the orbit of the tagged pair, with its genuine incidence to the parent.
+
+One key can serve several roles. Evaluate its class at the stipulated source and in the role of each reading separately. If the same component and node occur again on this path, the later singleton test includes the earlier occurrence by Definition~\ref{def:paths-schedule-birth}, so their whole classes agree. A shared bare point alone imposes no equality of private maps at different components.
+
+For two readings of the same displayed point or map on the path use the corresponding pair test. If one role is a transported copy of an earlier displayed value, use the connection in Lemma~\ref{lem:literal-physical-public}, including both ends of the stipulated equality. Across a change of component the ratio fixes the entire outside data by Lemma~\ref{lem:paths-components-kernels}. Thus such appearances supply the same actual reading. Two incomparable occurrences required to agree each connect to the same displayed value. The construction of Lemma~\ref{lem:literal-physical-public} leaves no further equality to check between private choices on two incomparable paths.
+
+\textup{(2)}\enspace \emph{Destinations.} At one reference all indicated position maps use the actual tagged points. The images of distinct points are distinct by the pair test at that reference. On a single orbit this also follows from the genuine point bijection. Repeated readings of the same point use the same image by part (1). A pair of distinct child indices has distinct images by Lemma~\ref{lem:paths-schedule-injection} on the orbits and the preceding actual transport on each orbit, with all selector labels fixed.
+
+The uncut system is finite and includes the complete sets of positions, copies and types. These maps are bijective. On a whole union of a source sort they are injective into that sort, hence onto. Projection to a parent or to a prescribed incident occurrence commutes with these bijections by the corresponding bounded incidence test. This gives bijections also on the fibers at matched parents.
+
+\textup{(3)}\enspace \emph{Predicates.} For any required list of Definition~\ref{def:paths-recovery-length} use its actual endpoint on the path. The test has one representative on the whole augmentation. Its values at the indicated roles are the readings of part (1). At an ordinary predicate the representative on that component is an actual map satisfying it.
+
+External roles referred to along the path have the same values at the component where that predicate is evaluated, since changes of component fix the required outside data. For a displayed projection or equality the same argument applies to its two actual readers. The role list for the new predicate never expands to include all predicates defining these readers. This is the packet recognition of Lemma~\ref{lem:interfaces-records-recognition} on each list, with the equalities imposed on one assignment.
+
+\textup{(4)}\enspace \emph{Old tests.} At a completed augmented family use the literal child of Lemma~\ref{lem:paths-components-other}. Its selected zero readings hold at every original slot. For a marked family use the true pre-zero system at that attachment. In characteristic $p$ a representative at an edge $e$ satisfies $d_e(t_v)=0$ on its \emph{whole} selected family by Lemma~\ref{lem:paths-components-tree}. This is zero in the original selected sum in the rebased coordinates, since the displacement of this particular representative belongs to its invariant summand by Lemma~\ref{lem:paths-components-affine}.
+In a different characteristic every component representative satisfies the rebased equality by Lemma~\ref{lem:paths-components-other}. Use the original operands of each slot in both cases. In the second case use the equality directly in the old characteristic, where $|A|$ need not be invertible. Thus all the assembled readings satisfy the rebased equality at each real slot. This does not place their collection of values in any Sylow subgroup.
+\end{proof}
+\fi
+
+\section{The original zero equations}\label{sec:recovery-one-selector}
+\ifoutline\else
+
+Consider an old marked child. For each selected slot, we have an equation obtained from the readings of a passing tuple. At different slots the tuples may be different. The point of recognizing the entire comparison \emph{before} its zero equations is that we can then use every one of these equations on the same map.
+
+% PP Pseudo-Proofs/12_paths/11_recovery.md#12_paths/11_recovery::lem::one_selector
+\begin{lemma}\label{lem:paths-recovery-one-selector}
+Suppose the choice of Lemma~\ref{lem:paths-recovery-decode} for a whole selector $F$ has been recognized on all the preceding pre-zero comparisons over the same designated exterior. Include the real maps of its independent attachments, using one joint comparison for any coupled slots. Then the choice supplies a genuine zero witness over that exterior for this selector.
+\end{lemma}
+
+\begin{proof}
+Let $b_F$ be the assembled pre-zero map. On its selected source and target affine spaces write the original directions as $U_{\mathrm{src}},U_{\mathrm{dst}}$. The actual linear part $m_F(b_F)$ transports the first to the second, since conjugation transports the entire private kernel. This holds on the indicated independent collection by Lemma~\ref{lem:literal-physical-words}. Let $o_{\mathrm{src}},o_{\mathrm{dst}}$ be the original vectors of the two chosen origins. They belong to the respective directions by Lemma~\ref{lem:interfaces-hall-origins}. Let $d_F^0$ be the original displacement. The slot equations of Lemma~\ref{lem:paths-recovery-decode} give
+\begin{equation*}
+    m_F(b_F)o_{\mathrm{src}}+d_F^0(b_F)=o_{\mathrm{dst}}.
+\end{equation*}
+Indeed each coordinate of this equation is a function of the readings already assembled on the single map $b_F$. It has the same value on those operands as on the true representative of their list. The linear transport here includes the entire actual permutation of the slots. It follows that
+\begin{equation*}
+    d_F^0(b_F)\in U_{\mathrm{dst}}.
+\end{equation*}
+The direction is the \emph{image on that entire family}. Choose $k$ in the true target private kernel of the pre-zero comparison with translation $-d_F^0(b_F)$ on this family. As $k$ acts by translations there, $kb_F$ has zero displacement and the same exterior. The choice exists on a product of independent attachments by the fiber formula, and on a joint comparison by the definition of its direction. No simultaneous correction for distinct $F$ is required.
+\end{proof}
+
+We can now check recognition. We use the assignment of the preceding section, the construction of the private images, and the induction already proved in Chapter~\ref{ch:tree}.
+
+% PP Pseudo-Proofs/12_paths/11_recovery.md#12_paths/11_recovery::thm::recognize
+\begin{proposition}\label{thm:paths-recovery-recognize}
+For either measured action the path presentation satisfies Definition~\ref{def:paths-schedule-recovery}. Thus the initial vectors of uncut witnesses belong to $d(K_0)$. This also holds on a compatible later measurement of the original producing system.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Verify the ordinary hypotheses.} Apply Lemma~\ref{lem:literal-physical-recognize} on the original placement. Steps (1) and (2) in the proof of Lemma~\ref{lem:paths-recovery-decode} give the connected readings and the bijections on the actual domains, including the attachments. Every shared root reading is identity since its singleton has a representative with root in $K_0$. At a reference the test for its entire top gives one genuine map with that top and attachment move by Lemma~\ref{lem:literal-physical-higher}. Step (3) in the proof of Lemma~\ref{lem:paths-recovery-decode} gives one genuine representative per defining predicate, with this same top when needed. When the whole top is required, let $a$ be the genuine map at that reference and $a_P$ the map for one such predicate $P$. Then $a^{-1}a_P$ is genuine at top identity and agrees on the operands of $P$ with the readings transported back by $a^{-1}$. This uses the same $a$ for every $P$. It verifies the simultaneous top requirement of Lemma~\ref{lem:literal-physical-recognize}.
+
+\textup{(2)}\enspace \emph{Verify the earlier comparisons.} At a marked step the genuine representatives here are taken before imposing its own zero. All earlier predicates and any independent pre-zero existence, also for an empty selector family, remain in the placement. Step (4) in the proof of Lemma~\ref{lem:paths-recovery-decode} gives exactly the displaced equations of the recognition lemma on the original slots.
+
+The origins and full private images meet its hypotheses by Lemma~\ref{lem:paths-recovery-one-selector} and its proof. The induction corrects \emph{after} recognizing the joint pre-zero map. Each selector returns a witness over the same exterior. Augmented children retain their literal zero tests by the same step (4). Thus Lemma~\ref{lem:literal-physical-recognize} supplies a genuine root map preserving all the prescribed public readings. No omitted ordered point clause is needed.
+
+\textup{(3)}\enspace \emph{The original displacement.} Write $b\in B$ for this map, using the shared readings for membership in $B$, and let $z_0\in\cN$ be the prescribed initial vector. For each original orbit of output slots test its initial entry with the actual readings needed to compute a displacement coordinate there. Every such test has a representative with root in $K_0$.
+It gives the specified invariant vector at that orbit and the displacement at the indicated real coordinate. The exterior data of part (2) were preserved, so each comparison uses the corresponding readings of $b$. Letting the real slot vary gives
+\begin{equation*}
+      z_0=d(b)\in d(B)\cap\cN=d(B)^A=d(K_0),
+\end{equation*}
+by Lemma~\ref{lem:paths-components-outside}. We have recovered a lift of $z_0$ in $K_0$ without making any assertion that $b$ itself belongs to $C$.
+
+\textup{(4)}\enspace \emph{Domain of measurement.} The argument was made at the actual comparison of Definition~\ref{def:paths-components-actual}. For a compatible later measurement take the full old preimage $E_q=\pi_b^{-1}(L_q^0)$ of Lemma~\ref{lem:return-system-compatible}. This group contains $T^+\Ge T\Ge B$ and retains the original $d(B)$. On this preimage the two presentations have the same joint public images, with the preceding constraints, by Lemma~\ref{lem:return-system-public} and Proposition~\ref{prop:literal-field-representation}. Choose $\Pi,A$ and take all actual readings afresh there. The fixed summands can change. The proof applies to those of this measurement.
+\end{proof}
+\fi
+
+\section{Returning the rows to the original comparison}\label{sec:paths-entry}
+\ifoutline\else
+
+We apply Chapter~\ref{ch:radii} with the positions, labels and tests just constructed. We fixed the meaning of support in Definition~\ref{def:return-measured-query} before we formed either tree. The entry for a whole orbit still occupies one position.
+
+% PP Pseudo-Proofs/12_paths/12_entry.md#12_paths/12_entry::lem::reserve
+\begin{lemma}\label{lem:paths-entry-reserve}
+At the physical comparisons of the row input we may use $E_0=0$ in Definition~\ref{def:paths-rates-scale}, taking $E_{\mathrm{loc}}$ to be the ceiling of the lower bound in Definition~\ref{def:paths-locality-radii}. This assertion concerns the radius of the physical row calculation. It does not decrease the size of the explicit input or the admission floor $D_{\mathrm{in}}$.
+\end{lemma}
+
+\begin{proof}
+At the start use each original output position on its full measured orbit with its own coefficient, by Lemma~\ref{lem:paths-components-outside}. At other stages use the actual positions of Lemma~\ref{lem:paths-conditional-scheduled}. Their marks and coefficients meet the stated bounds by Lemma~\ref{lem:paths-visibility-mark} and Lemma~\ref{lem:paths-visibility-action}. In particular the support dimensions and moving counts in Lemma~\ref{lem:paths-locality-step} depend on one position at a time. This step already permits arbitrary numbers of positions and copies, and takes its extra room from $E_{\mathrm{loc}}$.
+\begin{itemize}[leftmargin=1.8em]
+\item For the perfect lifts in Lemma~\ref{lem:paths-conditional-origin} to fix the occurrences from a single starting key it suffices to reserve $E_{\mathrm{site}}$ by Definition~\ref{def:paths-conditional-support}. This uses the logarithm of a bound on one prerequisite list.
+\item At a free step use Lemma~\ref{lem:paths-differences-free} with no new rank requirement. At a completed endpoint use the absolute $l$ of Definition~\ref{def:paths-recovery-length} and the rank bound $lr$ of Lemma~\ref{lem:paths-visibility-old} when $\dim Z\Ge E_{\mathrm{site}}+(l-1)r$. Both the stable threshold and this last rank are covered in $E_{\mathrm{loc}}$. Below this dimension the locality allowance includes the full star.
+\item Each step to a child uses $e_{\mathrm{short}}$ and the additional label spaces by Lemma~\ref{lem:paths-visibility-child}. The estimate for all the new labels at that particular child is part (2) of Lemma~\ref{lem:paths-addresses-labels}, with no additive initial term.
+\end{itemize}
+These are all the cases of Theorem~\ref{thm:paths-locality-local}. In particular no population counted in Lemma~\ref{lem:return-dispatch-initial} has to be added to this radius.
+\end{proof}
+
+% PP Pseudo-Proofs/12_paths/12_entry.md#12_paths/12_entry::rem::prime
+\begin{remark}\label{rem:paths-entry-prime}
+Each row request takes place in the measured field. This also covers $q=p$. A restriction to a smaller block uses the point grades already measured in that field. In the finer test of Lemma~\ref{lem:return-measured-restriction}, expansion of a given set of field columns and forms in a prime basis uses $O_A(fM)$ prime axes with $q=p^f$. It constructs a supported subgroup inside the scalar preserving those columns and forms.
+
+The return in Lemma~\ref{lem:return-stars-width} uses the same cycle matrices over the prime and the measured fields. The ordered return in Proposition~\ref{thm:return-ordered-ordered} keeps the widths of the earlier comparisons by a maximum. These steps use no additional row request on an arbitrary prime block. The algorithm of Lemma~\ref{lem:return-dispatch-local} enumerates words and uses the actual translation generators, projections and annihilators.
+
+This distinction matters for the exponent. If one were to include every binary matrix of $a^2$ rows and $a$ columns for $a=\lfloor x^{3/2}\rfloor$ as a separate initial rank requirement, the number of such matrices would have logarithm $a^3=\Theta(x^{9/2})$. The argument in Lemma~\ref{lem:paths-entry-reserve} avoids that requirement.
+\end{remark}
+
+For a single measurement we keep the field size in the logarithmic estimate to separate its contribution from the inherited lengths. The algorithm needs lengths valid for all fields at once.
+
+% PP Pseudo-Proofs/12_paths/12_entry.md#12_paths/12_entry::thm::rows
+\begin{theorem}\label{thm:paths-entry-rows}
+Take the earlier lengths of Definition~\ref{def:return-dispatch-budget}, and use a sufficiently large common $c_*$ in the trial floor. Then every producing comparison $v$ satisfies the row input of Definition~\ref{def:return-dispatch-charge}, on both homogeneous sides and in all its prescribed compatible measurements. Write $a_v$ for the paired allowance of this measurement, $s=s(v)$ and $\Delta_c=s(c)-s$. Then $\Delta_c\Ge1$ for every contributing $c$, and
+\begin{equation*}
+    \log(2+a_v)\Le\max\Bigl(\{C_A x^4\}\cup
+    \{\log(2+B_{s(c)})+C_A(1+\Delta_c)Y_x:c\in\cC_v\}\Bigr).
+\end{equation*}
+For a single measurement over $\F_q$ the two terms $C_A x^4$ and $C_A(1+\Delta_c)Y_x$ may be replaced, respectively, by $C_A x^4/\sqrt z$ and $C_A(1+\Delta_c)Y(q)$ for $z=\log(2q)$ and $Y(q)=x^{7/2}/\sqrt z$. The floor in the row query is $D_0=D_{\mathrm{in}}$. The constant $C_A$ does not depend on the two length constants or on $c_*$.
+\end{theorem}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{On the whole measured system.} Take a paired block $W$ of rank at least $D_{\mathrm{in}}$ and an arbitrary subgroup $H'$ in Definition~\ref{def:return-measured-query}. Use the minimal $H_1$ of Definition~\ref{def:paths-components-actual}. Fix a copy set and transported subgroups at the requested positions. They are transported under $H_1$ too. The initial system uses all the summands $\cN_i$ on the orbit set, including those that might disappear after application of a local map or imposition of a local constraint. No conditions have yet been used to remove any original slot.
+
+\textup{(2)}\enspace \emph{Realization.} The group and output requirements in parts (1) and (3) of Definition~\ref{def:paths-model-entrance} follow from Lemma~\ref{lem:paths-components-outside}. The tree required in part (2) is supplied by Lemma~\ref{lem:paths-components-tree} with the older zero equations of Lemma~\ref{lem:paths-components-affine} and the separate comparisons of Lemma~\ref{lem:paths-components-other}.
+
+Lemma~\ref{lem:paths-addresses-physical-action} gives the block action. Lemma~\ref{lem:paths-addresses-conditional} gives the height and the conditional orbit bound, and Lemma~\ref{lem:paths-addresses-labels} gives the bounds on the new labels. Lemma~\ref{lem:paths-addresses-qualify} supplies the full readings. Use the fixed length of Definition~\ref{def:paths-recovery-length} and the recognition assertion of Proposition~\ref{thm:paths-recovery-recognize}. Thus Lemma~\ref{lem:paths-schedule-root} identifies the joint output of the witnesses with $d(K_0)$ and Lemma~\ref{lem:paths-components-outside} identifies its annihilator with the requested measured row space $E$.
+
+\textup{(3)}\enspace \emph{Numerical inputs.} At a later measurement keep the original pre-merge system at $v$ and use its earlier lengths. At each absolute depth $d$ take precisely the families $\cC_d$ of Lemma~\ref{lem:paths-addresses-labels}. Their union is $\cC_v$ in Definition~\ref{def:return-dispatch-charge}. For each of their members put $B(c)=B_{s(c)}$. From the trial lengths and $H_*=O_A(\sqrt x)$ we have $\log(2+B(c))\Le C_B x^4$, where $C_B$ can depend on the two trial constants and the height bound. We use $C_B$ only for choosing the rank floor.
+
+By the same label lemma, these choices satisfy Definition~\ref{def:paths-rates-scale} and every occurrence satisfies $d\Le C_A(1+\Delta_c)$. This bound refers to the original producer $v$, including for a stationary quotient measured on behalf of some later affine test.
+Use $E_0=0$ by Lemma~\ref{lem:paths-entry-reserve}. The common high-rank conditions required in these statements hold by Lemma~\ref{lem:return-sizes-margins}, increasing $c_*$ after fixing the length constants.
+
+\textup{(4)}\enspace \emph{One term at a time.} Apply Proposition~\ref{thm:paths-rates-allowance}. This gives generators in the constrained copies of the whole measured row space, each with one perfect fixing subgroup inside $H_1\Le H'$ as required. Local images and restrictions are permitted by Lemma~\ref{lem:flags-rows-derived}.
+In Lemma~\ref{lem:paths-rates-depth} apply $d\Le C_A(1+\Delta_c)$ to the term for this $c$ before taking the maximum. Explicitly at each such occurrence
+\begin{equation*}
+       \log(2+B(c))+C_A dY(q)
+             \Le\log(2+B_{s(c)})+C'_A(1+\Delta_c)Y(q).
+\end{equation*}
+Since $E_0=0$ and $1+d_*=O_A(\sqrt x)$, the independent term is $O_A(1+(1+d_*)Y(q))=O_A(x^4/\sqrt z)$ in the logarithm. This gives the single-field estimate. Use $z\Ge1$ and $Y(q)\Le Y_x$ to pass to the common estimate. The proof uses no width of the ordered return on $D/D'$ to bound this row space. Its constants are independent of the particular field, block, operating subgroup, copy count and support conditions. This establishes the uniform maximum in the claim.
+\end{proof}
+
+% PP Pseudo-Proofs/12_paths/12_entry.md#12_paths/12_entry::cor::operation
+\begin{corollary}\label{cor:paths-entry-operation}
+At the literal entrances all four requirements of Definition~\ref{def:literal-field-field-output} hold with
+\begin{equation*}
+    \ell_s=A_0^{\mathrm{len}} x^4
+                  +A_1^{\mathrm{len}}(H_*-s)Y_x,\qquad B_s=2^{\ell_s},
+\end{equation*}
+for $Y_x=\lceil\sqrt{x^7}\rceil$ and suitable fixed constants. In particular $\log(2+B_0)=O_A(x^4)$.
+\end{corollary}
+
+\begin{proof}
+Use Theorem~\ref{thm:paths-entry-rows} to discharge the input of Theorem~\ref{thm:return-dispatch-field-output}. The constants can be chosen in the order in Lemma~\ref{lem:return-dispatch-install}. The independent term fits in $A_0^{\mathrm{len}} x^4$. If the maximum is attained by the term of $c$, the available length difference is
+\begin{equation*}
+     \ell_{s(v)}-\ell_{s(c)}
+                 = A_1^{\mathrm{len}}\Delta_c Y_x.
+\end{equation*}
+Since $\Delta_c\Ge1$, this absorbs $C_A(1+\Delta_c)Y_x$ with room for the other charges in Lemma~\ref{lem:return-dispatch-install}. To see the total cost, take a chain of complete prescriptions with
+\begin{equation*}
+    s(v_0)<s(v_1)<\cdots<s(v_j)\Le H_*.
+\end{equation*}
+The increments along this chain satisfy
+\begin{equation*}
+    \sum_{i=1}^j(1+s(v_i)-s(v_{i-1}))
+          =j+s(v_j)-s(v_0)\Le2H_*.
+\end{equation*}
+Thus a fixed $A_1^{\mathrm{len}}$ pays for those increments with $H_*Y_x=O_A(x^4)$. A term using the independent estimate inherits no further length. Fix $c_*$ after these constants for the required rank margins.
+
+This argument supplies the field operation on a history with its preceding comparisons already made. Calls to solve the new selected equations and to merge their projections are still the literal algorithm's recursive operations. The row proof has used only their specified \emph{earlier} completed systems. It never calls the field operation to produce a witness for the row calculation itself.
+\end{proof}
+
+In particular the term of the field operation that increases the size of the comparison data has logarithmic length allowance $O_A(x^4)$. The last step is to account for its use throughout the algorithm, including recursive calls made while solving a single coefficient problem.
+\fi

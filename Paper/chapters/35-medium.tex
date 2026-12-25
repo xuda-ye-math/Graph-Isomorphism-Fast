@@ -1,0 +1,352 @@
+\chapter{Intermediate orders and the cost of transport}\label{ch:medium}
+\ifoutline\else
+We have reached the simultaneous comparison of positions in Definition~\ref{def:interfaces-contracts-comparison}. The permitted maps are in a group $G\Le C\times L$. The compact group $C$ and the medium group $L$ each have their own string comparison algorithm. We cannot in general use these algorithms independently. The two resulting permutations have to come from a single permitted map.
+
+Here is the simplest instance of the problem. A function $f$ assigns a color to each address. Suppose the addresses move by the second coordinate and the colors by the first. Even if both functions to be compared are bijections, we have to bring two different permutations of the same set into agreement. We will do this by restricting the compact action on the used colors until its image is medium. After that we can compare a diagonal with a graph.
+
+This comparison also solves the case of relations. It will allow us to recover the row assignments at the end of Chapter~\ref{ch:affine}. The final step will handle positions whose motion involves both coordinates, and return to the affine problem that led to these comparisons.
+\fi
+
+\section{Functions and relations on two sets}\label{sec:coefficients-medium}
+\ifoutline\else
+
+We use the palette comparison of \citet[Appendix~M]{HJSub26}. We first align the equality relations of the functions. A single comparison on ordered $18$-tuples will then both align the sets of used colors and restrict the action on them. We can use this arity by Lemma~\ref{lem:basics-residual-transfer}.
+
+Recall the three operations of Definition~\ref{def:core-mixed-operations}. The first is Proposition~\ref{thm:coefficients-generated-strings}. We give the third before taking up the second.
+
+% PP Pseudo-Proofs/7_coefficients/16_medium.md#7_coefficients/16_medium::lem::diagonal
+\begin{lemma}\label{lem:coefficients-medium-diagonal}
+On a faithful retained permutation domain with a supplied invisible normal subgroup and medium quotient, one can impose a retained positioned map table under any allowed maps at the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{lemma}
+
+\begin{proof}
+Here invisibility means that the subgroup fixes all addresses and is contained in every occurrence stabilizer. Being medium is a condition on simple sections. The section rule for extensions therefore gives closure under products and extensions, and the class contains all nilpotent groups. Use Lemma~\ref{lem:basics-implicit-diagonal} with the ordinary string algorithm of Proposition~\ref{thm:coefficients-generated-strings}.
+Every faithful domain and every string position set there is a fixed power of retained sizes. The supplement over the invisible denominator $N$ is in the same class. Pull the answer back inside the original allowance. For an allowance $\tau J$ the kernel to include on the source side is $J\cap N$. The number of calls is polynomial in these sizes.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/16_medium.md#7_coefficients/16_medium::lem::palette
+\begin{lemma}\label{lem:coefficients-medium-palette}
+Let $G\Le C\times L$ with $C$ compact and $L$ medium. Suppose a retained address set $I_0$ is acted on through the second projection and a retained palette $Z_0$ through the first, both on the supplied group. The exact transport of maps $I_0\to Z_0$ in any allowed subcoset has the cost in Definition~\ref{def:interfaces-contracts-sizes}. This also holds for binary relations in $I_0\times Z_0$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Naming the parts.} Pull the target back by the initial representative. If $I_0$ is empty all allowed maps work. Otherwise use Proposition~\ref{thm:coefficients-generated-strings} on the second projection to align the two equality relations on ordered pairs of addresses. This is necessary since a permutation of the palette preserves equality of colors. Lift the entire answer, and on success pull back the target again.
+
+Let $f,f'$ now denote the two functions. Their fibers give the same partition of $I_0$. The group $G_1$ left on the source preserves this partition. Put
+\begin{equation*}
+      Z=f(I_0),\qquad Z'=f'(I_0),\qquad
+      t:Z\longrightarrow Z',\quad t(f(i))=f'(i).
+\end{equation*}
+The map $t$ is a well-defined bijection, even if the two subsets of $Z_0$ differ. Name each part by its value under $f$. For $g\in G_1$ write $p(g)\in\Sym(Z)$ for the induced permutation of parts and $c(g)\in\Sym(Z_0)$ for the palette permutation. Thus
+\begin{equation*}
+           f(gi)=p(g)f(i),\qquad f'(gi)=t\,p(g)f(i).
+\end{equation*}
+Since $f$ maps onto $Z$, the remaining condition $c(g)f(i)=f'(gi)$ for all $i$ is exactly
+\begin{equation}\label{eq:medium-palette}
+                  c(g)|_Z=t\,p(g),
+\end{equation}
+as maps $Z\to Z_0$. The group $P=p(G_1)$ is medium because the action on addresses factors through the second coordinate.
+
+\textup{(2)}\enspace \emph{Restricting the palette action.} On $Z_0^{18}$ color each tuple in $Z^{18}$ by its orbit under $P$ and give all other tuples one new blank color. On the target color a tuple of $(Z')^{18}$ by the source color of its entrywise inverse image under $t$, and leave all others blank. We allow repetitions. In particular, the color of a constant tuple distinguishes a used color from an unused one.
+
+Use Proposition~\ref{thm:core-retained-ordinary} with $s=\lceil x\rceil$ to compare these colorings in the actual compact projection of $G_1$. The action on tuples is known through this projection. The test is necessary by \eqref{eq:medium-palette}. On success lift the whole answer to a coset $bG_2$ in $G_1$. In particular
+\begin{equation*}
+             c(b)Z=Z',\qquad c(G_2)Z=Z.
+\end{equation*}
+Every member of $c(G_2)|_Z$ fixes every $P$-orbit on $Z^{18}$ setwise. Form the group
+\begin{equation*}
+             P_1=\langle P,c(G_2)|_Z\rangle\Le\Sym(Z).
+\end{equation*}
+It has precisely the same $18$-tuple orbits as $P$.
+
+We claim $P_1$ is medium. Every nonalternating nonabelian simple section violating the medium cutoff has order greater than $\mu_*!$ at the polynomial floor, since that log-order cutoff is $\Theta_A(k^2/x)$. An alternating section violating the degree bound has degree greater than $2^{\eta k}$, with $\eta\asymp x^{-3}$, and its order therefore also exceeds $\mu_*!$ at this floor. Either violation would give a simple section with least index greater than $\mu_*$, by the faithful coset action at the least index. Lemma~\ref{lem:basics-residual-transfer} would give the same section in $P$, a contradiction.
+
+We can now use a medium group on two copies of $Z$. For $a\in G_2$ write $c_Z(a)=c(a)|_Z$. Substituting $g=ba$ into \eqref{eq:medium-palette} gives
+\begin{equation*}
+       c_Z(a)=t' p(a),\qquad
+       t'=(c(b)|_Z)^{-1} t\,p(b)\in\Sym(Z).
+\end{equation*}
+The image of $G_2$ by $(p,c_Z)$ is a subgroup of $P_1\times P_1$, hence medium. Use its action on $Z\times Z$ to transport the diagonal to the graph of $t'$ by Proposition~\ref{thm:coefficients-generated-strings}. Indeed the pairs $(p(a)z,c_Z(a)z)$ for $z\in Z$ lie on the graph exactly under the displayed condition. The joint image ensures that both permutations come from the same $a$. Lift the full answer. The kernel of the action on the used colors may still contain factors above the medium cutoff.
+
+\textup{(3)}\enspace \emph{Relations.} View a relation as a map sending each address to its subset of the palette. Align the multiset of these subsets, including empty values, in the actual compact group by Lemma~\ref{lem:coefficients-sweeps-lists}. A test of one prescribed subset image is an ordinary compact string test.
+After lifting and translating, the distinct occupied subsets are a common explicit palette, permuted through the attained compact coordinate. Their number is at most the number of addresses. Use the map case on this supplied action. Equality of subsets at the required addresses is equivalent to equality of the relation. Only occupied subsets enter the new palette, even though the set of all subsets can be too large to list.
+
+\textup{(4)}\enspace \emph{Restoration and cost.} Every alignment and final comparison uses Proposition~\ref{thm:basics-groups-operations} to retain the whole preimage. Restore all witnesses and run the homogeneous problems also in case of a failed cross by Proposition~\ref{thm:basics-model-answer}. The tuple and relation domains have fixed retained powers.
+The expanded unions in an occupied compact computation only occur inside that computation. This proves the cost.
+\end{proof}
+
+\Needspace{7\baselineskip}
+For instance, take four addresses and the two functions with value lists
+\begin{equation*}
+                (u,u,v,v),\qquad (v,v,w,w).
+\end{equation*}
+The parts are already the same, and $t$ takes $u$ to $v$ and $v$ to $w$. Interchanging the two parts would require a palette permutation sending $u$ to $w$ and fixing $v$. Even if both this permutation and the interchange of the parts occur separately in the two projections, we still need them to occur together.
+
+To see a failure at the graph test, keep the first list and change the second to $(v,v,u,u)$. Allow just the group of order two generated by the simultaneous interchange of the two parts and of $u,v$. The equality test succeeds, and so does the tuple test since $t$ itself lies in $P$. But $c(g)|_Z=p(g)$ for every allowed $g$, and $t$ is nontrivial. The joint action preserves the diagonal and cannot take it to the graph of $t$.
+
+% PP Pseudo-Proofs/7_coefficients/16_medium.md#7_coefficients/16_medium::cor::addresses
+\begin{corollary}\label{cor:coefficients-medium-addresses}
+If $C$ is compact and $L$ medium, one can intersect mixed cosets and can impose any retained table of prescribed maps at second-coordinate addresses at the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{corollary}
+
+\begin{proof}
+The three operations of Definition~\ref{def:core-mixed-operations} for the medium class are Proposition~\ref{thm:coefficients-generated-strings}, Lemma~\ref{lem:coefficients-medium-palette} and Lemma~\ref{lem:coefficients-medium-diagonal}. Use Lemma~\ref{lem:core-mixed-diagonal} and Lemma~\ref{lem:core-mixed-addresses} with these operations.
+The compact occupied calculations in those reductions use the same retained faithful coordinate with reciprocal accuracy $x$. Only polynomially many calls on fixed retained powers occur. Every projected test takes the full inverse image.
+\end{proof}
+\fi
+
+\section{Assigning a coset to each row}\label{sec:coefficients-rows}
+\ifoutline\else
+
+In this section each row moves by the compact coordinate and its label by the medium coordinate. A label is a coset, potentially one of too many to enumerate. We use the refinement by prefixes and symbols in \citet[Appendix~M]{HJSub26} to assign these cosets to their actual rows.
+
+At a given level we first compare the multisets of values at each ordinary tag. This gives us the occupied values as an explicit set of columns. We then impose a relation with the given rows, resolving the ambiguity illustrated at the end of Chapter~\ref{ch:affine}. For symbols that are already subsets of retained domains, we can pass directly to the relation.
+
+% PP Pseudo-Proofs/7_coefficients/17_rows.md#7_coefficients/17_rows::def::assignment
+\begin{definition}\label{def:coefficients-rows-assignment}
+Use $G\Le C\times L$ with $C$ compact on retained rows and $L$ medium with a given faithful retained domain. The row action may factor through an image of the first projection. For each type $i$ take a subgroup $U_i\Le L$. A row carries a type $i$ and one left coset $aU_i$ in $L$. A move $(c,\ell)$ sends the row by $c$ and the assigned coset to $\ell a U_i$ with the same type.
+
+For a fixed type use the chain of Definition~\ref{def:basics-implicit-refinement} from $L$ down to $U_i$. A row labeled $aU_i$ has prefix $aW$ at chain group $W$ and child $aW'$ when $W'$ is the next group. Write $W$ for the current chain group and $\beta=a_\beta W$ for an occupied prefix, meaning one assigned to some row. At a step the previous assignments are aligned and the target pulled back.
+Thus an actual subgroup $G_1$ of the original group preserves all these assignments. Its label projection $L_0$ permutes the explicit occupied prefixes. The child above each row is still given by the original coset at that row, projected to the next chain group. Representatives of elements of a chain group are stored by the original permutations.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/17_rows.md#7_coefficients/17_rows::lem::refine
+\begin{lemma}\label{lem:coefficients-rows-refine}
+At each occupied prefix take a retained set of tags. Suppose each child gives one symbol at each such tag and the list of these symbols identifies the child. Symbols and tags are transported by a retained medium permutation cover $\psi:D_0\to L_0$. Their action is compatible with the child transitions for every lift. It preserves the distinction between ordinary tags and subset tags. Full comparison of the assigned children under $G_1$ has the cost in Definition~\ref{def:interfaces-contracts-sizes} if the following operations are available at that cost.
+\begin{itemize}[leftmargin=1.8em]
+\item Tags move by an explicit action. For an occupied child we can compute its tagged symbols, including the subset encodings. At a fixed tag we can test equality of values. We can compute the image of a given symbol under a supplied move. For ordinary symbols at two prescribed tags we can compare the multisets of values taken by their respective rows, including multiplicities, in the actual cover. Each such pair equation includes the tag motion.
+\item At a subset tag, each symbol has a uniquely specified encoding as a subset of a retained set. The encoding is injective and equivariant for the explicit transported action, including moves between tags.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Testing the marginals.} Compute the pair table of all ordinary marginals under $D_0$, including both homogeneous sides. A marginal is the multiset at its tag from the rows of that prefix. Equal symbols from different rows contribute their total multiplicity. The table is a positioned map table because a genuine action transports tags and values, and the maps imposed are complete.
+Enforce it by Lemma~\ref{lem:coefficients-medium-diagonal}. These are necessary conditions under the projection to $D_0$ alone. They contain no condition on individual row images.
+
+\textup{(2)}\enspace \emph{Keeping the joint cover.} Use the actual joint cover
+\begin{equation*}
+    \widetilde G_1=\{(g,d)\in G_1\times D_0:
+                               \pi_L(g)=\psi(d)\}.
+\end{equation*}
+Compute this group by lifting the generators of $G_1$ and adjoining the full kernel of $\psi$. Its projection $\rho$ onto $D_0$ is surjective since $L_0=\pi_L(G_1)$. Write a nonempty marginal answer as $d_*M$ and choose $r$ over $d_*$. The full preimage is $r\rho^{-1}(M)$, retaining the entire row kernel. Replace the target $Y$ by $r^{-1}Y$, including the inverse move on its rows, and continue in $\rho^{-1}(M)$.
+For $g\in G_1$ every compatible lift to $D_0$ gives the same child transition, so a correct row assignment loses none of its lifts. The remaining subgroup projected to $D_0$ now permutes the explicit pairs of ordinary tags and occupied values. Their count is bounded by the number of tags times the number of rows. For each generator, transport the value of any row giving such a pair and locate the resulting tagged value in the occupied list. The result is independent of the chosen row since the symbol action depends only on the tag, symbol and move. If there are only subset tags, skip this marginal comparison and keep the original joint cover.
+
+\textup{(3)}\enspace \emph{Row incidences.} Use as columns the prefix markers, these tagged values and the tagged subset domains. Their joint action factors through the actual remaining medium projection. For a row with prefix $\beta$ use the following incidences.
+\begin{itemize}[leftmargin=1.8em]
+\item Mark its prefix $\beta$.
+\item For each ordinary tag there, mark the pair consisting of the tag and the row's value.
+\item For each subset tag there, mark precisely the tagged members of the subset.
+\end{itemize}
+All positions for other prefixes are blank.
+Test this relation by Lemma~\ref{lem:coefficients-medium-palette}, taking columns as medium addresses and rows as the compact palette. The covering group has the faithful description
+\begin{equation*}
+            (g,d)\longmapsto(\pi_C(g),d)\in C\times D_0,
+\end{equation*}
+since $\pi_L(g)=\psi(d)$. Thus we use the actual joint subgroup remaining after the marginal comparison, including any kernel on the explicit columns. We need the medium property for $D_0$ only.
+
+\textup{(4)}\enspace \emph{Exactness.} A successful relation map preserves the entire symbol list of each row at its actual destination. The marker identifies the prefix even in case every subset there is empty. Hence it gives the required child assignment by the hypothesis that the symbols identify the child. Conversely a map giving the required assignment works for every compatible lift, by equivariance. Project the completed answer to $G_1$.
+The necessary marginals and the final relation together therefore give the exact set. All preimages and restorations use Proposition~\ref{thm:basics-groups-operations} and Proposition~\ref{thm:basics-model-answer}. The counts of pairs and of final relation entries are polynomial in retained degrees.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/17_rows.md#7_coefficients/17_rows::lem::nonabelian
+\begin{lemma}\label{lem:coefficients-rows-nonabelian}
+A nonabelian chief step admits the symbols and operations of Lemma~\ref{lem:coefficients-rows-refine} with $D_0=L_0$. The cost has the bound in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Projections and strips.} For the construction use Lemma~\ref{lem:basics-implicit-nonabelian}. We give its cost at the two actual section bounds here, since using the mixed width of the entire medium group would lose the required saving. Write $S=D/E$ for the chief factor of $W$, with simple factors $T_j$.
+As in that lemma a strip is a set of coordinates linked by one diagonal subgroup, allowing isomorphisms between factors. Use the proper projection subgroups and the diagonals across the full-projection strips of $(U_i\cap D)E/E$ from that lemma. The refining subgroup keeps the strips. On proper coordinates it uses the individual projections, enlarged by the six-tuple closure only in the large alternating case. This is invariant under $U_i$ and still proper. For a representative $y$ in the product the two types of symbols are a coset of the chosen projection at one coordinate and a value
+\begin{equation*}
+             y_b\varphi_{ab}(y_a)^{-1}.
+\end{equation*}
+Use the latter on each ordered pair $a,b$ in the same strip, where $\varphi_{ab}$ is the identifying isomorphism. In the large alternating case we use the graph encodings of these symbols.
+
+\textup{(2)}\enspace \emph{Large alternating coordinates.} If $T_j$ is alternating of degree $q\Ge24$, its degree satisfies $q\Le 2^{\eta k}$. The enlarged subgroup for a proper projection is computed by stabilizing its orbit colors on ordered six-tuples under $T_j$. Take the triple of mixed parameters $(q,2,1)$ in Definition~\ref{def:basics-primitive-mixed}. The width of this alternating group is $O(\log q)$.
+By Theorem~\ref{thm:basics-mixed-strings} the cost apart from polynomial input factors has logarithm $O((\log q)^2)=O_A(k^2/x)$ on this tuple power. The bound follows since $\log q\Le\eta k$ with $\eta\asymp x^{-3}$. In Lemma~\ref{lem:basics-implicit-nonabelian} the graph at a proper coordinate is a subset of the product of the six-tuples with their orbit names, of size at most $q^{12}$. A strip link uses a graph on two letter sets of size $q$ each.
+The actions on both graph domains are explicit. This gives the second kind of symbol in Lemma~\ref{lem:coefficients-rows-refine}.
+
+\textup{(3)}\enspace \emph{Remaining coordinates.} All other $T_j$ have log order $O_A(k^2/x)$ by the medium cutoff and the fixed alternating exceptions. The ordinary symbols are one coset in a single factor for a proper coordinate, or a single element for an ordered pair in a strip.
+Their actual stabilizer action at a tag has at most $|\Aut(T_j)|\,|T_j|^2$ possible permutations by the transition formulas in Lemma~\ref{lem:basics-implicit-nonabelian}. This has logarithm $O_A(k^2/x)$ by Lemma~\ref{lem:basics-classical-outer}. The symbol alphabet itself has size at most $|T_j|$.
+
+For a pair of tags first align them on the explicit retained tag set. In the stabilizer of one tag traverse the image on that single symbol alphabet with actual lifts and test each of its permutations on the two marginal multisets. Take the preimage of the resulting coset by Proposition~\ref{thm:basics-groups-operations}.
+The same computation on the two sides gives their full groups. Project back to the original label domain before proceeding to a different tag. The full local alphabet is used only for this one tag alignment. Even if it has size $2^{O_A(k^2/x)}$, the row relation needs at most one occupied value per row at that tag.
+
+All projections, charts and transitions are computed at the given chief layer with the original label permutations. The number of factors, ordered pairs and prefix tags is polynomial in retained sizes. Therefore the individual costs add within the claimed bound.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/17_rows.md#7_coefficients/17_rows::thm::rows
+\begin{proposition}\label{thm:coefficients-rows-rows}
+The assignment problem has complete transport under any supplied subcoset at the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{proposition}
+
+\begin{proof}
+Translate the target back by the initial representative. Align the types by Proposition~\ref{thm:core-retained-ordinary} on the actual compact projection and lift. Impose the exact assignment successively on the invariant row sets of each type. For a given type start at $W=L$, where all its prefixes agree.
+Each step of Definition~\ref{def:basics-implicit-refinement} replaces $W$ by a proper subgroup still containing $U_i$. Use Lemma~\ref{lem:coefficients-rows-nonabelian} and Lemma~\ref{lem:coefficients-rows-refine} for its nonabelian levels.
+
+At an elementary level take the subgroup in Definition~\ref{def:coefficients-marginal-level} and the retained medium cover and slots from Lemma~\ref{lem:coefficients-marginal-copies}. Each child is identified by its full list of slot values. The marginal of a prefix and slot contains exactly the evaluated values of its occupied rows with their actual multiplicities.
+All pair equations on these lists are available by Lemma~\ref{lem:coefficients-marginal-list}. Therefore Lemma~\ref{lem:coefficients-rows-refine} applies here as well. The cover is made on the actual label projection $L_0$. The joint cover in that lemma can still contain an unrestricted compact row action. It is used only to impose the relation and to recover the answer with all its original preimages.
+
+After each success pull back the target by the actual representative, so the current prefix assignments at all rows are common. A success at the final group $U_i$ is exactly the required coset assignment. Recompress and restore the full solutions on the original two coordinates after every level. The temporary copies at different levels never enter one another.
+There are at most $\log|L|$ steps per type and at most the number of rows many used types. Both counts are polynomial in retained degrees, since $\log|L|$ is bounded by the log factorial of its faithful degree. The calls thus add with only the stated overhead, including the independent self-comparisons.
+\end{proof}
+\fi
+
+\section{Positions moved by both projections}\label{sec:coefficients-positions}
+\ifoutline\else
+
+We complete the simultaneous position test of \citet[Appendix~M]{HJSub26}. The order of the reductions depends on what determines the motion of a position.
+\begin{itemize}[leftmargin=1.8em]
+\item If it is the medium coordinate, the comparison is already available by Corollary~\ref{cor:coefficients-medium-addresses}.
+\item If it is the compact coordinate, assign the second-coordinate prefixes to their required rows by Proposition~\ref{thm:coefficients-rows-rows}. The remaining fibers are addressed by those prefixes.
+\item For a general action, partition into orbits of the kernel of the medium coordinate. These orbits are themselves medium addresses. Inside one orbit stabilizer we can enlarge the compact coordinate to include the action on that orbit.
+\end{itemize}
+
+% PP Pseudo-Proofs/7_coefficients/18_positions.md#7_coefficients/18_positions::lem::compact
+\begin{lemma}\label{lem:coefficients-positions-compact}
+In the second operation of Definition~\ref{def:interfaces-contracts-comparison}, suppose the motion of positions factors through the compact projection. The operation has the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Encoding the position.} Use the ambient group $G_0\Le C\times L$ of the given pair maps. In each connected class choose one reference occurrence with automorphism group $K$. Choose a map $t_y=(z_y,\ell_y)$ from the reference to each occurrence $y$. Record the mark $t_y K$ with its class. These are left cosets, in the action convention of Chapter~\ref{ch:actions}. The pair maps from $y$ to $z$ are exactly $t_z K t_y^{-1}$ by composition, inverse and completeness.
+A mark determines its position because $K$ fixes the reference position. Explicitly, if $g t_y K=t_z K$, then $g\in t_z K t_y^{-1}$ and the actual position of $y$ must map to the position of $z$. Conversely every allowed pair map satisfies this equality. In particular, within a class two occurrences at different positions always have distinct marks. Thus a comparison of the full marks as a list still respects the positions.
+
+\textup{(2)}\enspace \emph{Assigning the prefix.} The initial allowed representative can be undone on the marks and their positions. Take one row for each position. If necessary adjoin the action on positions to the compact coordinate on a disjoint set. Its order is unchanged since this action factors through that coordinate. On each row impose the class and the assigned prefix
+\begin{equation*}
+    \ell_y E,\qquad E=\pi_L K ,
+\end{equation*}
+using Proposition~\ref{thm:coefficients-rows-rows} with a type for each class. This is necessary since every true map sends the mark by left multiplication. After success and transport back by the resulting representative, the occupied prefixes of each class are common on both sides. In fact the prefix at every position is now common to the two objects. The current group acts on this explicit set through its second projection. This is a retained set since there was one mark per row.
+
+\textup{(3)}\enspace \emph{Comparing each fiber.} For each class take the fiber over each such prefix, with its original marks including their implied positions. Compute the complete pair tables for these fibers by Lemma~\ref{lem:core-mixed-fiber}. In that lemma the original $K$ is used even when later maps are restricted. For example, if $\ell_y=t_\beta e$ for the chosen prefix representative $t_\beta$ and $(b,e)\in K$, then the residual compact coset of this mark is
+\begin{equation*}
+    z_y b^{-1} U,\qquad U=\{u:(u,1)\in K\}.
+\end{equation*}
+Indeed multiplying $(z_y,\ell_y)$ on the right by $(b,e)^{-1}$ gives $(z_y b^{-1},t_\beta)$. Different lifts of $e$ give the same coset since $b(b')^{-1}\in U$ for two lifts $(b,e),(b',e)$. The original $K$ therefore continues to describe the mark exactly, while the attained group determines which mark transports are allowed.
+All compact images for these local comparisons have at most twice the entering log-order coefficient and retained degree. Enforce the pair equations by Corollary~\ref{cor:coefficients-medium-addresses} on the second-coordinate prefixes. One can take their disjoint union with class names retained, or process classes successively in the attained coset.
+
+\textup{(4)}\enspace \emph{Combining the equations.} The resulting list comparison is exactly the requirement on all rows by the position encoded in each mark. Restoring the representatives gives all allowed transports. The count of prefixes and of pair comparisons is polynomial in retained sizes, and the calculations have bounded nesting. Both self-comparisons use their respective lists and groups.
+\end{proof}
+
+For a general position action one could adjoin the whole position set to the first projection. There would then be no bound of the required kind on the order of this larger image. We adjoin one orbit at a time, using a transitive subgroup that commutes with the kernel of the first projection.
+
+% PP Pseudo-Proofs/7_coefficients/18_positions.md#7_coefficients/18_positions::thm::positions
+\begin{proposition}\label{thm:coefficients-positions-positions}
+The second operation of Definition~\ref{def:interfaces-contracts-comparison} has the cost in Definition~\ref{def:interfaces-contracts-sizes}. No bound on the kernel of the compact projection is required beyond that from the medium second coordinate.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Orbits as addresses.} Use the ambient $G_0$ for the pair tables with the given allowed subcoset. Put $H=\ker(\pi_L|_{G_0})$. The $H$-orbits of the retained position set are explicit second-coordinate addresses because $H$ is normal and fixes this orbit set pointwise. At each orbit the object is the entire list of its prescribed position objects, with each required to move by the actual position map.
+
+For two such orbits $\Delta,\Delta'$ align them if possible by an actual $G_0$-move $a$ using Proposition~\ref{thm:basics-groups-operations}. Pull back the second object to $\Delta$ and take the actual stabilizer $G_\Delta$.
+If the object on side $i$ is transported to the chosen chart by $a_i^{-1}$, transform its pair coset $T_{ji}$ to $a_j^{-1}T_{ji}a_i$, for $a_i,a_j\in\{1,a\}$ as appropriate. Intersect with $G_\Delta$ using the mixed coset operation in Corollary~\ref{cor:coefficients-medium-addresses}. Indeed for occurrences $i,j$ in these two systems a map $h$ in the chart is allowed exactly when $a_j h a_i^{-1}\in T_{ji}$. The middle chart maps cancel under composition, and the inverse condition follows by interchanging $i$ and $j$. Thus we get complete tables in the new group.
+
+\textup{(2)}\enspace \emph{The compact group on one orbit.} The new compact coordinate is the attained image
+\begin{equation*}
+    C_\Delta=\{(\pi_C(g),g|_\Delta):g\in G_\Delta\}.
+\end{equation*}
+Indeed $H\Le G_\Delta$ is transitive on $\Delta$, and $\ker(\pi_C|_{G_\Delta})$ commutes with it, since the two groups lie in separate factors of the direct product. A permutation $b$ commuting with a transitive action is determined by the image of one point $i$, since $b(hi)=h(bi)$ for every $h\in H$. Hence the image of $\ker(\pi_C|_{G_\Delta})$ on $\Delta$ has order at most $|\Delta|$. Consequently
+\begin{equation*}
+    \log|C_\Delta|\Le \log|C|+\log|\Delta|.
+\end{equation*}
+The disjoint union of the original compact domain and $\Delta$ is a faithful retained action for this image. Together with the second coordinate this still represents $G_\Delta$ injectively since one can read both original projections. On $\Delta$ the position action now factors through $C_\Delta$.
+
+\textup{(3)}\enspace \emph{The final tables.} Use Lemma~\ref{lem:coefficients-positions-compact} with this coordinate. Restore the initial orbit alignment by multiplying on the left by $a$ for a map from $\Delta$ to $\Delta'$. This gives the complete coset taking one whole orbit object to another. The cosets for pairs on both sides and across them form a positioned table on the original orbit set. Composition and inverse follow by composing and inverting the maps on the individual occurrences.
+Impose it with the original allowed subcoset by Corollary~\ref{cor:coefficients-medium-addresses}. Empty initial or cross cosets are handled with the separate homogeneous calculations as in Proposition~\ref{thm:basics-model-answer}. All extra compact domains are used inside a single orbit pair and add at most a fixed amount to its order coefficient.
+There are polynomially many pairs on retained sets. This proves the assertion.
+\end{proof}
+
+The order estimate for $C_\Delta$ can be sharp already for a cyclic group $A$. On $\Delta=A$ let $A\times A$ act by $(a,b)z=azb^{-1}$. The first factor is transitive, and the second commutes with it and acts regularly. Reading the permutation of $\Delta$ with the first projection determines $b$, multiplying the image order by $|\Delta|$.
+\fi
+
+\section{The general affine comparison}\label{sec:coefficients-singleton}
+\ifoutline\else
+
+We can now solve the general affine problem of \citet[Appendices~L.5 and~M]{HJSub26}. The pair calculations take place on actual affine restrictions and use the heavy support hypothesis there. The resulting table comparison takes place on the original permutation coordinates.
+
+% PP Pseudo-Proofs/7_coefficients/19_singleton.md#7_coefficients/19_singleton::thm::singleton
+\begin{proposition}\label{thm:coefficients-singleton-singleton}
+Under the stated witness, fine-kernel and heavy support hypotheses the third operation of Definition~\ref{def:interfaces-contracts-comparison} has the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{proposition}
+
+\begin{proof}
+Use the affine reduction of Proposition~\ref{thm:coefficients-ascent-positions}. The fine kernel supplies the relative line bound used there. The support bound on the heavy factors supplies the fixed-space tests in each pair comparison. The resulting tables have genuine complete pair sets at their actual positions. Their second projections are subgroups of the original medium group. The compact projections act on the original faithful domains.
+Thus the prescribed-position algorithm of Proposition~\ref{thm:coefficients-positions-positions} enforces every table in the required allowed group and returns full preimages. Any inner affine comparisons used by the table algorithm have only a medium compact coordinate and a fine second coordinate. This closes the reduction without another call to the present proposition.
+The polynomial factors in counts and domain lengths preserve the bound.
+\end{proof}
+\fi
+
+\section{Uniform bounds for the three comparisons}\label{sec:coefficients-cost}
+\ifoutline\else
+
+We gather the scale requirements for the three operations of \citet[Appendices~L and~M]{HJSub26}. The distinction between an auxiliary list and an individual matrix group is important. We can absorb $U^{O_A(1)}k\log(2+k)$ at a polynomial floor in $U$. A contribution of order $k^2/x$ must already have a coefficient independent of $U$. In particular, a product with many medium factors cannot be charged by the sum of their log orders.
+
+% PP Pseudo-Proofs/7_coefficients/20_cost.md#7_coefficients/20_cost::thm::cost
+\begin{theorem}\label{thm:coefficients-cost-cost}
+For fixed retained degree coefficient $A$ there are constants $d_A,c_A$ and an absolute input exponent $d$ such that the three operations in Definition~\ref{def:interfaces-contracts-comparison} take deterministic bit time
+\begin{equation*}
+              2^{c_A k^2/x}(I+2)^d
+    \qquad\text{for}\qquad k\Ge U^{d_A}.
+\end{equation*}
+The hypotheses on the actual projections, witnesses and support in the indicated operations are retained. In particular the estimate for the third operation uses the support bound as a supplied property on the required restrictions. It does not include a procedure to prove such a bound for an arbitrary coefficient system.
+\end{theorem}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Order of use.} The affine reduction of Proposition~\ref{thm:coefficients-ascent-positions} constructs pair tables and asks for their simultaneous comparison. The supplied algorithm for those tables depends on the second coordinate. Table~\ref{tab:medium-order} gives the order of use. The first and last lines use the same reduction, with two different algorithms for the simultaneous step.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Comparison & Earlier algorithms used\\
+\midrule
+First affine comparison, Corollary~\ref{cor:coefficients-fine-fine}
+ & Tests at a prescribed pair and the fine case of the position comparison\\
+Fine kernel over a medium compact image, Proposition~\ref{thm:coefficients-generated-generated}
+ & First affine comparison and position tests at fine width\\
+Medium strings, Proposition~\ref{thm:coefficients-generated-strings}
+ & Reduction in Chapter~\ref{ch:links}, with Proposition~\ref{thm:coefficients-generated-generated} at the terminals\\
+Prescribed positions, Proposition~\ref{thm:coefficients-positions-positions}
+ & Medium strings, first affine comparison and the compact algorithms\\
+General affine comparison, Proposition~\ref{thm:coefficients-singleton-singleton}
+ & Tests at a prescribed pair and the general comparison of prescribed positions\\
+\bottomrule
+\end{tabularx}
+\caption{The order of the comparisons and their inputs.}
+\label{tab:medium-order}
+\end{table}
+
+Only the last line of Table~\ref{tab:medium-order} needs the support hypothesis. If the affine module is obtained from a returned row quotient, the caller must supply support for the current restricted group, as in Definition~\ref{def:interfaces-contracts-support}. The algorithm does not invoke that caller to solve another row problem.
+
+\textup{(2)}\enspace \emph{Original domains.} Every occurrence of a fine width bound uses a retained degree $2^{O_A(k)}$. Its width contribution in the log cost is
+\begin{equation*}
+    O_A((1+\eta k+k/x)k)=O_A(k^2/x).
+\end{equation*}
+The compact order coefficient in Lemma~\ref{lem:coefficients-slots-companion} is $C_0+O_A(1)$. On each genuine affine quotient the fine cutoff is $\Theta_A(k^2/x^2)$ in log order.
+In particular by Lemma~\ref{lem:coefficients-heavy-profile} the number $t$ of active medium defining factors is $O_A((1+C_0)x^2)$, their widths are $O_A(k)$ each, and their individual log orders, including the centers of the natural groups, are $O_A(k^2/x)$. The defining factors above the medium cutoff are treated by the separate support argument.
+We do not list these defining factors above the medium cutoff.
+
+\textup{(3)}\enspace \emph{Local matrix comparison.} In Theorem~\ref{thm:coefficients-products-product} the one additional projective coordinate costs $2^{O_A(k^2/x)}$ by enumeration. On the joint listed image the remaining log cost beyond input powers is bounded by
+\begin{equation*}
+    O_A\bigl(k^2/x+\sqrt{t+1}\,k^{3/2}+(t+1)k^{15/8}\bigr).
+\end{equation*}
+Indeed the ratios of the two additional terms to $k^2/x$ are
+\begin{equation*}
+    x\sqrt{t+1}/\sqrt k,\qquad x(t+1)/k^{1/8}.
+\end{equation*}
+These are bounded at a polynomial floor in $U$ since $t=O_A((1+C_0)x^2)$ and $C_0,x\Le U$. For example the second ratio is at most one when $k\Ge(x(t+1))^8$, a bound that suffices also for the first ratio. This uses the maximum order and total width separately. The regular domains used for individual lists only occur inside this comparison.
+
+\textup{(4)}\enspace \emph{Auxiliary sets.} By Lemma~\ref{lem:coefficients-opposite-span}, the log counts of the supports, tensor tags and their actual translates, as well as the field representation lengths measured logarithmically, are $U^{O_A(1)}k$ at most. Tensor arity is four. Every linear algebra construction outside the local matrix comparison has a fixed polynomial bound in its explicit sizes.
+In Lemma~\ref{lem:coefficients-sweeps-lists} with log list size $bk$ and log-order bound $c k^2$ use $D=\lceil(1+b)(1+c)x\rceil$. The additional exponent from its branching is at most $k^2/x$. An explicitly traversed invariant union has log size at most $(b+D)k$.
+Only the permutation image on this union, with its own faithful action, enters Proposition~\ref{thm:core-retained-ordinary}. Its floor is a polynomial in all the numerical coefficients, including the reciprocal accuracy chosen there. The number of nested applications is bounded, so all these coefficients remain polynomial in $U$. For example, within a simple affine comparison, one can encounter first a list of displacements, then one of tensor evaluations and then one of slots for a centralizer. This does not recurse on a new affine direction of the original problem. The number of calls to the comparison of any one such list may be large. It is the number of levels of nesting which is bounded. Within one list comparison all branches together have the stated log charge from the index drops.
+
+\textup{(5)}\enspace \emph{Combining the bit costs.} Position tests and their prescribed pairs use fixed powers of the retained degrees. A larger alphabet for a single local symbol or a transitory matrix domain is projected out before the next test at that degree.
+In the generated extension and string calculations the compact coefficients at the generated terminals are polynomial in $x$ and the ordinary traversal contributes at most $U^{O_A(1)}k\log(2+k)$ to the log cost apart from an absolute input polynomial. Each completed call keeps only its compressed answer on the original domains.
+Serial restrictions use those same domains and dimensions, so neither a trial count nor a polynomial in the new presentation is iterated along a chain of completed answers.
+
+The remaining overhead, including the number of positions, grades and traversal nodes, is thus an input polynomial times $2^{U^{O_A(1)}k\log(2+k)}$. Increasing the polynomial floor absorbs the last exponent into $O_A(k^2/x)$, using $\log(2+k)=O(\sqrt k)$. All factors with a quadratic charge occur at bounded nesting or as leaves summed over these node counts.
+The input exponents are absolute since the tensor and tuple arities are absolute, the algebraic operations have absolute polynomial bounds, and the repeated calculations use the recompressed initial domains. This proves the assertion.
+\end{proof}
+
+With these algorithms in hand, we can return to the restrictions from Chapter~\ref{ch:kernel}. There the equations at a given field comparison may change with the earlier choices of maps. We need to determine which of these choices together admit a solution. The next part begins with the groups that describe a restriction of one such choice. Its first task is to measure the cost of specifying vectors and covectors in the natural special linear action.
+\fi

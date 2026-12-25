@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    dot/.style={gi point,fill=white,draw=Accent},
+    move/.style={gi arrow,line width=.84pt},
+    map/.style={gi arrow,draw=Ink!84}]
+  \foreach \x/\lab in {0/u,3.05/u+a,7.22/t,10.38/t+a}{
+     \draw[Ink!23,densely dashed] (\x,-.34)--(\x,3.47);
+     \node[below] at (\x,-.34) {$\lab$};
+  }
+  \foreach \y/\lab in {3.12/{\cH_\gamma^v},1.56/{H^v(B^\circ)},0/{I^v}}{
+    \node[anchor=east] at (-.33,\y) {$\lab$};
+    \draw[Ink!27] (-.14,\y)--(10.52,\y);
+  }
+  \node[dot,fill=Accent] (a) at (0,3.12) {};
+  \node[dot] (b) at (3.05,1.56) {};
+  \node[dot] (c) at (3.05,0) {};
+  \node[dot] (d) at (7.22,0) {};
+  \node[dot] (e) at (7.22,1.56) {};
+  \node[dot] (f) at (10.38,1.56) {};
+  \node[dot,fill=Accent] (g) at (10.38,3.12) {};
+
+  \draw[move] (a)--node[sloped,above] {lift and shift} (b);
+  \draw[map] (b)--node[left] {project} (c);
+  \draw[map] (c)--node[above] {fill in the image} (d);
+  \draw[map] (d)--node[left] {lift} (e);
+  \draw[move] (e)--node[above] {shift the error} (f);
+  \draw[map] (f)--node[left] {project} (g);
+  \node[above right] at (a) {cycle};
+  \node[above left] at (g) {filling};
+  \node[anchor=east] at (-.33,-.59) {rank};
+\end{tikzpicture}
+

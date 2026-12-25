@@ -1,0 +1,210 @@
+\chapter{External theorems}\label{app:external}
+\ifoutline\else
+A bound of the form $2^{O(\log^2 m)}$ is useful early in the proof. The value of $m$ matters. In one application the permutation group acts on $q$ letters, but the strings to be compared are indexed by tuples of letters. In a second application the group acts on a list of vector spaces. Even the orbit of a single vector in one of the spaces may be too large for the same estimate.
+
+We give the inputs to these comparisons and to the arguments on simple groups and their modules. We use the classification of the finite simple groups through the results cited below. As throughout the paper, an algorithm on a quotient is given the permutation cover and a description of the denominator. Constructing a new action and recovering the answer on the old one are included in the work of making the comparison.
+\fi
+
+\section{Binary strings and tuple colors}\label{sec:external-strings}
+\ifoutline\else
+
+% PP Pseudo-Proofs/references.md#references::ref::GI
+Let a group on $m$ points be given by generating permutations. For two binary strings on these points we use a deterministic algorithm returning the transporter, with generators of the source stabilizer and one representative when the transporter is nonempty. With $U$ the bit length of the input, the time allowed is
+\begin{equation*}
+     2^{O(\log^2(m+2))} U^{O(1)}.
+\end{equation*}
+This is \citet[Proposition~4.15, with $\nu=2$]{YeChuLin}, from the earlier paper of \citet[version~2, Proposition~7.2]{HJ26}. A stabilizer given on the target side can be conjugated back by the representative. Separate self-comparisons give both stabilizers even on failure.
+
+In Lemma~\ref{lem:basics-mixed-giant} the group is alternating on $q$ letters. Let $b$ be the number of ordered tuples used. The arity $\kappa$ is fixed. An alphabet of size $2b$ suffices on the union of the two lists of tuples. Give each color one code, using the same code on both sides. The bit positions are fixed by the action. Thus
+\begin{equation*}
+    b\Le q^\kappa,\qquad m=b\lceil\log(2b)\rceil,\qquad
+    \log(m+2)=O(\log(q+2)).
+\end{equation*}
+Each letter occurs in some tuple, so the action is faithful. The output can be read on the letters and lifted through the quotient on which the comparison was made. The use of a common code also gives the full color stabilizer. If the colors were numbered afresh on each side, even the existence of a match could change.
+
+This application uses neither the intersection algorithm in Chapter~12 of \citet{YeChuLin} nor the degree bound deduced from it. In particular the square-root subdivision in that chapter does not determine a parameter here. In Chapter~\ref{ch:products}, where one natural vector space can already have $2^k$ elements, applying the displayed cost to that many points would allow an exponent of order $k^2$. Section~\ref{sec:external-lists} describes the different estimates used there.
+\fi
+
+\section{Permutation sections and matrix actions}\label{sec:external-permutations}
+\ifoutline\else
+
+% PP Pseudo-Proofs/references.md#references::ref::KL
+% PP Pseudo-Proofs/references.md#references::ref::Kantor
+\subsection*{The permutation cover}
+
+Proposition~\ref{thm:basics-groups-operations} uses the following polynomial algorithms, with the degree $b$ of the cover included in the input size.
+\begin{itemize}[leftmargin=1.8em]
+\item \leavevmode\phantomsection\label{loc:external-membership}For orders, constructive membership, presentations, blocks and maps of permutation sections we use \citet[Lemmas~3.1, 3.3 and~3.4]{YeChuLin}. To evaluate on a new domain we retain straight-line programs in the original generators. In a homomorphism onto a section the graph on the two covers includes all lifts of every image.
+\item \leavevmode\phantomsection\label{loc:external-chief}For normal sections, composition and chief series, the solvable radical and the algorithms at a prime we use \citet[Proposition~4.17]{YeChuLin}. In computing $A\cap B$ by the kernel of the quotient map on $A$ we require $A$ to normalize $B$. The normalizer used in Lemma~\ref{lem:basics-groups-supplement} is that of a Sylow subgroup of a normal subgroup.
+\item \leavevmode\phantomsection\label{loc:external-sylow}For a nonabelian simple section we use \citet[P10(iii) and P12]{KL90} for a faithful action on at most $b$ points and for the abstract type. A Sylow subgroup in a section lifts to a Sylow subgroup of the whole numerator by taking a Sylow subgroup in its preimage. Hence the conjugacy algorithm of \citet[Corollary~3.5]{Kantor85} on the numerator suffices for conjugacy in the section.
+\end{itemize}
+
+% PP Pseudo-Proofs/references.md#references::ref::Luks_1992
+\subsection*{The image of a matrix action}
+
+\leavevmode\phantomsection\label{loc:external-kernel}For a homomorphism to a matrix group we use two algorithms under different hypotheses. In Proposition~\ref{thm:basics-groups-operations} we take the kernel of the homomorphism on the cover, by \citet[Lemma~3.16, Problem~16]{LM11}. For matrices over $\F_{p^f}$ the dependence on $f$ and $\log p$ is polynomial, and the image may be arbitrary. The kernel contains the denominator.
+
+\leavevmode\phantomsection\label{loc:external-solvable}In Lemma~\ref{lem:basics-groups-affine} we need membership and vector stabilizers in the image. Here the linear image is solvable. Adding the translations in homogeneous coordinates preserves solvability, as does the interchange of two copies used to find an element of the transporter. The algorithms of \citet[Theorem~3.2(2), (5) and Section~6.2]{Luks92} allow polynomial dependence on the largest prime divisor of the group order other than the characteristic. The order of one homogeneous image divides $b!$. Two copies have the same prime divisors as one, and the interchange can add only the prime two. Thus the primes to be allowed for are at most $\max\{2,b\}$. We use membership to choose lifts and the first algorithm to recover the kernel.
+
+% PP Pseudo-Proofs/references.md#references::ref::Algebras
+\subsection*{Modules over finite fields}
+
+For a list of matrices over a finite field we use module composition series and isomorphism, the commuting field of a simple module and the isotypic decomposition of a semisimple module. Here we include the characteristic $p$ by value. The results we need, including field construction and the structure of the semisimple quotient of a finite algebra, are \citet[Lemmas~5.2, 5.3 and~5.10 and Propositions~5.13, 5.15 and~5.16]{YeChuLin}. Elementary abelian sections with specified action matrices are obtained by their Lemma~3.4 and Proposition~4.17.
+
+For example, in Chapter~\ref{ch:quotients} the action algebra of a simple module is a full matrix algebra over its commuting field. Its center may split on extending the ground field. In Chapter~\ref{ch:weights} we apply semisimplicity separately to grades annihilated by the radical. Neither requires absolute irreducibility of the original representation.
+\fi
+
+\section{Simple groups and primitive actions}\label{sec:external-simple}
+\ifoutline\else
+
+\subsection*{Replacing a simple action}
+
+Let $\mu(S)$ be the least proper subgroup index of a nonabelian simple group $S$. Lemma~\ref{lem:basics-classical-outer} uses the bounds
+\begin{equation*}
+     |\Out(S)|\Le 3\log\mu(S),\qquad
+     \Out(S)^{[4]}=1.
+\end{equation*}
+The superscript uses the derived series of Definition~\ref{def:basics-model-sections}. For these facts and the automorphisms of the alternating groups of degree at least seven we use \citet[Lemmas~4.7 and~4.20]{YeChuLin}. For a transitive group of degree $\ell$ mapping onto $\prod_i S_i$ we use their Lemma~7.13 in the form
+\begin{equation*}
+                         \prod_i\mu(S_i)\Le\ell^2.
+\end{equation*}
+Here the product is a simultaneous quotient. To treat an intransitive action, Lemma~\ref{lem:core-series-packing} assigns each factor to an orbit on which that quotient can be read.
+
+On a faithful action of degree at most $b$, the replacement step of \citet[Theorems~9.1--9.3 and Convention~9.4]{Kantor85} is used when $|S|>b^{128}$. This is above the required eighth power of the degree. Lemma~\ref{lem:basics-classical-replacement} obtains the natural alternating action or a classical action with fewer than $b^2$ vectors, with conversions on the given generators. For the elementary bounds in these models, including the hyperbolic subgroups, we use \citet[Definition~5.5 and Lemma~5.6]{YeChuLin}. The matrix field has order $q^2$ in unitary type when the form parameter is $q$.
+
+% PP Pseudo-Proofs/references.md#references::ref::GKKL
+% PP Pseudo-Proofs/references.md#references::ref::ClassicalAut
+% PP Pseudo-Proofs/references.md#references::ref::Guralnick_Kantor_2000
+\subsection*{Covers, outer classes and bases}
+
+For the perfect central covers in Lemma~\ref{lem:basics-cycles-covers} we use the universal groups and center orders in \citet[Lemma~6.3]{GKKL07}. The dimensions here exceed eight. In the orthogonal case in odd characteristic we also check the restriction of the spin involution in the proof of that lemma in Chapter~\ref{ch:classical}.
+
+\leavevmode\phantomsection\label{loc:external-classical}For automorphisms in Lemma~\ref{lem:core-charts-supplement} we use \citet[Section~2.1]{KL90classical}. In the dimensions used there the semilinear similarities, with inverse transpose added in linear type, supply all the automorphisms. The exceptional graph automorphisms in symplectic dimension four and orthogonal dimension eight need no representatives. The algorithm constructs a subgroup of order at most $q^{12}$ meeting every required inner coset.
+
+To recognize this subgroup on an orbit of subgroups we use the fixed-point ratio estimate of Liebeck and Saxl in \citet[Theorem~2.3]{GK00}. Lemma~\ref{lem:interfaces-records-bases} passes to a faithful primitive action of an almost simple group and uses the bound $4/(3q)$ there. We exclude the alternating socles, the two-dimensional linear groups and $\PSp_4(3)$ in that lemma. The estimate supplies an existence proof for a base of length at most $21$. Searching for such a tuple and computing the orbit colors on tuples of length $22$ are deterministic.
+
+% PP Pseudo-Proofs/references.md#references::ref::GNS
+% PP Pseudo-Proofs/references.md#references::ref::Praeger_Saxl
+\subsection*{Primitive groups and tuple orbits}
+
+We use the numbering of version~3 of \citet{GNS23}. Lemma~2.2 there bounds the order of a permutation group with no alternating composition factor of degree greater than $d$, for $d\Ge6$. Our bound on sections implies this condition. The affine base bounds of their Theorem~3.2 are used on a primitive affine group with linearly primitive stabilizer. Their Lemma~3.7 supplies the alternative of an action on subsets in the almost simple case with alternating socle. Section~\ref{sec:width-structure} checks the bounds for the sections that occur in these applications, including the groups on individual summands of an imprimitive linear action.
+
+The closure theorem of \citet{PS92} gives the same socle for a primitive group and its six-closure. In Lemma~\ref{lem:basics-primitive-closure} we use equality of orbits on ordered tuples, including repetitions. In Lemma~\ref{lem:basics-residual-transfer} the points on which we need six-tuples are themselves represented by triples. Hence we use ordered $18$-tuples.
+
+% PP Pseudo-Proofs/references.md#references::ref::Collins
+\subsection*{Components in the defining characteristic}
+
+The linear group in Lemma~\ref{lem:basics-linear-components} is first divided by its normal $p$-core and represented faithfully on the sum of its simple layers over $\F_p$. For dimension $d\Ge71$ we apply \citet[Theorem~A]{Collins07} over the algebraic closure. The components of Lie type in characteristic $p$, together with an abelian normal subgroup, give index at most $(d+2)!$. The abelian normal subgroup is of order prime to $p$. Its order is bounded by $p^d$ by counting the elements of its matrix span over the original field.
+
+For a faithful completely reducible action of the resulting central product over $\F_p$, with component quotients $S_i$, we use the first assertion of \citet[Lemma~22.2]{YeChuLin},
+\begin{equation*}
+           \sum_i\sqrt{\log |S_i|}\Le d\sqrt{\log p}.
+\end{equation*}
+The restriction to the central product is completely reducible by normality. The other estimate in Lemma~\ref{lem:basics-linear-components}, involving the sum of the logarithms of the least indices, uses the two projections of Lemma~\ref{lem:two-projections}.
+\fi
+
+\section{Comparisons on a list of matrix groups}\label{sec:external-lists}
+\ifoutline\else
+
+% PP Pseudo-Proofs/references.md#references::ref::Cyclic
+The input of Definition~\ref{def:coefficients-products-labels} gives the individual lists. A subgroup of their product with a solvable permutation group acts projectively on a vector space. We seek all labels carrying one cyclic space for a commuting algebra to another. The fields of the lists and the space may differ, but they have a single characteristic $p$. Transposition and inversion put this question in the convention of \citet[Definition~19.1]{YeChuLin}. The numbers in the rest of this section referring to Chapters~18--22 are those of that paper.
+
+Consider two positions on $\F_2^a$ with $a\Ge2$, one with the general linear group and one with the group generated by a single transvection. Specifying a vector costs $a$ bits at either position. The first list has logarithmic size $\Theta(a^2)$ and the second has two entries. We use the following bounds separately in the proof of Lemma~\ref{lem:coefficients-products-maximum}.
+
+% PP Pseudo-Proofs/references.md#references::ref::Trees
+\subsection*{Deleting positions}
+
+Definitions~18.1--2 and~20.1 specify the movement of the group and the entries to be tested in a batch of positions. The two counts used in choosing a batch and in adding the costs of its children are
+\begin{equation*}
+    \sum_{i\ \mathrm{in\ the\ batch}} (1+\lceil\log|G_i|\rceil),
+       \qquad
+    b=\sum_{i\ \mathrm{in\ the\ batch}}\log\max_{g\in G_i}|g|.
+\end{equation*}
+The first pays for enumeration. For a single pair of rows, Proposition~20.7 bounds the sum of squared prime dimensions of the children by $5\cdot 2^{2b}$ times the squared dimension at the parent. A weight of $2^{c_i}$ at position $i$, with $c_i$ twice the log maximum element order or larger, absorbs this exponential factor when the batch disappears. The row count and the depth of the tree are charged separately.
+
+Definitions~20.8--9, Lemma~20.11 and Proposition~20.12 give the recursion, including the option of one residual comparison at a node with all positions retained. In Definition~22.1 each active position has two representations in characteristic $p$, both with central kernel. The first gives the inherited width and the second measures movement. For every nontrivial perfect subgroup of the residual group acting trivially at the passive positions, the total movement on the active second representations exceeds $4t$, where $t$ is the frame parameter. This is the hypothesis for the change below. For a solvable group of labels we use Lemma~21.7(b). The same case applies after enumerating the remaining matrix image at a terminal node.
+
+% PP Pseudo-Proofs/references.md#references::ref::Changes
+\subsection*{Changing the representations}
+
+Use Definition~21.6 for the small sections. Proposition~22.6 gives the paired covers and the quotient to which the comparison descends. Lemma~22.7 bounds the inherited widths, the kernel sizes and the sum of the quadratic costs of the second representations. At each change we keep the attained joint subgroup. The labels at its different positions can still be correlated.
+
+There are two costs here. In the search for a large classical model, \citet[Proposition~5.7 and Lemma~22.4]{YeChuLin} give a polynomial in the order of the simple group. This search and the local tables in the proof of Proposition~22.6 use only individual lists and pairs of lists. Each new large simple group is a section of some original group. Part~(4) of the proof of Lemma~\ref{lem:coefficients-products-maximum} bounds the logarithm of every new list size by $O(e)$, where $e$ is one plus the maximum rounded log order at entry. This is where using the full group of all invertible matrices of a given size as a bound could cost too much.
+
+\leavevmode\phantomsection\label{loc:external-descent}For descent we use Proposition~19.12. Take the surjection $\pi$ of part~(5) of the proof of Lemma~\ref{lem:coefficients-products-maximum} from $H_0$ to the product of the attained passive image and the new simple groups. For its kernel $N_1$, there is a normal $p$-subgroup $D_0$ of $H_0$ contained in $N_1$ with $N_1/D_0\Le Z(H_0/D_0)$. If this central quotient has order $a$, the sum of the resulting prime dimensions is at most $a^3$ times the incoming prime dimension for each coset of $H_0$ in the residual group $H_c$. There is no factor for enumerating the $p$-subgroup. Inflation to the paired cover leaves those dimensions unchanged. Lemma~19.2 gives the correcting unit after recovery of a label. Theorem~\ref{thm:coefficients-products-product} uses Lemma~19.3 to pass from a subspace to a cyclic space by stacking a basis.
+
+\Needspace{8\baselineskip}
+The combined estimate we prove has exponential factor
+\begin{equation*}
+                 2^{O(e+r\sqrt W+r^{7/8}W)},
+\end{equation*}
+with $W$ the sum of the initial widths and $r$ as in Definition~\ref{def:coefficients-products-labels}. In Theorem~\ref{thm:coefficients-products-product} this permits $r$ of order $k$ when each list has log size $O_A(k^2/x)$ and $W=O_A(Bk)$ at the stated polynomial floor. The cost $2^{O(W+r^2)}$ of Theorem~22.9 of \citet{YeChuLin} alone would leave the $r^2$ term.
+\fi
+
+\section{The special linear group and its extensions}\label{sec:external-linear}
+\ifoutline\else
+
+% PP Pseudo-Proofs/references.md#references::ref::Steinberg63
+% PP Pseudo-Proofs/references.md#references::ref::Steinberg68
+\subsection*{The finite matrix group}
+
+\leavevmode\phantomsection\label{loc:external-weights}In Section~\ref{sec:chart-literature} we use the simply connected group in type A. In particular the finite group is $\SL_n(q)$, including any scalar center. Let $q=p^f$. For the list of simple modules over an algebraically closed field of characteristic $p$ and the tensor product formula we use \citet[Theorems~6.1 and~7.4]{Steinberg63}. The paragraph after Corollary~7.6 there identifies $\Gamma_q$ with $\SL_n(q)$ in type A. For the finite group we choose the $q$-restricted highest weights, whose successive differences lie between $0$ and $q-1$. The $f$ base-$p$ digits of these differences specify the twists in the tensor product. Proposition~\ref{prop:chart-literature-Steinberg-weights} also gives the required matrix coefficient using both vectors and forms.
+
+For $n\Ge3$ we use the finite field presentation by elementary matrices in \citet[Section~6, example following Theorem~9]{Steinberg68}. For $n\Ge5$, Proposition~\ref{prop:chart-literature-elementary} deduces splitting and uniqueness for central extensions. The fifth axis allows lifts of commuting root groups to be compared through a third root group. Here the kernel is central. Later, a general $p$-kernel requires extra conditions on its sections.
+
+% PP Pseudo-Proofs/references.md#references::ref::Curtis71
+\subsection*{Simultaneous congruences}
+
+\leavevmode\phantomsection\label{loc:external-curtis}Suppose $X$ is a connected free simplicial group. We use freeness in the sense of \citet[Definition~4.1]{Curtis71}, with the degeneracies taking basis elements to basis elements. The degreewise lower central subgroup $\gamma_\ell X$ for $\ell\Ge2$ satisfies
+\begin{equation*}
+         \pi_i(\gamma_\ell X)=0
+           \qquad(0\Le i\Le\lfloor\log\ell\rfloor-1).
+\end{equation*}
+For degree zero this means connectedness. We use Theorem~7.2 there and the description by the Moore complex in Definition~3.6 and Theorem~3.7. Proposition~\ref{prop:chart-simplicial-Curtis} gives the form with cycles and boundaries. In Chapter~\ref{ch:congruences} the group used for a collection of parents is constructed with such bases. The bound permits filling the boundaries in the required range of dimensions. The passage from these fillings to a single word satisfying the congruences is given there.
+
+% PP Pseudo-Proofs/references.md#references::ref::Conca
+\subsection*{Relations between linear forms}
+
+\leavevmode\phantomsection\label{loc:external-forms}A useful auxiliary result is the bound of one in each summand for the degrees of generators of the ideal in Lemma~\ref{lem:flags-multiview-generators}. This bound follows from \citet[Theorem~4.1 and p.~7]{CDG}. For the method of a minimal violation of the rank inequalities see \citet[Lemma~4.12]{Li13}. Section~\ref{sec:flags-multiview} gives a proof over the fields used here, including the passage from an infinite extension to the original field.
+\fi
+
+\ifoutline\else\clearpage\fi
+\section{The reductions used in this paper}\label{sec:external-reductions}
+\ifoutline\else
+
+% PP Pseudo-Proofs/references.md#references::ref::HJ
+% PP Pseudo-Proofs/references.md#references::ref::CL
+% PP Pseudo-Proofs/references.md#references::ref::GIE
+The reduction at a large alternating section, the use of a shared map and the extension problem on flags are due to \citet{HJSub26}. Table~\ref{tab:external-method} locates the arguments in the order used here. The proof of Theorem~\ref{thm:main} includes the reductions it uses from that preprint. Theorem~1.1 of \citet{HJSub26} supplies the comparison in \eqref{eq:hj}. Chapters~\ref{ch:matrices}--\ref{ch:phases} use the separation by characteristic of \citet[Section~5 and Appendix~F]{HJSub26} and the matrix comparison method of \citet[Appendix~E]{CL26}. The graph bounds in both preprints and the result of \citet{YeChuZhang} mentioned in Section~\ref{sec:prior} are background.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.28}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Chapters here} & \textbf{Appendices} & \textbf{Question}\\
+\midrule
+\ref{ch:actions}--\ref{ch:residual} & A, B, D.7 & Which simple sections can be seen on a short tuple?\\
+\ref{ch:axes}--\ref{ch:outer} & C, D & How can a test on letters reduce the alternating degree?\\
+\ref{ch:readings}--\ref{ch:private} & I, J, K, N & What must two extensions agree on?\\
+\ref{ch:core}--\ref{ch:links} & E, F & How many times do we have to cross a large simple factor?\\
+\ref{ch:prefix}--\ref{ch:kernel} & I, J, N, O & Which equations are imposed on the original maps?\\
+\ref{ch:products}--\ref{ch:medium} & K, L, M & Which groups act on the coefficients of those equations?\\
+\ref{ch:frames}--\ref{ch:chains} & P, Q & When can changes at parent subgroups be realized together?\\
+\ref{ch:moments}--\ref{ch:exposure} & R--V & Which equations follow from restrictions to small spaces?\\
+\ref{ch:groups}--\ref{ch:earlier} & N, O & How do the two field actions give conditions on a common lift?\\
+\ref{ch:schedule}--\ref{ch:recovery} & P, Q, W, X & At which comparison is an earlier list first needed in full?\\
+\ref{ch:algorithm} & Y & In which order are the parameters fixed?\\
+\bottomrule
+\end{tabularx}
+\caption{Questions in the proof and corresponding appendices of \citet{HJSub26}. The matrix comparison is discussed separately.}
+\label{tab:external-method}
+\end{table}
+
+In the matrix comparison we allow both the number of characteristics and the logarithm of the largest characteristic to grow with the dimension parameter, as in Definition~\ref{def:matrix-parameters-scale}. We also keep the permutation of the points on which the colors are read. An element fixing all matrix coordinates can move these points. The hypothesis on the kernel in each characteristic in Definition~\ref{def:matrix-parameters-inputs} permits successive changes of the matrix representations. We prove the needed bound in Theorem~\ref{thm:matrix-matrix-strings}.
+
+In the field calculation the rank inequality of Lemma~\ref{lem:chart-intervals-meet} and the two chains in Theorem~\ref{thm:chart-correction-correction} limit the parents needed to correct one table. A separate argument concerns moments of placements. For the lists required here, Corollary~\ref{cor:flags-gram-placements} uses the error $I-BA$ and a choice of a left inverse for each added full column rank matrix. We can sum at fixed left inverse before varying the added matrix. This avoids the general question about the Gram ideal in Appendix~U.3 of \citet{HJSub26}.
+
+Finally, Lemmas~\ref{lem:paths-rates-block} and~\ref{lem:paths-rates-depth} charge a list only through the blocks above its entry, and Theorem~\ref{thm:paths-entry-rows} verifies the estimate on the original equations. These are the bounds used for the logarithmic lengths in Chapter~\ref{ch:algorithm}.
+\fi

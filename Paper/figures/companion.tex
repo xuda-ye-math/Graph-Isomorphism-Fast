@@ -1,0 +1,20 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    box/.style={draw=Ink!56,rounded corners=2pt,inner sep=5pt,align=center,
+              minimum width=4.45cm,minimum height=1.24cm},
+    proj/.style={box,fill=Accent!7,draw=Accent!80,minimum width=2.15cm},
+    tag/.style={font=\footnotesize,fill=white,inner sep=1.5pt,text=Ink}]
+    \node[box,minimum width=2.35cm] (cover) at (0,0)
+          {$\widehat H$\\[2pt] $\widehat h\in K$};
+    \node[box] (gamma) at (5.52,1.35)
+          {$\Gamma_H\Le\widehat C\times F$\\[2pt] $(c,1)$};
+    \node[box] (old) at (5.52,-1.35)
+          {$H\Le C_H\times L$\\[2pt] $(f(c),1)$};
+    \node[proj] (newc) at (11.07,1.35) {$\widehat C$\\[2pt] $c$};
+    \node[proj] (oldc) at (11.07,-1.35) {$C_H$\\[2pt] $f(c)$};
+    \draw[gi arrow] (cover.east) --node[tag,above=2pt] {$\xi$} (gamma.west);
+    \draw[gi arrow] (cover.east) --node[tag,below=2pt] {$\zeta$} (old.west);
+    \draw[gi arrow] (gamma.east) --node[tag,above=2pt] {project} (newc.west);
+    \draw[gi arrow] (old.east) --node[tag,above=2pt] {project} (oldc.west);
+    \draw[gi arrow] (newc.south) --node[tag,right=3pt] {$f$} (oldc.north);
+\end{tikzpicture}
+

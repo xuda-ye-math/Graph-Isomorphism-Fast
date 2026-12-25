@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+  cellset/.style={rounded corners=1pt,line width=.5pt,draw=Ink!65},
+  removed/.style={text=Ink,fill=Ink!7,minimum height=8pt,inner sep=1.6pt}]
+  \foreach \x/\endx in {0/2.4,4.35/6.15,8.25/9.45,11.65/12.25}{
+    \draw[cellset] (\x,-.96) rectangle (\endx,.34);
+  }
+  \foreach \x/\letter/\upper/\lowerentry in {.3/a/1/0,.9/b/1/1,1.5/c/1/0,2.1/d/1/1,
+       4.65/a/1/0,5.25/b/1/1,5.85/c/1/0}{
+    \node at (\x,.66) {$\letter$};
+    \node at (\x,.02) {$\upper$};
+    \node at (\x,-.64) {$\lowerentry$};
+  }
+  \draw[Accent,thick] (5.85,.02) circle (.231);
+  \foreach \x/\letter/\lowerentry in {8.55/a/0,9.15/b/1,11.95/a/0}{
+    \node at (\x,.66) {$\letter$};
+    \node at (\x,-.64) {$\lowerentry$};
+  }
+  \node[removed] at (8.85,0) {\rule{6pt}{.65pt}};
+  \node[removed] at (11.95,0) {\rule{6pt}{.65pt}};
+  \draw[gi arrow] (2.57,-.3)--node[above,inner sep=3pt] {forget $d$} (4.18,-.3);
+  \draw[gi arrow] (6.32,-.3)--node[above,inner sep=3pt] {$c=0$} (8.08,-.3);
+  \draw[gi arrow] (9.62,-.3)--node[above,inner sep=3pt] {forget $b$} (11.48,-.3);
+  \node at (1.2,-1.39) {$D_X$};
+  \node at (5.25,-1.39) {$\operatorname{pr}_{Y_X(\gamma)}D_X$};
+  \node at (8.85,-1.39) {$D'_X$};
+  \node at (11.95,-1.39) {$\operatorname{pr}_{Z_T}D'_X$};
+\end{tikzpicture}
+

@@ -1,0 +1,660 @@
+\chapter{Relations between simple factors}\label{ch:links}
+\ifoutline\else
+Suppose we have compared the stars at all the simple factors in one layer. We know, for each factor, the set of all maps matching the strings on its star. To see how these answers interact, let $S$ be a nonabelian simple group acting faithfully on $\Omega$. Let $S\times S$ act on $\Omega^2$ and color a pair by whether its entries are equal. Both projections of the color stabilizer are the whole group $S$. Yet its only elements are the pairs $(s,s)$, since the two permutations must agree at each point of $\Omega$.
+
+We will use the alternatives of \citet[Appendix~E.3--E.6]{HJSub26}. We first look for a restriction on one chart, then for a relation between two charts. If the relations are inconsistent, the different maps around a closed walk can give a second action of one of the simple groups. This action is on data from which the inner maps of the layer have already been removed. Comparing the two actions will lead to a restriction, possibly after consulting higher layers of the series. When no restriction remains, we will find independent corrections on all the simple factors that preserve the entire source string.
+
+The problem throughout is to obtain a necessary condition on the group $E$ of the original comparison. In particular, if we solve an auxiliary problem by passing to a subgroup, the answer there must first be lifted back to $E$ before it can be used to restrict the search.
+\fi
+
+\section{A restriction on one chart}\label{sec:core-links}
+\ifoutline\else
+
+Use the notation of Chapter~\ref{ch:series}. We start by describing a test on each of a family of axes. The test compares the charts together with the maps in the parent $H$. When some inner maps are missing, we will give each orbit on six letters its own color. When relating two different charts we will instead ask that the partition into orbits be preserved, allowing the individual parts to move.
+
+% PP Pseudo-Proofs/5_core/9_links.md#5_core/9_links::def::tables
+\begin{definition}\label{def:core-links-tables}
+At a layer $t\Ge i$ let $B=B_t$ and $L=L_t$. In the two strings we can align selected subsets of the axes by comparing the membership bits on the bare domain $\Sigma_t$. We may also align a relation on a bounded number of axes. A necessary strict answer is handled immediately by Lemma~\ref{lem:core-progress-restart} and Lemma~\ref{lem:core-above-above}. An empty answer rules out a match. If neither outcome occurs, the selected sets and bare relations agree and are invariant under the current $E$. Indeed a successful comparison giving the whole group includes the identity.
+
+Consider source and target copies of the selected axes. For two such objects $a,b$ in one possible orbit of underlying axes use a table
+\begin{equation*}
+    \cT_{a,b}\subseteq H\times F.
+\end{equation*}
+In the common charts of Definition~\ref{def:core-series-charts} this table is either empty or a supplied coset. We require the identity, composition and inverse laws on the tables, including between copies. The component in $F$ is read as a map of simple groups, and acts from $\cU_a$ to $\cU_b$. A requirement specified by such a table asks that
+\begin{equation*}
+    (\pi(g),\theta_a(g))\in\cT_{a,ga},
+\end{equation*}
+at every selected axis, using the appropriate source and target copies. It will suffice for the requirement to be necessary for every original solution.
+\end{definition}
+
+We need a strict restriction, so it is safe to enlarge the sets of allowed maps if we can ensure that some element of $E$ is still excluded. This lets us express the new kernel by predicates of bounded arity.
+
+% PP Pseudo-Proofs/5_core/9_links.md#5_core/9_links::lem::deficient
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:core-links-deficient}
+Assume all original solutions satisfy the tables of Definition~\ref{def:core-links-tables}. For each selected axis $a$ put
+\begin{equation*}
+    J_a=\{f:(1,f)\in\cT_{a,a}\}.
+\end{equation*}
+Suppose that the selection is nonempty and that $S_a\nleq J_a$ at every selected axis on either side. In either mode one can impose a necessary, possibly enlarged, condition that gives an empty answer or a proper coset in $E$. It supports a literal restart when required. The calculation uses compact comparisons on retained actions, retained group operations and an advanced comparison.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{An enlargement by colors.} Replace $J_a$ by the subgroup $J_a^+$ of $F$ fixing every individual $J_a$-orbit on $\cU_a^6$. Use a separate color on each orbit. Finding the stabilizer of the resulting string is a compact ordinary comparison by Proposition~\ref{thm:core-retained-ordinary}, since the chart group has log order $O_A(k^2)$ by Lemma~\ref{lem:core-charts-sizes} and Lemma~\ref{lem:basics-classical-outer}, and is faithful on $\cU_a$ by Lemma~\ref{lem:core-series-cut}. We still have $S_a\nleq J_a^+$. Otherwise every $S_a$-orbit on this power is contained in a $J_a$-orbit, contradicting Lemma~\ref{lem:core-charts-probe}.
+
+For every $(h,f)\in\cT_{a,b}$ one has
+\begin{equation*}
+    fJ_af^{-1}=J_b,\qquad fJ_a^+f^{-1}=J_b^+.
+\end{equation*}
+The first equality follows by composition and inversion with this arrow, and the second by transportation of orbit colors. The new groups are consequently transported even by the old arrows between different axes. Replace each table by
+\begin{equation*}
+    \cT_{a,b}^+=\cT_{a,b}(\{1\}\times J_a^+).
+\end{equation*}
+The resulting tables satisfy the same laws. The automorphisms over parent identity at $a$ are exactly $J_a^+$. The new subgroup lists follow by adjoining the indicated generators.
+
+\textup{(2)}\enspace \emph{Lifting through inners.} Project these tables to the parent and outer chart. Apply Lemma~\ref{lem:core-above-outer} at the single-axis occurrences. All of $L$ is in the resulting homogeneous group since $L$ fixes the axes, has trivial parent and supplies only inners. For an actual representative satisfying the projected requirements, take at each axis an arrow of the enlarged table with the same parent and outer class.
+
+This is a fiber of a supplied homomorphism. If $g$ is the representative and $(\pi(g),f_a)$ the chosen arrow to $ga$, then $\theta_a(g)^{-1} f_a$ is inner on the source. Lift the entire tuple of these inners at once to $l\in L$ using the full product $L/B$. We obtain
+\begin{equation*}
+    \pi(gl)=\pi(g),\qquad
+    \theta_a(gl)=\theta_a(g)\theta_a(l)=f_a,
+\end{equation*}
+on the selected axes, so $gl$ satisfies the enlarged requirements.
+
+Correct the projected homogeneous generators in the same way on the source side. Include $B$, lifts of the pure $J_a^+\cap S_a$ on selected axes, and lifts of all other pure factors. This is exactly the part of $L$ satisfying the homogeneous tests. The generated group maps onto the full projected answer modulo $L$ and contains its required kernel there. It therefore gives the full homogeneous answer to the enlarged tests. Apply Proposition~\ref{thm:basics-groups-operations} and Proposition~\ref{thm:basics-model-answer} for all the lifts.
+
+\textup{(3)}\enspace \emph{Strictness and recognition.} A pure inner outside $J_a^+$ at any selected source axis violates its homogeneous source requirement. Such an inner is available in $E$ by the definition of $L/B$. To recognize the restriction inside $K$, take the original arrows with parent $1$ between source axes. Color each axis by its class under these arrows, and each point of the disjoint union of their sixth powers by its own class under the same arrows. Preserve the individual colors.
+
+If the axis class allows a move from $a$ to $b$, fix one original arrow $(1,f)$ making that move. On the single source fiber the other colors are precisely the $J_a$-orbits. An actual chart $f'$ moving $a$ to $b$ preserves all the colors exactly when $f^{-1}f'$ fixes these individual orbits, or $f^{-1}f'\in J_a^+$.
+
+This is precisely the enlarged kernel test, since multiplication by $J_a^+$ cannot create a parent-$1$ arrow where none existed. The axis colors exclude those missing moves. The classes are computable from table representatives and subgroup generators by orbit search. Pull back by Lemma~\ref{lem:core-series-cut} and Definition~\ref{def:core-series-state}. Thus the strict restriction can be used in Lemma~\ref{lem:core-progress-restart}.
+\end{proof}
+\fi
+
+\section{Graphs of isomorphisms}\label{sec:links-diagonal}
+\ifoutline\else
+
+Next suppose two simple groups must act together. The following test from \citet[Appendix~E.3]{HJSub26} uses six letters of one action and a single letter of the other. We state it for arbitrary faithful actions since we will also need it for a pair of primitive quotients.
+
+% PP Pseudo-Proofs/5_core/9_links.md#5_core/9_links::def::diagonal
+\begin{definition}\label{def:core-links-diagonal}
+Let $S$ be a nonabelian simple group acting faithfully on a finite set $\cU$. Let $S'$ act faithfully on a finite set $Z$, and let $\varphi:S\to S'$ be a supplied isomorphism. On $\cU^6\times Z$ take the equivalence relation of lying in the same orbit of
+\begin{equation*}
+    D_\varphi=\{(s,\varphi(s)):s\in S\}.
+\end{equation*}
+This uses equality of parts of a partition. There is no fixed name for an individual part. For two charts we use the letters of the first for $\cU$ and those of the second for $Z$.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/9_links.md#5_core/9_links::lem::diagonal
+\begin{lemma}\label{lem:core-links-diagonal}
+The setwise stabilizer of the partition of Definition~\ref{def:core-links-diagonal} in $S\times S'$ is $D_\varphi$. If bijections on the two sets of letters transport the two simple actions by isomorphisms $\tau,\tau'$, they transport this partition to the partition for $\widetilde\varphi$ exactly when
+\begin{equation*}
+    \tau'\varphi=\widetilde\varphi\tau.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Any subgroup properly containing the graph contains a nonidentity pure element, by removing a graph element with the same first coordinate. Conjugating by the graph generates the whole second factor there by simplicity, and then one has the entire product. Hence the setwise stabilizer is either $D_\varphi$ or the whole product. Suppose this product preserves the partition. Its kernel on the parts contains $D_\varphi$ and is normal, so is the whole product. Indeed the graph is not normal, since conjugation on just the second factor by a nonidentity element changes it. Thus each graph orbit is a product orbit.
+
+Choose a $z\in Z$ moved by $S'$. For a tuple $v\in\cU^6$ we have
+\begin{equation*}
+    D_\varphi(v,z)\cap(\cU^6\times\{z\})
+                     =(\varphi^{-1}(S'_z)v)\times\{z\}.
+\end{equation*}
+If each graph orbit is a product orbit, the right side equals $(Sv)\times\{z\}$. The proper subgroup $\varphi^{-1}(S'_z)$ would have the same orbits on $\cU^6$ as $S$. This contradicts Lemma~\ref{lem:core-charts-probe}. Hence the stabilizer is the graph. Transporting partitions transports their stabilizers within the two simple actions and gives the equation. Conversely the equation carries one graph to the other and hence carries their orbits.
+\end{proof}
+
+We now treat isomorphisms prescribed between several axes. Within a class of related axes, the maps out of one axis must determine all the others.
+
+% PP Pseudo-Proofs/5_core/9_links.md#5_core/9_links::def::links
+\begin{definition}\label{def:core-links-links}
+Take an aligned equivalence on selected axes. On the source, for every related pair $a,b$ supply a map $\varphi_{ab}:S_a\to S_b$ which is an isomorphism, with
+\begin{equation*}
+    \varphi_{aa}=1,\qquad
+    \varphi_{bc}\varphi_{ab}=\varphi_{ac}.
+\end{equation*}
+Give the same data $\varphi'$ on the target. The link condition on an actual map $g$ is
+\begin{equation*}
+    \theta_b(g)\varphi_{ab}
+     =\varphi'_{ga,gb}\theta_a(g).
+\end{equation*}
+A link between distinct axes is called nontrivial. No choice of a common reference between unrelated chart groups is required.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/9_links.md#5_core/9_links::lem::linked
+\begin{lemma}\label{lem:core-links-linked}
+A necessary system of consistent links with at least one nontrivial source link gives an empty answer or a proper coset in $E$, with literal recognition of the kernel when required. The computation uses retained operations and above-layer tests.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Outer classes.} Use ordered related pairs as occurrences. At each pair move allow all parents and precisely those pairs of outer classes that satisfy the link equation modulo inners. The test of two maps modulo inners is well-defined because an isomorphism carries the inner group to the inner group. Composition and inverses respect the equation.
+
+One can list all outer pairs by Lemma~\ref{lem:core-charts-supplement}, using the full automorphism models in the two charts. To compare maps differing by an automorphism of one simple group, compute the difference there on generators and test membership in the inner group. The list is retained by Lemma~\ref{lem:core-charts-sizes}. Apply Lemma~\ref{lem:core-above-outer}. Again $L$ is contained in the resulting homogeneous group.
+
+\textup{(2)}\enspace \emph{Inner correction.} For a projected representative keep its chart on one chosen root $a$ in each class. Prescribe at the other members $b$ the charts
+\begin{equation*}
+    \varphi'_{ga,gb}\theta_a(g)\varphi_{ab}^{-1}.
+\end{equation*}
+These differ from $\theta_b(g)$ by right inners by step 1. Correct by a single lift in $L$. To see consistency, write $f_b$ for the prescribed chart and let $b,c$ be in the same class. Then
+\begin{equation*}
+    f_c\varphi_{bc}
+     =\varphi'_{ga,gc}\theta_a(g)\varphi_{ac}^{-1}\varphi_{bc}
+     =\varphi'_{gb,gc}f_b.
+\end{equation*}
+Correct each homogeneous generator in the same way. In $L/B$ the allowed source kernel is the product of the diagonals in the classes, parametrized by an arbitrary inner $s$ at a root and $\varphi_{ab}(s)$ at each related $b$.
+
+Unselected axes remain arbitrary. Lift these generators and include $B$. This gives the whole solution since all possible images modulo $L$ and the exact kernel in $L$ have been obtained. Any nonidentity pure inner at just one endpoint of a nontrivial link violates the homogeneous source link, by triviality of the center.
+
+\textup{(3)}\enspace \emph{Kernel recognition.} For each ordered pair of distinct related axes use the partition in Definition~\ref{def:core-links-diagonal} on $\cU_a^6\times\cU_b$. Impose its transport by equality of parts on two ordered tuples with those axis roles, together with the bare equivalence. By Lemma~\ref{lem:core-links-diagonal} this imposes precisely the link equation, including for maps inducing arbitrary allowed outer automorphisms. The equality of parts is tested on fourteen chart letters. Hence these predicates have bounded arity on $X$ via Lemma~\ref{lem:core-series-cut}. Use the source predicates for the kernel in Lemma~\ref{lem:core-progress-restart}.
+\end{proof}
+\fi
+
+\section{The stabilizers of the stars}\label{sec:core-exhaustion}
+\ifoutline\else
+
+We develop the star comparisons of \citet[Appendix~E.3]{HJSub26} in a form that we will be able to use also on a higher layer. A star comparison must first return its complete answer in the original axis stabilizer. In particular it may have promoted the chart into a larger quotient during the computation. To read the result we require identity on the \emph{old} parent, leaving the promoted chart free.
+
+We ask successively whether the resulting star stabilizer realizes the full inner group, whether it still does so inside the given simple layer, and whether this requires a matching action on a different axis. Losing the projection inside the layer can produce another faithful action of the same simple group. In the remaining case we obtain independent inner corrections preserving the entire source.
+
+% PP Pseudo-Proofs/5_core/10_exhaustion.md#5_core/10_exhaustion::def::task
+\begin{definition}\label{def:core-exhaustion-task}
+Let the original ordinary call have group $E$, kernel $K$, parent $H$, first nonlow layer $i$ and original query on $Y$. A comparison at $t\Ge i$ uses the \emph{same} $E,K,H$ and a retained $E$-set $V$ with two strings. It is necessary in the following sense. Every solution of the original comparison must match these strings on $V$.
+
+As before $T_a$ is the preimage of the pure $S_a$ in $L_t$. For each $a\in I_t$ there is a star $D_a\subseteq V$, with $g D_a=D_{ga}$ for all $g\in E$. The action of $T_a$ on $V\setminus D_a$ is low. We have the full cosets, on both sides and between them, of all maps in $E$ making a prescribed axis move $a\to b$ and matching the strings on the corresponding stars. For the ordinary case take $t=i$, $V=Y$ and use Lemma~\ref{lem:core-progress-promotion}. Later comparisons will verify these hypotheses separately.
+
+Write $A_a$ for the homogeneous stabilizer of the star string inside the original $K_a$. It is taken on the relevant side of the comparison. This group is obtained from the completed answer for the move $a\to a$ by taking its kernel over $H$. In particular a promoted chart value is allowed to vary here.
+\end{definition}
+
+Suppose the chart map of $A_a$ attains all inners but the part of $A_a$ in $L_t$ has trivial chart map. Then $A_a$ must realize the inners through other coordinates. In this case we will exhibit another set on which $S_a$ acts, constructed from positions fixed by $L_t$. We make precise which maps must respect this action.
+
+% PP Pseudo-Proofs/5_core/10_exhaustion.md#5_core/10_exhaustion::def::second
+\begin{definition}\label{def:core-exhaustion-second}
+On a nonempty selection of axes $j\in I_t$ there are faithful actions of $S_j$ on retained sets $Z_j$ on the two sides. Elements of $Z_j$ are values of occurrences, each occurrence specified by $j$ and a bounded tuple of names in $\Sigma_t$ with finitely many fixed roles. In particular, distinct occurrences may give the same value. The lists include the relation on occurrences at $j$ of having equal values. Every solution of the comparison on $V$ transports these occurrences and equalities and carries the indicated simple actions by $\theta_j$.
+
+Initially we require only the stated properties for solutions. After comparing the bare selection, occurrences and equality predicates by Lemma~\ref{lem:core-above-above}, a strict result permits the original call to restart. In the absence of such a return every element of $E$ acts between the occurrence lists and hence on the sets of values. The resulting bijection of value sets need not conjugate the given simple actions. In particular this step alone does not result in a second group homomorphism to the chart group.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/10_exhaustion.md#5_core/10_exhaustion::lem::kernel
+\begin{lemma}\label{lem:core-exhaustion-kernel}
+Suppose $\theta_a(A_a)$ contains $S_a$ and $\theta_a(A_a\cap L_t)=1$. Let the axes of this type form a nonempty family aligned on both sides. On this family the construction of Definition~\ref{def:core-exhaustion-second} is possible.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The invisible subgroup.} Put $Q=\ker(K\to\Sym(\Sigma_t))$. We have $L_t\Le Q$ by Lemma~\ref{lem:core-series-cut}. The quotient $(Q\cap M_t)/L_t$ is low by Lemma~\ref{lem:core-series-depth}. Also $Q M_t/M_t$ is low. Otherwise there would be a normal step $U/N$ of a composition series above $M_t$ and inside $Q M_t$ with a high simple quotient by Lemma~\ref{lem:core-charts-sizes}.
+
+Every element of $Q M_t$ preserves each $M_t$-orbit on $X^3$ by the first summand of $\Sigma_t$. Both $U$ and $N$ contain $M_t$ and preserve each $M_t$-orbit on $X^3$, so have the same triple orbits. This contradicts Corollary~\ref{cor:basics-triples-single} applied to $U\to U/N$. Thus $Q/L_t$ is low by extension closure.
+
+\textup{(2)}\enspace \emph{Pass to the attained action.} The group $\theta_a(A_a\cap Q)$ is normal in $\theta_a(A_a)$, has low image by step 1 and the hypothesis on $A_a\cap L_t$, and is therefore trivial. Indeed a normal subgroup of a group between $S_a$ and its automorphism group either contains $S_a$ or centralizes it, and this centralizer is trivial. The map on $A_a$ thus descends through the induced permutation action on $\Sigma_t$.
+
+Let $\overline A$ denote the induced group on $\Sigma_t$ and $\bar\theta_a$ the descended map. In this image put
+\begin{equation*}
+    P=\bar\theta_a^{-1}(S_a),\qquad N=\ker\bar\theta_a,
+                 \qquad P/N\simeq S_a.
+\end{equation*}
+On $\Sigma_t^3$ take the $N$-orbits moved by $S_a$. There is at least one by Corollary~\ref{cor:basics-triples-single} applied to $P\to S_a$, and their set carries a faithful action by simplicity. The occurrences are exactly the triples having such a label. For example, the equality relation between two occurrences asks whether the two triples lie in the same $N$-orbit. All orbit, image and kernel computations use Proposition~\ref{thm:basics-groups-operations}.
+
+\textup{(3)}\enspace \emph{Transport.} An actual solution on $V$ conjugates the two star stabilizers into each other, since $K$ is normal and all stars are transported. It conjugates the maps to the chart actions via its own $\theta_a$, hence also the kernels and the actions used in step 2. It therefore gives the specified transport of these second actions.
+\end{proof}
+\fi
+
+\section{Relations among the axes}\label{sec:links-diagram}
+\ifoutline\else
+
+We are left with the case in which the stabilizer at each axis still gives us all the inner maps there, even after requiring identity modulo $L_t$. For each $a$, we examine its relation with each other factor $b$. A relation may appear from the stabilizer at $a$ or from the stabilizer at $b$. We need to remember both.
+
+% PP Pseudo-Proofs/5_core/10_exhaustion.md#5_core/10_exhaustion::def::diagram
+\begin{definition}\label{def:core-exhaustion-diagram}
+Suppose $\theta_a(A_a\cap L_t)=S_a$ for every $a$. Write $\overline A_a$ for the image of $A_a\cap L_t$ in $L_t/B_t$. For $b\ne a$ include an arrow $a\to b$ with value $\varphi:S_a\to S_b$ if the projection of $\overline A_a$ on these two coordinates is the graph of an isomorphism $\varphi$. Include also its inverse in the other direction, recording for each arrow whether it was taken directly or obtained by inversion. Include the identity loop at every axis. This is the initial diagram. A solution on $V$ transports its endpoints and carries each value by
+\begin{equation*}
+    \varphi\longmapsto
+     \theta_b(g)\varphi\theta_a(g)^{-1}.
+\end{equation*}
+The graph test uses the orders, kernels and images of the two coordinate projections and gives the map on generators by lifting. Thus it requires no search through all isomorphisms.
+\end{definition}
+
+For example, suppose the arrows along the sides of a quadrilateral are specified, but there is no arrow on either diagonal. There are two paths of length two between opposite vertices. If the two maps agree, we may supply that diagonal. If they disagree, their discrepancy is a nonidentity automorphism attached to the starting vertex. The advantage of adding many diagonals at once is that we can always express the first disagreement with at most four vertices.
+
+% PP Pseudo-Proofs/5_core/10_exhaustion.md#5_core/10_exhaustion::lem::square
+\begin{lemma}\label{lem:core-exhaustion-square}
+If the initial diagram has an arrow between distinct axes, one can obtain a necessary strict restriction of the original group, show that there is no solution, or construct second actions. The work uses retained group operations, compact and occupied comparisons, and above-layer tests.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Parallel paths.} If there are two arrows with the same endpoints, test equality of their values. An initial disagreement yields a closed walk of length two with nonidentity value. With no disagreement keep a single value per ordered pair. At each subsequent step form all two-step compositions, retaining old arrows by using the identity loops.
+
+Inverses are automatically present since the reverse of a two-step path is again such a path. If two proposed paths $a\to b$ have different values $f,g$, following the first and reversing the second gives a closed walk with value $g^{-1}f\ne1$. Its length is at most four in the diagram \emph{before} this squaring. Use this preceding diagram. If no disagreement occurs, keep the extended diagram with unique values. A strict support increase adds an ordered pair, so there are at most $|I_t|^2$ such steps.
+
+The presence of a disagreement and the stopping round are preserved by every solution. If these tests disagree on the two sides the comparison has no solution. If support and values have stabilized without disagreement, the filled pairs give an equivalence with coherent isomorphisms by the composition rule. Compare its support by Lemma~\ref{lem:core-above-above}, and then use Lemma~\ref{lem:core-links-linked}. This gives a strict restriction or failure. Even when every ordered pair was already present initially, compare the two-step values before declaring the diagram consistent.
+
+\textup{(2)}\enspace \emph{Short walks.} In the disagreement case take all closed walks of lengths one through four with nonidentity value at each base axis $j$, in the diagram specified in step 1. Their distinct values form a set $Z_j$ of automorphisms of $S_j$. At least one set is nonempty. A walk needs at most four axis names with a bounded number of direction labels at initial parallel arrows.
+
+At later steps the endpoints suffice since values at that step are unique. No expansion of a previously composed path is used as a new tuple. Compare occurrence membership, nonempty axes and equality of values at each base as bare predicates on $\Sigma_t$ by Lemma~\ref{lem:core-above-above}. All tests are necessary since a genuine solution carries these values by conjugation by $\theta_j(g)$.
+
+\textup{(3)}\enspace \emph{Conjugation on values.} For each possible move between such axes compute the full set of maps in the common chart group $F$ conjugating their two sets of values to each other. To do this use a retained faithful permutation representation of $\Aut(S)$ from Lemma~\ref{lem:core-charts-supplement}, starting with a chart letter. Each value is an explicit permutation there, so its graph is a string on the square.
+
+Equality of two values after conjugation is exactly transport of their graphs under the diagonal action of $F$. Apply Proposition~\ref{thm:core-retained-ordinary} to get the pair tables with all automorphisms. Represent each conjugacy class encountered by one reference value, its stabilizer and the actual arrows to the listed values. Apply Lemma~\ref{lem:core-auxiliary-occupied} to the two lists of such labels with multiplicity one per distinct value. This returns the stated full sets of chart maps. No enumeration of a whole conjugacy class in $F$ is used.
+
+These sets of maps have the table laws, and can be used with the unrestricted parent $H$ by taking the direct product with $H$ at every nonempty entry. Compare the status that the homogeneous chart subgroup contains $S_j$ by Lemma~\ref{lem:core-above-above}. If the status fails at any axis, use Lemma~\ref{lem:core-links-deficient} on the failing family. Otherwise each $Z_j$ carries the conjugation action of $S_j$.
+
+It is faithful because a nonidentity automorphism cannot centralize the whole inner group, and the inner group is simple. This gives Definition~\ref{def:core-exhaustion-second}. All the tests in the proof give the original necessary restrictions, since actual solutions transport the full diagram at each step.
+\end{proof}
+
+It remains to consider the possibility that no pair gives a relation. We will use the following observation. For a subgroup of a product mapping onto a nonabelian simple group, the kernels of individual projections have either full or trivial image. If several have full image, their intersection still has full image, by the commutator argument of Lemma~\ref{lem:core-series-packing}.
+
+% PP Pseudo-Proofs/5_core/10_exhaustion.md#5_core/10_exhaustion::lem::pure
+\begin{lemma}\label{lem:core-exhaustion-pure}
+If the only initial arrows are identity loops then one can compute a subgroup $P\Le L_t$ preserving the entire source string on $V$ and mapping onto $L_t/B_t$. A set of generating lifts can be taken separately in the groups $T_a$.
+\end{lemma}
+
+\begin{proof}
+Process the axes by decreasing $|S_a|$. Suppose all strictly larger factors already have pure lifts preserving the whole source string. Put $U=\overline A_a$ and write $p_b$ for the projection on $S_b$. In particular $p_a(U)=S_a$. We claim that
+\begin{equation*}
+           p_a(\ker(p_b|_U))=S_a\qquad(b\ne a).
+\end{equation*}
+If $|S_b|>|S_a|$, then $U$ contains pure $S_b$ by induction. Indeed the lifts just obtained lie in $L_t$, fix all axes and preserve the string on the star at $a$. Multiplication by such an element thus clears any $b$-coordinate without affecting the $a$-coordinate.
+
+If $|S_b|\Le|S_a|$, the image on the left is normal in $S_a$. If trivial, $p_a$ would factor through $p_b$ on $U$, giving a surjection $p_b(U)\to S_a$. The orders force $p_b(U)=S_b$ and the surjection to be an isomorphism. The pair projection of $U$ would then be the graph of its inverse, an arrow from $a$ to $b$. This proves the claim.
+
+Intersect all these kernels in $U$. Their iterated commutator still projects onto $S_a$ by perfectness, and is contained in their intersection by normality. Thus pure $S_a$ lies in $U$. With no other axes the assertion follows from $p_a(U)=S_a$ directly.
+
+Consequently $A_a\cap T_a$ maps onto $S_a$. Its kernel on $V\setminus D_a$ still maps onto $S_a$. Otherwise the image of this kernel would be trivial, by normality, making $S_a$ a quotient of the off-star image, which is low by Definition~\ref{def:core-exhaustion-task}. This last kernel preserves the string on the star and acts identically elsewhere, completing the induction.
+
+Generate $P$ from these last kernels over the axes. They are computed inside actual groups by taking permutation kernels and preimages under the given coordinate maps. Their images generate the required product.
+\end{proof}
+
+We collect the alternatives. We call a subgroup such as $P$ in the preceding lemma a group of \emph{source correctors}. Right multiplication by any element of this group keeps the two strings matched.
+
+% PP Pseudo-Proofs/5_core/10_exhaustion.md#5_core/10_exhaustion::thm::alternatives
+\begin{proposition}\label{thm:core-exhaustion-alternatives}
+From the completed star comparisons one obtains failure, a necessary strict restart of the original ordinary comparison, a nonempty family of second actions, or full source correctors $P$ as in Lemma~\ref{lem:core-exhaustion-pure}. The procedures use a fixed polynomial number of retained tests and advanced calls. A restart is on the group of the ordinary caller even when $t>i$.
+\end{proposition}
+
+\begin{proof}
+Take the pair tables of the completed star comparisons and project to $(\pi,\theta_a)$, retaining the named axis move. They satisfy the table laws because successive restrictions on a star compose on that same transported star, and inverses transport in the opposite direction. The homogeneous image over parent identity at $a$ is exactly $\theta_a(A_a)$. Compare the status of containing $S_a$ by Lemma~\ref{lem:core-above-above}. If the status is negative at some axes after alignment, use Lemma~\ref{lem:core-links-deficient} on that family.
+
+Now $\theta_a(A_a\cap L_t)$ is a normal subgroup of $\theta_a(A_a)$ inside $S_a$, hence trivial or $S_a$. Align this status in the same way. If any is trivial use Lemma~\ref{lem:core-exhaustion-kernel}. Otherwise construct the diagram of Definition~\ref{def:core-exhaustion-diagram} and apply Lemma~\ref{lem:core-exhaustion-square} when there are nontrivial arrows.
+
+The presence of such an arrow is itself invariant under solutions, so a discrepancy implies failure. With none use Lemma~\ref{lem:core-exhaustion-pure}. If there are no axes we may take the trivial group of correctors. Every strict outcome used the entire allowed $E$ for a necessary condition. In particular no subgroup used only to compute a star stabilizer has been substituted for $E$.
+\end{proof}
+\fi
+
+\section{A simple group in two faithful actions}\label{sec:core-second}
+\ifoutline\else
+
+We now turn to a second action. The aim is to compare the isomorphisms of simple groups coming from this action with those coming from the original charts. To this end \citet[Appendix~E.4]{HJSub26} use the partition into orbits on forty-tuples. We use seven entries and the graph of an isomorphism from Lemma~\ref{lem:core-links-diagonal}. This works for any two faithful actions of nonabelian simple groups, with no size hypothesis.
+
+On one primitive quotient we can read off the simple group as a socle. On two primitive quotients we can also read off the identification of the two copies of the group, from six entries in one quotient and one in the other. For the actual computation we will take common refinements of partitions of the given sets of letters.
+
+% PP Pseudo-Proofs/5_core/11_second.md#5_core/11_second::def::partition
+\begin{definition}\label{def:core-second-partition}
+Write $r$ for the layer producing second actions. For each selected $j\in I_r$ take both the equality of values on its occurrences and the relation on two ordered lists of seven occurrences saying that their value tuples are in the same $S_j$-orbit on $Z_j^7$. The relation on two tuples thus takes fourteen occurrences, with repetitions allowed. These are predicates on bounded tuples in $\Sigma_r$ with their specified roles. They do not assign a fixed name to an orbit part. All second-action tests may be restricted to an aligned nonempty subset of axes.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/11_second.md#5_core/11_second::lem::intrinsic
+\begin{lemma}\label{lem:core-second-intrinsic}
+Let $S,S'$ be nonabelian simple groups acting faithfully on finite sets $Z,Z'$. Suppose $f:Z\to Z'$ is a bijection taking the partition of $Z^7$ into $S$-orbits to the partition of $(Z')^7$ into $S'$-orbits. Then $f$ induces an isomorphism
+\begin{equation*}
+                     \beta(f):S\longrightarrow S'.
+\end{equation*}
+These isomorphisms respect composition. If $f$ conjugates the given simple actions, it induces this conjugation.
+
+For a generated group of such bijections or a supplied table of them with the map laws, one can compute quotient sets $Z^*$ of the sets of letters, in polynomial time in the input actions and lists. The simple groups still act faithfully on them and the given bijections implement their induced isomorphisms there. The quotient sets may depend on the family, but the isomorphism induced by $f$ depends only on $f$ and the two actions.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One primitive quotient.} Transport the source group to $Z'$ and put
+\begin{equation*}
+              T=fSf^{-1},\qquad G=\langle T,S'\rangle.
+\end{equation*}
+The groups $T$ and $S'$ have exactly the same orbits on $(Z')^7$. Indeed the orbit of $T$ on a tuple is the image of the source orbit and hence is a part of the target partition. Thus $G$ too has these orbits, also on shorter tuples by repetition. In particular the three groups have the same orbits on $Z'$ and on each such orbit the same invariant equivalences, since these are unions of pair orbits.
+
+On any nonsingleton orbit choose a maximal proper invariant equivalence, and let $\Delta$ be the set of its blocks. Both $T$ and $S'$ act faithfully on $\Delta$, since the actions are nontrivial and the groups simple. All three actions on $\Delta$ are primitive and have the same orbits on $\Delta^6$, by taking representatives. Twice applying Lemma~\ref{lem:basics-primitive-closure} gives
+\begin{equation*}
+                 T^\Delta=\soc(G^\Delta)=(S')^\Delta .
+\end{equation*}
+Therefore for each $s\in S$ there is a unique $s'\in S'$ inducing the same permutation of $\Delta$ as $fsf^{-1}$. This gives an isomorphism from $S$ to $S'$.
+
+\textup{(2)}\enspace \emph{Two primitive quotients.} Choose another such quotient $\Lambda$, on the same orbit or a different one. The simultaneous images of $T$ and $S'$ in $(S')^\Delta\times(S')^\Lambda$ are graphs of isomorphisms. They have the same orbits on $\Delta^6\times\Lambda$. To see this, take six representatives of blocks of $\Delta$ and one of a block of $\Lambda$ and use equality of the orbits on seven entries, then project in the indicated coordinates.
+
+By Lemma~\ref{lem:core-links-diagonal}, the stabilizer of this partition inside this product is each of these two graphs. Hence the graphs agree. In particular $fsf^{-1}$ and $s'$ agree on $\Lambda$ whenever they agree on $\Delta$. This proves independence of the choice of primitive quotient.
+
+Write $\beta(f)(s)=s'$. In a composition, choose a primitive quotient at the first object and transport it by the two bijections in succession. Such quotients are transported by part 1, so uniqueness on the final quotient proves the composition law. The same uniqueness proves the assertion about actual conjugation.
+
+\textup{(3)}\enspace \emph{A common refinement.} At each object choose a primitive quotient of one nonsingleton orbit, possible by faithfulness. Extend its partition to the entire set of letters by making the complement of that orbit a single additional part if nonempty. The simple group preserves this partition and acts faithfully on its parts.
+
+For each generating bijection and its inverse, refine the partition at the destination by the image of the partition at the source. Repeat until there is no change. A strict refinement increases the total number of parts, bounded by the sum of the sizes of the given sets. Every partition obtained is a common refinement of extended primitive partitions since the generating maps transport these partitions. Here we only keep the current partition on the letters. We need no enumeration of all the primitive quotients.
+
+On termination every supplied arrow transports the resulting partitions, by using both directions of the refinement. Take their sets of parts for $Z^*$. The simple actions still preserve these partitions and are faithful on their parts, since the initial partitions were coarser and already gave faithful actions.
+
+For an arrow $f$ and $s\in S$, the permutations $fsf^{-1}$ and $\beta(f)(s)$ agree on the parts of every extended primitive partition at the destination, by part 2 and invariance of the complementary part. They therefore agree on the parts of the common refinement, each such part being an intersection of parts. Thus $f$ on the quotients implements $\beta(f)$. Compute this isomorphism on generators by constructive membership in the faithful simple image on the destination quotient. This and the initial primitive quotients use the polynomial operations of Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+\fi
+
+\section{The equation between the two actions}\label{sec:links-equation}
+\ifoutline\else
+
+The preceding lemma gives a second way to map one simple group to another. For an actual solution both maps come from the same permutation. We express this agreement in the coordinates of the source. A fixed change of identification at each target axis then appears in the equation.
+
+% PP Pseudo-Proofs/5_core/11_second.md#5_core/11_second::def::equation
+\begin{definition}\label{def:core-second-equation}
+For a successful partition test leaving the full group we use the following data. We have a nonempty invariant index set $J\subseteq I_r$ and maps
+\begin{equation*}
+    \theta_j(g),\beta_j(g):S_j\longrightarrow S_{gj}
+              \qquad(g\in E,\ j\in J),
+\end{equation*}
+with the composition laws of chart maps. The second family is implemented on the source quotients $Z_j^*$ and is trivial on $L_r$. Thus a change of the form $g\mapsto gl$ with $l\in L_r$ can change the first map by an arbitrary right inner at each axis without changing the second one. For fixed $c_j\in\Aut(S_j)$ the equation at each selected index is
+\begin{equation}\label{eq:links-two-actions}
+    \theta_j(g)=c_{gj}\,\beta_j(g).
+\end{equation}
+For a source automorphism the relative equation uses $c=1$. The $c_j$ need not belong to the actual chart subgroups $F$.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/11_second.md#5_core/11_second::lem::setup
+\begin{lemma}\label{lem:core-second-setup}
+Given the second actions, one can obtain failure or a strict restriction of the original comparison, or construct the data of Definition~\ref{def:core-second-equation} with every original solution satisfying the equation. If any $\beta_j(K_j)$ misses $S_j$, a necessary proper restriction or failure can be obtained directly.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Alignment.} The predicates of Definition~\ref{def:core-second-partition} can be computed by enumerating the bounded tuple sets and traversing the simple orbits. Any solution on the current string set $V$ transports them. Use Lemma~\ref{lem:core-above-above} on these bare predicates, taking the strict exit of Lemma~\ref{lem:core-progress-restart} when applicable. If the full group remains, every $g\in E$ transports the lists between either copy of the aligned data.
+
+The simple groups at corresponding indices are isomorphic by $\theta$. The eligible map tables on the sets of values are given by actual axis moves in $E$ and the occurrence action. One actual reference move per connected object, with the stabilizer action there computed on generators, supplies the tables for Lemma~\ref{lem:core-second-intrinsic}. The quotient values $Z_j^*$ are decoded by the same occurrences, followed by the computed quotient map. Their equivalence is equivariant under the current group.
+
+In the common comparison group one can use the identity map of the occurrences to identify source and target partitions. Let $c_j$ be its induced isomorphism on the two simple groups at $j$ from Lemma~\ref{lem:core-second-intrinsic}, in the common chart. The group maps $\beta_j(g)$ on the source are the induced isomorphisms for the source occurrence action under $g$.
+
+They are trivial on $L_r$ because that group fixes $\Sigma_r$ pointwise by Lemma~\ref{lem:core-series-cut}. For a solution the cross-map between the two sets of values also implements $\theta_j(g)$, by Definition~\ref{def:core-exhaustion-second}. By composition in Lemma~\ref{lem:core-second-intrinsic} this gives precisely \eqref{eq:links-two-actions}, with $c_{gj}$ acting after $\beta_j(g)$.
+
+Equivalently, for each source index $b$ of an actual diagram identification $e$ put
+\begin{equation*}
+    c_b=\theta_b(e)^{-1}\beta_b(e),
+\end{equation*}
+where $\beta_b(e)$ uses the cross identification. For the candidate $eg$ take $b=gj$ and cancel $\theta_{gj}(e)$ on the left to obtain \eqref{eq:links-two-actions}. We use the identity as above when the common action is already aligned.
+
+\textup{(2)}\enspace \emph{A deficient second projection.} The status of $\beta_j(K_j)$ containing $S_j$ is invariant under $E$ by normality and the composition law. On the failing indices construct tables as follows. Use superscripts $0,1$ for source and target and put $c_j^0=1$, $c_j^1=c_j$. For a move $j\to l$ from copy $v$ to copy $w$ intersect the two cosets
+\begin{equation*}
+    \{(\pi(g),\theta_j(g)):g\in E,\ gj=l\},\qquad \{(\pi(g),c_l^w\beta_j(g)(c_j^v)^{-1}):g\in E,\ gj=l\}.
+\end{equation*}
+These are projections of the actual axis coset, with a fixed left and right translation for the second. Before intersection they each satisfy the table laws, so the intersections do also. Compute them by Corollary~\ref{cor:core-retained-diagonal} on the disjoint parent and full automorphism charts, the latter given by Lemma~\ref{lem:core-charts-supplement}. Both orders and degrees are compact, with a single chart added to the parent for this test.
+
+In these two sets we take images separately. An element of the intersection may come from two different members of $E$. Necessity suffices here. An actual solution supplies the very same lift in both sets. The intersections lie in $H\times F$ and their homogeneous projections over $1$ in $H$ are contained in conjugates of the deficient $\beta_j(K_j)$. Thus Lemma~\ref{lem:core-links-deficient} applies to the failing indices.
+\end{proof}
+
+We have now dealt with any failure of the second action to contain the inner group. Next pass to outer automorphisms. We want to test \eqref{eq:links-two-actions} modulo the inner group even on a single invariant subfamily of the indices. Although the outer group is small, the induced action on the indices can still be large.
+
+% PP Pseudo-Proofs/5_core/11_second.md#5_core/11_second::def::tags
+\begin{definition}\label{def:core-second-tags}
+On any nonempty invariant selection $J'\subseteq J$, take the disjoint family of tags
+\begin{equation*}
+    (j,z),\qquad j\in J',\quad z\in\Out(S_j).
+\end{equation*}
+Use the common reference charts on the axis orbits and write $[f]$ for the outer class of an isomorphism in these coordinates. The action is
+\begin{equation}\label{eq:links-tags}
+    g(j,z)=\bigl(gj,[\theta_j(g)]z[\beta_j(g)]^{-1}\bigr).
+\end{equation}
+On each fiber mark $1$ in the source and $[c_j]$ in the target. The test is transport of these marks. This is a genuine action by the composition laws, using retained positions by Lemma~\ref{lem:core-charts-supplement} and Lemma~\ref{lem:core-charts-sizes}.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/11_second.md#5_core/11_second::lem::lift
+\begin{lemma}\label{lem:core-second-lift}
+From the full transporter in $E$ for the marked tags of Definition~\ref{def:core-second-tags} one obtains failure or a necessary proper restriction of the original comparison with literal recognition of its kernel when applicable.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:links-tags}, transport of $1$ to $[c_{gj}]$ is precisely \eqref{eq:links-two-actions} modulo inners. The source group preserving the marks contains $L_r$. For an actual success $g$ we have
+\begin{equation*}
+    \theta_j(g)^{-1}c_{gj}\beta_j(g)\in\Inn(S_j)\qquad(j\in J').
+\end{equation*}
+Choose a simultaneous right correction in $L_r$ inducing these inners, arbitrary at the unselected axes. The $\beta$ images of the correction are all trivial. For this $l\in L_r$ and $j\in J'$ we have
+\begin{equation*}
+    \theta_j(gl)=\theta_j(g)\theta_j(l)
+                 =c_{gj}\beta_j(g)=c_{glj}\beta_j(gl).
+\end{equation*}
+The same prescription corrects the source generators with all $c_j=1$.
+
+Include $B_r$ and lifts of every unselected pure factor. This is the whole subgroup of $L_r$ satisfying the homogeneous equation. As all projected solutions lift modulo $L_r$, these generators and the corrected representative give the full equation coset. It is proper since a nonidentity pure inner at a selected axis violates the homogeneous equation.
+
+In a literal comparison take the partition relation of Definition~\ref{def:core-links-diagonal} on $\cU_j^6\times Z_j^*$ with the identity isomorphism between the two copies of $S_j$. Their actions are faithful by Lemma~\ref{lem:core-series-cut} and Lemma~\ref{lem:core-second-intrinsic}. By Lemma~\ref{lem:core-links-diagonal} preserving this family of relations gives exactly the homogeneous equation on the selected axes.
+
+Occurrences of quotient values are decoded by bounded tuples on $\Sigma_r$ and hence on $X$. The predicates use only a bounded number of these tuples, so the pullback in Definition~\ref{def:core-series-state} supplies the required recognition. Restore the original allowed maps as in Lemma~\ref{lem:core-progress-restart}.
+\end{proof}
+\fi
+
+\section{Control by a later factor}\label{sec:core-controllers}
+\ifoutline\else
+
+In the situation of \eqref{eq:links-tags} we have a comparison on small sets of outer classes with the indices subject to a large permutation group. Following \citet[Appendix~E.5]{HJSub26}, we find for each index where the second action first acquires the whole inner group. This must happen in a strictly later layer, through one specific axis. We can then group the tags by these later axes and compare a temporary string. A necessary restriction obtained in this way always refers to the original group.
+
+% PP Pseudo-Proofs/5_core/12_controllers.md#5_core/12_controllers::def::controller
+\begin{definition}\label{def:core-controllers-controller}
+Take \eqref{eq:links-two-actions} at $r$ with $S_j\Le\beta_j(K_j)$ on the selected axes. For $j$ let
+\begin{equation*}
+    t(j)=\min\{t:\beta_j(M_t\cap K_j)\supseteq S_j\}.
+\end{equation*}
+This exists since $M_d=K$. It is invariant under the $E$-action on indices by normality of the $M_t$, normality of $K$ and the composition laws for $\beta$. For the outer equation use all indices $J'$ at one common such $t$, for example the least value present. Use the tags for $J'$ as the new string domain $V$, with the indicator functions of the source and target marks as the two strings.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/12_controllers.md#5_core/12_controllers::lem::unique
+\begin{lemma}\label{lem:core-controllers-unique}
+One has $t>r$ and, for $j\in J'$,
+\begin{equation*}
+    \beta_j(B_t\cap K_j)=1,\qquad
+    \beta_j(L_t\cap K_j)\supseteq S_j.
+\end{equation*}
+Write $U=L_t\cap K_j$ and let $p_a$ be the projection of $L_t$ to $S_a$. There is a unique axis $a=a(j)\in I_t$ such that $\beta_j|_U$ factors through $U\to p_a(U)$. We say that $a$ controls $j$. The assignment is equivariant under $E$. With
+\begin{equation*}
+    R_a=K_a\cap\ker\theta_a,
+\end{equation*}
+one has $\beta_j(R_a\cap K_j)=1$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The first layer.} All images in the definition are normal in $\beta_j(K_j)$. They are trivial or contain $S_j$, by the trivial centralizer of $S_j$ in its automorphism group. Since $L_r$ fixes the occurrences giving $\beta$ and $M_r/L_r$ is low by Lemma~\ref{lem:core-series-depth}, the image at $r$ is trivial.
+
+This gives $t>r$. The images at $M_{t-1}$, then $B_t$, are trivial after intersecting with $K_j$. For the second assertion use the low quotient $B_t/M_{t-1}$ and the same normality. If the image at $L_t$ were trivial, the image at $M_t$ would come from a section of the low quotient $M_t/L_t$, a contradiction.
+
+\textup{(2)}\enspace \emph{One coordinate.} Each $U\cap\ker p_a$ is normal in $U$ and has normal image in $\beta_j(U)$, so again a trivial image or one containing $S_j$. If all contained $S_j$, their iterated commutator would still have image containing it by perfection. The commutator lies in their intersection $B_t\cap K_j$, impossible by step 1. At least one coordinate therefore suffices.
+
+If distinct $a,b$ sufficed, there would be surjections $f_a:p_a(U)\to\beta_j(U)$ and $f_b:p_b(U)\to\beta_j(U)$. The joint projection would lie in
+\begin{equation*}
+    \{(v,w)\in p_a(U)\times p_b(U): f_a(v)=f_b(w)\}.
+\end{equation*}
+For each $v$ the fraction of $w$ satisfying this equation is $1/|\beta_j(U)|$. Therefore
+\begin{equation*}
+    [L_t:U]\ \Ge\ |\beta_j(U)|\ \Ge\ |S_j|\ >\ |I_r|.
+\end{equation*}
+Here the first inequality uses surjectivity of $L_t$ to $S_a\times S_b$ and the last uses Lemma~\ref{lem:core-charts-sizes}. On the other hand $[L_t:U]$ is the orbit size of $j$ under $L_t$. This proves uniqueness.
+
+\textup{(3)}\enspace \emph{Stabilizers.} Conjugating the factorization transports its coordinate, proving equivariance. In particular $K_j$ fixes $a$. For $g\in R_a\cap K_j$ all commutators with $U$ lie in $U$ and have trivial $p_a$ by the definition of $\theta_a$. Indeed conjugation by $g$ induces the identity on the factor $S_a$. Hence $\beta_j(g)$ centralizes $\beta_j(U)$, which contains $S_j$, so it is trivial. All tests in the proof use projections, generator images and kernels of Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+
+Several indices can be controlled by the same axis. If the group $R_a$ can move one of them to another, we can already enforce a link on the earlier layer.
+
+% PP Pseudo-Proofs/5_core/12_controllers.md#5_core/12_controllers::lem::moves
+\begin{lemma}\label{lem:core-controllers-moves}
+If some $R_a$ moves a $j$ with $a(j)=a$, a necessary strict restriction of the original comparison or a failure follows at the earlier layer $r$. Otherwise $R_a$ fixes all the indices with this control and acts there with trivial $\beta$. In particular $B_t$ then fixes all of $J'$ with trivial $\beta$.
+\end{lemma}
+
+\begin{proof}
+On the indices assigned to $a$ take the orbits of $R_a$. This group is normal in $E_a$, and all such groups are transported by $E$. Thus the resulting partition is invariant under $E$. Within an orbit set $\varphi_{jl}=\beta_j(h)$ for any $h\in R_a$ carrying $j$ to $l$. By Lemma~\ref{lem:core-controllers-unique} two choices differ on the right by an element with trivial image, so the link is well-defined. The composition law gives consistency.
+
+The source links obey $\varphi_{gj,gl}=\beta_l(g)\varphi_{jl}\beta_j(g)^{-1}$ for $g\in E$, by conjugation of the indicated moves. Define target links by $\varphi'_{jl}=c_l\varphi_{jl}c_j^{-1}$. Every solution of \eqref{eq:links-two-actions} therefore satisfies
+\begin{equation*}
+    \theta_l(g)\varphi_{jl}
+          =\varphi'_{gj,gl}\theta_j(g).
+\end{equation*}
+A nontrivial orbit gives a strict restriction or failure by Lemma~\ref{lem:core-links-linked}. If all these orbits are singletons, use Lemma~\ref{lem:core-controllers-unique} and the inclusion $B_t\Le R_a$ for every $a$.
+\end{proof}
+\fi
+
+\section{The comparison of the outer classes}\label{sec:links-temporary}
+\ifoutline\else
+
+Suppose then that the group fixing the parent, the axis and the whole chart at $a$ fixes individually all indices controlled by $a$. We can compare the corresponding tags by adding just that chart to the parent. The star now belongs to the later layer $t$, though the tags themselves come from the earlier layer $r$.
+
+% PP Pseudo-Proofs/5_core/12_controllers.md#5_core/12_controllers::def::temporary
+\begin{definition}\label{def:core-controllers-temporary}
+In the case with no movement in Lemma~\ref{lem:core-controllers-moves}, let $D_a$ be the set of all tags $(j,z)$ with $a(j)=a$, for every axis of $I_t$. On the domain $V$ of Definition~\ref{def:core-controllers-controller}, both homogeneous comparisons and the cross-comparison use the action \eqref{eq:links-tags}. The charts for the tag fibers are at $r$, while the axes indexing the stars are at $t>r$.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/12_controllers.md#5_core/12_controllers::lem::direct
+\begin{lemma}\label{lem:core-controllers-direct}
+The stars are transported by $E$, and $T_a$ has low image off $D_a$. A prescribed star comparison reduces to one comparison with low kernel in the format of Definition~\ref{def:core-series-state}, with at most one chart added to the compact parent. The complete answer lifts to the original allowed maps for the prescribed axis move. The literal case uses only bounded-arity tests and decoders on $X$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Off the star.} Equivariance is Lemma~\ref{lem:core-controllers-unique}. If $b\ne a$ then $T_a\Le R_b$, since its image at $b$ is trivial in $L_t/B_t$. Thus off its star $T_a$ fixes the indices and has trivial $\beta$ there by Lemma~\ref{lem:core-controllers-moves}. The remaining action belongs to a direct product of outer groups by \eqref{eq:links-tags}. This is low, since the outer groups are solvable by Lemma~\ref{lem:basics-classical-outer}.
+
+\textup{(2)}\enspace \emph{Promote and cut.} Require the prescribed axis move by an actual transporter in $E$, and translate the target once. An empty star requires only this test. Otherwise use $E_a$ with kernel $R_a$ and parent the attained image under $(\pi,\theta_a)$. As in Lemma~\ref{lem:core-progress-promotion}, this is compact with one additional chart and has the literal kernel recognition when required. Its kernel fixes the indices of the star with trivial $\beta$ by Lemma~\ref{lem:core-controllers-moves}. Its action on the star is consequently low.
+
+For literal decoders impose the chart cut at $r$ in this group, using the earlier fixed charts. Indeed
+\begin{equation*}
+    L_r\Le B_t\Le R_a ,
+\end{equation*}
+so all chart corrections at $r$ are available. They fix the promoted parent and act trivially on the tags by \eqref{eq:links-tags}, as their earlier chart images are inner and $\beta$ is trivial there. Thus the full joint image on parent and star is preserved. This single cut suffices for the decoders. In the remaining kernel, decoding the axis $j$ and an ordered base for the supplement $W_j$ on $\cU_j$ forces the stabilizer of the decoding tuple to fix its chart and hence every tag there. Use Lemma~\ref{lem:interfaces-records-bases}, Lemma~\ref{lem:core-series-cut} and the orbit decoders of Definition~\ref{def:core-series-state}.
+
+\textup{(3)}\enspace \emph{A low kernel.} Apply Lemma~\ref{lem:core-series-invisible} to the obtained state on this star. It preserves the whole joint image and obtains a low kernel. In a generated input one can use this step directly without needing the preceding chart decoder. A subgroup restriction preserves the already valid decoders.
+
+Compare in the low-kernel state. Take the full preimage in the prescribed-axis stabilizer $E_a$ under the joint action on the promoted parent and $D_a$, using its kernel in $E_a$ before the cuts. Then restore the axis transporter. This yields the exact star comparisons required in Definition~\ref{def:core-exhaustion-task}.
+\end{proof}
+
+The preceding lemma works on one prescribed star. When we have independent correctors we can also recover the whole group of maps transporting the marks. We give this argument together with the one for ordinary stars. In both cases we first cut the layer with the correctors. Only for the temporary problem will we then have to cut earlier layers.
+
+% PP Pseudo-Proofs/5_core/12_controllers.md#5_core/12_controllers::lem::normalize
+\begin{lemma}\label{lem:core-controllers-normalize}
+Suppose the alternatives at layer $t$ give source correctors $P\Le L_t$, preserving the source string on $V$ and mapping onto $L_t/B_t$. In the ordinary case $t=i$, or in the temporary case of Definition~\ref{def:core-controllers-temporary}, one advanced ordinary comparison per direction suffices to recover the exact coset for the current string on $V$ in $E$. A low-kernel state is allowed for this call.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Cut at $t$.} Let $E^{(0)}$ be the chart restriction at $t$. We have $E=E^{(0)}P$. Indeed correction on the right into the prescribed supplements uses arbitrary inners at $t$ and these are supplied by $P$. Thus if $\cS$ is the transporter of the source string to the target,
+\begin{equation*}
+    \cS=(\cS\cap E^{(0)})P.
+\end{equation*}
+The same holds for the source stabilizer. On return adjoin generators of $P$ to those of the computed source stabilizer. No normality of $P$ in $E$ is needed. This step preserves every solution up to designated source corrections and does not require $L_t$ to act trivially on the string domain.
+
+\textup{(2)}\enspace \emph{Ordinary query.} When $t=i$, the cut at $t$ makes the restriction of $M_i$ low, since $B_i$ is low by Lemma~\ref{lem:core-progress-orbit}, the simple product has been cut to small supplements, and $M_i/L_i$ is low. The original decoders still apply. Use the advanced call directly in $E^{(0)}$.
+
+\textup{(3)}\enspace \emph{Earlier cuts for a temporary query.} Now $t>r\Ge i$. Inside $E^{(0)}$ impose the chart cuts at $s<t$ in ascending order, retaining the original layer data. All $L_s$ for $s<t$ are in $B_t$ and hence satisfy the first cut at $t$. On the tags $B_t$ fixes each index with trivial $\beta$ by Lemma~\ref{lem:core-controllers-moves}, so acts through a low product of outer groups. It fixes the parent.
+
+Just before the cut at $s$, the intersection of the current group with $L_s$ still maps onto $L_s/B_s$. Indeed any earlier corrections at $v<s$ are available by induction and are inside $B_s$. For each $l\in L_s$ one can first bring $l$ into the cut at the least index by right multiplication from that layer, then bring the result into the next cut by a correction satisfying all previous cuts. At each stage this does not change $l B_s$. In this intersection take the kernel on the tags and parent as in Lemma~\ref{lem:interfaces-paths-transport}. Its projection to $L_s/B_s$ is normal with low quotient, because the lost tag image is low.
+
+More explicitly, if $U$ denotes this intersection, $N$ its joint kernel on tags and parent, and $p:U\to L_s/B_s$ the attained projection, then
+\begin{equation*}
+    U/N\twoheadrightarrow (L_s/B_s)/p(N).
+\end{equation*}
+The left side is low. Every nontrivial quotient of the high simple product contains a high factor, so $p(N)=L_s/B_s$. Consequently the cut can be corrected using elements invisible to both tags and parent. It preserves their full joint image. The generating procedure of Lemma~\ref{lem:core-series-cut} is applicable at each step, since the correcting product is attained.
+
+The final restricted kernel intersects $M_t$ in a low subgroup by the interval argument of Lemma~\ref{lem:core-series-cut}. In a literal call, for a tag $(j,z)$ use tuples decoding $a=a(j)$ and $j$ and short bases in both $\cU_a$ and $\cU_j$. An element of the restricted kernel fixing this tuple has $\theta_a=1$, hence belongs to $R_a$. It fixes $j$ with $\beta_j=1$. Also $\theta_j=1$ by the earlier base, so the tag is fixed. This supplies the bounded decoders.
+
+\textup{(4)}\enspace \emph{Return.} In the temporary case compare the tags by the advanced call and take the entire preimage in $E^{(0)}$ under the joint action. In both cases restore the source correctors by step 1. If complete answers for the two strings are required independently, run the same calculations on their respective sides, obtaining target correctors by the homogeneous argument of Lemma~\ref{lem:core-exhaustion-pure} whenever needed. In particular the absence of arrows on a side is checked in Proposition~\ref{thm:core-exhaustion-alternatives}.
+\end{proof}
+\fi
+
+\section{The recursion on stars}\label{sec:core-stars}
+\ifoutline\else
+
+We can now assemble the recursion of \citet[Appendix~E.3--E.5]{HJSub26} and estimate its cost as in their Appendix~E.6. Its endpoints are comparisons with a low kernel. One format has a literal description and the other permits a group specified only on generators.
+
+Three types of calls must be distinguished when counting the work.
+\begin{itemize}[leftmargin=1.8em]
+\item A \emph{restart} uses a proper subgroup and the same query. It has just one continuation.
+\item An \emph{advance} is a new ordinary comparison that increases the first nonlow index, decreases the orbit weight at that index, or reaches a low kernel.
+\item A \emph{temporary comparison} tests tags for an outer equation. Its layers increase strictly within one attempt. Individual temporary stars go directly to low-kernel calls. Before using a full tag comparison to restart, we restore the inner corrections and obtain the recognition needed in the literal case.
+\end{itemize}
+
+% PP Pseudo-Proofs/5_core/13_stars.md#5_core/13_stars::def::terminals
+\begin{definition}\label{def:core-stars-terminals}
+Use the thresholds of Definition~\ref{def:basics-model-cuts} and a fixed retained coefficient $A\Ge1$. The input has $E_0=K_0$ given on a faithful set $X$ of size at most $2^{Ak}$. It has the alternating bound. The string domain is a supplied $E_0$-set $Y$ of size at most $2^{Ak}$. Use the comparison convention of Definition~\ref{def:basics-model-transport}, including an actual initial identification when the allowed maps are a coset. In the following two modes the terminal request is the corresponding special case of Definition~\ref{def:interfaces-model-entry} with trivial second factor.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item \emph{Literal.} Set $u=\rho$. At entrance there is literal recognition of $K_0$ on $X$ by predicates of bounded absolute arity, with their incidence data. Each point of $Y$ has a bounded-arity $K_0$-equivariant decoder as in Definition~\ref{def:core-series-state}. Use an initial description of at most $2^{Ak}$ bits, increasing the fixed $A$ if needed. At a terminal, the kernel $K\triangleleft E\Le E_0$ is low at $\rho$, is still literally recognized on $X$, and the terminal string has such decoders for $K$.
+\item \emph{Generated.} Set $u=\gamma=1/x$. At entrance $E_0$ is medium. Arbitrary supplied retained string actions are allowed. At a terminal, the kernel $K\triangleleft E\Le E_0$ is fine, and the attained parent is medium. Neither predicates nor decoders are requested.
+\end{enumerate}
+At either terminal the parent is the supplied faithful compact action $H=E/K$ with log order at most $C_A u^{-4}k^2$. The faithful degree, string degree and the bit length after normalization are bounded by $2^{A' k}$ with fixed $A',C_A$ depending only on the entering constants. The requested answer is a complete comparison in the actual allowed maps, with all preimages in those maps. Write $T$ for the maximum time of one such request at the bounds furnished by this reduction.
+\end{definition}
+
+% PP Pseudo-Proofs/5_core/13_stars.md#5_core/13_stars::lem::step
+\begin{lemma}\label{lem:core-stars-step}
+At a current ordinary state with nonlow kernel one can compute the transporter or obtain one necessary strict restriction supporting a restart on the same ordinary query. The procedure uses advanced ordinary calls, terminal requests, compact comparisons and retained operations. No recursive call at unchanged order is needed inside a temporary comparison.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Start the ordinary layer.} Compute the first nonlow layer $i$ of Definition~\ref{def:core-progress-weight} and take the ordinary stars of Definition~\ref{def:core-progress-star}. The layer has nonempty socle above $B_i$ by Lemma~\ref{lem:core-series-depth} and lowness of $M_{i-1}$. Indeed an empty socle would give $M_i=B_i$, a low extension of a low group. Compute all the star tables by Lemma~\ref{lem:core-progress-promotion}. In particular the kernel for reading a finished star is the one over the parent before promotion. Apply Proposition~\ref{thm:core-exhaustion-alternatives}.
+
+\textup{(2)}\enspace \emph{Responses to a layer.} Failure means the present transporter is empty. A necessary strict result gives the claimed restriction, using Lemma~\ref{lem:core-progress-restart} in the ordinary state. If we have source correctors, apply Lemma~\ref{lem:core-controllers-normalize}. At $i$ this gives the desired transporter. We treat a later layer in part 3.
+
+If a second action is obtained at a layer $r$, apply Lemma~\ref{lem:core-second-setup}. Besides failure or a strict restriction, the remaining outcome is \eqref{eq:links-two-actions} with all its $\beta_j(K_j)$ containing the corresponding inner groups. Take the invariant family in Definition~\ref{def:core-controllers-controller}. By Lemma~\ref{lem:core-controllers-unique} it has a common controlling layer $t>r$.
+
+Apply Lemma~\ref{lem:core-controllers-moves}. Unless this gives the strict exit or failure, construct the temporary stars of Definition~\ref{def:core-controllers-temporary} at $t$ and solve all their pair comparisons by Lemma~\ref{lem:core-controllers-direct}. These meet the hypotheses of Proposition~\ref{thm:core-exhaustion-alternatives}. Apply that proposition to them and repeat part 2 with the new layer.
+
+\textup{(3)}\enspace \emph{Return from a temporary layer.} At any such layer the tag transport is necessary for the original ordinary task. Indeed a solution at the preceding layer transports all its second actions, hence satisfies the full two-action equation and in particular every selected outer equation. This proves necessity by induction over temporary layers. The direct solves only compute tables. They leave the original allowed group intact for all necessary restrictions.
+
+If the later layer gives source correctors, Lemma~\ref{lem:core-controllers-normalize} supplies the full tag comparison in the original $E$. By Lemma~\ref{lem:core-second-lift} this gives failure or a strict necessary restriction in $E$ for the preceding equation. Even if every element satisfies the tag test, the lifted equation is proper because a pure inner at a selected index violates its homogeneous version. This already suffices to restart the ordinary query.
+
+One need not solve the other pending temporary queries. The same immediate return applies to every other strict exit. Further second actions use strictly increasing layer indices and thus cannot continue indefinitely. This proves the reduction and the asserted order of calls.
+\end{proof}
+
+The difference between a restriction and an advance matters here. There can be a long sequence of proper restrictions before an advance. We sum the costs of the individual attempts on this sequence. We will not have to raise the branching bound of one attempt to the length of the sequence.
+
+% PP Pseudo-Proofs/5_core/13_stars.md#5_core/13_stars::lem::size
+\begin{lemma}\label{lem:core-stars-size}
+On each path of the reduction there are $O_A(u^{-4})$ ordinary advances, each adding at most $O_A(k^2)$ to the log order of the compact parent. The terminal bounds in Definition~\ref{def:core-stars-terminals} hold. Between two advances the number of direct operations and comparisons, of potential advanced children and of terminal requests is at most $2^{O_A(k)}$, counted before the time of the individual compact comparisons and terminal requests. After initial input normalization all direct permutation data have size at most $2^{O_A(k)}$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Domains.} The frozen series has $d=O_A(u^{-1})$ intervals by Lemma~\ref{lem:core-series-depth}. The sets $\Sigma_t$ and the actual letters have decoders on at most six original points by Lemma~\ref{lem:core-series-cut}. Their sizes, and all fixed powers used in the diagram comparisons, are at most $2^{O_A(k)}$.
+
+The outer products use a bounded number of factors, each of order $2^{O_A(u^{-2})}$ by Lemma~\ref{lem:core-charts-supplement}. Their size is retained at a polynomial floor in $1/u$. The palette used with them consists only of occupied labels on the displayed occurrences by Lemma~\ref{lem:core-above-outer}. In particular it has at most their retained number of elements.
+
+A new ordinary domain is a subset of the preceding query, a bare predicate domain on bounded tuples of $\Sigma_t$, a graph of the oriented occurrences and their occupied palette, or the tag domain of Definition~\ref{def:core-second-tags}. All the fresh domains in this list are built directly at the original scale from $X$.
+
+Their tuple lengths are independent of the preceding query. Computation of the star tests can use the old query explicitly without making it a coordinate of the new one. This gives one fixed degree coefficient for all ordinary domains, independent of the number of calls.
+
+\textup{(2)}\enspace \emph{Progress and compact orders.} By Lemma~\ref{lem:core-progress-orbit} the parameter $b_i$ at any first nonlow interval is $O_A(u^{-3})$ on these domains. By Lemma~\ref{lem:core-progress-monotone} and Lemma~\ref{lem:core-stars-step}, the first index can only increase and at a fixed first index the weight parameter drops at every advance. At any one of the $O_A(u^{-1})$ possible first indices there are at most $1+O_A(u^{-3})$ advances, including the exit to a later index or terminal. Thus the total number of advances is $O_A(u^{-4})$.
+
+The image on the existing parent domain can only shrink in a restriction. An ordinary promotion adds the single faithful chart of Lemma~\ref{lem:core-progress-promotion}, of log order $O_A(k^2)$.
+
+The temporary direct solve of Lemma~\ref{lem:core-controllers-direct} adds at most one further such chart before its low-kernel call. Temporary layers use the ordinary parent again for each direct solve. The resulting disjoint union of retained faithful charts still has retained degree, and gives the claimed order bound starting with the trivial parent. In generated mode each parent is an image of a subgroup of the entering medium group, so all its sections are medium.
+
+\textup{(3)}\enspace \emph{Literal records.} All added predicates are separate tests on boundedly many decoded arguments. This includes pins, the $22$-tuple colors of Lemma~\ref{lem:core-series-cut}, the tests in Lemma~\ref{lem:core-links-deficient} and Lemma~\ref{lem:core-links-linked}, and the two-action test of Lemma~\ref{lem:core-second-lift}. The occurrences for a second action come from a bounded tuple of the original layer names, even when the diagram generating a value has undergone many squarings.
+
+The extra decoders use at most a bounded number of bases of length $21$ by Lemma~\ref{lem:interfaces-records-bases}. A new decoder is formed from these original tuple roles, or by restricting an existing decoder. Earlier defining predicates are retained individually. There is no recursive substitution of predicates into the arity of a later predicate. Thus every newly written test or decoder has an absolute arity bound on $X$.
+
+On a branch between advances there are at most $\log(|X|!)$ strict ordinary restrictions by Lemma~\ref{lem:core-progress-restart}. There are at most $d$ temporary layers per attempt, and all star, diagram, occurrence, group and predicate constructions take a fixed power of the retained degrees in number and direct data size, including the proper drops inside Lemma~\ref{lem:core-series-invisible}. Their product with the number of restrictions and advances still gives $2^{O_A(k)}$ direct data on a path.
+
+Compress generating lists on the actual retained actions using Proposition~\ref{thm:basics-groups-operations}. Color names can be normalized to integer identifiers by sorting the original names and retaining a dictionary. In particular the initial normalization is polynomial in the input. An old predicate or decoder is copied or restricted and its name is retained. The number and size of tests added at any one location are bounded by the original domain estimates independently of the number of old records.
+
+\textup{(4)}\enspace \emph{Terminal admission and call count.} The preceding bounds give the asserted bit length with a fixed coefficient. In the literal format this gives fixed bounds on the log degree and log table coefficients at entrance to the terminal, within the $2^{x^4}$ allowance of Definition~\ref{def:interfaces-model-entry} for sufficiently large $x$.
+
+Kernel recognition is preserved by the literal clauses of all the restrictions and promotions. The generated case needs no recognition and has fine terminal kernel by the choice of $u$. Compact computations can always be returned by their representatives and compressed generators on the invoking domains, even if their internal auxiliary computations have larger size.
+
+Compute a transporter on one ordered pair by a single continuation after a strict result. In particular if this transporter fails there is no request for two extra recursive self-comparisons at every previous restriction. To obtain a complete answer, run the two homogeneous tasks and the cross task separately at the beginning of a comparison.
+
+Any direct call that needs all three results uses this convention at its own advanced or terminal entrance. Together with the fixed-power constructions counted above, the number of such children and of direct tests between advances is $2^{O_A(k)}$.
+\end{proof}
+
+In the counting argument of \citet[Appendix~E.6]{HJSub26} there are $O_A(u^{-5})$ advances. The product estimate \eqref{eq:series-minimum} and the bound \eqref{eq:series-factor-orbit} for a whole orbit of factors give the exponent four here. In the literal case the base lengths used in the tests are absolute constants.
+
+% PP Pseudo-Proofs/5_core/13_stars.md#5_core/13_stars::thm::driver
+\begin{theorem}\label{thm:core-stars-driver}
+In either mode of Definition~\ref{def:core-stars-terminals} there is a deterministic reduction returning a complete answer using at most $2^{O_A(u^{-4}k)}$ terminal requests of the corresponding kind. With a precision parameter $s\Ge1$, for $x$ sufficiently large and $k\Ge (2+x+s)^{d_A}$ with a fixed $d_A$, the total time on bit length $I$ is at most
+\begin{equation*}
+    (I+2)^{O(1)}
+     +2^{O_A(u^{-4}k)}\bigl(T+2^{k^2/s}\bigr).
+\end{equation*}
+Apart from the initial polynomial term, $s=x$ suffices to keep the nonterminal log cost within $O_A(k^2/x)$ for both $u=\rho$ and $u=\gamma$.
+\end{theorem}
+
+\begin{proof}
+Start with the series of Definition~\ref{def:core-series-intervals}. A low kernel gives exactly a terminal, and a nonlow kernel uses Lemma~\ref{lem:core-stars-step}. After a strict result translate the target and return the restriction's transporter after restoring the representative. This gives the full original transporter, since every original solution was required to lie in the coset imposed.
+
+When no strict result is needed the computations return the transporter with all required preimages. Termination follows from Lemma~\ref{lem:core-stars-size} and the strict subgroup bound. Perform the two self-comparisons even for a failed cross, as in Proposition~\ref{thm:basics-model-answer}.
+
+Let $m=O_A(u^{-4})$ bound the number of advances on a path and let $D=2^{O_A(k)}$ bound both the direct calculations and the number of children between advances, including the separate comparisons. By Lemma~\ref{lem:core-stars-size} the total number of paid requests and direct calculations is at most
+\begin{equation*}
+    \sum_{j=0}^{m} D^{j+1}=2^{O_A(u^{-4}k)}.
+\end{equation*}
+Compact ordinary comparisons, coset intersections and occupied compact labels use Proposition~\ref{thm:core-retained-ordinary}, Corollary~\ref{cor:core-retained-diagonal} and Lemma~\ref{lem:core-auxiliary-occupied}.
+
+Their retained input degree and log-order coefficients are bounded by a fixed constant and $O_A(1+u^{-4})$ respectively. They therefore cost at most $2^{k^2/s+O_A(k)}$ each at the stated polynomial floor after increasing $d_A$. The remaining arithmetic and all returned lists have the direct bounds of Lemma~\ref{lem:core-stars-size}. Summing over the requests and adding the cost of the original input gives the displayed estimate. Finally $u^{-4}=O(x^{12})$ in either mode and $x^{12}k\Le k^2/x$ at a sufficiently high polynomial floor.
+\end{proof}
+
+For a graph input we will use the literal reduction with $u=\rho$. We have retained the original points on which the kernel is described and a compact permutation action of the quotient. The next three chapters treat the lifting of a map in that quotient when the normal layer to be crossed is abelian or a product of nonabelian simple groups.
+\fi

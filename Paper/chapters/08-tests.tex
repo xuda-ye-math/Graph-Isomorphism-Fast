@@ -1,0 +1,348 @@
+\chapter{Simultaneous tests on disjoint sets}\label{ch:tests}
+\ifoutline\else
+We have an alphabet of $q$ letters and a test on a fixed number $\kappa$ of these letters. Initially all even permutations on the test can be lifted to the group of the given presentation. We seek lifts that also preserve the colors of the pending question. Imposing all the colors to find such lifts could be as costly as the original comparison.
+
+We will inspect the list $\Omega$ of addresses a little at a time. At the beginning of a round each test $D$ asks for a set $V(D)$ of new addresses. It chooses the set using only the previously inspected values. We call this set its next \emph{slice}. Our aim for a collection $\cD$ of at most $m$ tests on one side, with $m$ as in \eqref{eq:axes-lengths}, is to prove
+\begin{equation*}
+            \Bigl|\bigcup_{D\in\cD} V(D)\Bigr|\Le q^{-1/2}|\Omega|.
+\end{equation*}
+This makes the comparisons of the new values sufficiently short.
+
+We use the simultaneous tests of \citet[Section~4 and Appendix~C]{HJSub26}. We will compare ordered placements of disjoint tests, requiring one lift for a whole placement. As soon as two length-$m$ placements on one axis on the same side cannot be matched, we obtain a nonconstant coloring of long tuples for Chapter~\ref{ch:axes}. Until this happens, the agreement of placements will give us the bound on the union of the slices. The proof of this bound will use real functions on triples, even though the algorithm itself only computes orbits and compares lists.
+
+If the tests finish without producing such a coloring, the lifts may still be coupled across several alphabets. We determine the couplings and use them to continue with one smaller group.
+\fi
+
+\section{One lift for several tests}\label{sec:alternating-tests}
+\ifoutline\else
+
+Fix an outer question in Definition~\ref{def:alternating-ports-instance} with group $G$ of cap at least $Q$. We call it the \emph{parent} of the comparisons made in this chapter. Assume its allowed coset is nonempty. Use the highest chief factor with alternating degree at least $Q$ as in Lemma~\ref{lem:alternating-axes-chart}, and align the two copies by an allowed map. We have the same $G$, active domain $X$ and list of addresses $\Omega$ on both sides, but the pending values can differ. A \emph{parent map} is an element of $G$, viewed as a map between the indicated copies. A \emph{solution} carries all pending values as well.
+
+% PP Pseudo-Proofs/2_alternating/5_tests.md#2_alternating/5_tests::def::pack
+\begin{definition}\label{def:alternating-tests-pack}
+A \emph{test} is an unordered $\kappa$-subset $D$ of a single alphabet. We run a common sequence of rounds for all tests on all axes on both sides.
+The \emph{history} of one test at a round records, separately for each preceding round, an inspected subset of the original $\Omega$ and the original values on it. On any one test the inspected subsets are disjoint. Histories start empty.
+
+An \emph{ordered pack} of length $s$ consists of $s$ disjoint tests on one axis in a specified sequence, with an ordering of the letters in each test. It is an injective tuple of length $\kappa s$. A map between two packs of the same length must be a parent map, carry the ordered tuple as specified and transport each test's history to that of the corresponding test, with every domain, round and value. The same parent element must satisfy these requirements for all tests of the pack.
+\end{definition}
+
+We call the resulting tuples \emph{placements}, including their choice of side. We also compare two placements on the same side. Composition and inversion preserve all these requirements, so the existence of a map defines an equivalence on the placements. Its classes are their colors. An axis is \emph{uniform} at the round if all its ordered packs of length $m$ have the same color on that side. We do not require different axes to have the same color.
+
+For a test $D$ write $H_D$ for the subgroup of the parent group preserving $D$ setwise, acting evenly on $D$ and preserving its current history. Let $K_D$ be the pointwise stabilizer of $D$ in $H_D$. There is no sign condition elsewhere. In particular the sign tested on $D$ need not equal the sign on its entire alphabet.
+
+% PP Pseudo-Proofs/2_alternating/5_tests.md#2_alternating/5_tests::lem::transport
+\begin{lemma}\label{lem:alternating-tests-transport}
+On a uniform axis any two ordered placements of the same length at most $m$ are related by an actual parent element carrying the indicated histories. In particular $H_D/K_D=\Alt(D)$ for every test there. For any $s\Le m$ disjoint tests with chosen orders one can permute those tests arbitrarily and prescribe, independently on each, any even bijection in those orders.
+There is a simultaneous lift preserving all the indicated histories with their destinations.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:alternating-ports-sizes} we have $q\Ge \kappa m+2$. Pad each placement to length $m$ by disjoint tests, possibly with different padding. Equal colors give the desired map on the full placements, hence on the specified ones. To realize given permutations of the tests and bijections within them, use the given order in the first placement and its prescribed image order in the second. The resulting map induces the desired bijections. In particular, for a single test we can realize all its even permutations in $H_D$.
+\end{proof}
+
+Assume for now that every axis is uniform on both sides. For each test we have a quotient $\Alt(D)$ of its history stabilizer with the sign condition. We would like to impose the additional requirement of fixing every unread address. We first consider the effect of fixing one orbit of addresses pointwise.
+
+% PP Pseudo-Proofs/2_alternating/5_tests.md#2_alternating/5_tests::def::visible
+\begin{definition}\label{def:alternating-tests-visible}
+At a round with all axes uniform, fix $D$ and write $\theta_D:H_D\to\Alt(D)$ for the restriction. On any $H_D$-set a whole orbit $Y$ is \emph{visible} if
+\begin{equation*}
+    \theta_D\!\Bigl(\bigcap_{y\in Y}(H_D)_y\Bigr)
+                     \ne\Alt(D).
+\end{equation*}
+Thus some even permutation of $D$ cannot be realized while fixing every point of $Y$. A different lift for each individual point would not settle this question. We call a point of a visible orbit \emph{visible}. The next slice $V(D)$ is the union of all visible orbits on $\Omega$ not yet inspected by this test. It is well defined because every earlier inspected domain is $H_D$-invariant.
+If some slice is nonempty, append one slice, with its actual values, to every test's history. Empty slices at individual tests are permitted. If all are empty, stop. We check uniformity again after each update, before computing any further slices.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/5_tests.md#2_alternating/5_tests::lem::invariance
+\begin{lemma}\label{lem:alternating-tests-invariance}
+At a round with all axes uniform, any parent map carrying a test to another and preserving its previous history conjugates the two test groups and transports the next slice. Thus any map of packs transports their next slices individually, including overlaps. Every solution on the whole original $\Omega$ transports the entire history construction, hence all the pack colors.
+All the groups and slices in the assertion refer to the individual test even inside a pack.
+\end{lemma}
+
+\begin{proof}
+The definition of $H_D$ uses only the given test and history within the same parent. Evenness is invariant under change of coordinates, so those groups and their pointwise subgroups are conjugated. This conjugacy transports the action on $\Omega$, its orbits and the images of their kernels. It also transports the earlier inspected domains. This proves the assertion about slices.
+Induction starting at the empty histories shows the assertion for every solution since it carries the new values as well.
+\end{proof}
+
+% PP Pseudo-Proofs/2_alternating/5_tests.md#2_alternating/5_tests::lem::positions
+\begin{lemma}\label{lem:alternating-tests-positions}
+At a uniform round an address is visible exactly when some operand of its ordered tuple is in a visible orbit on $X$. When $V(D)$ is empty, put
+\begin{equation*}
+    J_D=\{g\in H_D:\ g\omega=\omega
+        \text{ for each uninspected }\omega\in\Omega\}.
+\end{equation*}
+The subgroup $J_D$ maps onto $\Alt(D)$ and consists of automorphisms of the full query on that side. Given $H_D$, these tests and the subgroup computation are polynomial in the presentation and list lengths.
+\end{lemma}
+
+\begin{proof}
+Write $M(Y)$ for the pointwise kernel on an $H_D$-orbit $Y$. For $\omega=(c;x_1,\ldots,x_b)$ one has
+\begin{equation*}
+    M(H_D\omega)=\bigcap_{j=1}^b M(H_D x_j).
+\end{equation*}
+Indeed the tuple orbit projects onto each operand orbit, and all moving parts occur as operands. Each of these kernels is normal in $H_D$. If one has proper image then the intersection has proper image. Conversely, for normal subgroups $A,B$ with full image we have
+\begin{equation*}
+       [A,B]\Le A\cap B,\qquad
+       \theta_D([A,B])=[\Alt(D),\Alt(D)]=\Alt(D).
+\end{equation*}
+Induct on the number of subgroups.
+The empty intersection means $H_D$. Thus visibility on tuples is exactly as stated.
+
+On stopping at test $D$ each uninspected orbit has pointwise kernel mapping onto $\Alt(D)$. Their intersection has the same property. Its elements preserve every inspected value by the history requirement and all other values by pointwise fixation. Compute orbits, kernel generators and restrictions by Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+\fi
+
+\section{A point and its orbit}\label{sec:alternating-packing}
+\ifoutline\else
+
+We need to bound the number of visible points for a given test $D$. There are two different questions about a point $y$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item Can we lift every even permutation of $D$ while fixing $y$?
+\item Can we lift every even permutation of $D$ while fixing every point of $H_Dy$?
+\end{enumerate}
+The second question is stronger. For example, let a nonabelian simple group $T$ replace the alternating group, and let $T\times T$ act on $T$ by $(a,b)y=ayb^{-1}$. Every point stabilizer projects onto the first factor, since one may take $b=y^{-1}ay$. The pointwise kernel of the entire orbit is trivial, since the center of $T$ is trivial.
+
+First we treat the point question for many actions at once. We will apply the bound not only to individual tests but also to pairs of tests, including their interchanges. For the orbit question the extra permutations will let us use transitivity on the simple factors as required in Corollary~\ref{cor:basics-triples-centered}.
+
+% PP Pseudo-Proofs/2_alternating/6_packing.md#2_alternating/6_packing::lem::index
+\begin{lemma}\label{lem:alternating-packing-index}
+Let $G$ act on a finite set $X$. For $1\Le j\Le M$ let $H_j\Le G$ have a quotient $T_j$ with kernel $K_j$. Write $E_j$ for the points \emph{affected} by this quotient, that is, those $z\in X$ for which the stabilizer $(H_j)_z$ fails to map onto $T_j$. Let $r\Ge1$ be an integer. Suppose for all $A\subseteq\{1,\ldots,M\}$ with $|A|\Le2r$ that the following simultaneous quotient map is onto.
+\begin{equation*}
+       \bigcap_{j\in A} H_j\longrightarrow \prod_{j\in A}T_j.
+\end{equation*}
+At every $z\in X$ we have
+\begin{equation}\label{eq:tests-point}
+                      |\{j:z\in E_j\}|\Le r|X|^{1/r}.
+\end{equation}
+In particular if the $E_j$ have equal mass $\epsilon$ in a probability measure on $X$, then $M\epsilon\Le r|X|^{1/r}$.
+\end{lemma}
+
+\begin{proof}
+The set $E_j$ is a union of $H_j$-orbits, precisely those containing more than one $K_j$-orbit. Indeed $H_j=K_j(H_j)_z$ is equivalent to $H_j z=K_j z$. Within such an orbit choose a nonzero value on each $K_j$-orbit, with sum zero over those orbits. This is possible by using ones and one negative value. Use zero on the other $H_j$-orbits.
+The resulting real function $f_j$ is kernel-invariant and its average under the quotient vanishes at every point, since the quotient permutes each family of kernel-orbits transitively. In particular the support of $f_j$ is exactly the affected set for $j$.
+
+For each $r$-subset $A$ of $\{1,\ldots,M\}$ put $F_A=\prod_{j\in A}f_j$. For $A\ne B$ take $i\in A\setminus B$. For each $u\in T_i$ choose a lift $g_u$ in the common intersection for $A\cup B$ with image $u$ at $i$ and identity on the other coordinates there. These lifts exist since $|A\cup B|\Le 2r$. They fix every $f_j$ in the two products except possibly $f_i$. Thus
+\begin{equation*}
+    \sum_z F_A(z)F_B(z)=\frac{1}{|T_i|}\sum_{u\in T_i}\sum_z F_A(g_u z)F_B(g_u z)
+    =\sum_z\Biggl(\prod_{j\in A\setminus\{i\}}f_j(z)\Biggr) F_B(z)\,\frac{1}{|T_i|}\sum_{u\in T_i}f_i(g_u z)=0.
+\end{equation*}
+This uses counting measure for the inner product. The probability in the statement need not be invariant.
+
+The nonzero products are pairwise orthogonal, so there are at most $|X|$ of them. If $z$ lies in $u$ of the affected sets, each of the corresponding $\binom ur$ products is nonzero at $z$. For $u\Ge r$ we have
+\begin{equation*}
+                     (u/r)^r\Le\binom ur\Le |X|,
+\end{equation*}
+by comparing the factors $(u-i)/(r-i)$. This gives \eqref{eq:tests-point}, which is immediate for $u<r$. Integrating gives the last assertion.
+\end{proof}
+
+The simultaneous quotient hypothesis will follow from uniformity. From now on $r,h,m$ are as in \eqref{eq:axes-lengths}. Return to a fixed uniform axis on one side of the comparison. Here and in the rest of this counting argument $I$ will index tests within that one axis.
+
+% PP Pseudo-Proofs/2_alternating/6_packing.md#2_alternating/6_packing::def::joint
+\begin{definition}\label{def:alternating-packing-joint}
+At a uniform axis take a set $I$ of $h$ disjoint tests and choose orders on them. The group $P_I$ consists of parent maps permuting the tests, preserving their histories with their destinations and acting by even maps in the indicated orders. Within $P_I$ let $H_I$ be the subgroup fixing each test setwise and $K_I$ the subgroup fixing all their letters pointwise. By Lemma~\ref{lem:alternating-tests-transport},
+\begin{equation*}
+    P_I/K_I\simeq\Alt(\kappa)^I\rtimes\Sym(I),\qquad H_I/K_I\simeq\Alt(\kappa)^I.
+\end{equation*}
+Call a point $z\in X$ \emph{bad for $I$} when $K_I z\ne P_I z$, and good otherwise. Equivalently, a good point can be fixed while realizing any element of $P_I/K_I$, including the permutations interchanging tests.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/6_packing.md#2_alternating/6_packing::lem::affected
+\begin{lemma}\label{lem:alternating-packing-affected}
+On a uniform axis, for every $G$-invariant probability measure on $X$, the mass affected by the individual quotient $H_D/K_D$ is $O(rq^{-3/4})$. For any $I$ the mass of bad points is $O(h^2 r q^{-3/4})$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Individual actions.} Use $\lfloor q/\kappa\rfloor$ disjoint tests including $D$. This number is $\Omega(q)$ since $\kappa$ is absolute. They have the same affected mass by Lemma~\ref{lem:alternating-tests-transport}, which conjugates their actions. Up to $2r$ lift jointly by the same result since $2r\Le m$. The bound follows from Lemma~\ref{lem:alternating-packing-index} since $|X|^{1/r}\Le N^{2/r}\Le q^{1/4}$.
+
+\textup{(2)}\enspace \emph{Pairs with a fixed context.} For two tests $D,E\in I$ take in $P_I$ the subgroup fixing all other test letters pointwise. Its quotient by $K_I$ is
+\begin{equation*}
+    (\Alt(\kappa)^2)\rtimes C_2 ,
+\end{equation*}
+supported on the pair. Fix the other $h-2$ tests as context and choose $\lfloor(q-(h-2)\kappa)/(2\kappa)\rfloor$ disjoint fresh pairs, including $D,E$. For each pair use its union with the fixed context in place of $I$, then take the corresponding pair group. The kernels for different pairs need not be the same. There are $\Omega(q)$ pairs, since $\kappa$ is absolute and $q\gg h\kappa$ by Lemma~\ref{lem:alternating-ports-sizes}.
+
+The affected masses agree, by placing pairs with the context fixed and their orders transported. Up to $2r$ pairs lift independently on their entire quotients. This needs $h-2+4r\Le m$ tests and follows from Lemma~\ref{lem:alternating-tests-transport}, including the prescribed pair swaps. Thus the affected mass for this pair is $O(rq^{-3/4})$.
+
+\textup{(3)}\enspace \emph{All interchanges.} A point unaffected by every such pair for $I$ has stabilizer image in $P_I/K_I$ containing each full pair group. These generate the whole quotient, because they give all individual factors and all transpositions of tests. We use here that the image of a point stabilizer is a group. The separate maps can be multiplied while still fixing the point. The point is therefore not bad. Summing the bound for the $\binom h2$ pairs proves the assertion.
+\end{proof}
+\fi
+
+\section{Bounding the visible part of the list}\label{sec:tests-support}
+\ifoutline\else
+
+The preceding estimate controls points at which a lift fails. We still have to treat visible orbits where every single point can be fixed while lifting an arbitrary even permutation. We use the difference exhibited by the two-sided action of $T$ at the beginning of Section~\ref{sec:alternating-packing}. Even in this case a lift of a nonidentity element has to move a substantial fraction of the orbit.
+
+% PP Pseudo-Proofs/2_alternating/6_packing.md#2_alternating/6_packing::lem::support
+\begin{lemma}\label{lem:alternating-packing-support}
+At a uniform axis let $Y\subseteq X$ be a visible $H_D$-orbit on which $K_D$ is transitive. Every $g\in H_D\setminus K_D$ moves at least $|Y|/3$ points of $Y$.
+\end{lemma}
+
+\begin{proof}
+The kernel on $Y$ has normal proper image in $\Alt(D)$ and hence trivial image. Take $g$ outside $K_D$ of smallest support size $u$ on $Y$, so $u>0$. Choose a conjugate $g'$ with noncommuting quotient image. Otherwise the image of $g$ commutes with all its conjugates, which generate the simple group, contradicting its trivial center.
+Conjugate $g'$ by a uniformly chosen element of $K_D$, obtaining $v$. Its quotient image is unchanged. By transitivity of $K_D$, each point of $Y$ has probability $u/|Y|$ of belonging to the support of $v$. Thus the expected size of the intersection of the supports of $g$ and $v$ on $Y$ is $u^2/|Y|$.
+
+Write $A$ for a realized intersection of the supports. Outside $A\cup g^{-1}A\cup v^{-1}A$ the two products $gv$ and $vg$ agree. For example, if only $g$ moves $z$, then $gz\in\supp(g)$ and $gz\notin A$ since $z\notin g^{-1}A$. Thus $v$ fixes $gz$. The commutator $gv(vg)^{-1}$ thus moves at most $3|A|$ points, since its support is the image under $vg$ of the points where the products differ. It is outside $K_D$, so $u\Le 3u^2/|Y|$ on averaging.
+\end{proof}
+
+We now use all the tests of one family $I$. An orbit on which their kernel acts transitively is especially useful when the quotient still has all its simple factors there. To see why, we will construct functions on triples, one for each choice of the family. Two families can overlap. We arrange for a lift to act nontrivially in just one test which distinguishes them, as in Figure~\ref{fig:tests}. This will give the required orthogonality.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/tests}
+    \caption{Two families shown schematically with four tests each, sharing $D_4$. The prescribed action is $u\in\Alt(D_2)$ on $D_2$ and the identity on each other test.}
+    \label{fig:tests}
+\end{figure}
+
+% PP Pseudo-Proofs/2_alternating/6_packing.md#2_alternating/6_packing::lem::visibility
+\begin{lemma}\label{lem:alternating-packing-visibility}
+When all axes are uniform, for any test $D$ and any $G$-invariant probability measure on $X$, visible $H_D$-orbits have total mass $O(h^2 r q^{-3/4})$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A common good orbit.} The visible orbits with intransitive $K_D$ are counted by Lemma~\ref{lem:alternating-packing-affected}. Fix one family $I$ of $h$ disjoint tests containing $D$, for use with \emph{all} the remaining visible orbits. This is possible by Lemma~\ref{lem:alternating-ports-sizes}. Take such a visible orbit $Y$, so $K_D$ is transitive on $Y$. Suppose fewer than $|Y|/3$ of its points are bad for $I$. For a good point $y\in Y$,
+\begin{equation*}
+    K_I y=H_I y=P_I y,\qquad H_I y\subseteq H_D y=Y.
+\end{equation*}
+The equalities follow from $K_I\Le H_I\Le P_I$, and the inclusion from $H_I\Le H_D$. The whole displayed orbit is good since $K_I$ is normal in $P_I$. This does not require $P_I$ to preserve $Y$.
+
+Some such common orbit $Z$ of good points has pointwise kernel in $H_I$ with trivial projection on the $D$ factor. Indeed each such kernel is normal in $H_I$, so the projection is trivial or full. If all were full, an iterated commutator would still have full projection and fix all good points of $Y$.
+This would give an element of $H_D\setminus K_D$ moving fewer than $|Y|/3$ points there, contrary to Lemma~\ref{lem:alternating-packing-support}.
+
+\textup{(2)}\enspace \emph{A function on triples.} The pointwise kernel on $Z$ in $H_I$ is normal under $P_I$ as well, since $Z$ is a $P_I$-orbit and $H_I$ is normal there. Its projection is therefore trivial on every factor, by transitivity on $I$. In particular it is contained in $K_I$. Denoting induced permutation groups by a superscript $Z$, we obtain
+\begin{equation*}
+    H_I^Z/K_I^Z\simeq H_I/K_I
+                  =\Alt(\kappa)^I.
+\end{equation*}
+Both groups in the quotient are normal in $P_I^Z$, which still permutes the factors transitively. The $H_I$-action here is transitive and the least index in $\Alt(\kappa)$ is $\kappa>\mu_*$.
+By Corollary~\ref{cor:basics-triples-centered} there is a nonzero $K_I$-invariant function on $Z^3$ with average zero under each pure factor. Extend it by zero to $X^3$. The function is still invariant under $K_I$ and has the same vanishing averages, since $Z$ is invariant under $H_I$.
+
+\textup{(3)}\enspace \emph{Too many orthogonal functions.} Extend the tests in $I$ to a disjoint family of $M=\lfloor q/\kappa\rfloor$ tests on this axis. For every $h$-subset $I'$ of the family use Lemma~\ref{lem:alternating-tests-transport} to move the function to one for $I'$, using the chosen orders. The groups are conjugated as required by preservation of the test histories.
+For distinct $h$-subsets $I_1,I_2$, write $f_1,f_2$ for these functions and choose $D_0\in I_1\setminus I_2$. For each $u\in\Alt(D_0)$ lift $u$ with identity on all other tests of $I_1\cup I_2$, preserving all their histories. This is possible on at most $2h\Le m$ tests. The lift $g_u$ belongs to $H_{I_1}\cap K_{I_2}$. Thus $f_2(g_u z)=f_2(z)$ for every $z\in X^3$ and the average of $f_1(g_u z)$ over $u$ is zero. Averaging the counting inner product over these lifts gives $\langle f_1,f_2\rangle=0$.
+
+For sufficiently large $x$ we have $M/h\Ge q^{1/2}$ since $h=O(x^3)$ and $\kappa$ is absolute. Thus
+\begin{equation*}
+    \binom Mh\Ge(M/h)^h\Ge q^{h/2}\Ge N^9>|X|^3 ,
+\end{equation*}
+impossible for nonzero orthogonal functions. This proves that at least a third of each remaining visible orbit is bad for the same $I$. The probability is constant per point on each $H_D$-orbit. Summing and using the joint estimate in Lemma~\ref{lem:alternating-packing-affected} proves the bound.
+\end{proof}
+
+% PP Pseudo-Proofs/2_alternating/6_packing.md#2_alternating/6_packing::cor::slices
+\begin{corollary}\label{cor:alternating-packing-slices}
+When all axes are uniform the union of the next slices at up to $m$ tests on one side has size at most $q^{-1/2}|\Omega|$.
+\end{corollary}
+
+\begin{proof}
+Partition the list by length and fixed tag. For each nonempty part consider its uniform distribution. Each coordinate has a $G$-invariant marginal on $X$. Use Lemma~\ref{lem:alternating-tests-positions} and Lemma~\ref{lem:alternating-packing-visibility}, summing over at most $L$ coordinates and at most $m$ tests. Zero-operand addresses are invisible.
+The resulting fraction on each part is at most $O(m L h^2 r q^{-3/4})\Le q^{-1/2}$ by Lemma~\ref{lem:alternating-ports-sizes}, since the prefactor is polynomial in $x$. Summing the parts proves the result.
+\end{proof}
+\fi
+
+\section{Updating the comparisons}\label{sec:alternating-rounds}
+\ifoutline\else
+
+We can now run the rounds. We keep two tables of exact answers. The first compares one test at a time to compute the next slices. The second compares whole ordered packs to decide uniformity. From either table a query will go to the same outer algorithm on a shorter list. Recall that even an auxiliary point occurring in the current presentation has its image determined by the action on $X$.
+
+% PP Pseudo-Proofs/2_alternating/7_rounds.md#2_alternating/7_rounds::def::prefix
+\begin{definition}\label{def:alternating-rounds-prefix}
+At a question with large factor degree $q$, a \emph{prefix request} is a directed outer question on the same active $X$ with cap no greater than the old cap, using a subgroup of the parent and a subset of at most $q^{-1/2}|\Omega|$ original addresses. We augment the presentation with the current chart data, prescribed placements and histories. The new question compares the old values on that subset.
+Here the prefix is a stage of the history. Its new addresses may lie anywhere in the old list. The length bound is on the new list of addresses. We keep all earlier inspected domains in the presentation.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/7_rounds.md#2_alternating/7_rounds::lem::round
+\begin{lemma}\label{lem:alternating-rounds-round}
+With $N^{O(1)}$ prefix requests one can either find a nonuniform axis and obtain the exact colors of the length-$m$ placements on all axes on both sides, or reach a round with all axes uniform and every next slice empty. In the second case one obtains all the groups $J_D$ of Lemma~\ref{lem:alternating-tests-positions}. All additional work is polynomial in $N$ and the current presentation length.
+Each prefix request adds at most $N^{O(1)}$ bits to the presentation and uses the old active set. The exponents are absolute.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The ordered comparisons.} For lengths $1$ and $m$ store the directed comparison of every pair of placements, on either side or across sides. At the start these are just ordered point prescriptions on actual chart letters. Compute each coset or emptiness by successive point sifts and pointwise stabilizers using Proposition~\ref{thm:basics-groups-operations}.
+The chart letters are forced by the active set by Lemma~\ref{lem:alternating-axes-chart}.
+
+At any later round the stored comparisons are to be exactly those of Definition~\ref{def:alternating-tests-pack}. Their nonemptiness gives equivalence classes on the placements of length $m$. Give the classes distinct common names across the two sides. If any axis is nonuniform, return these colors. A solution of the original question carries all of them by Lemma~\ref{lem:alternating-tests-invariance}.
+
+\textup{(2)}\enspace \emph{Single-test groups.} Otherwise every axis is uniform. From one ordering of a test $D$, take the union of its length-one comparison cosets to all orderings of that same test obtained by an even permutation. These cosets are on the same side. Their union is exactly $H_D$ by definition. One gets generators by taking the stabilizer of the original ordering and the successful representatives. Pointwise stabilization gives $K_D$.
+Use Lemma~\ref{lem:alternating-tests-positions} to find each next slice and to compute $J_D$ if all slices are empty. This is why we kept the separate comparisons for one test. The maps of a whole pack could have imposed extra history conditions from its other tests.
+
+\textup{(3)}\enspace \emph{One child for an update.} Suppose some slice is nonempty. For each stored nonempty comparison, all its maps carry the next domains individually by Lemma~\ref{lem:alternating-tests-invariance}. Thus their union on the source is invariant under the source group of this comparison and is transported by its representative. Its size satisfies Corollary~\ref{cor:alternating-packing-slices}, also for length one.
+
+Explicitly, let $aU$ be the stored comparison for packs with source tests $D_1,\ldots,D_s$ and target tests $D'_1,\ldots,D'_s$. Let $c,c'$ denote the pending colors. Replace that comparison with
+\begin{equation*}
+    \Biggl\{g\in aU:\ c(\omega)=c'(g\omega)
+               \text{ for all }\omega\in\bigcup_{j=1}^s V(D_j)\Biggr\}.
+\end{equation*}
+This is one prefix request unless the union is empty. Even for overlapping slices, a single comparison suffices, since every $g\in aU$ already carries each $V(D_j)$ to $V(D'_j)$ and the value at a shared address is the same. A previously empty comparison stays empty.
+Use the slices fixed at the start of the round for \emph{all} updates before beginning the next round.
+
+To present a stored comparison use the parent data, the ordered point prescriptions as named colors, and records of the inspected domains and values from the tests in the placement. For example, on one copy of the address list add one color per test position specifying absence, or the round and value. These use Lemma~\ref{lem:alternating-encodings-address}.
+This presentation imposes precisely the previous comparison. The prefix return supplies its new actual group and representative. Only the prescribed histories and values need to be retained for the next update, since the child was exact on those data. No internal restrictions used by the child are added.
+
+\textup{(4)}\enspace \emph{Count.} There are at most $2|I|q^{\kappa m}$ placements of length $m$ and at most that many of length one, where $I$ is the set of axes. Here $|I|\Le\log(|X|!)$ and the lengths satisfy Lemma~\ref{lem:alternating-ports-sizes}. The number of updates is at most the number of tests times $|\Omega|$, summing over the two copies, since each update inspects a new address somewhere.
+Each update of the two tables uses at most one prefix request for each ordered comparison. The new records use only old addresses with round numbers, values and test positions. They have the claimed bound after replacing equal fixed values by the same integer. The algorithms can compress the returned generators on the active $X$ and keep their forced actions on all auxiliary points.
+\end{proof}
+\fi
+
+\section{One continuation when all tests agree}\label{sec:tests-agreement}
+\ifoutline\else
+
+Suppose the rounds stop with every axis uniform and every slice empty. The groups $J_D$ consist of genuine automorphisms on their own side. The even permutations on each test are all available, but the lifts we have found may move other letters. We investigate which of these motions can be made independently.
+
+In the notation of Definition~\ref{def:alternating-axes-axes}, return to $I$ as the set of axes, with $\lambda$ the action on letters and $\pi$ the action on oriented axes. Thus $\ker\pi$ fixes all axes and acts evenly on the individual alphabets.
+
+% PP Pseudo-Proofs/2_alternating/7_rounds.md#2_alternating/7_rounds::lem::agreement
+\begin{lemma}\label{lem:alternating-rounds-agreement}
+At termination with every axis uniform and every slice empty, let $F_i$ be generated by $J_D$ for the tests on axis $i$, and $F=\langle F_i:i\in I\rangle$. On each side these groups preserve the full query. Put
+\begin{equation*}
+    M=\lambda(F\cap\ker\pi).
+\end{equation*}
+The alphabet action $M$ is a subdirect product of the alternating groups. It is a product of independent diagonal alternating groups for a partition of the axes and actual identifications of alphabets within each part. All true maps transport the partition and identifications between the two sides. The groups, identifications and lifts to $G$ are computable in polynomial time in the supplied presentation and all tests.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{On one alphabet.} These groups preserve the entire pending query by Lemma~\ref{lem:alternating-tests-positions}, and $F_i$ preserves its axis. Write $F_i^+$ for the subgroup acting evenly on $A_i$. A map even on a test could act oddly on its complement. For a $3$-cycle $\tau$ on a test $D$, take $g\in J_D$ inducing $\tau^{-1}$ there. Then $g^2$ acts evenly on $A_i$ and induces $\tau^{-2}=\tau$ on $D$.
+Such cycles generate $\Alt(D)$, so $F_i^+$ realizes every even permutation of each test.
+As $\kappa\Ge12$, Lemma~\ref{lem:basics-primitive-closure} gives the full alternating group on $A_i$ as the image of $F_i^+$.
+
+The image of $F_i^+\cap\ker\pi$ on that alphabet is normal in the simple image. If trivial, the latter would be a section of $C$, impossible by Lemma~\ref{lem:alternating-axes-chart}. This proves subdirectness.
+
+\textup{(2)}\enspace \emph{Identifications.} Use Lemma~\ref{lem:basics-triples-projection} for the diagonal partition. Two coordinates in a common part are identified by an isomorphism of their alternating groups, hence by a unique bijection of their alphabets as in Lemma~\ref{lem:alternating-axes-chart}.
+On the product of these alphabets the graph of that bijection is an orbit of size $q$ and the complement is a single orbit of size $q(q-1)$ by two-transitivity. Coordinates in different parts have a transitive product action. Thus the actual pair orbits of $M$ recover the partition and each bijection, with no arbitrary choice within a pair. They agree on triples of identified alphabets by the diagonal description.
+
+\textup{(3)}\enspace \emph{Transport.} Every solution carries $J_D$ to the group at its image test by Lemma~\ref{lem:alternating-tests-invariance} and the definition by pointwise fixation. It also conjugates the parent kernel of $\pi$ to itself after alignment. It therefore transports $M$ and all its pair orbits. Compute the kernel on $F$, the image, orbit lists and any needed lifts by Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+
+For example, suppose $M$ links the first two of three alphabets and leaves the third independent. In compatible coordinates we have
+\begin{equation*}
+                M=\{(a,a,b):a,b\in\Alt(q)\}.
+\end{equation*}
+A solution from these alphabets to another three with the same identifications must carry the linked pair to the linked pair. Its two maps there agree in compatible coordinates. We can compose on the right with $(a,a,1)$ to make both the identity if they are even, or both $(1\,2)$ if they are odd. We may do this independently with the third map. We still have to choose the signs and the destinations, including any possible exchange of the first two alphabets. The action of $C$ already records precisely this information.
+
+% PP Pseudo-Proofs/2_alternating/7_rounds.md#2_alternating/7_rounds::lem::normalize
+\begin{lemma}\label{lem:alternating-rounds-normalize}
+In the second outcome of Lemma~\ref{lem:alternating-rounds-round} a directed comparison reduces to one oriented table comparison and at most one continuation on a proper literal subgroup with the same active set and query. The directed answer to that continuation suffices to recover the original directed answer, including the kernel invisible on the alphabets.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The normalized group.} In each part of Lemma~\ref{lem:alternating-rounds-agreement}, choose charts $z_i:\{1,\ldots,q\}\to A_i$ compatible with all identifications. Choose separately on the two sides. Let $\sigma_i$ be the sign of $z_i$ in the initial chart. The normalized maps must transport the parts and all identifications, and in the chosen charts preserve each number, except that $1,2$ form one unordered pair.
+These are literal conditions on the axis and alphabet points, using the part equivalence, the correspondence graphs and unary colors.
+
+On the oriented axes of each side put
+\begin{equation*}
+    (i,\epsilon)\sim (j,\epsilon')
+    \quad\Longleftrightarrow\quad
+    i,j\text{ lie in one part and }\epsilon\sigma_i=\epsilon'\sigma_j.
+\end{equation*}
+A map in $C$ of signs $e_i$ transports this equivalence precisely when it transports the parts and the products $\sigma'_{g i}e_i\sigma_i$ are constant on each source part. Here $\sigma'$ denotes the signs in the target charts. In fact a pair of axes lies in one part just when some two orientations are equivalent. Transporting the matching signs on such pairs then gives the stated products.
+
+\textup{(2)}\enspace \emph{Constructing all lifts.} Use Lemma~\ref{lem:alternating-axes-oriented} on this equivalence. Over each allowed image in $C$ the unique normalized tuple on the alphabets acts by the identity or $(1\,2)$ according to the common adjusted sign in the part. These tuples lift by Lemma~\ref{lem:alternating-axes-chart}. Use the source and target charts for the representative. For each generator of the source stabilizer use the source charts at both ends, giving the adjusted sign $\sigma_{g i} e_i\sigma_i$. Adjoin generators of the full kernel of $\lambda$.
+This is the whole literal group and coset of normalized maps by uniqueness of those alphabet tuples. The group is proper since a nonidentity even motion on one alphabet violates the number names. In case of success continue once on the normalized coset with the entire original query.
+
+\textup{(3)}\enspace \emph{Restoration.} A solution $g$ transports the identifications. On each source part $P$ it thus has one common alphabet permutation $b_P$ in the chosen charts. Let $d_P$ be the identity or $(1\,2)$ of the same sign. The correction $b_P^{-1}d_P$ is even. By Lemma~\ref{lem:alternating-rounds-agreement} all the corrections together are an element of $M$. Lift it to $\ell\in F\cap\ker\pi$. This is a true source automorphism and $g\ell$ acts on each part by $b_P(b_P^{-1}d_P)=d_P$, as required.
+Conversely any normalized solution times such a source automorphism is a true map.
+
+Writing $\cT$ for the original solutions and $\cT_0$ for the normalized solutions, we have
+\begin{equation*}
+    \cT=\cT_0 (F\cap\ker\pi).
+\end{equation*}
+Thus an empty normalized comparison proves failure, including when the necessary oriented test fails. If $\cT_0=aU_0$, keep $a$ and generate the full source group from $U_0$ and $F\cap\ker\pi$ by Proposition~\ref{thm:basics-model-answer}. The equality already gives the whole answer as a coset because the original problem is a transport of data in the parent group. This uses just one continuation, even when the number of omitted diagonal motions is large. All costs outside the comparisons are polynomial.
+\end{proof}
+
+There remains the outcome in which the ordered pack colors first differ on some axis. On each alphabet the injective $t$-tuples are precisely the ordered placements of length $m$, so we now have the selected tables of Definition~\ref{def:alternating-palette-local}. Every solution carries these tables. We already know how to impose the partition alternative of Proposition~\ref{prop:alternating-palette-stable}. The next chapters give the local comparisons needed for the other alternatives.
+\fi

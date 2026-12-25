@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+        pref/.style={minimum height=.65cm,minimum width=1.02cm,inner sep=1.5pt,
+                     rounded corners=2pt,draw=Ink!55,fill=white},
+        branch/.style={pref,draw=Accent,fill=Accent!8},
+        stem/.style={draw=Ink!65,semithick},
+        header/.style={font=\small\bfseries,text=Ink}]
+    \node[header] at (1.85,4.06) {Index words};
+    \node[pref] (word) at (1.85,3.15) {$w$};
+    \node[branch] (left) at (.52,1.8) {$wb$};
+    \node[branch] (right) at (3.18,1.8) {$wc$};
+    \node[pref] (stop) at (-.2,.4) {$wb\ast$};
+    \node[pref] (l2) at (1.24,.4) {$wbd$};
+    \node[pref] (r2) at (3.18,.4) {$wce$};
+    \draw[stem] (word) --node[above left] {$b$} (left)
+                (word) --node[above right] {$c$} (right);
+    \draw[stem] (left)--(stop) (left)--(l2) (right)--(r2);
+    \draw[Ink!25] (4.56,0)--(4.56,4.28);
+    \node[header] at (9.8,4.06) {Shared path at $w$};
+    \node at (8.05,3.36) {Reference};
+    \node at (10.43,3.36) {Child $b$};
+    \node at (12.81,3.36) {Child $c$};
+    \fill[Accent!7,rounded corners=2pt] (6.91,2.16) rectangle (13.95,2.98);
+    \node[anchor=east] at (6.77,2.57) {Through $a$};
+    \node[anchor=east] at (6.77,1.57) {Step $a+1$};
+    \node[anchor=east] at (6.77,.48) {Difference};
+    \foreach \x in {8.05,10.43,12.81}
+      \node at (\x,2.57) {$h_{\Le a}$};
+    \foreach \x/\j in {8.05/0,10.43/b,12.81/c}
+      \node at (\x,1.57) {$Lv+t_{\j}$};
+    \draw[Ink!35] (6.91,1.04)--(13.95,1.04);
+    \node at (8.05,.48) {$0$};
+    \node[text=Accent] at (10.43,.48) {$t_b-t_0$};
+    \node[text=Accent] at (12.81,.48) {$t_c-t_0$};
+\end{tikzpicture}
+

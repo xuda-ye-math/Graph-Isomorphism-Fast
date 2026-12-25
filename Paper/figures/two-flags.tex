@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+     up/.style={draw=Ink!48,line width=.6pt},
+     branch/.style={draw=Accent,line width=.95pt},
+     point/.style={draw=Ink!58,fill=white,minimum width=1.05cm,minimum height=.51cm,inner sep=1pt,rounded corners=2pt},
+     key/.style={point,draw=Accent!85,fill=Accent!7}]
+    \node[key] (bottom) at (0,0) {$0$};
+    \node[point] (l1) at (-4,1.36) {$L_1$};
+    \node[point] (l2) at (-1.44,1.36) {$L_2$};
+    \node[point] (m1) at (1.44,1.36) {$M_1$};
+    \node[point] (m2) at (4,1.36) {$M_2$};
+    \node[key] (p) at (-2.72,2.55) {$P$};
+    \node[key] (q) at (2.72,2.55) {$Q$};
+    \node[key,minimum width=1.8cm] (all) at (0,3.73) {$P\oplus Q$};
+    \foreach \v in {l1,l2,m1,m2} {\draw[gi arrow] (bottom) -- (\v);}
+    \draw[up] (l1)--(p)--(l2);
+    \draw[up] (m1)--(q)--(m2);
+    \draw[up,dashed] (p)--(all)--(q);
+\end{tikzpicture}
+

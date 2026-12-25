@@ -1,0 +1,590 @@
+\chapter{Placements of paired frames}\label{ch:moments}
+\ifoutline\else
+Choose a vector $v$ and a linear form $\lambda$ on the same vector space, with $\lambda(v)=1$. Consider formal linear combinations of these choices, identifying two combinations if they give the same value on every polynomial test of degree at most $D$. For sufficiently large ambient dimension we want to express each combination as a sum of others, each supported on a proper subspace with a chosen complement. We must do so compatibly for many subspaces at once. The chosen complements determine how we include the linear forms.
+
+Place $s$ vectors in the columns of $A$ and $s$ forms in the rows of $B$. We call the pair a placement if $BA=I_s$. To record compatibility as the supporting spaces vary we use chains of paired frames. To move the data into proper subspaces we use linear combinations of placements. Chapter~\ref{ch:placements} combines the two operations.
+
+We begin with the chains. The main point is an integral homology calculation for any selected set of ranks. In the second half we turn to the linear combinations. We follow the partial injection argument of \citet[Appendix~U.4]{HJSub26}. The difficulty is that a partial injection need not give a placement on the whole source. We reserve extra axes and restore the pairing on each individual term. Two signed sums then remove the extra entries from every moment that we have to preserve.
+\fi
+
+\section{Chains with coefficients at the first vertex}\label{sec:flags-interval}
+\ifoutline\else
+
+Enlarging a paired frame narrows the group still allowed to act. Later a flag of frames will carry additional choices, for instance a choice of subgroup above each frame. Following \citet[Appendix~T.1]{HJSub26} we compare the two kinds of flags by a complex with two augmentations. Fix either flag and vary the other. All orders are finite. Chains have integer coefficients unless a coefficient system is specified.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::def::chains
+\begin{definition}\label{def:flags-interval-chains}
+A covariant system $M$ on a poset $P$ assigns an abelian group $M(x)$ to each $x$ and homomorphisms $M(x\Le y)$ to comparable pairs, with the identities for equalities and
+\begin{equation*}
+       M(y\Le z) M(x\Le y)=M(x\Le z)\qquad(x\Le y\Le z).
+\end{equation*}
+The normalized chain group in degree $r\Ge 0$ is
+\begin{equation*}
+    C_r(P,M)=
+    \bigoplus_{x_0<\cdots<x_r} M(x_0).
+\end{equation*}
+Write the boundary as the sum of the signed faces. Face $i$ deletes $x_i$ with sign $(-1)^i$. Face zero applies the incidence from $x_0$ to $x_1$ when $r>0$, and all other faces leave the entry unchanged. When maps $M(x)\to B$ commute with incidences, we may place $B$ in degree $-1$ and use those maps for the augmentation.
+For constant $M=B$ we use the identity augmentation. We write $C_r(P)$ for the case $M=\Z$.
+
+For example, with $m\in M(x)$ the two endpoints of an oriented edge enter in different summands,
+\begin{equation*}
+    \partial(m,x<y)=(M(x\Le y)m,y)-(m,x).
+\end{equation*}
+Thus a boundary of edges identifies the class of a local entry with the class of its transport to any larger vertex.
+
+We write $H_i=\ker\partial_i/\im\partial_{i+1}$ for the homology. Exactness through $j$ means vanishing of homology in each degree through $j$, including $-1$ in an augmented complex. An order is acyclic through $j$ if its augmented integral chains are exact through $j$.
+Acyclicity through $-1$ means nonemptiness. Degrees below $-1$ impose no condition. We use the same conventions for abstract simplicial complexes, with the empty simplex in degree $-1$.
+Repeating a vertex of an ordered flag gives zero in normalized chains.
+\end{definition}
+
+Composing two deletions in the two possible orders gives the same incidence with opposite signs. This includes deleting the first two vertices by the composition rule. Thus $\partial^2=0$. In a complex with an augmentation the map out of degree zero also kills the boundaries of edges.
+
+Two maps of complexes $f,g$ are chain homotopic if there are maps $H$ increasing degree by one with $g-f=\partial H+H\partial$. They induce the same maps on homology since they differ by a boundary on every cycle.
+
+For a compatible order map we apply the map to each vertex, using zero when two images coincide. More precisely, for systems $M$ on $P$ and $N$ on $Q$, an order map $f:P\to Q$ requires homomorphisms $M(x)\to N(f(x))$ commuting with incidences. We use this homomorphism at the first vertex. In a repeated image flag all faces still have repetitions, except possibly the two deleting a member of a single repeated pair. Those two faces cancel since the incidence at an equality is the identity.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::lem::prism
+\begin{lemma}\label{lem:flags-interval-prism}
+Suppose two order maps $f,g:P\to Q$ satisfy $f(x)\Le g(x)$ at each $x$. For integral chains the induced maps are chain homotopic by a homotopy preserving the augmentations.
+For covariant coefficients the formula holds if the entry at $x$ is mapped naturally to the coefficient at $f(x)$ and then by incidence to that at $g(x)$. For augmented chains assume a common map on the augmentation groups compatible with these coefficients. In particular a terminal object $t$ gives exactness with the augmentation to $M(t)$.
+An initial or a terminal object gives acyclicity in all degrees for constant coefficients.
+\end{lemma}
+
+\begin{proof}
+On a flag $x_0<\cdots<x_r$, use the signed sum
+\begin{equation*}
+    \sum_{i=0}^r(-1)^i
+    (f(x_0),\ldots,f(x_i),g(x_i),\ldots,g(x_r)).
+\end{equation*}
+Take the coefficient at the displayed first vertex and set the homotopy to zero in degree $-1$. In the boundary, faces away from the repeated index cancel against the terms from the boundary of the input.
+Deleting $f(x_i)$ at the change of maps has sign $+1$ and deleting $g(x_i)$ has sign $-1$. The only such faces which do not cancel with the adjacent changes are the first and last. They give $g-f$. For a face deleting the first vertex, naturality and composition of incidence give these same cancellations.
+The formula descends past repeated vertices because their two exceptional faces cancel. For a terminal object use $f$ equal to the identity and $g$ constant at $t$.
+The latter map factors through the exact augmented one-point complex. With constant coefficients a constant map at an initial object is comparable in the other direction.
+\end{proof}
+\fi
+
+\section{Two augmentations}\label{sec:moments-comparison}
+\ifoutline\else
+
+Consider a family of chains indexed by two flags. We can forget the first flag by an augmentation in the first direction. If the choices of the forgotten flag form an acyclic order in a suitable range, this operation induces an isomorphism on homology. Doing this in two directions compares the two individual complexes. Here is the precise degree range. The flags need not come from orders for the first lemma.
+
+We recall how we use the homology sequence of a pair of complexes. For a subcomplex $A$ of $B$, the relative chains are $B/A$. In the sequence
+\begin{equation*}
+ H_i(A)\longrightarrow H_i(B)\longrightarrow H_i(B/A)
+       \longrightarrow H_{i-1}(A)\longrightarrow H_{i-1}(B),
+\end{equation*}
+the connecting map lifts a relative cycle to $b\in B_i$ and takes the class of $\partial b$ in $A$. Another lift changes this boundary by a boundary in $A$, and adding a relative boundary leaves the class unchanged. A relative cycle comes from a cycle precisely when one can subtract an element of $A_i$ from $b$ to make its boundary zero. The kernel at $H_{i-1}(A)$ consists of the classes of boundaries of lifts of relative cycles, and a cycle in $B$ vanishing in relative homology differs from one in $A$ by a boundary in $B$. This proves exactness.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::lem::comparison
+\begin{lemma}\label{lem:flags-interval-comparison}
+Let $D_{h,k}$, $h,k\Ge 0$, have commuting horizontal and vertical boundaries $\partial_h,\partial_k$, each squaring to zero. Use total degree $h+k$ and total boundary $\partial_h+(-1)^h\partial_k$. Suppose the horizontal rows augment to a complex $U_k$ by maps $D_{0,k}\to U_k$ commuting with the vertical differential. Fix $j\Ge-1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item If every augmented row at $k$ is exact in degrees $-1\Le h\Le j-k$, the total augmentation induces an isomorphism on ordinary homology through $j$. It also induces a surjection in degree $j+1$.
+\item Suppose also that the vertical columns augment to a complex $W_h$ by maps commuting with the horizontal differential and that each augmented column at $h$ is exact in degrees $-1\Le k\Le j-h$. Then $U$ and $W$ have isomorphic homology through $j$. If both augment further to one group and the maps there agree on $D_{0,0}$, their augmented homologies agree through $j$ as well, including degree $-1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One augmentation.} Put $U_k$ at $h=-1$, where the vertical boundary in the total complex has the minus sign. In a cycle of total degree $n\Le j$, take the greatest $k$ with a nonzero component.
+Its horizontal boundary is zero, including by convention at $h=-1$. Since $h=n-k$, row exactness supplies a primitive at $(h+1,k)$. In the last possible row $k=j+1$ only surjectivity at $h=-1$ is needed. Subtracting its total boundary removes the component and introduces terms only with smaller $k$.
+Repetition fills the cycle. The enlarged total complex thus has zero homology through $j$. Its subcomplex in column $-1$ is $U$ shifted down by one, and the quotient is the original total complex.
+Write $T$ for the original total complex and $T^+$ for the enlarged one. The homology sequence contains
+\begin{equation*}
+ H_n(T^+)\longrightarrow H_n(T)\longrightarrow H_n(U)
+      \longrightarrow H_{n-1}(T^+).
+\end{equation*}
+The middle map is the connecting map. It is the total augmentation since the new part of the boundary of a lift comes exactly from $D_{0,n}\to U_n$. The outer groups vanish for $n\Le j$, and the last one still vanishes at $n=j+1$.
+
+\textup{(2)}\enspace \emph{Comparison.} Multiplication of bidegree $(h,k)$ by $(-1)^{hk}$ exchanges the two total sign conventions. Apply the first part in both directions. At degree zero the two maps commute with the further augmentations.
+Their images in the common target agree by surjectivity even when $j=-1$. For $j\Ge 0$ the ordinary degree-zero isomorphisms identify the kernels of these further maps too.
+\end{proof}
+
+To compare two orders we require a single inequality between the last ordinary vertex and the image of the first vertex of the other flag. We use the direction of the coefficient maps to set the inequality. It lets us send the coefficient at the first ordinary vertex through every vertex of the ordinary flag to the image of the other first vertex.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::cor::mixed_flags
+\begin{corollary}\label{cor:flags-interval-mixed-flags}
+Let $X:\cD\to P$ be order preserving, $\mathcal{O}\subseteq P$ an induced suborder and $Q$ a covariant system on $P$. Assume the following exactness conditions for $j\Ge -1$.
+\begin{itemize}[leftmargin=1.8em]
+\item At each $x\in\cD$, the $Q$-chains on $\{W\in\mathcal{O}:W\Le X(x)\}$ augmented to $Q(X(x))$ are exact through $j$.
+\item For each $W'\Le W$ in $\mathcal{O}$, the chains on $\{x\in\cD:W\Le X(x)\}$ with constant coefficient $Q(W')$ are exact through $j$ with the identity augmentation.
+\end{itemize}
+Then the $Q$-chains on $\mathcal{O}$ and the $Q\circ X$-chains on $\cD$ have isomorphic homology through $j$, including the augmented version for any common augmentation of $Q$ on $P$.
+\end{corollary}
+
+\begin{proof}
+Call the flags in $\mathcal{O}$ ordinary and those in $\cD$ decorated. Couple them using the double complex
+\begin{equation*}
+    D_{h,k}=
+    \bigoplus_{\substack{W_0<\cdots<W_h,\ x_0<\cdots<x_k\\ W_h\Le X(x_0)}} Q(W_0).
+\end{equation*}
+The two face operations commute and preserve the inequality. Deleting $W_0$ acts by incidence on the entry, and deleting $x_0$ leaves the entry unchanged.
+For a fixed decorated flag the first augmentation is incidence to $Q(X(x_0))$. For a fixed ordinary flag the vertical column is the complex on $\{x:W_h\Le X(x)\}$ with constant coefficient $Q(W_0)$ and the identity augmentation. Apply the second hypothesis with $W'=W_0$ and $W=W_h$.
+Their complexes satisfy Lemma~\ref{lem:flags-interval-comparison}, with the same further augmentation by functoriality.
+\end{proof}
+
+Both endpoints in the second hypothesis matter even for one edge. Let $\mathcal O=P=\{a<b\}$ with $Q(a)=\Z$ and $Q(b)=0$. Take $\cD$ to have the two edges $c<d_1$ and $c<d_2$. Send $c$ to $a$ and both $d_i$ to $b$. The lower orders have terminal objects. The upper order at $a$ has an initial object. Testing the upper order at $b$ with $Q(b)$ alone would impose no condition. Yet the ordinary and decorated edge boundaries are respectively
+\begin{equation*}
+     \Z\longrightarrow\Z,\quad m\longmapsto -m,\qquad
+     \Z^2\longrightarrow\Z,\quad(m,n)\longmapsto -m-n.
+\end{equation*}
+There are no $2$-chains, so the two first homology groups differ. The required test at $b$ with $Q(a)$ detects exactly the two disconnected vertices $d_1,d_2$.
+\fi
+
+\section{Flags of complementary summands}\label{sec:moments-integral-tools}
+\ifoutline\else
+
+A paired frame is the same as a subspace with a specified complement. First we will allow the subspace to range over the nonzero subspaces of a fixed $A$. We resolve the choices of complement one vector at a time, using a product of simplices. Later we will also need the link of a flag. Its chain complex involves a join. We record both calculations over $\Z$ so that we can use the results with torsion coefficients.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::lem::integral_tools
+\begin{lemma}\label{lem:flags-interval-integral-tools}
+For augmented finite free integral complexes, exactness through $r$ at the bottom passes to tensoring with any constant abelian group. If simplicial complexes are acyclic through $r,s$ respectively, their join is acyclic through $r+s+2$.
+Here $r$ or $s$ may be $-2$. A product of nonempty simplices, using the usual tensor product of their nonnegative chain complexes with the product augmentation, is acyclic in all degrees.
+\end{lemma}
+
+\begin{proof}
+Each boundary image is free as a subgroup of a finite free abelian group. When the complex is exact at the bottom term, split the surjection onto that term. Remove this two-term identity summand.
+Repeat at every exact degree through $r$. Only a chain complex starting in degree $r+1$ and contractible summands remain. The splittings survive tensoring. With vertices of the first factor ordered first, the augmented chains of a join are the tensor of the two augmented complexes shifted up one degree, using the number of vertices in the first factor for the sign of the second boundary. Explicitly, for a simplex $\sigma$ of dimension $i$ and a simplex $\tau$ of the second factor we have
+\begin{equation*}
+ \partial(\sigma*\tau)=(\partial\sigma)*\tau+
+                         (-1)^{i+1}\sigma*(\partial\tau).
+\end{equation*}
+The summands with a contractible factor are still contractible, by using its contraction on that factor with the tensor sign.
+The residual complex starts in degree $(r+1)+(s+1)+1$. This argument treats the complex consisting of the empty face as the unit for joins. For simplices use the same splitting for the augmented chains, which are contractible by coning to a vertex.
+In the nonnegative tensor product each factor leaves one copy of $\Z$ in degree zero and contractible summands. Its surviving copy maps isomorphically under the product augmentation. The empty product is a point.
+\end{proof}
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::def::splittings
+\begin{definition}\label{def:flags-interval-splittings}
+Let $V$ be finite dimensional over the finite field $E$. For $A\Le V$ let
+\begin{equation*}
+    \cS(V,A)=\{(U,K): 0<U\Le A,\ U\oplus K=V\},
+\end{equation*}
+ordered by increasing $U$ and decreasing $K$. The rank is $\dim_E U$. A full paired frame $(U,L)$ (see Definition~\ref{def:chart-frames-frame}) with first space $0<U\Le A$ corresponds to the splitting with $K=L^\perp$. Indeed the evaluation pairing is perfect exactly when $U$ is complementary to $L^\perp$, and the inverse takes $L=K^\perp$.
+Taking annihilators reverses the order in the second entry. In the proper splitting order both summands are nonzero.
+\end{definition}
+
+When $0<A=V$ the pair $(A,0)$ is a terminal object. For $0<A<V$ there are many possible second summands even at rank $\dim A$. To make the two augmentations work, we need a dimension estimate on the extra conditions imposed by several choices at once. Two choices of a single complement vector differ by just one vector of $A$.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::lem::relative_splitting
+\begin{lemma}\label{lem:flags-interval-relative-splitting}
+For $a=\dim_E A\Ge 1$ the order $\cS(V,A)$ is integrally acyclic through $a-2$.
+\end{lemma}
+
+\begin{proof}
+Induct on $a$. At $a=1$ any complement gives a vertex. Write $V=A\oplus B$ and fix a basis $\cB$ of $B$. A splitting with first space $A$ is specified by a graph over $B$, equivalently a choice of $w_b\in A$ for each $b\in\cB$ giving a basis $(b+w_b)$ of the complement.
+Form the product of full simplices on the choices for the individual basis vectors. A cell is a family of nonempty subsets $W_b\subseteq A$ of these choices. Its dimension is
+\begin{equation*}
+    h=\sum_{b\in\cB} (|W_b|-1).
+\end{equation*}
+Pair it with a flag of splittings if $b+w$ lies in the last, hence smallest, second summand for every $b$ and every $w\in W_b$. Use the free abelian group on such pairs of a cell and a flag in bidegree $(h,k)$ for flags of dimension $k$, with the product boundary on cells and the usual flag boundary. Both boundaries preserve the condition. Augment the rows to the flag complex and the columns to the product complex, by dropping a vertex of the first or second kind respectively at degree zero.
+At a fixed flag the compatible cells are a product of full simplices. Each factor is nonempty since $K+A=V$ for that last splitting. The rows augment exactly by Lemma~\ref{lem:flags-interval-integral-tools}.
+
+For a cell choose $w_b^0\in W_b$ and put
+\begin{equation*}
+    B_0=\langle b+w_b^0:b\in\cB\rangle,\qquad
+    M=\langle w-w_b^0:b\in\cB,\ w\in W_b\rangle\Le A.
+\end{equation*}
+A compatible splitting is exactly $A=U\oplus D$ with $0<U$, $M\Le D$ and $K=B_0\oplus D$. Indeed $B_0$ is a complement to $A$. Hence $B_0\Le K$ forces the decomposition with $D=K\cap A$. The remaining choices of complement vectors are then exactly the condition $M\Le D$. Conversely, these two inclusions in $K$ give compatibility. For $h=0$ the pair $(A,B_0)$ is terminal. For $h>0$ we have $1\Le\dim M\Le h$. Annihilators in $A^*$ give the map
+\begin{equation*}
+    (U,K)\longmapsto(D^\perp,U^\perp).
+\end{equation*}
+It is an order isomorphism from the compatible splittings to $\cS(A^*,M^\perp)$. Indeed $M\Le D$ becomes $D^\perp\Le M^\perp$, and $D^\perp$ is nonzero since $U\ne0$. Taking annihilators again recovers both summands. For $1\Le h\Le a-1$ the dimension $a-\dim M$ is positive and strictly below $a$. Induction gives acyclicity through $a-\dim M-2\Ge a-2-h$.
+These are exactly the column ranges in Lemma~\ref{lem:flags-interval-comparison} with $j=a-2$. The two remaining augmentations send vertices to one, so agree on each pair of vertices. The global product of simplices is acyclic, giving the same conclusion in that range for the splittings.
+\end{proof}
+\fi
+
+\section{Selecting the ranks in a flag}\label{sec:moments-building}
+\ifoutline\else
+
+To pass to the proper splittings we first compare with the usual order of subspaces. In a two-dimensional space, for example, the nonzero proper subspaces give just the $|E|+1$ lines. For splittings each line comes with a choice of one of the $|E|$ other lines. Both orders are nonempty, as required in this dimension.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::lem::building
+\begin{lemma}\label{lem:flags-interval-building}
+The proper splitting order in dimension $n$ is acyclic through $n-3$.
+\end{lemma}
+
+\begin{proof}
+The statement is vacuous for $n\Le1$. First consider the order of nonzero proper ordinary subspaces. On the set of lines form the simplicial complex of nonempty sets spanning a proper subspace, with the empty face included.
+For every flag of proper nonzero spaces the compatible sets of lines in its smallest space form a nonempty simplex. For every nonempty face the compatible flags above its span form a cone.
+In the complex of compatible pairs use ordinary simplicial chains on the sets of lines in one direction and flag chains in the other. Deleting a line or a space preserves the condition. Augment by forgetting the single line at $(0,k)$ and by forgetting the single subspace at $(h,0)$. At $(0,0)$ both further augmentations send each compatible pair to one. Thus Lemma~\ref{lem:flags-interval-comparison} identifies the augmented homologies. All sets of at most $n-1$ lines span a proper subspace.
+Through dimension $n-2$ the simplicial chains thus agree with those of the whole simplex, proving acyclicity through $n-3$.
+
+Map the proper splitting order to the ordinary order by forgetting $K$. In the disjoint union keep both orders and put $(U,K)\Le A$ precisely for $U\Le A$, with no reverse comparisons.
+Sending each splitting to $U$ and fixing the ordinary vertices retracts the union onto the ordinary order. The retraction followed by inclusion is above the identity, so Lemma~\ref{lem:flags-interval-prism} gives the same homology.
+
+Start with the splitting order and add the ordinary vertices in descending dimension. At the addition of $A$ of dimension $a$, the lower order already present is $\cS(V,A)$, and the upper order is the ordinary proper nonzero subspace order of $V/A$.
+The link of $A$ consists of the flags which can be enlarged by inserting $A$, with $A$ itself omitted. It is the join of the two orders just described, using the simplicial complexes of their flags. By Lemma~\ref{lem:flags-interval-relative-splitting}, the ordinary calculation and Lemma~\ref{lem:flags-interval-integral-tools} it is acyclic through
+\begin{equation*}
+    (a-2)+(n-a-3)+2=n-3.
+\end{equation*}
+When $a=n-1$ the upper link consists of the empty face and the same bound holds. Relative chains at each addition are the augmented link chains shifted up by one, as one sees by putting $A$ first with the orientation sign. In the relative group the face deleting $A$ is zero, and the other faces give minus the link boundary.
+Their homology vanishes through $n-2$. Thus all additions preserve augmented homology through $n-3$, proving the result.
+\end{proof}
+
+We can now delete ranks, even nonconsecutive ones. We will use that each gap in a flag is a smaller instance of the very same splitting problem.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::lem::paired_interval
+\begin{lemma}\label{lem:flags-interval-paired-interval}
+In the full paired frame order choose any $s$ distinct nonempty proper ranks. Their induced order is integrally acyclic through $s-2$. The assertion holds in any interval between full paired frames with relative ranks. Including either endpoint gives a cone.
+\end{lemma}
+
+\begin{proof}
+If $s=0$ there is nothing to prove. For comparable splittings $(U,K)\Le(U',K')$, the variable summand is $G=U'\cap K$. One has $U'=U\oplus G$ and $K=G\oplus K'$. Each intermediate splitting is uniquely a splitting of $G$ with the forced $U,K'$ added to its respective parts.
+In particular on a flag of $r$ proper vertices the link is the join of the proper splitting orders of the $r+1$ successive gaps, counting the zero and ambient endpoints.
+A one-dimensional gap gives the empty face. If the dimensions are $n_i$ with sum $n$, the link is acyclic through
+\begin{equation*}
+    \sum_i(n_i-3)+2r=n-r-3,
+\end{equation*}
+by Lemma~\ref{lem:flags-interval-building} and Lemma~\ref{lem:flags-interval-integral-tools}. This is one below the dimension of the link. Every flag extends to one meeting all ranks by choosing bases in the gaps.
+
+Delete one rank. The removed vertices are incomparable, so relative chains for restoring this rank are the direct sum of the augmented chains of their links shifted up one degree.
+If the old dimension is $d$, these relative homologies vanish below $d$, and the long exact sequence gives acyclicity below $d-1$ for the remaining complex. For a retained flag $\sigma$ the corresponding operation in its link also deletes an incomparable set of vertices. The link there of a deleted vertex $x$ is the old link of $\sigma\cup\{x\}$. Each maximal flag in the old link uses exactly one vertex of the missing rank, and every retained flag extends over that rank. Thus this link calculation applies in the same way.
+Thus the dimension drops by one and acyclicity below dimension persists for every link, including that of the empty face. Iterate to $s$ ranks. Their dimension is $s-1$.
+The gap formula gives the relative version. An included endpoint cones off the whole order.
+\end{proof}
+\fi
+
+\section{Moving a chain to larger frames}\label{sec:moments-shift}
+\ifoutline\else
+
+Assign to each flag a set of possible larger frames. There may be no consistent choice of a single frame for each flag. An integral chain suffices. The following form of the carrier argument of \citet[Appendix~T.3]{HJSub26} keeps the same integral choices when we change the coefficient system.
+
+% PP Pseudo-Proofs/9_flags/1_interval.md#9_flags/1_interval::lem::shift
+\begin{lemma}\label{lem:flags-interval-shift}
+Suppose $P$ and $Q$ are suborders of one order with a covariant coefficient system. To every nonempty flag $\sigma$ of $P$ of dimension at most $j$ assign a suborder $U(\sigma)$ of $Q$ whose elements are above or equal to the first vertex of $\sigma$.
+Assume that for every nonempty face $\tau$ of $\sigma$ one has $U(\tau)\subseteq U(\sigma)$ and that $U(\sigma)$ is acyclic through $\dim\sigma-1$.
+
+There is a chain map through degree $j$ with values on each flag in its assigned carrier, given by an integral combination of flags with entries transported by incidence from the input's first vertex.
+It preserves any common augmentation. In a larger suborder containing the old flags and their carriers it agrees with inclusion up to chain homotopy through degree $j$ whenever that suborder contains their cones from the first vertices.
+\end{lemma}
+
+\begin{proof}
+Choose an integral zero-chain of augmentation one in each vertex carrier. At the induction step the image already assigned to the oriented boundary of $\sigma$ is a cycle of degree $\dim\sigma-1$ in $U(\sigma)$, augmented when this degree is zero. Exactness through this degree provides a filling there. This gives a chain map $t$ on integral chains.
+
+For $\sigma$ beginning at $x$ write $t(\sigma)=\sum_\nu a_\nu \nu$ and let $y_\nu$ be the first vertex of $\nu$. Define
+\begin{equation*}
+    t_M(m,\sigma)=\sum_\nu a_\nu \bigl(M(x\Le y_\nu)m,\nu\bigr).
+\end{equation*}
+All incident routes from $x$ to any resulting first vertex agree, including one through the first vertex of an input face. Thus the integral identity gives the chain identity with coefficients. Any common augmentation is preserved by the degree-zero choice.
+
+For the homotopy $H$ start with $H=0$ on the augmentation. Construct $H(\sigma)$ by coning the integral chain
+\begin{equation*}
+    \sigma-t(\sigma)-H(\partial\sigma),
+\end{equation*}
+at $x$, declaring repetitions zero. Indeed this is a cycle by induction, of augmentation zero in degree zero, and all its vertices are above or equal to $x$. The construction stays in the indicated larger suborder, since earlier homotopies use only faces of the input and their cones.
+Transport coefficients as before. For the cone operation the identity $\partial(x*c)=c-x*(\partial c)$ holds on augmented chains, also when a flag starts with $x$ and its cone is declared zero. Both constructions use the same integral chains for all coefficient systems and commute with natural transformations.
+\end{proof}
+\fi
+
+\section{Integral weights on partial matchings}\label{sec:flags-matching}
+\ifoutline\else
+
+We turn to the linear combinations. We will use partial matchings twice. Here the graph must have bounded degrees and one set of integer weights must work for all the abelian groups involved. In the second use we will need many combinations whose sum acts like the identity on polynomial tests. There the graph may be complete and we can work over the prime field.
+
+The first use is in the proof about stabilizers in Chapter~\ref{ch:normalizers}. There we wish to move $t$ blocks into $t/2$ other blocks. An actual matching can cover at most half the inputs. Consider assigning weight one to each of the two possible one-edge matchings from two inputs to a single output, and weight $-1$ to the empty matching. The mass is one and the total weight of matchings missing any given input is zero. We need the latter equation even after multiplying by low-degree monomials in the edge indicators.
+
+We use the graph and the reduction of the leading matching from \citet[Appendix~U.1, (N3)]{HJSub26}. We combine two local relations at a time, which works at every integer modulus. Passing back to the integers gives the same weights for all exponents.
+
+% PP Pseudo-Proofs/9_flags/2_matching.md#9_flags/2_matching::def::law
+\begin{definition}\label{def:flags-matching-law}
+Let $R$ be a commutative ring with identity. On a finite bipartite graph let $\cM$ be its partial matchings, including the empty matching. For an edge $e=(i,j)$ write $x_{ij}$ for the indicator that $e$ is in a given matching.
+The degree of a polynomial function means an upper bound for the degree of some representing polynomial in these indicators. For module coefficients a polynomial is a finite sum of indicator monomials multiplied by elements of the module.
+
+A signed law consists of weights $w_M\in R$ with $\sum_{M\in\cM}w_M=1$. For a function $f$ on $\cM$ let
+\begin{equation*}
+    \mathbb E f=\sum_{M\in\cM}w_M f(M),
+\end{equation*}
+using the same weights for functions taking values in any $R$-module. This notation denotes a linear combination. It requires no positivity.
+\end{definition}
+
+% PP Pseudo-Proofs/9_flags/2_matching.md#9_flags/2_matching::lem::neighbors
+\begin{lemma}\label{lem:flags-matching-neighbors}
+For a nonnegative even integer $t$ there is a simple bipartite graph on $t$ inputs and $t/2$ outputs with degrees at most $8$ and $16$ respectively, such that any $s$ inputs with $1\Le s\Le10^{-4}t$ have at least $2s$ output neighbors each adjacent to exactly one of these inputs.
+\end{lemma}
+
+\begin{proof}
+If the range for $s$ is empty use a graph with no edges. Otherwise choose eight independent uniform bijections of the inputs to two slots per output. For a fixed set of $s$ inputs and $5s$ outputs, the probability that all their edges end in that output set is at most $(10s/t)^{8s}$.
+Indeed each bijection samples $s$ slots without replacement, and after each successful choice the next conditional probability cannot increase. A union bound with $\binom ab\Le (ea/b)^b$ gives
+\begin{equation*}
+    \binom ts\binom{t/2}{5s}(10s/t)^{8s}
+       \ \Le\ \bigl(e^6\,10^3(s/t)^2\bigr)^s.
+\end{equation*}
+The sum over $s$ in the stated range is below one, since $e^6\,10^{-5}<1/100$. Thus there is a choice with more than $5s$ distinct neighbors for each such input set. Remove parallel edges. If $r$ of its neighbors are unique then the number of edges leaving this set is at least $2(5s+1)-r$ and at most $8s$. Hence $r\Ge2s$.
+\end{proof}
+
+Let us call the inputs rows. For any set of at most $10^{-4}t$ rows the graph has a matching covering them, by repeatedly matching a row to a private neighbor. In the range of the next lemma these sets include all singletons and pairs. One cannot select the matchings compatibly under restriction even on those two sizes. Indeed, the selections on singletons would have to use distinct outputs for all rows. We will use the many choices of a private neighbor to shorten a relation among indicator monomials.
+
+% PP Pseudo-Proofs/9_flags/2_matching.md#9_flags/2_matching::lem::signed
+\begin{lemma}\label{lem:flags-matching-signed}
+For $D\Ge1$ a graph of Lemma~\ref{lem:flags-matching-neighbors} with $10D\Le10^{-4}t$ admits a signed law over $\Z$ with
+\begin{equation*}
+    \mathbb E\Bigl[\Bigl(1-\sum_{j\sim i}x_{ij}\Bigr) f\Bigr]=0,
+\end{equation*}
+for every input $i$ and every polynomial function $f$ of degree at most $D-1$, including functions with coefficients in any abelian group. The factor in parentheses indicates that $i$ is unmatched.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Leading matching.} First work over $R=\Z/m\Z$ for any integer $m>1$. Products $x_M=\prod_{e\in M}x_e$ for partial matchings $M$ form a basis of all functions $\cM\to R$. Indeed $x_M(L)=1$ if $M\subseteq L$ and $0$ otherwise. Thus the evaluation matrix is triangular by inclusion, with diagonal ones, whether or not $m$ is prime.
+Repetitions in monomials can be deleted, and monomials on incompatible edges vanish. Thus functions of degree at most $D$ are spanned by $x_M$ with $|M|\Le D$. Order this basis by degree and then by an arbitrary fixed total order in each degree.
+A nonzero function has a greatest matching with nonzero coefficient.
+
+Call a function in this degree range a local relation on $I$ when $I$ has at most $10D$ inputs and the function vanishes on every matching covering $I$. Such a matching exists.
+Choose one row of $I$ with a neighbor unique to that row among $I$, remove that row, and repeat on the remaining rows. On reinsertion, its chosen neighbor could not have been used by any remaining row.
+Thus a constant local relation vanishes. We must rule out a nonzero constant even as a linear combination of local relations on different row sets.
+
+\textup{(2)}\enspace \emph{Reducing the row set.} Let $M$ be the leading matching of a local relation on $I$. If $2|I|>9D$, there exists an output $j$ unused by $M$ that is adjacent to exactly one row $i$ of $I$, with $i$ also unused by $M$.
+In fact at most $8D$ unique neighbors come from used inputs, and at most $D$ are used outputs. Force the edge $(i,j)$ by replacing its indicator by one and every other incident indicator at these endpoints by zero.
+In other words, evaluate the function at the matching obtained by deleting all competing edges and inserting $(i,j)$.
+
+The resulting function is a relation on $I\setminus\{i\}$, since no covered row of that smaller set is lost. It retains the leading matching and coefficient.
+The leading monomial uses neither endpoint, and every changed monomial disappears or drops in degree. The difference from the original function is a relation on the old $I$ with strictly smaller leading matching, or zero.
+Iterating, each relation can be written as one with the same leading term on at most $9D/2$ rows plus relations with smaller leading terms.
+
+\textup{(3)}\enspace \emph{Combining two relations.} Suppose a sum of relations equals a nonzero constant. Minimize the greatest leading matching, then the number of summands with this leading matching. The matching has positive size by step 1. It occurs as leading matching at least twice since its coefficient in the sum is zero.
+Apply step 2 to two of these summands. The smaller terms introduced by the reduction do not affect either of the two quantities minimized. Add their two reduced relations. Their sum is one local relation on the union of at most $9D$ rows. This leaves at most one copy of the greatest leading matching in place of two, a contradiction. The two leading coefficients need not cancel in this operation. The number of terms at the greatest matching has decreased even when their sum is nonzero.
+
+\textup{(4)}\enspace \emph{Integral weights.} In the free abelian group of integer functions on $\cM$ take the quotient $H$ by the subgroup generated by
+\begin{equation*}
+    \Bigl(1-\sum_{j\sim i}x_{ij}\Bigr)x_M,\qquad |M|\Le D-1,
+\end{equation*}
+for every input $i$. All generators reduce to local relations at every modulus. Thus the class $e$ of the constant one has order exactly $m$ in $H/mH$ for every $m>1$, by step 3. Indeed if $ae\in mH$, then after reduction modulo $m$ the constant $a$ is a sum of local relations, so $m$ divides $a$.
+
+Write $H$ as a direct sum of a free abelian group $\Z^r$ and a finite abelian group of exponent $b$, taking $b=1$ for trivial torsion. If the free coordinates of $e$ were all divisible by a prime $p$, then $be$ would belong to $pbH$, contradicting the order for $m=pb$. Hence their greatest common divisor is one.
+An integral linear combination of the free coordinates sends $e$ to one. Applied to the point indicators this gives integer weights annihilating all displayed generators. Every monomial is zero or some $x_M$ of no greater degree. Multiplying the scalar identities by any abelian group coefficients proves the assertion.
+\end{proof}
+
+Only existence is required. We will use the equation of the lemma to remove a term of a polynomial in the edge indicators. Neither the graph of Lemma~\ref{lem:flags-matching-neighbors} nor the weights have to be constructed by the graph isomorphism algorithm.
+\fi
+
+\section{Repairing the pairing on extra axes}\label{sec:flags-gram}
+\ifoutline\else
+
+We now come to the second use of partial matchings. We will need the same combination of placements to work for every polynomial of bounded degree on a pair of matrices. Consider a weighted list of pairs $(A,B)$ with pairing errors $Z=I-BA$. We can test an entry of $Z$ against a polynomial of degree at most $D-2$ in $A,B$ and still have degree at most $D$. The argument of \citet[Appendix~U.3]{HJSub26} uses the ideal of the Gram entries in a truncated polynomial algebra to study this system of equations.
+
+For the lists we use, there is more information available. Their errors are linear in the matching indicators up to a constant. This allows us to count an entry of $Z$ itself as a variable of degree one. In exchange for using extra target coordinates we can then give an explicit placement for every term of the list and remove the extra coordinates by summation. We prove only the statement needed for these lists.
+
+% PP Pseudo-Proofs/9_flags/3_gram.md#9_flags/3_gram::def::functions
+\begin{definition}\label{def:flags-gram-functions}
+Fix $k=\F_p$ and $E=\F_{p^f}$. A polynomial function of degree at most $D$ in a tuple of $E$-entries is a $k$-valued polynomial in their $k$-coordinates of total degree at most $D$, regarded as a function on all tuples. We call the coordinates over $k$ the prime coordinates. For example $x\mapsto x^{p^a}$ has degree at most one for any nonnegative integer $a$ since this map is $k$-linear.
+Write $\cP_D$ for this vector space, zero when $D<0$. For a vector target the definition holds coordinatewise. Linear changes of $k$-coordinates preserve the filtration.
+
+An $s$-frame placement into a paired space of rank $n$ is a pair of matrices $A\in E^{n\times s}$ and $B\in E^{s\times n}$ with $BA=I_s$. Its primal basis is given by the columns of $A$, and its dual basis by the rows of $B$. Allow $s=0$.
+\end{definition}
+
+The first step is to obtain the low-degree moments of the zero map using only injective maps. It suffices to find a sufficiently large linear space in which every nonzero matrix is injective.
+
+% PP Pseudo-Proofs/9_flags/3_gram.md#9_flags/3_gram::lem::spare
+\begin{lemma}\label{lem:flags-gram-spare}
+Let $D,s\Ge0$ and put
+\begin{equation}\label{eq:moment-height}
+    h_D=\Bigl\lfloor\frac{D}{f(p-1)}\Bigr\rfloor+1.
+\end{equation}
+If $r\Ge\max\{s,h_D\}$, the functional on $\cP_D$ given by evaluation at the zero matrix in $E^{r\times s}$ is one signed combination of evaluations at matrices of column rank $s$.
+\end{lemma}
+
+\begin{proof}
+Identify the target with the extension of $E$ of degree $r$ and fix an $E$-linear inclusion $S_1$ of the source. After a choice of basis the target is the field $\F_{p^{fr}}$. For $z$ in this field put $S_z=zS_1$ by multiplication in this extension. For $z\ne0$ this matrix has column rank $s$. Its entries depend linearly over $k$ on the $fr$ prime coordinates of $z$.
+
+For $P\in\cP_D$ the sum of $P(S_z)$ over all $z$ vanishes in $k$. In each monomial at least one prime coordinate has exponent below $p-1$ since $D<fr(p-1)$. The sum in that coordinate is zero by the power sums in $\F_p$, including exponent zero. Thus $P(0)=-\sum_{z\ne0}P(S_z)$.
+\end{proof}
+
+For the new rows in $A$ we will use a full column rank matrix $S$ as in the lemma. We can choose the corresponding columns of $B$ to restore the pairing. We first sum at fixed $S$ and only then vary $S$. This order of summation is important. It permits an arbitrary choice of a left inverse of $S$.
+
+% PP Pseudo-Proofs/9_flags/3_gram.md#9_flags/3_gram::cor::placements
+\begin{corollary}\label{cor:flags-gram-placements}
+Fix $s,n,D\Ge0$. Take a finite weighted list over $k$ of pairs $A\in E^{n\times s}$, $B\in E^{s\times n}$, allowing any total weight. Write $\Lambda$ for summation with these weights. With $Z=I_s-BA$ suppose
+\begin{equation*}
+    \Lambda\bigl(z\,P(A,B,Z)\bigr)=0,
+\end{equation*}
+for each prime coordinate $z$ of $Z$ and every $P\in\cP_{D-1}$ in the \emph{three} matrices, counting the entries of $Z$ as separate variables. Append $r\Ge\max\{s,h_D\}$ zero rows to $A$ and the same number of zero columns to $B$. On all tests of degree at most $D$ in the prime coordinates of these enlarged pairs, $\Lambda$ now agrees with one linear combination of evaluations at placements into rank $n+r$.
+\end{corollary}
+
+\begin{proof}
+Take any full column rank $S\in E^{r\times s}$ and a left inverse $R_S$. For each pair use
+\begin{equation*}
+    A'=\begin{pmatrix}A\\ S\end{pmatrix},\qquad
+    B'=\begin{pmatrix}B& ZR_S\end{pmatrix}.
+\end{equation*}
+Then $B'A'=BA+Z=I_s$. For a test $F\in\cP_D$ we have
+\begin{equation*}
+    \Lambda F(A',B')=
+    \Lambda F\Biggl(\begin{pmatrix}A\\S\end{pmatrix},\begin{pmatrix}B&0\end{pmatrix}\Biggr).
+\end{equation*}
+Indeed $R_S$ is fixed throughout this weighted sum, so the prime coordinates of $ZR_S$ are linear combinations of the prime coordinates of $Z$. Each omitted term contains a prime coordinate of $Z$ times a polynomial of degree at most $D-1$ in the three matrices. The right side is a polynomial of degree at most $D$ in the prime coordinates of $S$. In particular no entry of the chosen left inverse $R_S$ appears in this polynomial. Apply Lemma~\ref{lem:flags-gram-spare} to give its value at $S=0$. Explicitly, using the matrices from the preceding proof and writing $A_z',B_z'$ for the corrected pairs at $S_z$, we have
+\begin{equation*}
+   \Lambda F\Biggl(\begin{pmatrix}A\\0\end{pmatrix},
+                        \begin{pmatrix}B&0\end{pmatrix}\Biggr)
+        =-\sum_{z\in\F_{p^{fr}}^\times}\Lambda F(A_z',B_z').
+\end{equation*}
+All pairs on the right are placements. The coefficients are independent of $F$.
+\end{proof}
+
+For example take $E=\F_2$ and the three partial matchings from two inputs to one output, with the weights given at the start of Section~\ref{sec:flags-matching}. In this field all three weights are one. Put
+\begin{equation*}
+              A\in\{(0,0),(1,0),(0,1)\},\qquad B=A^{\mathsf T}.
+\end{equation*}
+No pair is a placement, since there is only one output. But the sum of the three errors is zero. For $D=1$ this is the whole condition of Corollary~\ref{cor:flags-gram-placements}. We can use $r=2$ and the three choices
+\begin{equation*}
+           S=I_2,\quad
+           \begin{pmatrix}0&1\\1&1\end{pmatrix},\quad
+           \begin{pmatrix}1&1\\1&0\end{pmatrix}.
+\end{equation*}
+All are invertible and their sum is zero. For each $S$ the extra columns $ZS^{-1}$ sum to zero over the matchings. The extra rows sum to zero over the three choices of $S$. Thus these nine placements into rank three have the desired moments through degree one, including the constant.
+\fi
+
+\section{Arrays of partial injections}\label{sec:flags-injections}
+\ifoutline\else
+
+We want to write the identity on one block of axes as a sum of operators, each omitting some output axes. First consider a single indicator monomial of degree at most $D$. It uses at most $D$ input axes. We need compatible choices of images with weights on every subset of this size. If we can arrange this on $2D$ output axes, we can reserve the other axes for the preceding construction.
+
+We give the argument of \citet[Appendix~U.4]{HJSub26} for moving a law into smaller alphabets. We will also need to write the resulting laws as weighted lists of actual partial matchings.
+
+% PP Pseudo-Proofs/9_flags/4_injections.md#9_flags/4_injections::def::array
+\begin{definition}\label{def:flags-injections-array}
+For a set of slots $I$ and a finite alphabet $B$, an array over a field $k$ is a vector in the free space on injections $I\to B$. Deletion of a subset of slots is the linear map induced by restriction. For example, the coefficient of an injection on the remaining slots is the sum of the old coefficients over its extensions.
+The empty-slot value is called the mass. A cycle on $I$ has every one-slot deletion zero, with no condition if $I$ is empty. An order-$D$ law on finite input and output sets $A$ and $B$ assigns an array to each subset $I\subseteq A$ of size at most $D$, agreeing under all deletions. The weights are elements of $k$, with no normalization of the mass. For $B=A$ the identity law assigns to $I$ the single inclusion $I\hookrightarrow A$ with coefficient one.
+\end{definition}
+
+If a single-slot array has mass zero, it is a linear combination of differences of two letters. The first assertion generalizes this bound to arrays with all one-slot deletions zero. The second assertion concerns lifting data given on the one-slot deletions.
+
+% PP Pseudo-Proofs/9_flags/4_injections.md#9_flags/4_injections::lem::deletions
+\begin{lemma}\label{lem:flags-injections-deletions}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item A cycle on $j$ slots is a sum of cycles each using at most $2j$ output letters.
+\item For $j\Ge1$ and $|B|\Ge2j-1$, prescribe an array on each one-slot deletion. If the prescriptions agree on every two-slot deletion, they admit a simultaneous lift to $j$ slots.
+\item If $D\Ge0$, $x\Ge2D$ and $|A|=x+1$, the law of the identity on $A$ is a sum of order-$D$ laws each with output in a subset $B_i\subset A$ of size $2D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Splitting cycles.} Induct first on $j$, then on $|B|$. The empty-slot case uses no letters, and there is nothing to prove if $|B|\Le2j$. Otherwise distinguish $b\in B$.
+For one specified slot retain only injections sending that slot to $b$ and then drop the slot. The slice is a cycle on the other slots in $B\setminus\{b\}$, since each required deletion can first be done on the original array.
+For each summand of the slice split by induction, take its extension in the specified slot by $b$ minus its extension by one letter outside both its support and $\{b\}$.
+Deleting the specified slot cancels the two extensions, and each other deletion gives zero on each extension since the letters used for extension are fixed on the entire summand. This is a cycle using at most $2(j-1)+2$ letters. Subtract all these differences over all specified slots. No use of $b$ remains, because the extension by the other letter contains no $b$ and any injection uses $b$ at most once. Finish by induction on the alphabet.
+
+\textup{(2)}\enspace \emph{Filling a boundary.} Start with the zero array and correct the prescribed deletions in order $1,\ldots,j$. At step $i$, the error at deletion $i$ vanishes under deletion of any earlier slot by compatibility with the prescriptions already met.
+Taking the slice with fixed distinct letters in the last $j-i$ slots therefore gives a cycle on $i-1$ slots. Split it by part 1 in the alphabet remaining after those fixed letters are excluded.
+Counting the fixed letters, the number of letters used by each summand is at most
+\begin{equation*}
+    2(i-1)+(j-i)=i+j-2\Le 2j-2.
+\end{equation*}
+Use a spare letter in slot $i$ for that entire summand. The added array corrects the required slice and has zero deletion at every earlier slot. This proves simultaneous lifting.
+
+\textup{(3)}\enspace \emph{Resolving the identity.} Subtract proper-output laws while making the residual arrays zero in order of increasing input-set size. Once every smaller array vanishes, the residual on a chosen set is a cycle.
+Split by part 1, padding the output alphabet of each summand to $2D$ letters. On that alphabet prescribe this summand at the chosen input set, zero at the other sets of this size and zero at every smaller set.
+The prescriptions are compatible, also for size zero. Use part 2 on each larger size up to $D$. Subtracting the resulting laws removes the indicated residual without changing any prescriptions already achieved.
+This process terminates after all sets of size at most $D$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_flags/4_injections.md#9_flags/4_injections::lem::weights
+\begin{lemma}\label{lem:flags-injections-weights}
+An order-$D$ law from $A$ to $B$ gives weights over $k$ on partial matchings between the two sets. For every injection $\sigma:I\to B$ with $|I|\Le D$ the total weight of matchings containing $\sigma$ is its prescribed array coefficient. Write $\Lambda$ for the weighted sum and $x_{ai}$ for the indicator that input $i$ is sent to output $a$. Then
+\begin{equation*}
+    \Lambda\biggl(\Bigl(1-\sum_{a\in B} x_{ai}\Bigr)P\biggr)=0,
+\end{equation*}
+for each input $i$ and every polynomial $P$ of degree at most $D-1$ in these indicators. For a sum of laws equal to the identity law after including their alphabets back in $A$, the sum of their functionals on polynomials of degree at most $D$ in the indicators is evaluation at the identity.
+\end{lemma}
+
+\begin{proof}
+Use partial matchings of size at most $D$. Write $a_\sigma$ for the coefficient assigned to $\sigma$ by the array on its domain. In decreasing order of size set
+\begin{equation*}
+      w_\sigma=a_\sigma-\sum_{\substack{\tau\supsetneq\sigma\\|\tau|\Le D}}w_\tau.
+\end{equation*}
+This triangular prescription works also for the empty matching and gives the first assertion.
+
+An indicator monomial is zero or, after removing repetitions, the indicator of containing a particular injection. For at most $D$ slots its sum is the array coefficient just prescribed. For the asserted vanishing, consider a monomial of degree at most $D-1$. If its injection uses $i$ the displayed identity holds pointwise. Otherwise the coefficient is the sum of those of all extensions to $i$ by one-slot deletion. This gives the identity, including for constants when $D\Ge1$. The assertion about sums follows on the same monomials, with zero coefficient for any injection using an output outside the given alphabet.
+\end{proof}
+\fi
+
+\section{Two uses of the same operator}\label{sec:moments-moment}
+\ifoutline\else
+
+A moment is the value of a linear combination of evaluations on a polynomial. We keep all moments up to a fixed degree. It is convenient to work in the dual of the whole space of polynomial functions of this degree, even when the evaluations used in the end come only from genuine placements.
+
+% PP Pseudo-Proofs/9_flags/4_injections.md#9_flags/4_injections::def::moment
+\begin{definition}\label{def:flags-injections-moment}
+Use $k=\F_p$ and $E=\F_{p^f}$. A paired space $V$ consists of its primal space and its dual, with the perfect pairing understood. A placement $U\to V$ has primal matrix $A$ and dual map given on rows by multiplication by $B$, with $BA=I$.
+For an arbitrary pair $(A,B)$ of the same shapes drop this last requirement. If $(A',B')$ acts next, the composite pair is $(A'A,BB')$.
+
+Fix a finite family of indices $\alpha$, with one ordered source of rank $s_\alpha\Le s$ per index, and a degree bound $D$. Let $\cA(V)$ be the direct sum over $\alpha$ of the duals of $\cP_D$ on \emph{all} pairs from that source to $V$.
+Let $\cF(V)$ be the free $k$-space on all its indexed placements. Evaluation at each placement in its summand gives
+\begin{equation*}
+    \mu_V:\cF(V)\longrightarrow\cA(V),\qquad L(V)=\im\mu_V.
+\end{equation*}
+For a pair $g:V\to W$ and $\nu\in\cA(V)$ the induced functional $g_*\nu\in\cA(W)$ on each summand is
+\begin{equation*}
+    (g_*\nu)(f)=\nu\bigl((A,B)\mapsto f(g\circ(A,B))\bigr).
+\end{equation*}
+This is well defined since composition with a fixed pair is linear on prime coordinates. Placements act also on $\cF,L$. The family $L$ is natural, meaning preserved by every placement, and its inclusions are injective.
+In fact a placement $V\to W$ admits a linear retraction in each sign, giving a left inverse on $\cA$. These retractions need not preserve pairings, so we allow arbitrary pairs in defining $\cA$.
+
+A natural subsystem $N\Le\cA$ is a choice of subspace at each paired space preserved by placements. It is generated through rank $u$ if $N(V)$ is the sum of the images of $N(U)$ for paired subframes $U\Le V$ of rank at most $u$, in every $V$. In particular $L$ is generated through $s$. The index family is fixed throughout all changes of frames.
+\end{definition}
+
+% PP Pseudo-Proofs/9_flags/4_injections.md#9_flags/4_injections::def::block
+\begin{definition}\label{def:flags-injections-block}
+With $h_D$ of Lemma~\ref{lem:flags-gram-spare}, a support bound $u\Ge0$ and degree bound $D\Ge0$, define
+\begin{equation}\label{eq:moment-block}
+    x(D,u)=2D+\max\{u,h_D\},\qquad
+    y(D,u)=x(D,u)+1.
+\end{equation}
+Take a paired space $V=M\oplus O$ with $\rank M=y(D,u)$ and fix paired bases of $M$. We use $M_i$ for coordinate subframes of $M$ of rank $x(D,u)$, allowing repetitions.
+\end{definition}
+
+As in \citet[Appendices~U.4--U.5]{HJSub26}, we will use one operator in two different ambient spaces. The identity decomposition will be made on $\cA(V)$. For its first use we must know what happens to an element of $N(W)$, including when the two projections of $W$ into $M$ fail to pair perfectly. We will restrict directly to a generator of small rank in $W$. For its second use we must place all of $M$ simultaneously, in order to apply equivariance in a larger space. The operators $P_i$ are fixed before either use.
+
+% PP Pseudo-Proofs/9_flags/4_injections.md#9_flags/4_injections::lem::operators
+\begin{lemma}\label{lem:flags-injections-operators}
+In this block there exist maps
+\begin{equation*}
+    P_i:\cA(V)\longrightarrow \cA(M_i\oplus O),
+\end{equation*}
+whose sum after inclusion in $\cA(V)$ is the identity. The same maps have the two properties below.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item For any natural subsystem $N$ generated through $u$, let $W\Le V$ be any full frame and $U\Le O$ any full frame containing both signed projections of $W$. Then
+\begin{equation*}
+    P_i N(W)\ \subseteq\ N(M_i\oplus U),
+\end{equation*}
+inside $\cA(M_i\oplus O)$.
+\item Suppose $V$ is contained in $Y=O\oplus Y_1$ with $M\Le Y_1$ and
+\begin{equation*}
+    \rank Y_1\Ge y(D,u)+\max\{2D,1\}.
+\end{equation*}
+After inclusion into $\cA(Y)$, each $P_i$ agrees on all of $\cA(V)$ with one signed combination of the restrictions of elements of $\SL_E(Y)$ preserving both lists of $O$ pointwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{The common maps.} Each matrix coefficient of the substitution operator on $\cA$ for a pair $(A,B)$ has prime-coordinate degree at most $D$ in this pair. Indeed a monomial pulls back to a product of at most $D$ linear functions of the input with coefficients linear in the pair. Expressing these input polynomials in a fixed basis of polynomial functions is linear. An unchanged summand in a direct sum merely supplies constants.
+
+Apply part 3 of Lemma~\ref{lem:flags-injections-deletions} to the identity law on the axes of $M$. Each component $i$ uses output axes spanning a frame $C_i$ of rank $2D$. Choose $M_i$ of rank $x(D,u)$ containing $C_i$. Use the weights of Lemma~\ref{lem:flags-injections-weights} for this component. Each partial matching $\sigma$ gives a matrix $A=A_\sigma:M\to C_i$ of zeros and ones, with the one in row $a$ and column $j$ if $j$ goes to $a$. Use $B=A^{\mathsf T}$.
+
+Extend each pair by the identity pair on $O$ and include the output in $M_i\oplus O$. Call the resulting pair $g_\sigma$. With the weights $w_{i,\sigma}$ of the component take
+\begin{equation*}
+                  P_i=\sum_\sigma w_{i,\sigma}\,(g_\sigma)_*.
+\end{equation*}
+The operators sum to the identity after inclusion into $\cA(V)$ by the degree bound and Lemma~\ref{lem:flags-injections-weights}. On each partial matching the nonzero columns of $A$ are distinct coordinate vectors. Hence
+\begin{equation*}
+    I-BA=\diag\Bigl(1-\sum_a x_{aj}\Bigr)_j.
+\end{equation*}
+In particular the errors are linear in the indicators up to a constant. Every prime coordinate of such an error times any polynomial of degree at most $D-1$ in the indicators has weighted sum zero, again by Lemma~\ref{lem:flags-injections-weights}.
+
+\textup{(1)}\enspace \emph{One bounded support.} Take a generator at $W_0\Le W$ of rank $s_0\Le u$. Since $W_0\Le M\oplus U$, let $(A_0,B_0)$ be its inclusion there. Restrict the pairs with the identity on $U$ to $W_0$. Into $C_i\oplus U$ the new pair and its error are
+\begin{equation*}
+    A'=(A\oplus I)A_0,\qquad B'=B_0(B\oplus I),\qquad
+    Z'=B_0\bigl((I-BA)\oplus 0\bigr)A_0.
+\end{equation*}
+Here $Z'=I_{s_0}-B'A'$ by $B_0 A_0=I_{s_0}$. All three matrices have prime coordinates affine in the indicators. Each coordinate of $Z'$ is a linear combination of the unmatched indicators. In a product of one such coordinate with a test of degree at most $D-1$ in $A',B',Z'$, the test still has degree at most $D-1$ in the indicators. Thus Corollary~\ref{cor:flags-gram-placements} applies with the $x(D,u)-2D\Ge\max\{s_0,h_D\}$ unused coordinates of $M_i$. On the whole of $\cA(W_0)$ the restriction of $P_i$ agrees with a signed sum of placements $W_0\to M_i\oplus U$, by the operator degree bound. Each carries $N(W_0)$ into $N(M_i\oplus U)$ by naturality. Sum over the generators of $N(W)$.
+
+\textup{(2)}\enspace \emph{The whole block.} Apply Corollary~\ref{cor:flags-gram-placements} directly to the original pairs from $M$ to $C_i$, using the paired complement of $C_i$ in $Y_1$ for the extra axes. It has rank at least $y(D,u)>h_D$. Indeed
+\begin{equation*}
+     \rank Y_1-2D\Ge y(D,u)=\rank M.
+\end{equation*}
+One combination of placements $M\to Y_1$ now works on all the tests.
+Extend each placement to an automorphism of $Y_1$ by choosing bases of the paired complements at source and target. There is an unused axis on which to correct the determinant since $\rank Y_1>y(D,u)$. Append the identity on $O$. The same operator degree bound gives agreement on all of $\cA(V)$, independently of any small support.
+\end{proof}
+
+We have spent $2D$ axes on the partial injections and $\max\{u,h_D\}$ on restoring the pairing for the small supports. Since $h_D\Le D+1$, equations \eqref{eq:moment-height} and \eqref{eq:moment-block} give $y(D,u)\Le 3D+u+2$ uniformly over the fields. The whole-block assertion uses room in an external space, where we will already have a group acting on the test values.
+
+So far the placements have concerned just a vector space and its dual. We next consider the different subgroups of a $p$-cover that can stand over one frame. In order to use linear arguments on these choices we need compatible affine coordinates for their names.
+\fi

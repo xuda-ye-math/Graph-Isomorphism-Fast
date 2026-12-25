@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    test segment/.style={line width=4.6pt,draw=Accent!77},
+    test tick/.style={draw=Ink,line width=.62pt},
+    test motion/.style={gi arrow,draw=Accent}]
+  \draw[gi arrow] (-.27,0)--(13.0,0);
+  \draw[test segment,draw=Ink!42] (0,0)--(2.05,0);
+  \draw[test segment] (3.8,0)--(7.4,0);
+  \draw[test segment,draw=Ink!42] (10,0)--(12.25,0);
+  \foreach \x/\lab in {0/0,2.05/b,3.8/B,7.4/a_0,10/r,12.25/r+j}{
+     \draw[test tick] (\x,.16)--(\x,-.16);
+     \node[below] at (\x,-.16) {$\lab$};
+  }
+  \node at (1,.49) {input};
+  \node at (5.6,.49) {working interval};
+  \node at (11.3,.49) {last shift};
+  \draw[test motion] (1.1,.84) to[out=68,in=110] (4.6,.84);
+  \draw[test motion] (6.55,.84) to[out=66,in=114] (11.25,.84);
+  \draw[Accent,densely dashed] (10,.18)--(10,1.08);
+  \node[gi point,draw=Accent,fill=Accent] at (10,1.08) {};
+  \node[above right] at (10,1.08) {$y_*$};
+  \draw[test tick] (7.4,-.85)--(10,-.85);
+  \foreach \x in {7.4,10}\draw[test tick] (\x,-.75)--(\x,-.95);
+  \node[fill=white,inner sep=2pt] at (8.7,-.85) {$M$};
+\end{tikzpicture}
+

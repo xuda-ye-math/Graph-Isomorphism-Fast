@@ -1,0 +1,224 @@
+\chapter{Recursion on the alternating degree}\label{ch:outer}
+\ifoutline\else
+Return to the question of Chapter~\ref{ch:axes}. We have a group $G$ on the active set $X$, a coset of allowed maps, and a list $\Omega$ of addresses with colors which we have yet to compare. The quantity that first decreases can depend on the answer to a comparison. For example, we can ask many questions on short sublists of $\Omega$ and use their answers to find a restriction to a proper subgroup of $G$. We can then have the \emph{entire} list $\Omega$ left to compare.
+
+We follow the count of \citet[Section~9 and Appendices~C and~D]{HJSub26}. The two kinds of recursive calls on which we branch will be counted by the size of the pending list and by the cap. At a change of group with the same list, we will resume the pending comparison just once. In particular we have to specify when to ask for the two automorphism groups in the event of a failed comparison.
+
+We will also bound the size of each presentation sent to the small-cap operation of Definition~\ref{def:alternating-ports-exits}. We use this operation for the abelian tables and their attached data as well as for the comparisons on the original action. The same value of $k$ will suffice throughout.
+\fi
+
+\section{What to retain on an alphabet}\label{sec:alternating-local}
+\ifoutline\else
+
+Suppose the tests of Chapter~\ref{ch:tests} have produced the selected tables on all the alphabets. An isomorphism has to preserve these tables. Before we prescribe the image of any letter, we may decide to retain only a partition from a table. This gives a necessary condition on the maps for the remainder of the comparison. Once we prescribe the image of a letter to obtain a partition, that partition may depend on the chosen point. In that case we will recover the whole table comparison before returning to the parent.
+
+Every local comparison is under all bijections of the alphabets, as in Definition~\ref{def:alternating-palette-local}. We impose the joint sign condition only after computing their cosets.
+
+% PP Pseudo-Proofs/2_alternating/23_local.md#2_alternating/23_local::thm::local
+\begin{proposition}\label{thm:alternating-local-local}
+Consider a family of alphabets of size $q$ with their selected tables, including the axes on both sides. Suppose the size of the family is bounded by a fixed absolute power of $N$. Give the colors by their common ranks among the values in the family. Assume the operation of Definition~\ref{def:alternating-ports-exits}. One can assign to each alphabet an explicit structure with fixed tags and provide the full isomorphism cosets and groups between all these structures under unrestricted alphabet bijections, with the following guarantees.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Every isomorphism of the original selected tables carries the assigned structures. A nonconstant table receives a structure excluding some even permutation. The types of constant and nonconstant tables are kept separate.
+\item Each assigned structure is a tagged constant, a tagged partition with named or unnamed classes, or a tagged copy of the entire selected table. All have presentations by their actual data and forced records.
+\item The construction makes at most $N^{O(1)}$ fresh requests, each with at most $q^2$ active points and cap at most $q/B$. The remaining work, including all small-cap comparisons, takes $2^{O(K^2/x)}$ bit operations. The exponents in the polynomial size and count bounds are absolute.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Choose the structures.} Keep the value of each constant table as a tag and leave its alphabet otherwise unrestricted. Compute the common palette of Lemma~\ref{lem:alternating-palette-pointed} and use Proposition~\ref{prop:alternating-palette-stable} on each nonconstant table. Include the empty-tuple color and the kind of choice in its tag.
+A unary coloring gives a partition with named classes and a component equivalence gives one with unnamed classes. If neither is available without pins, take the whole original selected table. This selection is made before any trial of a pin image. It is transported by every true isomorphism. The partition cases exclude some even map by Proposition~\ref{prop:alternating-palette-stable}.
+A nonconstant table itself excludes some even map because $q\Ge t+2$ by Lemma~\ref{lem:alternating-ports-sizes}, so $\Alt(q)$ is transitive on ordered injective $t$-tuples.
+
+\textup{(2)}\enspace \emph{Compare all pairs.} The assigned data have the claimed presentations by Lemma~\ref{lem:alternating-encodings-address}. Compare equal tags only. For a constant use all bijections. For a named partition we match corresponding classes according to their names. For an unnamed partition we match them according to size. In each case we allow arbitrary bijections inside the classes, and in the second case also all permutations of classes of equal size. This gives both the test for a match and generators for the full groups. For the whole-table case compute directed comparisons on every needed pair, including both self-comparisons. We describe how to obtain the entire coset with all the pins removed.
+
+Choose a source prefix by Proposition~\ref{prop:alternating-palette-stable}. Try all ordered target images of its letters. We keep the pins of a trial throughout the following comparisons.
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Classes.} If both the size and number of the pointed classes are at most $q/B$, the full group on the classes with the pins fixed has cap at most $q/B$. Use a fresh request on the class structure with the full table as its query.
+\item \emph{Exact weights.} When there are more than $q/B$ classes, the resulting symmetric weight on triples is the exact-weight input of Proposition~\ref{prop:alternating-dense-dense}.
+\item \emph{Scalar comparison.} Use the small valency case of Proposition~\ref{prop:alternating-neighborhoods-anchor} when possible. Otherwise form the columns and apply Lemma~\ref{lem:alternating-scalar-quartets}. For sparse quartets use Proposition~\ref{prop:alternating-decoding-decode}. For dense quartets use Lemma~\ref{lem:alternating-anchor-prune}. At each center consider first the relation on pairs of positive count and then the relation on pairs of excessive count. For each relation test for a graph exit by Proposition~\ref{prop:alternating-neighborhoods-anchor}. When neither test gives an exit, the pruned relation gives the anchored input of Proposition~\ref{prop:alternating-dense-dense}.
+\end{itemize}
+The decisions using degrees and heavy quartets are invariant under every table isomorphism carrying the previous pins. The relations used for graph exits are chosen as common color rules at all centers. With a true map the corresponding data are transported by Lemma~\ref{lem:alternating-palette-pointed}. One may reject any trial in which the corresponding conditions or named choices fail on the target.
+Each of the three cases ends with the entire original table tested and the pins still imposed. A successful trial therefore gives only original isomorphisms. Each such isomorphism occurs in the trial for its images of the prescribed letters. Thus Lemma~\ref{lem:alternating-encodings-union} gives the full table group and coset in this case.
+
+\textup{(3)}\enspace \emph{Time and boundary of recursion.} Only the class comparison with pins and the graph exits give fresh requests. The graph exits include the intermediate degree tests in Lemma~\ref{lem:alternating-anchor-prune}, which are evaluated before any smoothing or growth. The possible initial prefix trials number at most $q^t$ per comparison, and the neighbor procedures make only polynomially many fresh requests per trial.
+In the graph cases use Lemma~\ref{lem:alternating-neighborhoods-propagation} and Lemma~\ref{lem:alternating-neighborhoods-component} with the full final color on the actual vertices. In these procedures the reached vertices and all temporary occurrences together use at most $q^2$ active points. The pins can be treated as fixed tags for these tests, by Definition~\ref{def:alternating-palette-local}. The class case uses at most $q$ active points. After the graph exits have been tested, all searches over longer lists lead either to direct checks or to small-cap requests.
+
+By Lemma~\ref{lem:alternating-ports-sizes}, $q^{O(t+1)}$ is an absolute polynomial in $N$. This bounds the number of fresh requests and includes the palette and explicit structure costs per comparison. The sparse and dense procedures take time $2^{O(K^2/x)}$ since $k_q\Le K_g$. Multiplication by the polynomial number of alphabets, pairs and initial pin trials preserves this bound.
+\end{proof}
+
+For instance, when the comparison of a connected graph starts at a chosen vertex, its final test is still under a group fixing the root. Removing this condition may leave a group of larger cap. It causes no problem here. We use the returned groups and representatives to describe all maps between the local structures and impose these conditions on the parent by Lemma~\ref{lem:alternating-axes-join}. Only the fresh requests \emph{inside} this computation have to meet the bound $q/B$.
+\fi
+
+\section{One step on the current list}\label{sec:alternating-recursion}
+\ifoutline\else
+
+The three ways to use the outer algorithm recursively are listed in Table~\ref{tab:outer}. A prefix request is a question about the next slice of a history, as in Definition~\ref{def:alternating-rounds-prefix}. A fresh request starts a new comparison as in Definition~\ref{def:alternating-palette-local}. We count all small-cap comparisons among the operations completed at the current node.
+
+% PP Pseudo-Proofs/2_alternating/24_recursion.md#2_alternating/24_recursion::def::start
+\begin{definition}\label{def:alternating-recursion-start}
+Fix bounds on the initial presentation and query lengths by sufficiently large absolute powers of $N$. Call a question of Definition~\ref{def:alternating-ports-instance} within these bounds a \emph{starting question}. The bounds include all the fresh requests of Proposition~\ref{thm:alternating-local-local}, with their active points and address lists. We use a common $a$ in \eqref{eq:axes-scale} large enough for these fixed exponents.
+We will obtain fixed exponents for the graph application independently of any later group comparison parameters.
+
+A \emph{strict continuation} has the same active set and original list of positions. It is on a proper subgroup of the source group with its allowed cross in the old coset. It is used only with a proof that the exact original answer is recovered from the one continuation. A failed directed cross entails no further self-comparison within that directed run.
+\end{definition}
+
+\begin{table}[htbp]
+\centering
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllr@{}}
+\toprule
+Question & Active set & Pending length & Group condition & Number\\
+\midrule
+Strict continuation & $X$ & $|\Omega|$ & Proper subgroup of $G$ & $\Le1$\\
+Prefix & $X$ & $\Le|\Omega|/\sqrt q$ & Subgroup of $G$ & $N^{O(1)}$\\
+Fresh & At most $q^2$ points & $q^{O(t+1)}$ & Cap at most $q/B$ & $N^{O(1)}$\\
+\bottomrule
+\end{tabular*}
+\caption{Recursive questions at a node of factor degree $q$. Group conditions refer to the source after identifying the two copies by the given map.}
+\label{tab:outer}
+\end{table}
+
+In a directed run we can terminate a comparison immediately on failure. For example, a strict continuation which returns no map may still have a large group preserving the source data. If we need that group, we compare the source with itself at the start of the chain. This single computation suffices for the source group even if failure occurs at the last link.
+
+% PP Pseudo-Proofs/2_alternating/24_recursion.md#2_alternating/24_recursion::lem::step
+\begin{lemma}\label{lem:alternating-recursion-step}
+For a current directed outer question, assuming the required small-cap operation, one can finish it or reduce it to at most one strict continuation, using also at most $N^{O(1)}$ prefix and fresh requests. A request may use the answers of earlier completed directed computations. The remaining work, including all small-cap comparisons, takes $2^{O(K^2/x)}$ bit operations when the sizes in Definition~\ref{def:alternating-ports-exits} hold and the current description has polynomial length in $N$.
+Every prefix request, fresh request and strict continuation has a full literal presentation as in Definition~\ref{def:alternating-ports-instance}.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Trivial and small-cap cases.} If the allowed coset is empty, return failure. For an empty list return the old coset. Otherwise pull the target back by the supplied representative. Use Lemma~\ref{lem:alternating-axes-chart} to find the highest large alternating chief factor if one exists.
+If none exists, the cap is less than $Q$ and Lemma~\ref{lem:alternating-encodings-address} gives a unary question for Definition~\ref{def:alternating-ports-exits}. Read its answer back to the original points.
+
+\textup{(2)}\enspace \emph{The tests.} With the factor present, add its chart, and run Lemma~\ref{lem:alternating-rounds-round}, obtaining all comparisons on the indicated shorter lists by prefix requests. These retain the old active set. For each request the ordered placements on the chart and the histories restrict the parent group, and the union of the next slices is invariant in that restriction.
+If all axes are uniform when the slices are exhausted, apply Lemma~\ref{lem:alternating-rounds-normalize}. Test the agreement of the signs in the indicated coordinates. Failure rules out a solution. On success impose the normalized alphabet maps, which gives one strict continuation.
+
+Write $F$ for the source group of true automorphisms generated from the tests in Lemma~\ref{lem:alternating-rounds-agreement}, and $\pi$ for the action on oriented axes. From the solution set $\cT_0$ of the continuation return
+\begin{equation*}
+                        \cT_0(F\cap\ker\pi).
+\end{equation*}
+By the restoration in Lemma~\ref{lem:alternating-rounds-normalize} this is exactly the set sought, including when it is empty.
+
+\textup{(3)}\enspace \emph{A nonconstant pack table.} In the other case the colors of Definition~\ref{def:alternating-tests-pack} are a selected table on the injective ordered $t$-tuples of each axis. At least one is nonconstant. We use the common integer names for the placement classes from Lemma~\ref{lem:alternating-rounds-round}. Use Proposition~\ref{thm:alternating-local-local} to construct and compare the assigned structures, using its fresh requests. A true map carries every pack color by Lemma~\ref{lem:alternating-tests-invariance}.
+Hence it must carry the assigned structures. Use Lemma~\ref{lem:alternating-axes-join} to impose those exact local conditions, with the full oriented comparison on $C$.
+
+If there is no compatible cross, the original directed answer is empty. Otherwise some source alphabet has a nonconstant selected table, since constant and nonconstant tags are separate. The assigned structure there excludes some even motion. Lemma~\ref{lem:alternating-axes-chart} gives a lift of this motion, acting trivially on the other alphabets, in the old group. The restriction on the source group is therefore proper. Adjoin to the chart the assigned tags and local structures, with any forced records. This is one strict continuation on the entire original query.
+A solution there is a solution in the old group, and every original solution is retained. In particular if we imposed just a partition, we still test the entire original query in the continuation. Return with all initial identifications undone.
+
+\textup{(4)}\enspace \emph{Access to the groups.} All operations on the presentation before and after the requests are polynomial in $N$ and the current presentation length by Proposition~\ref{thm:basics-groups-operations} and the chart construction, apart from the accounted local reductions and small-cap requests. Each such request pays for compressing its returned generators by Definition~\ref{def:alternating-ports-exits}. On undoing each identification we restrict the representative and generators to the original sorts. All auxiliary actions added to the parent were forced by the action on $X$. On success we therefore return a representative and the whole homogeneous source group.
+For the smaller questions, a failed entry in a table of comparisons eliminates just that entry. The separately computed homogeneous entries are smaller questions too. None of them requires another strict continuation of the current directed question. The counts follow from Lemma~\ref{lem:alternating-rounds-round} and Proposition~\ref{thm:alternating-local-local}.
+\end{proof}
+\fi
+
+\section{A common bound on the presentations}\label{sec:outer-lengths}
+\ifoutline\else
+
+There is a length issue even along a chain of single continuations. For example, from $b$ points we might add $b^6$ records for a chart. If these records were freely available as inputs for a later chart, a fixed bound on the arity would give little control on the size of the domain. We use the same active set throughout such a chain.
+
+% PP Pseudo-Proofs/2_alternating/24_recursion.md#2_alternating/24_recursion::lem::lengths
+\begin{lemma}\label{lem:alternating-recursion-lengths}
+In the computation of a starting question all active domains have size at most $N^2$. Every current presentation, including the group, auxiliary sorts, query and temporary additions at a small-cap request, can be kept within a fixed polynomial in $N$. All comparisons asked of Definition~\ref{def:alternating-ports-exits} have arity at most seven, cap less than $Q$ and a unary query.
+Thus a single sufficiently large absolute $a$ accommodates them. This polynomial bound is for each presentation separately. The number of temporary trials of Chapter~\ref{ch:dense} can be much larger.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Bound the changes along a path.} A strict continuation lowers the order of a group acting faithfully on $X$. Along an edge to a prefix request the child group is also a subgroup of the parent on this set, and fresh requests reset the active domain to at most $q^2\Le N^2$ and the cap to at most $q/B$. Neither a prefix nor a strict continuation increases the cap by Lemma~\ref{lem:alternating-encodings-cap}. In particular $q\Le N$ throughout, as the degree of an alternating section is bounded by the cap.
+Between fresh requests the active domain stays fixed. There are at most $\log((N^2)!)$ strict drops in that interval by Lemma~\ref{lem:basics-model-restart}. A prefix request strictly shortens a nonempty list. A strict continuation leaves its length unchanged. Thus there are at most $N^{c_0}$ edges to prefix requests in the interval.
+
+\textup{(2)}\enspace \emph{Bound the additions at each change.} For every fresh question the underlying sizes are $q^{O(t+1)}$ with absolute exponents by Proposition~\ref{thm:alternating-local-local}. Each selected arity $t$ is recalculated from the current $q$, so this is $N^{O(1)}$ by Lemma~\ref{lem:alternating-ports-sizes}. We may thus fix the initial powers of $N$, including $c_0$ for the list length, large enough for these bounds before choosing $a$. Prefixes always take subsets of the existing list, so the old length bound and operand bound $L$ persist.
+A strict continuation uses precisely that list again. In particular the next chart, even at a different $q$, uses triples and pairs of triples of the \emph{active} $X$. It never takes triples of a longer list of past records. The partial map defining a chart has at most $|X|^6$ input tuples. Its graph has arity seven. The alphabet points output by the chart are bounded by the number of these tuples. The number of axes is at most $\log(|X|!)$ as in Lemma~\ref{lem:alternating-rounds-round}.
+
+Along an edge to a strict continuation or prefix child we can add the data of one chart, names, prescribed ordered placements, part or correspondence data, a selected table on actual alphabets, or an inspected history on old positions. For instance the selected tables over all axes of this chart have at most $\log(|X|!)q^t$ entries. Thus their size bound is independent of the existing accumulated presentation.
+The history records use only the old addresses, $m$ test positions, and actual round numbers and values by Lemma~\ref{lem:alternating-rounds-round}. A successful prefix return imposes that history exactly. Further material used to compute the child answer is not installed. The positions of variable arity use the unary records with binary links of Lemma~\ref{lem:alternating-encodings-address}.
+All other additions on chart points use the indicated unary or binary relations. The history on the former list can be retained on one record per address with an extra color for each test position.
+
+Fixed tags, relation names and equality classes of literal values can be replaced by matching integers on a comparison, retaining all equality and distinction information. For clarity, let $p(N)$ bound the numbers of points, relation symbols and displayed tuples at the start and the corresponding additions in any one change. If $l$ changes have been made without a fresh request, the resulting counts are at most
+\begin{equation*}
+             (1+l)p(N)\Le \bigl(1+\log((N^2)!)+N^{c_0}\bigr)p(N).
+\end{equation*}
+Both sides refer to counts after the temporary data in each change are removed. The indices into the resulting lists have polynomial bit lengths. One may store only nonblank records or write out fixed-arity tables after this count.
+Compress each group on its acting points by Proposition~\ref{thm:basics-groups-operations}, retaining the actions on the reported sorts. This costs a fixed polynomial in the accumulated domain and table size. No recursive presentation of a word is needed to describe the returned actions.
+
+\textup{(3)}\enspace \emph{Terminal presentations.} It remains to count the data used temporarily for one small-cap request. There are three cases.
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{A parent already below the cap.} In the first case of Lemma~\ref{lem:alternating-recursion-step} use the supplied literal group. Each pending address adds one forced point and one binary link per operand. Increasing the number of operands leaves the arity of each link unchanged.
+\item \emph{An oriented comparison.} The temporary group of Lemma~\ref{lem:alternating-axes-oriented} still covers the required oriented action. There are at most $\log((N^2)!)$ additional charts on the same $X$. Each graph of the partial decoder of Lemma~\ref{lem:alternating-axes-chart} has arity seven. The queried oriented table can be read on forced records.
+\item \emph{A dense local comparison.} The dense procedures of Proposition~\ref{prop:alternating-dense-dense} have arity at most four, size $q^{O(t+1)}$ per request and cap below $Q$. They keep the actual table and auxiliary points, so the full literal group is available even if its action on the vertices alone has a kernel.
+\end{itemize}
+In every case we supply the whole group of the current relations on its actual points. Each new test is unary after Lemma~\ref{lem:alternating-encodings-address}, and no step requires a comparison under a proper subgroup of the group defined by those relations. This is the common operation of Definition~\ref{def:alternating-ports-exits}.
+
+All length bounds are absolute powers of $N$ at sufficiently large $x$. The constants in the cuts affect only how large $x$ must be for the scale separations. If $N^b$ bounds the resulting bit lengths and point counts, we can take any integer $a\Ge b$, since $N^b\Le2^{aK_g}$. This choice can be made before fixing the constants in $\delta$ and $\eta$ in Definition~\ref{def:alternating-ports-scale}.
+\end{proof}
+\fi
+
+\section{Counting the calls}\label{sec:outer-outer}
+\ifoutline\else
+
+Suppose several strict continuations are followed by an answer below the cap. Each comparison on a smaller list needed for a continuation has already returned by the time we know that the continuation is possible. We count all these comparisons as children of the chain, even when the choice of a later query uses one of their answers.
+
+% PP Pseudo-Proofs/2_alternating/24_recursion.md#2_alternating/24_recursion::thm::outer
+\begin{theorem}\label{thm:alternating-recursion-outer}
+With the small-cap operation of Definition~\ref{def:alternating-ports-exits}, a starting question has a complete deterministic answer in $2^{O(K^2/x)}$ bit operations. The operation is used only at scale $k=aK_g$.
+\end{theorem}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Contracting the strict continuations.} Consider the tree of invocations of Lemma~\ref{lem:alternating-recursion-step}, with Lemma~\ref{lem:alternating-recursion-lengths} for its domain and length conditions. For the moment suppose each smaller question returns its directed answer. Contract each consecutive chain of strict continuations into one node, attaching all its prefix and fresh requests as children.
+Since the chain has only polynomial length, the number of these children per contracted node is $N^{O(1)}$, and the cost besides the children is still $2^{O(K^2/x)}$. The bound on the number of children is a sum over the links of the chain. Each completed request returns one coset or failure, so there is no branching on the individual maps inside a returned coset.
+
+\textup{(2)}\enspace \emph{Depth.} Along a path, consider a fresh request from a group of cap $c$. The new cap is at most $q/B\Le c/B$. Restrictions on other edges cannot increase the cap. If the cap becomes zero the child is terminal. There are thus at most $1+\log N/\log B$ fresh edges. In a segment between them, strict continuations leave the address count unchanged and prefixes shorten the list by factors at least $q^{1/2}\Ge N^{\delta/2}$.
+After $i$ prefix edges in that segment, the length is at most $N^{c_0-i\delta/2}$. Thus at most $1+2c_0/\delta$ such edges occur in the segment, including a possible last edge to an empty list. The contracted depth is therefore
+\begin{equation*}
+    O\big((1+\delta^{-1})(1+K/\log B)\big).
+\end{equation*}
+These bounds hold for every finite path of successive requests and continuations, regardless of the earlier answers used to make the requests. They prove termination. Induction from the children, then backwards along each strict chain, justifies the directed computations in Lemma~\ref{lem:alternating-recursion-step}.
+
+\textup{(3)}\enspace \emph{Total.} The logarithm of the number of contracted nodes is at most
+\begin{equation*}
+    O\big(K(1+\delta^{-1})(1+K/\log B)\big)=O(K^2/x).
+\end{equation*}
+Indeed the contribution with both factors of depth is bounded by
+\begin{equation*}
+               K^2/(\delta\log B)\Le K^2/x.
+\end{equation*}
+This also bounds the term $K^2/\log B$ since $\delta\Le1$ for large $x$. The remaining terms sum to $O(Kx^3)$, which is $o(K^2/x)$ by \eqref{eq:axes-window}. Multiplying by the cost per node preserves the claimed bound. For a complete answer include the two directed self-comparisons at the start. This multiplies the upper bound by at most three.
+\end{proof}
+\fi
+
+\section{The reduction for graphs}\label{sec:alternating-graph}
+\ifoutline\else
+
+On the two graphs the only given relation, apart from equality, is adjacency. It will be the pending test in our starting question. We thus need generators only for the full symmetric groups on the vertex sets.
+
+% PP Pseudo-Proofs/2_alternating/25_graph.md#2_alternating/25_graph::thm::graph
+\begin{theorem}\label{thm:alternating-graph-graph}
+For two simple graphs with larger order $n\Ge2$, take
+\begin{equation*}
+    K=\lceil\log(2n+2)\rceil,\qquad N=4n,\qquad
+    K_g=\lceil\log(N+2)\rceil,\qquad k=aK_g.
+\end{equation*}
+Here $a$ is a sufficiently large fixed absolute integer. For a sufficiently large power of two $x$ satisfying $K\Ge2^{C_{\mathrm{out}} x^4}$ with $C_{\mathrm{out}}$ fixed as in Definition~\ref{def:alternating-ports-scale}, use $\eta,\delta\asymp x^{-3}$ as in the outer scale with $\delta\Le a\eta$. Assume the small-cap operation of Definition~\ref{def:alternating-ports-exits} at this $k$ and $x$.
+Then deterministic time $2^{O(K^2/x)}$ suffices to decide isomorphism, return a vertex bijection on success and give generators of both full automorphism groups on either outcome.
+
+In every small-cap request we can take the kernel to be the entire group defined by the given relations and the quotient to be trivial. The group has cap below $\lceil N^\delta\rceil$ and satisfies the alternating bound of Definition~\ref{def:basics-model-cuts}. There are at most $2^k$ points and at most $2^k$ bits. The arity is at most seven and the query is an ordinary unary coloring.
+\end{theorem}
+
+\begin{proof}
+For equal orders take the vertices as active points. The literal presentation has no restrictions beyond the vertex sort, and its group is the whole symmetric group, given for example by adjacent transpositions after numbering the vertices. Identify the two sets by any bijection. For a graph $A$ use the list of all ordered vertex pairs with value
+\begin{equation*}
+    c_A(u,v)=
+       \big(\mathbf 1_{u=v},\mathbf 1_{\{u,v\}\in E(A)}\big).
+\end{equation*}
+The list is invariant under the allowed group and uses just two coordinates.
+The group has cap at most $n$ by Lemma~\ref{lem:alternating-encodings-cap}, the active size is at most $N^2$, and the entire question has fixed polynomial size. It satisfies the starting conditions of Theorem~\ref{thm:alternating-recursion-outer}.
+
+A vertex bijection $g$ solves the question for graphs $A,A'$ exactly when $c_A(u,v)=c_{A'}(gu,gv)$ for all pairs, so precisely when it is a graph isomorphism. With $A'=A$ the same test defines the entire automorphism group. Apply Theorem~\ref{thm:alternating-recursion-outer} to get the complete answer. For unequal orders the cross is empty and the homogeneous questions alone use the same original scale and bounds, including the case of a graph with zero vertices. Its automorphism group is trivial.
+
+The claims on the requests follow from Lemma~\ref{lem:alternating-recursion-lengths} and Definition~\ref{def:alternating-ports-exits}. The defining relations recognize the entire group by the literal presentation. For the map to the trivial group the kernel is therefore recognized by these same relations. At every small-cap request the alternating bound follows from
+\begin{equation*}
+     \operatorname{cap}(G)\Le \lceil N^\delta\rceil-1<N^\delta\Le 2^{\eta k}.
+\end{equation*}
+Finally $K\Le K_g\Le K+1$, so this common padding is by a fixed factor.
+\end{proof}
+
+The quotient is trivial when we first use this reduction. It need not stay so. For example, to compare the parts of an invariant partition of the domain we could first specify the action on the parts. All lifts of this action must still be compared on the individual points. In the next part we set up this more general comparison, including the case where different sets of points require the same lift on a common set.
+\fi

@@ -1,0 +1,382 @@
+\chapter{Normalizers and stable coefficients}\label{ch:normalizers}
+\ifoutline\else
+Take a paired frame $X$ of rank $r$ with a vector $v$ on its primal side. We can write $v$ as a sum of vectors on single coordinate axes. At every larger frame $Y$ the transported summand on one axis is fixed by every element preserving $Y$ and fixing that axis pointwise. These assertions are compatible because we began with a coefficient system of vector spaces on ordinary frames.
+
+In this chapter $x$ is a decorated vertex over $X$, and an element $v$ of its coefficient group can be given to us without any expression by vectors. We will know a lower vertex $z\Le x$ such that all the images of $v$ are fixed by appropriate groups coming from $z$. Our goal is a decomposition
+\begin{equation*}
+              v=\sum_i v_i\qquad\text{in }M(x),
+\end{equation*}
+with the same property for each $v_i$ at a lower vertex of small rank. We call $x$ the \emph{anchor} and $z$ a \emph{support}. The decomposition has to keep the anchor. We cannot replace $x$ by any larger vertex in the course of proving the equality.
+
+We follow the normalizer argument of \citet[Appendix~U, through U.1]{HJSub26}. It will let us remove blocks from a support by testing three different enlargements. Then the signed weights from Chapter~\ref{ch:moments} will supply the three tests. In using those weights we will need only the ability to prescribe coverage of two inputs at a time.
+\fi
+
+\section{Restriction of names along an incidence}\label{sec:flags-normalizer}
+\ifoutline\else
+
+Throughout, $E=\F_q$ has characteristic $p$ and $k=\F_p$. Use a finite relative source $\cY(H,B)$ as in Definition~\ref{def:flags-lifts-source}. The notation for a vertex $z=(Z,A_z)$ gives its frame $Z$ and terminal $A_z$. We use $U$ in place of $Z$ when several lower frames occur together.
+
+We require at least $n_*$ axes outside each upper frame as in Section~\ref{sec:flags-names}. For any subgroup $D$ write $P_D$ for its scalar kernel. For a perfect cover $D$, $N(D)$ denotes the pair of name spaces, and $N_H(D)$ denotes the group normalizer in $H$. A frame denoted $U+F$ is a sum of mutually orthogonal full paired frames. Each of the new lists lies in the paired complement of $U$. The notation $X\ominus B$ for $B\Le X$ means that part of $X$ in the complement of $B$.
+
+An incidence $z\Le y$ permits an ordinary restriction followed by further activations. The first operation preserves names injectively. An activation can kill names, including every name of one sign. We show that no name of the lower terminal is lost on the way to the upper terminal. This will use the fact that the same sign was activated at both ends at each step.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::lem::persistence
+\begin{lemma}\label{lem:flags-normalizer-persistence}
+Suppose $z=(U,A_z)\Le y=(Y,A_y)$. Then $A_y$ is an occurrence in $A_z[Y]$. Complementary projection for the change of scalar gives an injective restriction
+\begin{equation*}
+    N(A_z)\to N(A_y).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use the two original universal chains, starting in $K[U]$ and $K[Y]$, whose last groups are $A_z$ and $A_y$. Follow them in parallel. The induction assertion for prefixes $D,L$ is that $L$ is an occurrence in $D[Y]$ and that $N(D)\to N(L)$ is injective. At the initial prefixes the assertion is Lemma~\ref{lem:flags-names-ordinary-restriction}. The prefixes are nested over the two scalars by Lemma~\ref{lem:flags-lifts-synchronization}, using their common upper terminal.
+Suppose the assertion holds for a lower prefix $D$ and upper prefix $L$. In the current sign let $R$ be the entire list activated in $D$. Its restriction to $L$ is independent by induction.
+In $L$ first impose this sublist with the projected origins. Represent the new basis of names in $L$ on this sublist by the projected cocycles, making the corresponding change of coordinates in the origins. These agree with the projected origins since $A_y$ fixes both, and covers the upper scalar.
+
+Put $D'=D(R)$ and $L'=L(R|_L)$. By Lemma~\ref{lem:flags-names-exchange}, $L'$ is obtained from $D'[Y]$ by the remaining occurrence cuts. The same lemma, allowing an initial ordinary restriction, gives
+\begin{equation*}
+    N(D)\simeq N(L)\times_{N(L')} N(D').
+\end{equation*}
+In particular $N(D')\to N(L')$ is injective. A class $w$ in its kernel would supply a pair $(0,w)$ in the pullback. This pair comes from a class on $D$ vanishing on $L$, hence zero by induction.
+
+Next impose the rest of the upper activation, a complement of the common list in the current sign. It remains independent by Lemma~\ref{lem:flags-names-cut}.
+Suppose $w\in N(D')$ vanishes after this last restriction. In the opposite sign its image on $L'$ must already vanish, so $w$ is zero in that sign. In the current sign its image on $L'$ lies in the span of the remaining names by the kernel formula of Lemma~\ref{lem:flags-names-cut}.
+In particular it is the image of some $u\in N(L)$ of that sign. The pair $(u,w)$ lifts to a name on $D$. Every name of this sign on $D$ vanishes on $D'$ by the choice of $R$, so again $w=0$.
+The upper child is obtained by the indicated additional cuts, completing the induction.
+\end{proof}
+
+For the next results we take the vertices of the following diagram as given. The last part of the chapter will supply such diagrams with the specified lower vertex and anchor. Choosing arbitrary vertices above the separate ordinary frames would not guarantee the required incidences.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/three-inputs}
+    \caption{The incidences for three compatible blocks. The frame grows from bottom to top. On every segment the terminal of the upper vertex is contained in the terminal of the lower one.}
+    \label{fig:three-inputs}
+\end{figure}
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::def::intermediate
+\begin{definition}\label{def:flags-normalizer-intermediate}
+As in Figure~\ref{fig:three-inputs}, between $z=(U,A_z)$ and $y=(Y,A_y)$ take three pairwise orthogonal full paired blocks $F_1,F_2,F_3$ in $Y$ off $U$. Use intermediate vertices $z_i$ over $U+F_i$ and $z_{ij}=z_{ji}$ over $U+F_i+F_j$ satisfying
+\begin{equation*}
+    z\Le z_i\Le z_{ij}\Le y,\qquad
+    z\Le z_j\Le z_{ij}\Le y\qquad(1\Le i<j\Le3).
+\end{equation*}
+Write
+\begin{equation}\label{eq:lower-normalizer}
+    L_z(y)=A_z\cap N_H(A_y),
+\end{equation}
+and similarly at each intermediate vertex. This is the stabilizer of $y$ in $A_z$ since the scalar fixed spaces determine its frame. The $L_{z_i}(y)$ lie inside $L_z(y)$ because incidence reverses inclusion of terminals. For a perfect group $D$ over one supported scalar and an occurrence $L$ in it put
+\begin{equation*}
+    \cV_D(L)=\ker\bigl(N(D)\to N(L)\bigr),
+\end{equation*}
+for its signed vanishing spaces.
+\end{definition}
+
+Our aim is to generate the group $L_z(y)$ of \eqref{eq:lower-normalizer} by the three groups $L_{z_i}(y)$. The need for more than two blocks is visible even at the scalar. To see this, take $H=\SL_E(V)$ with zero base, $m=0$, $U=0$ and $Y$ the sum of two paired axes. Take the two intermediate frames to be the two axes, keeping sufficient dimension outside $Y$. In $L_z(y)$ the action on $Y$ includes every elementary addition of one axis to the other. In the two smaller normalizers the actions on $Y$ are diagonal. No products of those actions can give the addition.
+
+We will first need a generation assertion for just two blocks, made after ordinary restriction to the upper scalar. It will also control the relative position of all three spaces of vanishing names.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::lem::two_blocks
+\begin{lemma}\label{lem:flags-normalizer-two-blocks}
+Let $D=A_z[Y]$ and $D_i=A_{z_i}[Y]$. For distinct $i,l$ one has $\langle D_i,D_l\rangle=D$. The same assertion holds between $z_i$ and $y$ with the two further blocks $F_l,F_h$ and their vertices $z_{il},z_{ih}$ for $\{i,l,h\}=\{1,2,3\}$. The three signed spaces $\cV_D(D_i)$ have direct sum in $N(D)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:flags-normalizer-persistence} and Lemma~\ref{lem:flags-names-ordinary-restriction} the two smaller groups are occurrences in $D$. Their join is perfect since each generating subgroup is perfect. It covers the same scalar and is an occurrence by part 2 of Lemma~\ref{lem:flags-names-cut}. Indeed thinness on the interval to either smaller group implies thinness above the join, by the refinement argument in that proof.
+If proper, there is a nonzero name $w$ on $D$ vanishing on the join by Lemma~\ref{lem:flags-names-cut}. For each $a\in\{i,l\}$ put $E_a=A_z[U+F_a]$. The group $A_{z_a}$ is an occurrence in $E_a$, so Lemma~\ref{lem:flags-names-mixed} gives
+\begin{equation*}
+    N(E_a)\simeq N(D)\times_{N(D_a)} N(A_{z_a}).
+\end{equation*}
+The pairs $(w,0)$ give names on $E_i$ and $E_l$. They agree on the restriction off the sum of the two blocks by ordinary injectivity, since they agree after restriction at $Y$.
+Paste the two names by Lemma~\ref{lem:flags-names-ordinary}. The resulting nonzero name on $A_z$ vanishes on $A_{z_i}$, contradicting Lemma~\ref{lem:flags-normalizer-persistence}.
+The proof uses only the two individual intermediate vertices, so it applies also with $z_i$ as the lower vertex.
+
+It follows that $\cV_D(D_i)\cap\cV_D(D_l)=0$. Indeed, a representative of a common class can be made zero on both groups since $D_i,D_l$ contain $A_y$ with full upper scalar, forcing the same origin.
+The join then makes it zero on $D$. For a relation among three vanishing classes restrict to $D_1$. The two remaining terms there are negatives of one another and vanish respectively on $A_{z_{12}}[Y]$ and $A_{z_{13}}[Y]$.
+The same join argument in $D_1$ makes both restrictions zero. Pairwise independence now makes the original terms zero.
+\end{proof}
+\fi
+
+\section{The two kernel calculations}\label{sec:normalizers-lower-kernel}
+\ifoutline\else
+
+The passage to the normalizer will use two generation statements for finite $p$-groups. Both can be tested by scalar-valued additive characters on the groups in question, meaning homomorphisms to the additive group of $k$. First we work on the kernel of the lower terminal itself.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::lem::lower_kernel
+\begin{lemma}\label{lem:flags-normalizer-lower-kernel}
+For the indicated intermediate vertices,
+\begin{equation*}
+    P_{A_z}=\langle P_{A_{z_i}}:1\Le i\Le3\rangle.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $P=P_{A_z}$ and $P_i=P_{A_{z_i}}$. It suffices to show that every homomorphism $\alpha:P\to k$ killing the three $P_i$ is zero, since any proper subgroup of a finite $p$-group lies in a normal subgroup of index $p$. Put
+\begin{equation*}
+    E_i=A_z[U+F_i],\qquad M_i=P_{E_i},\qquad
+    E_{il}=A_z[U+F_i+F_l].
+\end{equation*}
+On $M_i$ the map $\alpha$ factors through $M_i/(P_i\Phi(M_i))$, where $\Phi$ denotes the Frattini subgroup. This quotient is the one in part 2 of the proof of Lemma~\ref{lem:flags-names-cut} with $F=E_i$ and $L=A_{z_i}$, an occurrence by Lemma~\ref{lem:flags-normalizer-persistence}. It is a semisimple sum of signed moving modules, possibly zero when $E_i=A_{z_i}$.
+Its scalar maps to signed simples are exactly the translations of names in $\cV_{E_i}(A_{z_i})$ by Lemma~\ref{lem:flags-names-translations}. Choose an $E$-basis $w_{i,b}$ of those names in each sign and write
+\begin{equation*}
+    \alpha(a)=\sum_b \ell_{i,b}\bigl(w_{i,b}(a)\bigr),\qquad a\in M_i.
+\end{equation*}
+Here $w_{i,b}(a)$ denotes the translation and each $\ell_{i,b}$ is just an additive functional on the corresponding signed complement of $U+F_i$. The formula follows because evaluation of the basis of scalar maps identifies this quotient with a sum of the signed spaces. Indeed the maps separate its points by semisimplicity and the joint translation map is surjective. No scalar equivariance of $\alpha$ is needed.
+
+Compare these expressions on $P_{E_{il}}$ for $i\ne l$. The restriction of each basis list is independent, and the two restricted spans have zero intersection. Indeed agreeing classes on $E_{il}$ paste to a class on $A_z$ by Lemma~\ref{lem:flags-names-ordinary}, which must vanish by Lemma~\ref{lem:flags-normalizer-persistence} because the class on $E_i$ vanishes on $A_{z_i}$.
+Thus the two restricted lists give a full joint translation image by Lemma~\ref{lem:flags-names-translations}. In comparing these translations, the old coordinates on the omitted axes are zero on $E_{il}$ by perfection.
+
+Set every restricted translation on side $l$ to zero and vary just one on side $i$. Equality of the two expressions for $\alpha$ forces the corresponding $\ell_{i,b}$ to vanish on the signed complement of $U+F_i+F_l$.
+There are two possible $l\ne i$, and their blocks are disjoint. The two complementary spaces span the whole signed space for $E_i$. Hence $\alpha|_{M_i}=0$ for every $i$.
+Two ordinary kernels already generate $P$ by Lemma~\ref{lem:flags-names-kernel-join}, proving the result.
+\end{proof}
+
+The second calculation concerns the kernel \emph{after} ordinary restriction to $Y$. There we will have to generate a group of fixed points. Even for a coprime action, generation of a group by invariant subgroups does not by itself give generation of the fixed points by the fixed points of those subgroups.
+
+\emph{An example with two subgroups.} Let $S=\SL_E(V)$ in the stable range. Let $R$ consist of triples $(a,f,c)\in V\times V^\vee\times E$ with multiplication
+\begin{equation*}
+    (a,f,c)(a',f',c')=(a+a',f+f',c+c'+f(a')).
+\end{equation*}
+This is a group by bilinearity. Its commutator subgroup is the entire last coordinate, since commutators have last coordinate given, up to sign, by $f(a')-f'(a)$ and these values fill $E$. Let $S$ act naturally on the first two coordinates and trivially on the third. This preserves the pairing and hence acts by automorphisms. Then $D=R\rtimes S$ is perfect because $S$ is perfect and generates both signed spaces by differences.
+
+The projection of $R$ to either of its first two coordinates gives a name on $D$. The terminal of the zero condition on $f$ is the copy of $V\rtimes S$ with $f=c=0$, since after setting $f=0$ the last coordinate is a direct abelian factor. The other condition gives $V^\vee\rtimes S$. Their vanishing spaces lie in different signs and the two kernels generate $R$.
+
+Take $T\Le S$ acting without nonzero fixed vectors on either signed module, for example the group of norm-one multiplications of the extension of $E$ of degree $\dim V$. Its order is prime to $p$, and a nonidentity multiplication has invertible difference from the identity. Then $C_R(T)$ consists of the last coordinate, whereas the two smaller kernels have trivial centralizer of $T$. This works also in characteristic two. The mixed commutators account for the entire difference. In the proof below a third subgroup will force every functional under consideration to vanish on them.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::lem::centralizers
+\begin{lemma}\label{lem:flags-normalizer-centralizers}
+Let $D$ be a perfect $p$-cover with kernel $R$ over one supported scalar $S$. Let $T\Le D$ be of order prime to $p$, with no common nonzero fixed vector in either moving sign. Suppose three occurrences $D_i$ over $S$ contain $T$ and the three vanishing spaces $\cV_D(D_i)$ have direct sum. Then
+\begin{equation*}
+    C_R(T)=\langle C_{R\cap D_i}(T):1\Le i\Le3\rangle.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Induct on the sum of the lengths of cut paths from $D$ to $D_1,D_2,D_3$. An empty path gives the assertion at once. We first prove it when all three lengths are one.
+
+\textup{(1)}\enspace \emph{Lifting one functional.} Suppose a homomorphism $\alpha:C_R(T)\to k$ vanishes on the three indicated subgroups. Center each defining cocycle at the origin fixed by its occurrence.
+Write $\lambda_i$ for that centered cocycle, $K_i$ for the kernel of its translation on $R$ and $R_i=P_{D_i}$. We have $C_R(T)\Le K_i$ because the translation of an element centralizing $T$ is $T$-fixed. Indeed the centered cocycle is zero on $T$, and conjugating the translation by an element of $T$ applies its scalar. The group $K_i$ normalizes $D_i$ since $D_i$ is the terminal of the zero stabilizer.
+In particular $R_i\triangleleft K_i$ and $[K_i,D_i]\Le R_i$. Thus $T\Le D_i$ acts trivially on $K_i/R_i$. By Lemma~\ref{lem:flags-cycles-complements} we have
+\begin{equation*}
+    K_i/R_i=(K_i/R_i)^T\simeq C_{K_i}(T)/C_{R_i}(T)
+                          =C_R(T)/C_{R_i}(T).
+\end{equation*}
+Hence $\alpha$ gives a homomorphism $\alpha_i:K_i\to k$ through $K_i/R_i$. It is invariant under $D_i$ since $[K_i,D_i]\Le R_i$.
+
+On $K_i\cap K_l$ the two maps agree. Their difference is $T$-invariant and kills the whole $T$-centralizer, so any nonzero image would contradict the surjection of centralizers onto the fixed points of that image, again by Lemma~\ref{lem:flags-cycles-complements}.
+
+\textup{(2)}\enspace \emph{Accounting for mixed commutators.} The joint translation image of the three defining names is full by independence and Lemma~\ref{lem:flags-names-translations}.
+In particular $K_1K_2=R$. Let $K_0=K_1\cap K_2$ and denote the common restriction to it by $\alpha_0$. It is invariant under $R$, because its two extensions are homomorphisms on $K_1$ and $K_2$. By the commutator identities and this invariance the following function is additive in each argument
+\begin{equation*}
+    (a,b)\longmapsto\alpha_0([a,b]),\qquad a\in K_1,\quad b\in K_2.
+\end{equation*}
+It vanishes if one argument belongs to $K_0$, since the corresponding commutator belongs to the derived group of $K_2$ or $K_1$.
+Thus its value depends only on the two classes modulo $K_0$. Now use the third group. The map $\lambda_3$ on $K_0$ is onto since we may prescribe zero translations for the first two names and any translation for the third. Multiply $a$ and $b$ separately by elements of $K_0$ to make both new arguments lie in $K_3$. Their commutator lies in $K_0\cap K_3$, where $\alpha_0$ agrees with $\alpha_3$. The homomorphism $\alpha_3$ kills it.
+
+Consequently $\alpha_1,\alpha_2$ paste to a homomorphism on $R$. Explicitly assign $\alpha_1(a)+\alpha_2(b)$ to $ab$. Agreement on $K_0$ gives independence of the expression, and commuting a factor across the other costs a commutator of zero evaluation.
+For $i=1,2$ the restriction to the normal subgroup $K_i$ is $\alpha_i$, invariant under $D_i$. Conjugation by $R$ preserves any homomorphism from $R$ to $k$. Hence $D=R D_i$ preserves this restriction. Since $K_1K_2=R$, the homomorphism on $R$ is $D$-invariant.
+
+Such an invariant homomorphism on $R$ is zero. A nonzero one gives, after quotienting by its kernel, a central elementary extension of the scalar splitting by Lemma~\ref{lem:chart-extensions-scalar-extensions}, contradicting perfection.
+Thus $\alpha=0$. Testing homomorphisms to $k$ suffices by the same maximal-subgroup property used in Lemma~\ref{lem:flags-normalizer-lower-kernel}.
+
+\textup{(3)}\enspace \emph{Longer cut paths.} If one path, say the first, has length greater than one, let $D'$ be its first cut at a name $t$. The name stays nonzero on $D_2,D_3$ by directness.
+For $i=2,3$ put $D_i'=(D_i\cap D')^\infty$. By Lemma~\ref{lem:flags-names-exchange}, this is an occurrence of $D'$ of the original $i$th length, and its vanishing space there is the restriction of $\cV_D(D_i)$.
+Each $D_i'$ contains $T$ because the corresponding intersection covers $S$, contains $T$ and has $p$-group quotient by its terminal.
+
+In $D'$ the three groups $D_1,D_2',D_3'$ again have vanishing spaces in direct sum. Indeed restrict a putative relation further to $D_1$. The sum of the two old terms from $D_2,D_3$ must belong to $\cV_D(D_1)$, so both old terms are zero by the original directness.
+Induction inside $D'$ proves that $C_{P_{D'}}(T)$ is generated by subgroups of the required three centralizers. Now apply induction inside $D$ with the first path shortened to $D'$ and the other two unchanged.
+The first vanishing space only shrinks. To see termination, let $s_1,s_2,s_3$ be the original lengths, with $s_1>1$. Both calls reduce the total cut length. In $D'$ the first path has lost one step, while for the second call in $D$ the total is only $1+s_2+s_3$. This proves the claim.
+\end{proof}
+\fi
+
+\section{Generation in the normalizer}\label{sec:normalizers-torus}
+\ifoutline\else
+
+We return to the diagram of Figure~\ref{fig:three-inputs}. To recover the remaining part of the kernel we will use an actual coprime subgroup at the top vertex $y$. It will distinguish its terminal even among all possible choices at the same frame.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::lem::torus
+\begin{lemma}\label{lem:flags-normalizer-torus}
+On a full complement of dimension at least two some scalar subgroup of order prime to $p$ has no nonzero fixed vector on either sign. Let $X\Ge B$ be a full frame with the stated exterior spare. If $T\Le H$ of order prime to $p$ projects into $S_X$ and has this property off $X$, there is a unique allowed terminal in the relative source at $X$ containing $T$.
+For $X\Le Y$ and such $T_Y\Le T_X$, the terminals are incident.
+\end{lemma}
+
+\begin{proof}
+Partition the complement into blocks of dimension two, using one three-dimensional block if needed. On each block of dimension $e$ take multiplication by the norm-one elements of $\F_{q^e}$.
+This is a determinant-one action of order $(q^e-1)/(q-1)$ prime to $p$. Every nonidentity multiplication has invertible difference from one, as does its dual. The product of the block groups works.
+
+The quotient of $H\cap\pi^{-1}S_X$ by its perfect terminal $H[X]$ is a $p$-group, so $T\Le H[X]$. Take any allowed terminal inside $H[X]$ by Proposition~\ref{thm:flags-lifts-retention}.
+Lift $\pi(T)$ in it and then use conjugacy by the kernel of $H[X]$ from Lemma~\ref{lem:flags-cycles-complements} to put the actual $T$ into a conjugate terminal.
+
+At every activation of a chain ending in a terminal containing $T$, each chosen moving origin is $T$-fixed. Two fixed origins would differ by a vector fixed for the linear action of $T$, which is zero. Thus the choice, when possible, is forced at each step. Induction through the word proves uniqueness.
+For nested frames compare the prefixes in the proof of Lemma~\ref{lem:flags-lifts-synchronization}. Both the restricted old and the new origin at each step are fixed by $T_Y$, so they agree on the new moving quotient.
+The remaining coordinates vanish on the new prefix by perfection of that prefix. This proves the nested terminal assertion without requiring $T_Y$ itself to be perfect.
+\end{proof}
+
+We will use the norm-one groups in this proof as finite tori. The determinant of multiplication is the field norm. Its image is all of $E^\times$, since in the cyclic group of order $q^e-1$ it is the power $(q^e-1)/(q-1)$. This also verifies the order used in the example above.
+
+One must keep the distinction between the image and the lift of such a group. In the example $V\rtimes S$ of Chapter~\ref{ch:placements} take the zero frame and $m\Ge1$. Conjugate a lifted torus fixing the origin by a nonzero translation $a$. The new torus has the same scalar image and fixes $a$. Its unique terminal is now $\{(a-ga,g):g\in S\}$ instead of the copy of $S$ fixing the origin.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::thm::generation
+\begin{proposition}\label{thm:flags-normalizer-generation}
+For the three compatible intermediate blocks between $z$ and $y$ one has
+\begin{equation*}
+    L_z(y)=\langle L_{z_1}(y), L_{z_2}(y), L_{z_3}(y)\rangle.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Scalar images.} By Proposition~\ref{thm:flags-lifts-retention}, each image is the full setwise stabilizer of $Y$ inside the scalar off its own lower frame.
+In paired coordinates the image for $z$ consists of arbitrary invertible blocks on $Y$ off $U$ and outside $Y$, with product of determinants one. Choose bases adapted to all three $F_i$.
+Every elementary addition inside the first block misses at least one of the three $F_i$. Elementary additions in the second miss them all. Diagonal determinant corrections on a single axis of each part also miss a block.
+These elements generate the required image by elimination. If the inner block is empty the exterior scalar suffices.
+
+\textup{(2)}\enspace \emph{The kernel modulo the ordinary restriction.} Put
+\begin{equation*}
+    \begin{gathered}
+        D=A_z[Y],\quad D_i=A_{z_i}[Y],\quad P=P_{A_z},\quad P_i=P_{A_{z_i}},\\
+        R=P_D,\quad R_i=P_{D_i},\quad J=P\cap N_H(A_y),\quad J_i=P_i\cap N_H(A_y).
+    \end{gathered}
+\end{equation*}
+Here $J$ and the $J_i$ are the kernels on the normalizers to be compared. The group $R$ is normal in $P$ by Lemma~\ref{lem:chart-frames-restriction}. An element of $P$ transports $A_y$ to another allowed terminal over $Y$ in $A_z$.
+Its motion can be corrected by $R$ using Proposition~\ref{thm:flags-lifts-retention} at $Y$ within the relative source of $A_z$. Thus $P=R J$. Likewise $P_i=R_i J_i$ with $R_i\Le R$.
+By Lemma~\ref{lem:flags-normalizer-lower-kernel} the map $J\to P/R$ now gives
+\begin{equation*}
+    J/(J\cap R)\simeq P/R=\langle P_i R/R:1\Le i\Le3\rangle
+                         =\langle J_i R/R:1\Le i\Le3\rangle .
+\end{equation*}
+Consequently $J=(J\cap R)\langle J_1,J_2,J_3\rangle$. We still have to generate $J\cap R$ inside $J$.
+
+\textup{(3)}\enspace \emph{The remaining kernel.} Choose $T\Le A_y$ lifting a coprime subgroup with no fixed moving vector on the complement of $Y$, by Lemma~\ref{lem:flags-normalizer-torus} and Lemma~\ref{lem:flags-cycles-complements}. We have
+\begin{equation*}
+    R\cap J=P_{A_y} C_R(T).
+\end{equation*}
+Indeed for $a\in R\cap J$, the conjugate $aTa^{-1}$ lies in $A_y$ and projects isomorphically to the same subgroup as $T$. Correct by $P_{A_y}$ to normalize $T$ by coprime conjugacy.
+The corrected element has trivial scalar. It centralizes $T$ since the projection is injective on $T$. Conversely any element centralizing $T$ in $R$ fixes the frame $Y$ and preserves the unique allowed terminal at $Y$ containing $T$. The same identity holds at each $D_i$.
+
+All $D_i$ contain $A_y$ and are occurrences in $D$ by Lemma~\ref{lem:flags-normalizer-persistence} and Lemma~\ref{lem:flags-names-ordinary-restriction}.
+The direct sum in Lemma~\ref{lem:flags-normalizer-two-blocks} gives the hypotheses of Lemma~\ref{lem:flags-normalizer-centralizers}. Thus $C_R(T)$ is generated by the $C_{R_i}(T)\Le J_i$.
+Since $P_{A_y}$ belongs to every $J_i$, the remaining kernel is generated as well. Combining with the scalar images gives the desired equality.
+\end{proof}
+\fi
+
+\section{Stability at every larger vertex}\label{sec:normalizers-stability}
+\ifoutline\else
+
+We now introduce the invariance condition used for the coefficients. We will usually have the system only on part of our source, for example an interval of ranks. The groups in the test are still defined using the entire original source.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::def::stability
+\begin{definition}\label{def:flags-normalizer-stability}
+Use an $H$-equivariant covariant system of finite abelian $p$-groups on an invariant range of vertices containing $x=(X,A_x)$. Equivariance means that transports commute with incidences and compose as the group action.
+For $z\Le x$ a coefficient $v\in M(x)$ is \emph{strongly stable at $z$} if, writing $i_{xy}$ for incidence, we have
+\begin{equation*}
+    g\,i_{xy}(v)=i_{xy}(v)
+     \qquad\text{for every } y\Ge x\text{ in the range and every }g\in L_z(y).
+\end{equation*}
+This includes $y=x$. The anchor is $x$ and any such $z$ is called a support for $v$. At a larger $y$ the tested element $g$ need only fix $y$ and lie in $A_z$. It may move $x$. The supporting vertex $z$ may lie below the range. Put
+\begin{equation*}
+    \Gamma_x=N_H(A_x),\qquad
+    G_x=\Gamma_x\cap \pi^{-1}\SL_E(X\ominus B),
+\end{equation*}
+using the scalar supported on the paired part of $X$ off the base. In particular $G_x$ includes the kernel of the scalar action in $\Gamma_x$. By Proposition~\ref{thm:flags-lifts-retention} this is a full preimage surjecting to that supported group.
+\end{definition}
+
+The requirement at the larger vertices is essential. For example take the ordinary source of $H=\SL_E(V)$ with zero base. At a frame $W$ take the permutation space over $k$ on all its full rank-one subframes, with inclusion of letters as incidence. The terminal at $W$ fixes every letter there. Take $z$ at rank zero and $x$ at a paired axis $X$. The single letter at $x$ is fixed by $L_z(x)$. At a rank-two frame $Y$ containing $X$, however, the group $L_z(y)$ can send this letter to a different axis in $Y$. Its image fails the test at $y$.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::lem::stability_rules
+\begin{lemma}\label{lem:flags-normalizer-stability-rules}
+When $z$ is in the range, the image at $x$ of a coefficient at $z$ fixed by $A_z$ is strongly stable at $z$. Strong stability passes from $z$ to any intermediate support $z\Le z'\Le x$. Transport by $g\in\Gamma_x$ carries stability at $z$ to stability at $gz$. Stability at all three compatible intermediate vertices $z_i$ inside $x$ implies stability at $z$.
+\end{lemma}
+
+\begin{proof}
+In the first case an element of $L_z(y)$ fixes $z$ and $y$ and acts trivially on the indicated source entry, so fixes its incidence at $y$. The second assertion follows by inclusion $A_{z'}\Le A_z$.
+For transport use $g L_z(y)g^{-1}=L_{gz}(gy)$ and invariance of the permitted range. For the last assertion apply Proposition~\ref{thm:flags-normalizer-generation} at every $y\Ge x$, since the compatible intermediate vertices up to $x$ also lie below such $y$.
+\end{proof}
+
+The last assertion has the following useful consequence. Suppose we have a compatible family of vertices indexed by subsets of a set of mutually orthogonal blocks over a common frame. A larger subset gives a larger vertex. A coefficient strongly stable whenever at most two blocks are omitted is strongly stable at the common lower vertex. Indeed if we omit $r\Ge3$ blocks, take any three of the omitted blocks and restore one of the three in turn. By induction on $r$ each of the three tests holds. The previous lemma removes the restored blocks. We will apply this observation to the input blocks of a matching.
+\fi
+
+\section{Compressing the support at a fixed anchor}\label{sec:normalizers-fixed-vertex}
+\ifoutline\else
+
+Consider $t$ disjoint pairs of axes in a support. We would like to move them into $t/2$ output pairs without changing the coefficient, or at least to express it as a sum of coefficients so obtained. No matching can perform all these moves. The method of \citet[Appendix~U.1]{HJSub26} provides additional private outputs and compares three such choices.
+
+Here we will use just one graph. Its matchings can leave inputs unmatched, in which case we leave the corresponding blocks in place. In the weighted sum we can prescribe any two inputs to be matched. For each pair this gives a different expression for the same element. The last observation of the preceding section then gives the support required for that element. In particular we do not need one matching covering all the selected inputs.
+
+% PP Pseudo-Proofs/9_flags/21_normalizer.md#9_flags/21_normalizer::lem::fixed_vertex
+\begin{lemma}\label{lem:flags-normalizer-fixed-vertex}
+Use the system in Definition~\ref{def:flags-normalizer-stability} and suppose $M(x)$ has pure degree at most $d$ under $G_x$. Take $d$ integral, as we may by rounding down. Write
+\begin{equation}\label{eq:anchor-constants}
+    D=16d+2,\qquad t=100000D.
+\end{equation}
+If $v\in M(x)$ is strongly stable at $z\Le x$ and
+\begin{equation*}
+    \rank X-\rank Z\Ge 2t+2,
+\end{equation*}
+where $Z$ is the frame of $z$, then $v$ is a sum of coefficients at the same $x$, each strongly stable at a vertex below $x$ of relative rank less than $2t$. All summands lie in the additive $G_x$-span of $v$. In particular an invariant subgroup containing $v$ retains the decomposition.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Frames for one reduction.} Suppose the current support has relative rank $u\Ge2t$. Choose a full core $W_0$ in $Z$ containing $B$ and split the rest of $Z$ into $t$ paired input blocks of rank two.
+Write $I_i$ for input $i$. In $X$ off $Z$ reserve $t/2$ output blocks $O_j$ and $t/2$ auxiliary blocks $U_j$, all of rank two. This uses $2t$ axes. The remaining part of $X$ off these blocks and $Z$ has rank at least two. Split it into pairs with at most one triple. Do the same outside $X$.
+
+Use the graph constructed in Lemma~\ref{lem:flags-matching-neighbors} from the inputs to the outputs. Its edges can be colored with sixteen colors so that each color is a matching. In that proof each of eight bijections assigns every input to one of two slots at an output. Color an edge by its bijection and its slot, retaining one color per edge after removing parallel edges. The edges of that color use distinct inputs by the definition of a map and distinct outputs by injectivity.
+Choose a common coordinate identification on the rank-two blocks. To the edge $(i,j)$ assign the block cycle $(I_i,O_j,U_j)$ if $p\ne3$ and the interchange $(I_i,O_j)$ if $p=3$. These have determinant one since the blocks have even rank. Each has order prime to $p$ and sends its input to its output. All edges of a matching give disjoint permutations, since the auxiliary block belongs to the output.
+
+\textup{(2)}\enspace \emph{A compatible family of actual terminals.} Put one norm-one torus on each block off $W_0$ as in Lemma~\ref{lem:flags-normalizer-torus}, using identical tori in the matched coordinates.
+Lift the subproduct off $Z$ inside $L_z(x)$, possible by Proposition~\ref{thm:flags-lifts-retention} and Lemma~\ref{lem:flags-cycles-complements}.
+Its part off $X$ lies in $A_x$ because the quotient of $\Gamma_x\cap\pi^{-1}S_X$ by $A_x$ is a $p$-group. Indeed $A_x$ is normal there and covers $S_X$. The full scalar torus product preserves $X$ setwise, so lift it in $\Gamma_x$, correcting by the kernel there to agree with the first lift on the prescribed subproduct.
+
+For each union $C$ of $W_0$ with any collection of the blocks in $X$ use the terminal containing the corresponding lifted torus off $C$. Existence, uniqueness and nesting are given by Lemma~\ref{lem:flags-normalizer-torus}. To see why these choices give the original vertices $z$ and $x$, let $\widehat T$ be the lifted product and $\widehat T_C$ its subproduct on the blocks off $C$. Then
+\begin{equation*}
+     \widehat T_Z\Le L_z(x)\Le A_z,\qquad
+     \widehat T_X\Le A_x .
+\end{equation*}
+Uniqueness gives the two assertions. Moreover $C\Le C'$ implies $\widehat T_{C'}\Le\widehat T_C$. Thus the vertices are incident whenever the frames are nested.
+
+\textup{(3)}\enspace \emph{Actual permutations and their degrees.} Fix an order of colors. Within a color the disjoint block permutations commute and normalize the scalar torus product. The group generated by that product and these cycles is of order prime to $p$, since the torus is normal and the quotient is an image of the product of cycle groups.
+Lift this group in $\Gamma_x$, matching the actual full torus lift by kernel conjugacy using Lemma~\ref{lem:flags-cycles-complements}. Each lifted block permutation $g_e$ belongs to $G_x$ and normalizes the designated torus, permuting its factors as prescribed.
+Once the color lifts are chosen we keep all of them fixed. Every resulting product transports the designated actual terminals according to its scalar block permutation, by uniqueness in Lemma~\ref{lem:flags-normalizer-torus}.
+
+For each color consider the operator on $M(x)$ given by
+\begin{equation*}
+    \prod_{e\text{ of that color}}\bigl(1+b_e(g_e-1)\bigr).
+\end{equation*}
+It is a polynomial of degree at most $d$ in the activation bits $b_e$. Indeed products of $d+1$ such differences vanish by the disjoint-block test of Lemma~\ref{lem:flags-type-coprime}, using the empty mark in the supported scalar and pure type $(0,d)$.
+This holds at the full group exponent. Multiplication in the fixed color order now gives degree at most $16d=D-2$. No commutation across colors is needed.
+
+\textup{(4)}\enspace \emph{Covering two specified inputs.} Let $b_i$ be the indicator of selection of input $i$ and $A$ the set of selected inputs. On a matching with indicators $x_{ij}$ put $b_e=b_i x_{ij}$ for $e=(i,j)$. Apply the ordered product from part~3 to $v$, obtaining a value $F(b,\xi)$ of degree at most $D-2$ in the matching indicators and also of degree at most $D-2$ in the selection bits. Here $\xi=(x_{ij})$ denotes the indicator array.
+
+Take the integer weights of Lemma~\ref{lem:flags-matching-signed}, available since $10^{-4}t=10D$ by \eqref{eq:anchor-constants}. Write $f(b)=\mathbb E F(b,\xi)$ and $m_i=\sum_{j\sim i}x_{ij}$. For any $R\subseteq A$ of size at most two,
+\begin{equation*}
+    f(b)=\mathbb E\biggl[\biggl(\prod_{i\in R}m_i\biggr)F(b,\xi)\biggr].
+\end{equation*}
+Indeed insert the factors successively. Before each insertion the degree in matching indicators is at most $D-1$. In particular for $R=\{i,l\}$ the two steps are
+\begin{equation*}
+    \mathbb E F=\mathbb E[m_i F]=\mathbb E[m_l m_i F].
+\end{equation*}
+In the first equality use the signed law with the polynomial $F$, in the second with $m_i F$. Each $m_i$ is the indicator that $i$ is matched. Thus the same $f(b)$ is a sum with integer weights of actual translates using only matchings covering $R$. This works in the given abelian group, and $f(0)=v$ by total mass one. Also every value of $f$ lies in the additive $G_x$-span of $v$.
+
+\textup{(5)}\enspace \emph{Removing more inputs.} For $R\subseteq A$ put
+\begin{equation*}
+    C(R)=W_0+\sum_j O_j+\sum_{i\notin R}I_i.
+\end{equation*}
+We claim strong stability of $f(b)$ at the designated vertex over $C(R)$. For $|R|\Le2$, use part 4. In each contributing translate the selected matched inputs go to their outputs, and all other inputs stay put. The scalar image of $Z$ is therefore in $C(R)$. The transported terminal is the designated one at the image frame. The active permutations are disjoint on the scalar even when the lifts were chosen in different colors. By transport and enlargement in Lemma~\ref{lem:flags-normalizer-stability-rules} each such translate has the required stability.
+
+For $|R|\Ge3$ choose any three different $i$ in $R$. By induction each of the three vertices over $C(R\setminus\{i\})=C(R)+I_i$ gives stability. These vertices are compatible by the construction of part 2, including their two-block unions. Apply Proposition~\ref{thm:flags-normalizer-generation} at every required upper vertex. This proves the claim, in particular for $C=C(A)$.
+
+\textup{(6)}\enspace \emph{Rank decrease.} Reduce the polynomial $f$ on the bits by $b_i^2=b_i$ and expand in the complementary bits $1-b_i$. Every coefficient of this expansion is an integral combination of values with at most $D-2$ zero bits. More explicitly, with $\mathbf 1_J$ the indicator of $J$, subset inversion gives
+\begin{equation*}
+    v=f(0)
+     =\sum_{\substack{T\subseteq\{1,\ldots,t\}\\ |T|\Le D-2}}
+        \ \sum_{J\subseteq T}(-1)^{|T|-|J|}
+                   f(\mathbf 1-\mathbf 1_J).
+\end{equation*}
+Indeed write $f(\mathbf 1-c)=\sum_T a_T\prod_{i\in T}c_i$. For $c=\mathbf 1_J$ the value is $\sum_{T\subseteq J}a_T$. The inner sum in the displayed formula recovers $a_T$ because the contributions of every proper subset of $T$ cancel. The argument holds over every abelian coefficient group. For the indicated values, $C$ consists of a core of relative rank $u-2t$, at most $D-2$ input pairs and all $t/2$ output pairs. Thus its relative rank is at most
+\begin{equation*}
+    (u-2t)+2(D-2)+t=u-t+2(D-2)<u.
+\end{equation*}
+Apply the construction again to each term whose support rank is at least $2t$. The anchor does not change, the spare increases, and the orbit span stays inside the original one. Induction on the rank proves the assertion.
+\end{proof}
+
+The matching calculation supplies an identity in the original coefficient group. Its use of sixteen colors bounds the degree before taking the weighted sum, while the two further degrees in $D$ allow the two matching indicators to be inserted. The induction on omitted inputs uses no further degree. We will use the resulting compression twice, on entering coefficients and on relations produced at the same anchors.
+\fi

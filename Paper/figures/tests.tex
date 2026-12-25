@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+   tst/.style={draw=Ink!70,minimum width=1.1cm,minimum height=6mm,
+                inner sep=1pt,rounded corners=1.2pt},
+   test interval/.style={draw=Accent,line width=.8pt,rounded corners=2pt}]
+   \node[anchor=east] at (-.86,0) {Test};
+   \node[anchor=east] at (-.86,-.75) {Action};
+   \foreach \i/\a in {0/D_1,2/D_3,3/D_4,4/D_5,5/D_6,6/D_7}{
+     \node[tst] at (1.46*\i,0) {$\a$};
+     \node at (1.46*\i,-.75) {$1$};}
+   \node[tst,fill=Accent!13,draw=Accent] at (1.46,0) {$D_2$};
+   \node[text=Accent] at (1.46,-.75) {$u$};
+   \draw[test interval] (-.54,.48) -- (-.54,.68) -- (4.92,.68) -- (4.92,.48);
+   \node[above] at (2.19,.68) {$I_1$};
+   \draw[test interval] (3.84,-1.09) -- (3.84,-1.29) -- (9.30,-1.29) -- (9.30,-1.09);
+   \node[below] at (6.57,-1.29) {$I_2$};
+\end{tikzpicture}
+

@@ -1,0 +1,729 @@
+\chapter{Common normalizers and tuples of maps}\label{ch:boundary}
+\ifoutline\else
+Let $E_1$ and $E_2$ be two distinct parents of a node $D$. How far above $D$ can their join be? Each parent decreases the rank by one, but generating a group can add many new kernel elements. We shall prove that the join decreases the rank by exactly two. This is the assertion about pairs in Lemma~\ref{lem:chart-boundaries-exchange}.
+
+Consider first a release of a vector and a release of a covector. In their join both pointwise conditions disappear. We have to show that no moving factor of the kernel disappears as well. Now consider two distinct ordinary parents with the same retained mark. In their join the ordinary size decreases by one and the moving count decreases by one.
+
+We use this result to describe all parents simultaneously. There is one normal subgroup of their join which normalizes each parent, with a commutator bound for every subfamily. We then explain what is determined by maps at all the parents of a node, first in one group and then in a tree of groups. At the end of the chapter we lift a prescribed root value down this tree. We keep the estimate in the lower central series along a whole path before converting to the derived series.
+\fi
+
+\section{Intervals in a cover}\label{sec:chart-boundaries}
+\ifoutline\else
+
+Call the set of parents of $D$ its \emph{boundary}. We follow the calculation of \citet[Appendices~P.5--P.7]{HJSub26}. For two parents with unchanged scalar the interval theorem, Lemma~\ref{lem:chart-parents-equal-interval}, already gives the result. To include the ordinary releases we sometimes have to change the ambient cover. We state the hypotheses within an interval. No thinness is needed above its upper endpoint.
+
+For inclusions in this chapter we use the usual order terminology. A group covers another in an interval if the inclusion is strict and there is no element of the interval strictly between them. As before, covering a \emph{scalar} means that the projection contains it.
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::def::local
+\begin{definition}\label{def:chart-boundaries-local}
+Let $F=\F_q$, $q=p^f$, $k=\F_p$, and $n=\dim_F V$. Use a perfect finite $p$-cover $B\to T_B$ of a pointwise scalar in $\SL(V)$, with kernel $P_B$.
+
+Fix a perfect $D\Le B$ over another pointwise scalar $T_D\Le T_B$. Assume the marks are nested, with the mark of $B$ inside that of $D$, and the grades from $P_B$ to $P_D$ are thin on a full middle of $T_D$. For an integer $r\Ge1$ suppose
+\begin{equation*}
+    s(D)+m(P_B,P_D)\Le r,\qquad n\Ge 30(r+1)+60,
+\end{equation*}
+where $s$ denotes ordinary mark size and $m$ is the moving count on this middle. Consider the perfect intermediates with pointwise scalar and mark between the two indicated marks. Use the local rank
+\begin{equation*}
+    r_B(E)=s(E)+m(P_B,P_E),
+\end{equation*}
+computed at a full middle of $T_E$. The group used for its kernel series is now $P_B$. Call a cover in this interval a parent edge. Write $E\vee F_0=\langle E,F_0\rangle$ for joins. We use $F_0$ as a group variable and $F$ for the field.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::local
+\begin{lemma}\label{lem:chart-boundaries-local}
+The local ranks are defined. Joins, strict rank loss, canonical restriction and the two kinds of parent edge obey the rules of Lemma~\ref{lem:chart-nodes-rank-drop}, Lemma~\ref{lem:chart-nodes-canonical-restriction} and Lemma~\ref{lem:chart-parents-immediate}. All perfect intermediates over a common scalar are present when their scalar mark is in the interval. For nested endpoints over possibly different scalars the moving difference is the count between their kernel intersections on the complement of any common frame of rank at most $4r+20$ containing both marks. In particular if both endpoints are restricted canonically to such a support, their kernel difference has that same count.
+
+Any interval between nodes of the formal family with nested endpoints satisfies these local hypotheses by taking the top node as $B$ and $r=R$ from Definition~\ref{def:chart-nodes-rank}. Parent relations there agree.
+\end{lemma}
+
+\begin{proof}
+In an inclusion $X\Le Y$ under consideration the image $T_X$ is contained in $T_Y$. Its two fixed spaces contain the corresponding spaces for $T_Y$. All the marks have size at most $r$. Any two minimal completions of the same mark have a common extension of rank at most $4r$, with complementary dimension at least $n/2$. Thus Lemma~\ref{lem:chart-orbits-inheritance} and Lemma~\ref{lem:chart-thin-promotion} compare the full middles exactly as in Lemma~\ref{lem:chart-nodes-support}. Under enlargement, cut the interval of kernel grades at the enlarged kernel. Use lifts in the smaller perfect group on a middle of its scalar. Both parts are thin and their counts add by Lemma~\ref{lem:chart-orbits-refinement}. The grades on top promote to the larger middle since the old completion has rank at most $r$. At the same scalar Lemma~\ref{lem:chart-nodes-static-interval} gives strict drop for a proper enlargement.
+
+For canonical restriction to a mark between the endpoints, the terminal contains the lower endpoint when its scalar lies in the proposed scalar. Its kernel interval to the old kernel is static by Lemma~\ref{lem:chart-frames-restriction}. This proves the rank rule and gives the ordinary edge classification by inserting intermediate marks. Joins remain in the interval by Lemma~\ref{lem:chart-frames-join}. At an unchanged scalar use Lemma~\ref{lem:chart-parents-atom}. All arguments apply to any subinterval with the induced count using its top group.
+
+For a common support smaller than the endpoints' middles, first restrict the old counts on a minimal completion contained in the given frame. This retains multiplicities by Definition~\ref{def:chart-thin-thin}. The two extra kernel intervals of the restrictions are static by Lemma~\ref{lem:chart-frames-restriction}. For a common support $S_*$ and $X\Le Y$, compare
+\begin{equation*}
+    P_Y\Ge P_X\Ge P_{X[S_*]},\qquad P_Y\Ge P_{Y[S_*]}\Ge P_{X[S_*]}.
+\end{equation*}
+Use the same lifts in $X[S_*]$. The steps from $P_X$ to $P_{X[S_*]}$ and from $P_Y$ to $P_{Y[S_*]}$ are static. This proves equality. We use common frames of rank at most $4r+20$, so the support has dimension at least $15$.
+
+In the formal family use Lemma~\ref{lem:chart-nodes-rank-drop} between the two endpoints to verify the hypothesis on the relative count and to include all intervening perfect groups with indicated scalar. The larger reserve of that family implies the local dimension bound. In passing to the series inside $P_B$ the action on each factor still goes through the indicated scalar since the kernel of the acting group lies in $P_B$. Thus Lemma~\ref{lem:chart-orbits-refinement} applies to this change of series as well.
+\end{proof}
+
+One useful product is exact. In a perfect cover, if two pointwise stabilizers generate the scalar group, the kernels of the two canonical restrictions multiply to the entire kernel. The use of the canonical restrictions here is essential. Later we shall have to consider two smaller subgroups which together generate the cover.
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::product
+\begin{lemma}\label{lem:chart-boundaries-product}
+Let $J$ be a perfect cover in the local interval and let $D_i=J[T_i]$ for two pointwise subgroups $T_i$ generating $\pi J$. Suppose their middle dimensions and that of $\pi J$ are at least $15$. Then
+\begin{equation*}
+    J=\langle D_1,D_2\rangle,\qquad P_J=P_{D_1}P_{D_2}.
+\end{equation*}
+In particular for an ordinary edge $D<F_0$, if a scalar in $T_{F_0}$ moves the released vector outside the old primal mark while fixing the retained mark, and $g$ is a lift in $F_0$, then $P_{F_0}=P_D(gP_Dg^{-1})$. The same holds in the dual convention.
+\end{lemma}
+
+\begin{proof}
+The kernel $H=P_J$ normalizes both $D_i$ by Lemma~\ref{lem:chart-frames-restriction}. Their generated group covers the scalar, so is normal in $J$ with a $p$-group quotient. Perfection gives the first assertion. Put $C_i=P_{D_i}$, normal in $H$. Then $[H,D_i]\Le C_i$, so each $D_i$ normalizes $C_1 C_2$ and acts trivially on $H/(C_1 C_2)$. Indeed for $h\in H$ conjugation by $D_i$ changes $h$ only by an element of $C_i$, which lies in $C_1C_2$. This proves normality of $C_1C_2$ in $J$. We thus obtain the perfect central $p$-cover
+\begin{equation*}
+                J/(C_1 C_2)\longrightarrow \pi J.
+\end{equation*}
+By Proposition~\ref{thm:chart-extensions-ordinary-extensions} its kernel is trivial, proving the product formula.
+
+For the ordinary edge use $D=F_0[T_D]$ and its conjugate $gDg^{-1}=F_0[\pi(g)T_D\pi(g)^{-1}]$. Their marks intersect in exactly the retained mark. Apply Lemma~\ref{lem:chart-frames-join}.
+\end{proof}
+\fi
+
+\section{One ordinary release and one moving copy}\label{sec:boundary-nested-middle}
+\ifoutline\else
+
+We start with a mixed pair, in which $E$ has unchanged scalar and $F_0$ releases one ordinary dimension. We compare their restrictions on a large common support, leaving room outside it for an auxiliary perfect group. Its set of possible images of one atom will be too small for it to act nontrivially.
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::nested_middle
+\begin{lemma}\label{lem:chart-boundaries-nested-middle}
+For an ordinary edge $D<F_0$ one can choose full middles on $W$ and $W'$ with $W\subseteq W'$ of codimension at most one, as paired summands with the analogous dual inclusion. Set $a=r+16$. We may choose $W'=W_g\oplus U_0$ with $\dim U_0=a$, $W_g\Le W$ a common supported summand. In $T_{F_0}$ a pointwise stabilizer $T_{\mathrm{loc}}$ supported on the paired complement of $W_g$ has middle $\SL(U_0)$. It commutes with $S_g=\SL(W_g)$ and contains a shear moving the released vector outside the old mark, or the corresponding dual shear.
+\end{lemma}
+
+\begin{proof}
+Choose a minimal paired completion of the old mark. Inside it choose a minimal one of the retained mark by Lemma~\ref{lem:chart-frames-completion}. Their ranks differ by at most one, since the ordinary size drops by one and the pairing rank drops by zero or one. Their complementary spaces give the asserted full middles $W\subseteq W'$ in both signs.
+
+Take $U_0$ to include the possible exceptional axis of $W'$ and otherwise enough common middle axes for size $a$. There are at least $15$ axes left in $W_g$ by Definition~\ref{def:chart-boundaries-local}. The paired complement of $W_g$ is the sum of the new minimal completion and the paired block for $U_0$. Thus the pointwise stabilizer of the retained mark on that complement, extended by the identity on $W_g$, has middle $\SL(U_0)$ by Lemma~\ref{lem:chart-frames-structure}. The two groups commute since their supports are disjoint.
+
+In the primal convention write the old space as $U'\oplus Fv$ with $U'$ retained. Take $w\in U_0\cap W$ nonzero and choose a form supported off $W_g$, killing $U'$ and $w$, with value one on $v$. This is possible since $v$ lies outside $U'+W$. Then $1+w\lambda_0$ for that form $\lambda_0$ is the required shear. The dual construction is identical after exchanging signs.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::mixed
+\begin{lemma}\label{lem:chart-boundaries-mixed}
+Suppose $D<E,F_0$ are two parent edges in Definition~\ref{def:chart-boundaries-local}, with $T_E=T_D$ and $F_0$ an ordinary release. Then $J=E\vee F_0$ has one ordinary and one moving drop above $D$, and covers both parents.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:chart-boundaries-nested-middle}. Take the canonical restrictions
+\begin{equation*}
+    D_g=D[S_g]=F_0[S_g],\quad E_g=E[S_g],\quad
+    F_{\mathrm{loc}}=F_0[T_{\mathrm{loc}}].
+\end{equation*}
+The equality follows from $D=F_0[T_D]$ and nested restriction in Lemma~\ref{lem:chart-frames-restriction}. Here the common frame off $W_g$ has rank at most $r+a\Le4r+20$. By Lemma~\ref{lem:chart-boundaries-local} the kernel difference between $D_g$ and $E_g$ is one moving copy, so this is an atom over $S_g$. Indeed a strict fixed-scalar inclusion must lose a moving copy by Lemma~\ref{lem:chart-nodes-static-interval}. All grades above $D_g$ inside $J[S_g]$ are thin on $S_g$ with total moving count at most $r$, by the same comparison and restriction.
+
+\emph{The local group fixes this atom.} The group $F_{\mathrm{loc}}$ normalizes $D_g$ and $J[S_g]$. In each case it preserves the preimage of $S_g$ in the respective group $F_0$ or $J$ since its scalar commutes with $S_g$, and therefore normalizes its perfect terminal. It preserves the family of all atoms over $D_g$ in this fixed-scalar interval.
+
+By Lemma~\ref{lem:chart-parents-equal-interval} applied to their join, the atoms give distinct signed lines in multiplicity spaces of total dimension at most $r$. If $N$ is the number of atoms, counting lines in the full direct sum gives
+\begin{equation*}
+                 N\Le\frac{q^r-1}{q-1}<q^{a-1}.
+\end{equation*}
+The local middle $\SL(U_0)$ normally generates $T_{\mathrm{loc}}$ by Lemma~\ref{lem:chart-frames-normal-generation}. Hence Lemma~\ref{lem:chart-frames-small-permutation} makes the action of $F_{\mathrm{loc}}$ on the atoms trivial, since it is a perfect $p$-cover of $T_{\mathrm{loc}}$. In particular this group normalizes $E_g$.
+
+\emph{The actual kernel is generated locally.} Write $H=P_J$, $A=P_E$, $B_0=P_{F_0}$ and $C=P_D$. Since $J=\langle A,F_0\rangle$, $H$ is generated by $B_0$ and all $F_0$-conjugates of $A$. Indeed the subgroup generated by these conjugates of $A$ is normalized by $F_0$, and an element of $F_0$ used in a product of scalar identity must itself have scalar identity once all the other factors are in the kernel. We claim that just the $F_{\mathrm{loc}}$-conjugates suffice together with $B_0$. By Lemma~\ref{lem:chart-lie-frattini} it suffices to check the spanning assertion on
+\begin{equation*}
+    Q=H/(B_0\Phi(H)).
+\end{equation*}
+This is a $T_{F_0}$-module thin on $\SL(W')$ by Lemma~\ref{lem:chart-parents-quotient} and Lemma~\ref{lem:chart-boundaries-local}. It is generated by the scalar translates of the image of $A$. That image as a $T_D$-module is a quotient of $A/(C\Phi(A))$, by the action of $D\Le F_0$. If nonzero it is generated by a single moving simple on $W$, by Lemma~\ref{lem:chart-parents-atom} and Lemma~\ref{lem:chart-radical-generated}. If the image is zero, so is $Q$, and the generation claim already follows.
+
+In the restriction of $Q$ to $\SL(W)$ this simple sits inside a single moving copy on $W'$ with fixed field multiplicity column. Indeed each $W'$ copy restricts to one copy on $W$ plus static coordinates, and the intertwining statement is Lemma~\ref{lem:chart-thin-signed-maps}. The group $\SL(U_0)$ recovers all missing axes of this copy, since at most one axis was missing and $U_0\cap W$ has positive dimension. For example, in the natural case identify the natural summands with $W'\otimes_F F^e$. The simple on $W$ is $W\otimes_F Fc$ for some column $c\ne0$. Its $\SL(U_0)$-span contains $U_0\otimes_F Fc$ since this group is transitive on the nonzero vectors of $U_0$. Now $W+U_0=W'$. The same reasoning uses the dual subspaces in the dual case.
+
+By Lemma~\ref{lem:chart-radical-cyclic} the full scalar span of this copy adds only static root evaluations. Each value is obtained already with an opposite root supported on the $U_0$ axes and the corresponding vector in the recovered copy, by realizing any prescribed field pairing. These roots are in $T_{\mathrm{loc}}$. Thus the $T_{\mathrm{loc}}$-span of the image of $A$ contains the full $T_{F_0}$-span of the original moving simple. The latter contains the image of $A$, since the $T_D$-span already does. Consequently the local span is all of $Q$, proving the claim.
+
+\emph{The join.} The group $A$ normalizes $E_g$, as the latter is a canonical restriction inside $E$. All its local conjugates do too, by the first part. The shear of Lemma~\ref{lem:chart-boundaries-nested-middle} lifts in $F_{\mathrm{loc}}$. By Lemma~\ref{lem:chart-boundaries-product}, $B_0$ is the product of $C\Le A$ and its conjugate by that lift.
+
+Hence the whole $H$ normalizes $E_g$. The preimage of $S_g$ in $J$ is $H E_g$ with terminal $E_g$, since the quotient by $E_g$ is a $p$-group. The common-support computation of Lemma~\ref{lem:chart-boundaries-local} now gives moving drop one. The scalar drop is the single release since $\pi J=T_{F_0}$. The total drop two proves both covering assertions.
+\end{proof}
+\fi
+
+\section{The affine quotient for two ordinary releases}\label{sec:boundary-obstruction}
+\ifoutline\else
+
+Consider two ordinary parents $E_1,E_2$ of $D$ and their join $J$. Suppose that, in addition to the change in the scalar group, the rank calculation from $D$ to $J$ loses a moving copy. We shall exhibit a single affine quotient witnessing this loss. This is the obstruction in \citet[Appendix~P.6]{HJSub26}. We construct its translation map on the entire kernel of $J$ before using the common moving label of Lemma~\ref{lem:chart-sections-extend}.
+
+Write $\mathfrak m(E_i)=(U_i,L_i)$ and $\mathfrak m(J)=(U',L')$. Recall that a displacement in the natural sign is
+\begin{equation*}
+     \delta_a(t)=ta-a\bmod (U'\cap\ker L'),\qquad a\in V.
+\end{equation*}
+For $t\in T'=T(U',L')$ this is a vector in the middle quotient $W'$. On a smaller pointwise stabilizer the parameter is determined modulo the fixed primal subspace there.
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::obstruction
+\begin{lemma}\label{lem:chart-boundaries-obstruction}
+Suppose two distinct ordinary parents $E_1,E_2$ of $D$ generate $J$ in the local interval. Write $T_i=\pi E_i$, $T'=\pi J$, $H=P_J$ and use the notation for the two marks in Definition~\ref{def:chart-sections-common}. The two released marks may coincide. Assume there is a positive moving drop between $D$ and $J$. Then, up to exchanging the signs, there is an epimorphism
+\begin{equation*}
+    J\longrightarrow W'\rtimes T',\qquad
+    W'=\ker L'/(U'\cap\ker L'),
+\end{equation*}
+over $T'$ with the following properties.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Its restriction $h':H\to W'$ is onto.
+\item Each $E_i$ maps to the graph of $\delta_{a_i}|_{T_i}$ for some $a_i\in V$, with $\delta$ as in Lemma~\ref{lem:chart-sections-displacement}.
+\item We have $a_1-a_2\in U(D)$, the primal space in the mark of $D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{The last step with unchanged scalar.} The canonical restriction $J[T_D]$ is strictly above $D$ by Lemma~\ref{lem:chart-boundaries-local}. Take a saturated fixed-scalar chain
+\begin{equation*}
+    D=D_0<D_1<\cdots<D_b=J[T_D].
+\end{equation*}
+For each $i$ propagate the ordinary parent along this chain by taking $E_i\vee D_j$. By Lemma~\ref{lem:chart-boundaries-mixed} each resulting group is an ordinary parent above $D_j$ and each step in $j$ changes just one moving copy at the unchanged scalar $T_i$. At the end $E_i\vee D_b$ is contained in $J[T_i]$ by perfection. Both have zero moving drop to $J$ since they contain $D_b$ and the restriction from $J$ to $D_b$ has zero moving drop. Thus $E_i\vee D_b=J[T_i]$ by strict rank loss at unchanged scalar. Put
+\begin{equation*}
+    D^-=D_{b-1},\qquad E_i^-=E_i\vee D^-,\qquad B_i=P_{J[T_i]}.
+\end{equation*}
+The three vertical steps in Figure~\ref{fig:last-step} are therefore atom inclusions at unchanged scalar. The two $E_i^-$ still generate $J$ because they contain the original generators $E_i$. We have $H=B_1 B_2$ by Lemma~\ref{lem:chart-boundaries-product}, and each $B_i$ is normal in $H$.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/last-step}
+    \caption{The last step in the two chains. The arrows are inclusions. Each vertical arrow keeps the indicated scalar and loses one moving copy. Each horizontal arrow releases one marked dimension. When $T_1=T_2$ the two outside groups in the top row both equal $J$.}
+    \label{fig:last-step}
+\end{figure}
+
+\textup{(1)}\enspace \emph{A quotient of the kernel.} Choose $S_*$ off a minimal paired completion of the mark of $D$, with full middles as in Definition~\ref{def:chart-sections-common}. Put $P_*=P_{J[S_*]}$, normal in $H$ and contained in both $B_i$ by nested restriction. Use $+$ and $-$ as superscripts for the natural module and its dual. By Lemma~\ref{lem:chart-parents-atom} the edge from $E_i^-$ to $J[T_i]$ has a split image with translation space one signed middle simple $W_i^{\epsilon_i}$, where the radical acts trivially. It maps $E_i^-$ to the origin stabilizer. On $B_i$ the translation homomorphism is equivariant for the scalar $T_i$, since conjugation there induces the linear part in the split image. Project its values to the signed supported summand to get
+\begin{equation*}
+    b_i:B_i\to W_*^{\epsilon_i},
+\end{equation*}
+equivariant under $S_*$.
+
+These maps are onto on $P_*$. Indeed the terminal of the preimage of $S_*$ maps onto the terminal in $W_i^{\epsilon_i}\rtimes S_*$. The latter is exactly $W_*^{\epsilon_i}\rtimes S_*$, since restriction splits the module into that moving summand and static coordinates. Nested restriction gives $J[S_*]$ for the source terminal, and taking scalar identity yields the assertion. Both maps kill the kernel of $D^-[S_*]$.
+
+By Lemma~\ref{lem:chart-boundaries-local} the inclusion $D^-[S_*]<J[S_*]$ is an atom of relative moving count one at the same scalar. Both restrictions on $P_*$ factor through the elementary quotient by $\Phi(P_*)P_{D^-[S_*]}$. This quotient is one moving simple by Lemma~\ref{lem:chart-parents-atom} since the scalar is exactly $S_*$ and the quotient is generated by its differences under that group. Thus the signs agree, say $\epsilon$, and one map can be multiplied by a nonzero field scalar to make their restrictions identical by Lemma~\ref{lem:chart-thin-signed-maps}. Throughout these comparisons the $S_*$-action can be taken using the same lifts inside $D^-[S_*]$.
+
+\emph{One map on the kernel.} Write $b_*$ for the common restriction to $P_*$. It is invariant under conjugation by $B_i$ because it extends to the homomorphism $b_i$ and $P_*$ is normal in $H$. Hence $b_*$ is invariant under $H=B_1 B_2$.
+
+Choose $s\in S_*$ with $s-1$ invertible on $W_*^\epsilon$, for instance multiplication by a nonidentity element of norm one in the degree $\dim W_*$ field extension of $F$, using the dual action for the other sign. Its determinant is one, and the norm kernel has order $(q^{\dim W_*}-1)/(q-1)$. Take a lift $z\in D^-[S_*]$. Since $[z,H]\Le P_*$ by Lemma~\ref{lem:chart-frames-restriction}, we may set
+\begin{equation*}
+    h:H\longrightarrow W_*^\epsilon,\qquad h(x)=(s-1)^{-1}b_*([z,x]).
+\end{equation*}
+The identity $[z,xy]=[z,x]x[z,y]x^{-1}$ and invariance give additivity. For $x\in B_i$ we have
+\begin{equation*}
+              b_*([z,x])=b_i([z,x])
+                   =b_i(zxz^{-1})-b_i(x)=(s-1)b_i(x).
+\end{equation*}
+Thus $h$ extends both maps and is uniquely determined by them, independently of $s$ and $z$. In particular it is equivariant under the common lifts of $S_*$ since the two invariant domains generate $H$, and kills both $P_{E_i^-}$.
+
+\emph{Extending the dual map.} Set $A=(H/\Phi(H))^\vee_k$ with the contragredient action induced by conjugation, which factors through $T'$. Its subspace $A_i$ annihilating $P_{E_i^-}$ is $T_i$-invariant, using lifts in $E_i^-$. It is thin on the full middle $S_i$ with at most one moving constituent. Indeed its dual is $H/(\Phi(H)P_{E_i^-})$, an elementary factor of the interval from $H$ to $P_{E_i^-}$. The upper part to $B_i$ is static by canonical restriction, and the remaining part is the one atom above $E_i^-$. Apply Lemma~\ref{lem:chart-orbits-refinement}, Lemma~\ref{lem:chart-thin-thin-split} and prime duality.
+
+The dual of $h$ gives a nonzero $kS_*$-module homomorphism from the signed prime dual of $W_*^\epsilon$ into $A_1\cap A_2$. Use trace to identify it with the opposite field sign. Also $A^{T'}=0$. Otherwise an invariant nonzero character of $H$ would give a nontrivial perfect central $p$-cover of $T'$ by factoring $J$ by its kernel, contrary to Proposition~\ref{thm:chart-extensions-ordinary-extensions}.
+
+Apply Lemma~\ref{lem:chart-sections-extend} with the sign of this dual input. We obtain a $T'$-equivariant embedding of the corresponding signed middle into $A$. Dualizing gives a $T'$-equivariant epimorphism $h':H\to (W')^\epsilon$. The image of $P_{E_i^-}$ is fixed pointwise by $T_i$.
+To see this, use the convention in which the dual input is primal. Under the embedding, the image of $\ker L_i$ lies in $A_i$, so all elements of $P_{E_i^-}$ annihilate it. For $t\in T_i$ and $z\in\ker L'$ the difference $tz-z$ lies in $\ker L_i$, proving invariance of those functionals on the middle quotient. The same argument applies after exchanging signs.
+
+\textup{(2)}\enspace \emph{A split extension and the two sections.} Equivariance makes $\ker h'$ normal in $J$. In $J/\ker h'$ the image of $E_i^-$ is a perfect central $p$-cover of $T_i$, so its kernel is trivial by Proposition~\ref{thm:chart-extensions-ordinary-extensions}. The same image is already obtained from $E_i$, which covers that scalar. The whole quotient is an extension of $T'$ by one moving simple inflated from its middle. It splits by the same proposition.
+
+Take the convention in which the translation target is primal, so the split group is $W'\rtimes T'$. The images of the $E_i$ are graphs of cocycles. By Lemma~\ref{lem:chart-sections-displacement} they have the form
+\begin{equation*}
+    \{(\delta_{a_i}(t),t):t\in T_i\},\qquad a_i\in V.
+\end{equation*}
+
+\textup{(3)}\enspace \emph{Agreement on the common scalar.} The two graphs contain the image of the same $D$ over $T_D$. Hence $\delta_{a_1-a_2}(t)=0$ for every $t\in T_D$. The kernel formula in Lemma~\ref{lem:chart-sections-displacement} now gives $a_1-a_2\in U(D)$.
+\end{proof}
+\fi
+
+\section{When two releases have the same mark}\label{sec:boundary-distinct}
+\ifoutline\else
+
+The distinction between different marks and different subgroups is important here. In the affine quotient just constructed the two sections agree on $T_D$. If the released marks differ, this is enough to continue the sections to a single section over $T'$. If they agree, we shall use the difference of their displacement parameters to distinguish two marks in one larger space.
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::distinct
+\begin{lemma}\label{lem:chart-boundaries-distinct}
+If the two ordinary parents have different released marks, their join has two ordinary drops and no moving drop above $D$, hence covers each parent. The local dimension bound of Definition~\ref{def:chart-boundaries-local} suffices.
+\end{lemma}
+
+\begin{proof}
+The mark of the scalar join is the componentwise intersection of the marks by Lemma~\ref{lem:chart-frames-join}. The ordinary size of the mark drops by two, since the two distinct equations either come from different signs or from distinct hyperplanes in the same space. In either sign the sum of the two corresponding mark spaces is the old space of that sign.
+
+Suppose there were a positive moving drop and use Lemma~\ref{lem:chart-boundaries-obstruction} with its convention for the target sign. Then $a_1-a_2\in U(D)=U_1+U_2$. Write $a_1-a_2=u_1-u_2$ with $u_i\in U_i$. Put $a=a_1-u_1=a_2-u_2$. The two graphs lie in the single graph of $\delta_a$ on $T'$ by Lemma~\ref{lem:chart-sections-displacement}. They cannot generate the affine image with its nonzero translation group, contradicting generation of $J$. The rank assertion and the two covering assertions follow by Lemma~\ref{lem:chart-boundaries-local}.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::ordinary_pair
+\begin{lemma}\label{lem:chart-boundaries-ordinary-pair}
+Suppose the hypotheses of Definition~\ref{def:chart-boundaries-local} hold with the stronger bound $n\Ge30(r+4)+60$, as in the formal family. The join of any two distinct ordinary parents of $D$ covers both. If their released marks coincide the drop above $D$ is one ordinary and one moving. Different marks give two ordinary drops.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:chart-boundaries-distinct} it remains to treat coincident marks. Write $E_1,E_2$ for the parents, $J$ for their join, $T'=T(U',L')$ for their common scalar and $H=P_J$. The two parents are incomparable. Hence each is strictly below $J$ at the same scalar, giving a positive moving drop by Lemma~\ref{lem:chart-boundaries-local}. Apply Lemma~\ref{lem:chart-boundaries-obstruction}, exchanging signs so its target is primal. The two graphs cannot coincide because together they generate the full affine quotient. With $v=a_1-a_2$ we have
+\begin{equation*}
+    v\in U(D)\setminus U',\qquad U(D)=U'+Fv,\qquad L(D)=L'.
+\end{equation*}
+Indeed the difference is in $U(D)$ and cannot be in $U'$ by Lemma~\ref{lem:chart-sections-displacement}. Hence the actual single release was in this sign.
+
+\emph{An extra axis.} Put $V''=V\oplus Fe$ with last covector $e^\vee$. Extend forms from $V$ by zero at $e$. In $\SL(V'')$ put
+\begin{equation*}
+    T''=T(U',L'+Fe^\vee).
+\end{equation*}
+Its elements act by $g\in T'$ on $V$ and send $e$ to $e+t$ with $t\in\ker L'$. Set $X'=U'\cap\ker L'$ and define
+\begin{equation*}
+    T''\to W'\rtimes T',\qquad (t,g)\longmapsto (t\bmod X',g).
+\end{equation*}
+The map is onto with central kernel $X'$, since $T'$ fixes $X'$ pointwise. The stabilizers $T_i''$ of $e-a_i$ in $T''$ are given by $t=ga_i-a_i$ and map isomorphically to the two graphs. The stabilizer $T_0''$ of both vectors projects to exactly $T_D$, since it requires $gv=v$ as vectors in $V$.
+The two vectors are independent modulo $U'$ because $v\notin U'$. Thus $T_i''$ give two distinct ordinary releases from $T_0''$ and generate $T''$ by Lemma~\ref{lem:chart-frames-join}.
+
+\emph{The pullback retaining the old kernels.} Write $\chi$ for the epimorphism from $J$ in Lemma~\ref{lem:chart-boundaries-obstruction} and $\xi$ for the epimorphism just constructed from $T''$. Use the subgroup
+\begin{equation*}
+               \{(x,t)\in J\times T'':\chi(x)=\xi(t)\}.
+\end{equation*} Inside this group embed each $E_i$ via its first coordinate and the unique lift of its graph to $T_i''$. The embeddings agree on $D$ since $\pi D$ fixes $v$ exactly. Denote the three copies by $\widetilde E_i,\widetilde D$ and their generated group by $\widetilde J$. Each image of a parent is perfect, so $\widetilde J$ is perfect. It projects onto both $J$ and $T''$, since its generators project onto $E_1,E_2$ on one side and onto $T_1'',T_2''$ on the other.
+
+Its kernel over $T''$ identifies via the first projection with a subgroup $\widetilde H\Le\ker h'\Le H$. Under this identification the kernels of $\widetilde E_i,\widetilde D$ are exactly the original $P_{E_i},P_D$. Each element of $\ker h'$ lifts in $\widetilde J$ to a pair with second entry in the central subgroup $X'$. Thus $\widetilde H$ is normal in $J$ and
+\begin{equation*}
+    [J,\ker h']\Le\widetilde H.
+\end{equation*}
+Indeed for $x\in J$ and $y\in\ker h'$ choose lifts $(x,t_x),(y,t_y)$ in $\widetilde J$. Since $t_y\in X'$ is central, their commutator is $([x,y],1)$. The new scalar kernel is a $p$-group, and the interval from $\ker h'$ to $\widetilde H$ contributes only static grades.
+
+\emph{Applying the distinct-release case.} At the bottom the new mark is
+\begin{equation*}
+          \bigl(U(D)+F(e-a_1),L(D)+Fe^\vee\bigr),
+\end{equation*}
+of ordinary size $s(D)+2$. The subgroup of $T_0''$ corresponding to a full middle of $T_D$ is a full middle of $T_0''$ up to the choice of paired coordinates.
+Indeed change the last axis from $e$ to $e-a_1$. The last covector is still $e^\vee$. Extending forms in $L'$ to kill $e-a_1$ instead of $e$ changes them only by multiples of $e^\vee$, leaving the enlarged covector space unchanged. Thus $T_0''$ fixes the new axis and its dual and acts on $V$ through exactly $T_D$.
+
+Hence the relative grades from $\widetilde H$ to $P_D$ are thin with counts bounded by the old ones. Intersect the old chain with $\widetilde H$ and compare by Lemma~\ref{lem:chart-orbits-inheritance} and Lemma~\ref{lem:chart-orbits-refinement}, using the same lifts in the copy of $D$. The new sum of ordinary size and relative movement is at most $r+2$. Since $n+1\Ge30((r+2)+1)+60$, the new interval satisfies Definition~\ref{def:chart-boundaries-local}. Each $\widetilde E_i$ is still an ordinary parent, since in that copy the full scalar restriction to $T_0''$ corresponds to the original one to $T_D$ and has terminal $\widetilde D$.
+
+The two parents generate $\widetilde J$ by construction. By Lemma~\ref{lem:chart-boundaries-distinct} there is zero moving difference between $\widetilde H$ and $P_D$. In $H$ the part from $\ker h'$ to $\widetilde H$ is static as proved above, and the part from $H$ to $\ker h'$ contributes exactly one moving simple after restriction. Use Lemma~\ref{lem:chart-orbits-refinement} to add the counts. Thus the original join drops one ordinary and one moving unit, proving the claim.
+\end{proof}
+\fi
+
+\section{A common normalizer for the boundary}\label{sec:boundary-exchange}
+\ifoutline\else
+
+From now on we use the original cover $G$ with kernel $P$ and rank bound $R$ of Definition~\ref{def:chart-nodes-rank}. We have finished the analysis of pairs. We extend it first to a chain, and then to the whole boundary.
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::exchange
+\begin{lemma}\label{lem:chart-boundaries-exchange}
+In the formal family any two distinct parents of the same node have a join covering both. For any one parent $E>D$ and any ancestor $X\Ge D$, the join $E\vee X$ is $X$ or covers $X$. In particular adjoining $b$ parents above $D$ can drop rank by at most $b$.
+\end{lemma}
+
+\begin{proof}
+For two fixed-scalar edges use Lemma~\ref{lem:chart-parents-equal-interval} on their join. For the other cases use Lemma~\ref{lem:chart-boundaries-mixed} or Lemma~\ref{lem:chart-boundaries-ordinary-pair} with the join as top group, as allowed by Lemma~\ref{lem:chart-boundaries-local}. This proves the pair assertion with drop two. For the second assertion take a saturated chain $D=X_0<\cdots<X_m=X$. Suppose $E\vee X_i$ equals $X_i$ or covers it. If $E\vee X_i\Le X_{i+1}$, then $E\vee X_{i+1}=X_{i+1}$. Otherwise $E\vee X_i$ and $X_{i+1}$ are distinct parents of $X_i$. Their join $E\vee X_{i+1}$ covers $X_{i+1}$ by the first assertion. This gives the claim by induction, and Lemma~\ref{lem:chart-parents-immediate} gives the rank bound.
+\end{proof}
+
+The next proposition is the form in which we shall use this exchange property. We can choose the normal subgroup $K_0$ before the subfamily $I$. This will allow us to work in a single group when there are many products of normal subgroups to be compared.
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::thm::boundary_chart
+\begin{proposition}\label{thm:chart-boundaries-boundary-chart}
+Let $E_i$ be any nonempty family of parents of $D$ in the formal family, $J$ their join, $H=P_J$ and $T'=\pi J$. There is a perfect intermediate $D\Le J_0\Le J$ over $T'$ with only ordinary rank drop above $D$. Set
+\begin{equation*}
+    B_0=P_{J_0},\qquad K_0=B_0\Phi(H).
+\end{equation*}
+There is an epimorphism $J\to(H/K_0)\rtimes T'$ with kernel $K_0$ and with zero translation on $J_0$. The subgroup $K_0$ is normal in $J$, contains $P_D$ and normalizes every perfect intermediate $D\Le X\Le J$ with pointwise scalar. All moving multiplicities between $H$ and $P_D$ are realized on $H/K_0$ on a common supported middle, and
+\begin{equation*}
+    P_X\trianglelefteq K_0P_X\trianglelefteq H.
+\end{equation*}
+For any $A\Le P$ normalized by $J$ and any nonempty subfamily on $I$ with join $J_I=\langle E_i:i\in I\rangle$, we have
+\begin{equation}\label{eq:boundary-commutators}
+    (A\cap J_I)^{[2]}
+    \ \Le\ [A\cap K_0,J_I]\
+    \Le\ \prod_{i\in I}(A\cap K_0\cap E_i).
+\end{equation}
+Here $(A\cap J_I)^{[2]}$ denotes the second derived subgroup of $A\cap J_I$. The same $K_0$ is used for all subfamilies.
+\end{proposition}
+
+\begin{proof}
+For each sign write one nonzero functional defining each hyperplane obtained by an ordinary release of that sign. From the given family choose parents whose functionals give a basis of the span in each dual space. Their join $J_0$, or $D$ for an empty choice, has scalar $T'$ by Lemma~\ref{lem:chart-frames-join}. The number selected equals the drop in ordinary size. Thus by Lemma~\ref{lem:chart-boundaries-exchange} there is no moving drop between $D$ and $J_0$. In particular $J_0[T_D]=D$ by Lemma~\ref{lem:chart-nodes-canonical-restriction}.
+
+For every original parent $E_i$, Lemma~\ref{lem:chart-boundaries-exchange} shows that $J_0\vee E_i$ equals $J_0$ or is a parent above $J_0$. All have scalar $T'$, and they generate $J$. Apply Lemma~\ref{lem:chart-parents-equal-interval} with bottom $J_0$ to the strict ones. This gives the epimorphism, kernel and full moving multiplicities between $H$ and $B_0$.
+
+When there are no strict ones, take the scalar map $J=J_0\to T'$ with $K_0=H$. In both cases the grades from $K_0$ to $B_0$ are static on the middle of $T'$ by Lemma~\ref{lem:chart-orbits-refinement}. Those from $B_0$ to $P_D$ are static on the middle of $T_D$ by the first paragraph.
+
+All grades from $K_0$ to $P_D$ are static on a full middle of $T_D$, by Lemma~\ref{lem:chart-boundaries-local} for the change of support and Lemma~\ref{lem:chart-orbits-refinement}. Thus $(K_0D)^\infty=D$ by Lemma~\ref{lem:chart-orbits-inheritance} and Lemma~\ref{lem:chart-nodes-static-interval}. Indeed this terminal contains $D$, and its kernel, lying in $K_0$, contributes only static grades above $P_D$. In particular $K_0$ normalizes $D$.
+
+For any indicated intermediate $X$, a middle of $T_D$ contains a supported group normally generating $\pi X$, by Lemma~\ref{lem:chart-frames-completion} and Lemma~\ref{lem:chart-frames-normal-generation}. Hence $X$ is generated by the $X$-conjugates of $D$. The subgroup $K_0$ normalizes every such conjugate. Indeed for $x\in X$ we have $x^{-1}K_0x=K_0\Le N_J(D)$. Thus $K_0$ normalizes $X$ and $P_X$. The second normality follows since $H/K_0$ is abelian.
+
+Finally $A\cap J_I\Le H$ has abelian image modulo $K_0$, so its first derived subgroup lies in $A\cap K_0$. Thus the commutator of two elements of the first derived subgroup lies in $[A\cap K_0,J_I]$. Put $N=A\cap K_0$. It is normalized by $J$, and $N$ normalizes every $E_i$. Hence $N\cap E_i$ is normal in $N$ and $[N,E_i]\Le N\cap E_i$.
+
+Their product is normal in $N$. Each $E_i$ with $i\in I$ acts trivially on $N$ modulo its own factor, so preserves the product and acts trivially modulo the product. The same is true of the generated group $J_I$, proving the second inclusion in~\eqref{eq:boundary-commutators}.
+\end{proof}
+\fi
+
+\section{The number of parents in an interval}\label{sec:boundary-lines}
+\ifoutline\else
+
+We return to the counting question of \citet[Appendix~Q, (N0)]{HJSub26}. The preceding analysis of pairs gives a short route to a sharp bound. In an interval of length two any two distinct parents of the bottom node already generate the top. Consequently one affine quotient constructed for a single pair can distinguish all the other parents with the same mark.
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::line
+\begin{lemma}\label{lem:chart-boundaries-line}
+Let $D\Le B$ be nodes with $r(D)-r(B)=2$. At most $q+1$ parents of $D$ lie in $[D,B]$.
+\end{lemma}
+
+\begin{proof}
+We may assume there are at least two parents in the interval. Any two of them generate $B$ by Lemma~\ref{lem:chart-boundaries-exchange} and strict rank loss in Lemma~\ref{lem:chart-nodes-rank-drop}. Set
+\begin{equation*}
+           \Delta s=s(D)-s(B),\qquad \Delta u=u(D)-u(B).
+\end{equation*}
+Both are nonnegative and $\Delta s+\Delta u=2$. Use the two types of parent in Lemma~\ref{lem:chart-parents-immediate}.
+
+\textup{(1)}\enspace \emph{No ordinary drop.} If $\Delta s=0$, all the parents have unchanged scalar. By Lemma~\ref{lem:chart-parents-equal-interval} they give lines in one or the other of two multiplicity spaces of total dimension two. The number is either $2$ or $q+1$.
+
+\textup{(2)}\enspace \emph{Two ordinary drops.} If $\Delta s=2$, then $\Delta u=0$, so all parents are ordinary. They have distinct retained marks by Lemma~\ref{lem:chart-boundaries-ordinary-pair}. Each mark is given by a hyperplane in $U(D)$ containing $U(B)$ or by a hyperplane in $L(D)$ containing $L(B)$. The dimensions of the two quotients sum to two. There are at most $q+1$ choices.
+
+\textup{(3)}\enspace \emph{One ordinary drop.} If $\Delta s=1$, at most one parent has unchanged scalar, since two such parents could not generate $B$. All ordinary parents have scalar $T'=\pi B$ by containment of the marks. We need only consider the case where there are at least two ordinary parents. Fix two of them. Since the moving drop is one, we have the epimorphism of Lemma~\ref{lem:chart-boundaries-obstruction},
+\begin{equation*}
+        \chi:B\longrightarrow W'\rtimes T'.
+\end{equation*}
+Take its target sign as primal. The chosen parents map to graphs, so $\chi(P_D)=1$.
+
+Now consider \emph{any} ordinary parent $E$ in the interval, keeping $\chi$ fixed. By Lemma~\ref{lem:chart-parents-immediate}, $E[T_D]=D$. Thus $[P_E,D]\Le P_D$ by Lemma~\ref{lem:chart-frames-restriction}. It follows that $\chi(P_E)$ is a translation subgroup fixed pointwise by $T_D$, since an affine element acts on translations by its linear part. This subgroup is $T'$-invariant since $E$ covers $T'$.
+
+On a full middle of $T'$ the module $W'$ is the natural module. Thus $\chi(P_E)$ is zero or all of $W'$, even as a prime field subspace. But $T_D$ acts nontrivially on $W'$. Indeed the two scalars have a common supported special linear group acting on part of $W'$. Hence $\chi(P_E)=1$.
+
+Consequently $\chi(E)$ is the graph of a cocycle on $T'$. By Lemma~\ref{lem:chart-sections-displacement} the cocycle is $\delta_a$ with $a$ determined modulo $U(B)$. All the graphs agree on $T_D$ since they contain $\chi(D)$. Applying the kernel statement of the same lemma on $T_D$ shows that their parameters differ by elements of $U(D)$. There are at most $|U(D)/U(B)|\Le q$ choices. Two distinct ordinary parents cannot give the same graph, since they generate $B$ and $\chi$ is onto. This bounds their number by $q$, leaving room for one parent with unchanged scalar.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/11_boundaries.md#8_chart/11_boundaries::lem::parent_count
+\begin{lemma}\label{lem:chart-boundaries-parent-count}
+For $D\Le B$ of rank difference $d=r(D)-r(B)$ the number of parents of $D$ in $B$ is at most
+\begin{equation*}
+                    [d]_q=\frac{q^d-1}{q-1}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Induct on $d$. The assertion for $d=0$ is immediate. Otherwise fix one parent $E$ in the interval. Each other parent $E'$ gives a parent $E\vee E'$ of $E$ by Lemma~\ref{lem:chart-boundaries-exchange}. For each such image $X$, the interval $[D,X]$ has length two. It already contains $E$, so there are at most $q$ choices of $E'$ by Lemma~\ref{lem:chart-boundaries-line}. The remaining rank difference at $E$ is $d-1$ by Lemma~\ref{lem:chart-parents-immediate}. Induction gives at most $1+q[d-1]_q=[d]_q$ parents of $D$ in all.
+\end{proof}
+
+Equality occurs for $G=B=\SL(V)$ with trivial kernel and $D=T(U,0)$ for $\dim U=d\Le R$. The parents correspond to the hyperplanes of $U$. In Chapter~\ref{ch:chains} we will see that this example attains the largest possible number of elements at each height of the interval.
+\fi
+
+\section{What the ancestor maps determine}\label{sec:chart-maps}
+\ifoutline\else
+
+We now attach maps to the nodes. Following \citet[Appendix~P.8]{HJSub26}, we use a normal subgroup $C\triangleleft G$ contained in $P$. We call maps represented by elements of $C$ \emph{homogeneous}. A \emph{name} is a node used as a label. For a map leaving the name $D$, a representative $c\in C$ specifies a coset $cD$ and hence a destination name $cDc^{-1}$. Any representative in $N_C(D)\setminus D$ fixes the name but changes the coset.
+
+For example, let $G=(V\oplus k)\rtimes\SL(V)$ over the prime field $k$ with trivial action on the last coordinate. Let $D=\SL(V)$ and $C=V\oplus k$. Take $R\Ge1$ and $n$ in the range of Definition~\ref{def:chart-nodes-node} with $n=\dim_k V$. Then $D$ has rank one. In the coset of the translation $(v,z)$ we can read both $v$ and $z$. In the destination subgroup we can read only $v$, since the subgroup consists of
+\begin{equation*}
+           \bigl((v-tv,0),t\bigr),\qquad t\in\SL(V),
+\end{equation*}
+and $V^{\SL(V)}=0$.
+
+% PP Pseudo-Proofs/8_chart/12_maps.md#8_chart/12_maps::def::whole_map
+\begin{definition}\label{def:chart-maps-whole-map}
+For $D\in\cD$, a \emph{whole map} represented by $c\in C$ is the left coset $c(C\cap D)$ with source $D$ and destination $cDc^{-1}$. It may equivalently be recorded by the class $cD$ in $G/D$.
+A reading at $D$ is a function of $c$ invariant under right multiplication by $C\cap D$. For example if $D$ fixes a point $y$, all representatives give the same image of $y$. Restricting the map to an ancestor $E\Ge D$ gives the class $c(C\cap E)$ there.
+
+For a transport by $g\in G$ with specified scalar we likewise use $gD$ together with $\pi g$. Representatives of this class with the same scalar differ on the right by $P_D=P\cap D$. For a map $gD$ ending at $D'=g D g^{-1}$ and a map $hD'$ there, the composite is $hgD$. This convention also applies to homogeneous maps.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/12_maps.md#8_chart/12_maps::lem::composition
+\begin{lemma}\label{lem:chart-maps-composition}
+Destinations, inverses, composites and restrictions are well-defined. Composite maps restrict to the composites of their restrictions at the corresponding transported ancestors.
+\end{lemma}
+
+\begin{proof}
+A second representative of $gD$ is $gd$ with $d\in D$, and $d\in P_D$ if the scalar is specified. It gives the same destination and the same left coset at each $E\Ge D$. The inverse class is $g^{-1}D'$, unaffected since $d^{-1}g^{-1}=g^{-1}(gd^{-1}g^{-1})$. For the composite, every change $hd'$ in the second factor gives $hd' gD=hgD$. The same identities hold at the transported ancestors $gEg^{-1}$. In the homogeneous case intersect the ambiguities with $C$, which is normal in $G$.
+\end{proof}
+
+Suppose we have already specified a whole map at each strict ancestor of $D$ through a given upper node $B$. What choices can remain for the destination of $D$? We can answer this question before restricting the homogeneous maps to $C$, by first allowing the full $p$-kernel $P$.
+
+% PP Pseudo-Proofs/8_chart/12_maps.md#8_chart/12_maps::def::movement
+\begin{definition}\label{def:chart-maps-movement}
+Fix an upper node $B\in\cD$ and work among nodes $D\Le B$. At a fixed source and target for $B$, two representatives in $C$ giving the same cosets at all $D<E\Le B$ differ on the right by an element normalizing $B$ and belonging to every such $E$. Allow all differences in $P$ with these properties. Set
+\begin{equation*}
+    J_D=N_G(B)\cap\bigcap_{D<E\Le B} E,\quad Q_D=P\cap J_D,\quad U_D=Q_D\cap N_G(D),
+    \quad O_D=\{xDx^{-1}:x\in Q_D\}.
+\end{equation*}
+The dependence on $B$ is understood. For $D<B$ the normalizer condition is redundant since $B$ occurs in the intersection. For $D=B$ there are no conditions from strict ancestors, $J_D=N_G(B)$, and the orbit is a singleton. We call $O_D$ the \emph{movement orbit} in this interval. Write $V_D=Q_D/U_D$ when the quotient is defined. These groups will also bound smaller actions on parts of the orbit.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/12_maps.md#8_chart/12_maps::lem::orbit
+\begin{lemma}\label{lem:chart-maps-orbit}
+For a fixed $B$ the sets $O_D$ partition the nodes below or equal to $B$. Within an orbit the rank, both fixed spaces and the entire list of strict ancestors through $B$ are constant. We have
+\begin{equation*}
+    P_D\Le U_D\triangleleft Q_D,\qquad
+    \Phi(Q_D)\Le U_D.
+\end{equation*}
+The action of $Q_D$ on $O_D$ induces a regular action by the elementary abelian group $V_D$. In particular $P_D$ fixes every member. The group $D$ acts linearly on $V_D$ through $T_D$.
+
+We have $V_D\ne0$ exactly when $D<B$ has just one parent in the interval and this parent has unchanged scalar. In this case $V_D$ is a single moving simple for the full middle of $T_D$ with trivial action of the radical of $T_D$. In particular $|O_D|\Le q^n$. All data, including the upper node, transport by conjugation in $G$.
+\end{lemma}
+
+\begin{proof}
+Every $x\in Q_D$ normalizes $B$ and belongs to each strict ancestor inside the interval, so it conjugates each such ancestor to itself. Conjugation is a bijection of the formal family by Lemma~\ref{lem:chart-nodes-rank-drop}, giving exactly the same ancestor list at $xDx^{-1}$. It preserves rank and fixed spaces since $x\in P$. Thus $Q_{xDx^{-1}}=Q_D$, and the orbits partition the nodes. Also $D\Le J_D$ and $D$ normalizes $Q_D$, whence $P_D\Le U_D$.
+
+At $D=B$ the assertion holds by definition. Otherwise every strict ancestor through $B$ contains a parent in this interval. If one such parent $E$ is ordinary, $Q_D\Le P_E$ normalizes $D$ by Lemma~\ref{lem:chart-parents-immediate}. If two distinct parents $E_1,E_2$ both have unchanged scalar, then
+\begin{equation*}
+    (E_1\cap E_2)^\infty=D.
+\end{equation*}
+Indeed the intersection contains $D$ and is proper in $E_1$. Thus its terminal equals $D$ by the atom condition of Lemma~\ref{lem:chart-parents-immediate}. Again $Q_D$ normalizes $D$ since it lies in the intersection.
+
+In the remaining case there is just one parent $E$ in the interval. Every strict ancestor through $B$ contains $E$, so $J_D=E$ and $Q_D=P_E$. By Lemma~\ref{lem:chart-parents-atom} the translation homomorphism maps $P_E$ onto a single moving simple and has kernel $P_E\cap N_E(D)=U_D$. It is equivariant for $D$ with the indicated scalar action. This gives the claimed alternative and size bound. In every case $U_D$ is normal with elementary quotient. The quotient acts regularly on the orbit, since $U_D$ is the point stabilizer. In particular $P_D\Le U_D$ fixes the entire orbit. Conjugation in $G$ transports the whole definition since $P$ is normal.
+\end{proof}
+
+In the example with $V\oplus k$ the top node is $B=V\rtimes\SL(V)$. This is the unique parent of $D$. We have $Q_D=V$ and $U_D=0$. The translations in $V$ give all the different destination names, while the additional coordinate in $k$ is already determined at $B$ by the whole map there.
+
+% PP Pseudo-Proofs/8_chart/12_maps.md#8_chart/12_maps::lem::induced_map
+\begin{lemma}\label{lem:chart-maps-induced-map}
+A whole map $gD$ with specified scalar induces a bijection of $O_D$ onto $O_{g D g^{-1}}$ with upper node $gBg^{-1}$. This bijection is independent of the representative with that scalar. Two homogeneous representatives with the same target for $B$ and agreeing on all strict ancestor maps through $B$ differ on the right by an element of $C\cap J_D\Le Q_D$, and give the same destination orbit. They have the same destination name exactly when this element belongs to $U_D$.
+
+Consequently if whole maps are prescribed separately on the orbit, and for each pair $D,D'$ on it there is a common representative with the prescribed scalar and those two whole maps, any representative at $D$ with that scalar gives all prescribed destination names on $O_D$.
+\end{lemma}
+
+\begin{proof}
+The bijection is conjugation. By Lemma~\ref{lem:chart-maps-orbit} the ambiguity $P_D$ fixes the entire orbit. The right difference of representatives with equal restrictions lies in every strict ancestor by Definition~\ref{def:chart-maps-whole-map}, hence in the indicated intersection. Its action on the orbit is translation by its image in $V_D$, and the kernel is $U_D$. For the last assertion compare any chosen representative with the pair representative at $D$. They differ there by $P_D$, so agree on the name of $D'$.
+\end{proof}
+
+In the applications the maps may be chosen locally. One group element operating on the names can have different representatives in the cover at different names. We state the consistency required of these choices.
+
+% PP Pseudo-Proofs/8_chart/12_maps.md#8_chart/12_maps::def::local_action
+\begin{definition}\label{def:chart-maps-local-action}
+Let $\cH$ act on node names with scalar homomorphism $\sigma:\cH\to\SL(V)$. For each indicated name $Y$ and each $b\in\cH$, take a whole class $g_{b,Y}Y$ with $\pi(g_{b,Y})=\sigma(b)$ giving the indicated destination. We require the class of a product to be the composite in Lemma~\ref{lem:chart-maps-composition}. Thus
+\begin{equation*}
+       g_{ab,Y}Y=g_{a,bY}g_{b,Y}Y.
+\end{equation*}
+We require restriction along each indicated inclusion $Y\Le Z$ to give the assigned class $g_{b,Z} Z$. At a movement orbit require a common representative of that scalar for the maps at $D$ and each other member, one pair at a time. We call classes satisfying these requirements \emph{local transport classes}. The pair condition holds in particular for the action by a single homomorphism $\cH\to G$ over the scalar.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/12_maps.md#8_chart/12_maps::lem::coefficient
+\begin{lemma}\label{lem:chart-maps-coefficient}
+Suppose $\cH$ is perfect with local transport classes, $\sigma(\cH)\Le T_D$, and $\cH$ fixes the name of $Y\Ge D$. Then every representative of the class at $Y$ lies in $Y$.
+
+If $\cH$ preserves $O_D$ and fixes every strict ancestor name up to the given upper node, its action on that orbit is affine with linear part the action of $\sigma(b)$ on $V_D$ from Lemma~\ref{lem:chart-maps-orbit}. In particular on a supported scalar of a full frame containing the mark of $D$, of complementary dimension at least $15$, the difference module is thin with at most one moving copy.
+
+For the hypothesis on the strict ancestors it suffices that $\cH$ preserve their set of size less than $q^{a-1}-1$, provided it is a perfect $p$-cover of a scalar normally generated by a supported $\SL_a(q)$ with $a\Ge3$. Once the individual fixations hold they persist under restrictions inside this group.
+\end{lemma}
+
+\begin{proof}
+When the name $Y$ is fixed the class at $Y$ belongs to
+\begin{equation*}
+    (N_G(Y)\cap\pi^{-1}(\pi Y))/Y,
+\end{equation*}
+because $T_D\Le\pi Y$. By composition at this same name the classes form a homomorphism to that quotient. The quotient is an image of $N_G(Y)\cap P$, as one sees by dividing by an element of $Y$ above the same scalar. Perfection therefore forces the trivial class.
+
+At $D=B$ the orbit is a singleton, so assume $D<B$. Now let $g$ represent the whole map of $b$ at $D$. By restriction and the first assertion $g\in J_D$. Choose $d\in D$ with $\pi d=\sigma(b)$ and write $g=x d$ with $x\in Q_D$. The action of this element on all the orbit names is obtained from $g$ by Lemma~\ref{lem:chart-maps-induced-map}.
+With origin $D$ the point represented by $tU_D\in V_D$ is $tDt^{-1}$. Its image under $g$ is represented by
+\begin{equation*}
+                 (xU_D)+(dtd^{-1}U_D).
+\end{equation*}
+Thus the linear action of $d$ is followed by translation by $xU_D$. The linear part depends only on the prescribed scalar by Lemma~\ref{lem:chart-maps-orbit}. Each moving simple keeps its sign and multiplicity on the supported complement by Definition~\ref{def:chart-thin-thin} and Lemma~\ref{lem:chart-frames-completion}.
+
+Finally Lemma~\ref{lem:chart-frames-small-permutation} gives the individual fixations from the size hypothesis. Subgroups inherit those fixations directly.
+\end{proof}
+\fi
+
+\section{Maps in several components}\label{sec:chart-tuples}
+\ifoutline\else
+
+There are now two orders. Subgroup inclusion compares the information in two cosets in the same component. A rooted tree compares different components, with one test on each edge. In the construction of \citet[Appendix~P.9]{HJSub26}, a single tuple uses just one element per component for all its readings. It will be important to pass a whole edge test at once, including all the coordinates it compares.
+
+We retain $G,P,C,\pi,\cD$ and $R$. Here $K_0$ is a new root condition, unrelated to Proposition~\ref{thm:chart-boundaries-boundary-chart}.
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::def::tree
+\begin{definition}\label{def:chart-tuples-tree}
+Take a finite rooted tree of components with root $0$, height $j$ in edges, and edges $e:u\to v$ directed away from the root. Take subgroups $K_0\Le C$ and $L_e\Le C$, each normal in $G$. The root output is a homomorphism $d:K_0\to M$ to a finite abelian $p$-group, possibly a direct sum indexed by output positions. For each edge take an affine action of $C$ on a finite abelian $p$-group $M_e$ with linear part $m_e$ and displacement $d_e$. It must satisfy
+\begin{equation*}
+    d_e(ab)=d_e(a)+m_e(a)d_e(b),\qquad m_e(L_e)=1,\qquad d_e(C)\subseteq d_e(L_e).
+\end{equation*}
+The child value must agree with its parent modulo $L_e$ and fix zero in this affine action. The inclusion $d_e(C)\subseteq d_e(L_e)$ means that any displacement of zero can be cancelled by left multiplication from $L_e$. All coordinates of one edge test, including any permutation in its linear part, belong to this one action. The subgroup $L_e$ is attached to the whole transported family. Different selections of tested coordinates in the same family may give different displacements.
+
+The \emph{passing tuples} form the set
+\begin{equation*}
+    \cT=\{(g_v)_v\in C^{\{\text{components}\}}:
+       g_0\in K_0,\quad
+       g_vg_u^{-1}\in L_e,\quad d_e(g_v)=0
+              \text{ for every }e:u\to v\}.
+\end{equation*}
+They do not permute the components. The output is $d(g_0)$. A \emph{key} $(v,D)$, with $v$ a component and $D$ a node, has whole map $g_v(C\cap D)$ with the indicated component. We will also take subtrees with a root group $A\Le C$ normal in $G$ and the inherited edge tests.
+\end{definition}
+
+For trivial $m_e$, $d_e:C\to M_e$ is a homomorphism and $d_e(C)\subseteq d_e(L_e)$ is equivalent to $C=(\ker d_e)L_e$. Choose one passing value $h\in L_e g_u$. All passing choices form the coset $(L_e\cap\ker d_e)h$. For nontrivial $m_e$ the same coset formula holds with $\ker d_e$ the stabilizer of zero.
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::def::transports
+\begin{definition}\label{def:chart-tuples-transports}
+A group $\cJ$ of \emph{operating transports} acting on the rooted tree has maps $a_v\in G$ for $a\in\cJ$ at each source component. We require
+\begin{equation*}
+    (ab)_v=a_{bv} b_v,\qquad
+    \pi(a_v)=\sigma(a),\qquad
+    a_v a_u^{-1}\in L_{ae}=L_e
+    \quad(e:u\to v),
+\end{equation*}
+with the same scalar homomorphism $\sigma$ in every component. The transported tests must satisfy
+\begin{equation*}
+    d_{ae}(a_v g a_v^{-1})=0
+          \quad\Longleftrightarrow\quad d_e(g)=0\qquad(g\in C).
+\end{equation*}
+The root action transports $d$ through a given action on the output, so that $d(a_0 g a_0^{-1})=a\cdot d(g)$ for $g\in K_0$. When scalar and kernel bounds are used we assume $\cJ$ is a finite $p$-cover of the indicated supported scalar. By the first formula each component map is a homomorphism on the stabilizer of its component.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::lem::tuple_group
+\begin{lemma}\label{lem:chart-tuples-tuple-group}
+The passing tuples form a group $\cT$ whose root projection is onto $K_0$, and likewise on a subtree with its specified root group. On the original tree, operating transports normalize the group by
+\begin{equation*}
+    (a\cdot g)_{av}=a_v g_v a_v^{-1}.
+\end{equation*}
+If the operating group is a $p$-cover, so is the semidirect product $\cT\rtimes\cJ$ under the common scalar map.
+\end{lemma}
+
+\begin{proof}
+The zero set of $d_e$ is a point stabilizer, hence a subgroup. The ratio condition equates two coordinates modulo a normal subgroup, also a group condition. The restriction of $d_e$ to $L_e$ is a homomorphism. For each parent value $g\in C$ choose $\ell\in L_e$ with $d_e(\ell)=-d_e(g)$. Then $d_e(\ell g)=0$ since the linear part of $\ell$ is trivial. Repeat down the tree, proving surjectivity. The chosen child value can serve as the parent value for each outgoing edge. This produces one tuple passing all tests simultaneously.
+
+The formula for operating transports is a group action by the composition rule in Definition~\ref{def:chart-tuples-transports}. It preserves the root and zero tests by the hypotheses. Since $a_v,a_u$ agree modulo $L_e$, conjugating the adjacent values preserves agreement modulo that subgroup. Thus $\cT$ is normalized. It is a $p$-group as a subgroup of a product of copies of $C$. The scalar kernel of the semidirect product is therefore a $p$-group as well.
+\end{proof}
+\fi
+
+\section{The predecessor in the parent component}\label{sec:boundary-pointer}
+\ifoutline\else
+
+The next construction follows \citet[Appendix~Q.2, (P1)]{HJSub26}. Take a node $D$ in a child $v$. The two edge representatives agree modulo $L_e$, so their images of $D$ are conjugate by an element of $L_e$. We seek a node above $D$ with the same image name under both.
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::def::pointer
+\begin{definition}\label{def:chart-tuples-pointer}
+Write $u\preceq v$ for component ancestry, allowing equality. For an incoming edge $e:u\to v$ put
+\begin{equation*}
+    F_e(D)=\langle\ell D\ell^{-1}:\ell\in L_e\rangle.
+\end{equation*}
+This is the smallest subgroup containing $D$ which is normalized by $L_e$. The key $(u,F_e(D))$ is called the pointer of $(v,D)$. Write $F_{uv}$ for the composite in order up the path from $v$ to $u$, including the identity when $u=v$.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::lem::predecessor
+\begin{lemma}\label{lem:chart-tuples-predecessor}
+The following properties hold in the formal family.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The subgroup $F_e(D)$ is a node with the same scalar as $D$ and satisfies $D\Le F_e(D)\Le L_e D$. The map $F_e$ is monotone under inclusion. If $L_e$ normalizes $D$, then it normalizes every ancestor.
+\item For $D\Le B$ and $u\preceq v$,
+\begin{equation*}
+    F_{uv}(B)=B\vee F_{uv}(D),\qquad r(F_{uv}(D))-r(F_{uv}(B))\Le r(D)-r(B).
+\end{equation*}
+\item Pointers transport under passing tuples and operating transports.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The subgroup.} Each conjugate $\ell D\ell^{-1}$ is a node, and their join $F_e(D)$ is a node by Lemma~\ref{lem:chart-nodes-rank-drop}. The join is normalized by $L_e$ by construction and lies between $D$ and $L_e D$ since $L_e$ is normal in $G$. It keeps the scalar because $L_e\Le P$. Monotonicity follows from the generating sets.
+
+For $D\Le E$ the conjugates of $D$ by $E$ generate $E$. Indeed take a minimal paired completion of the mark of $D$. It contains the mark of $E$, so its complementary scalar lies in $T_D$ and normally generates $T_E$ by Lemma~\ref{lem:chart-frames-normal-generation}. The same lemma applies to the perfect cover $E$. If $L_e$ normalizes $D$, its normality in $G$ implies that it normalizes every such conjugate and hence their join.
+
+\textup{(2)}\enspace \emph{Relative rank.} In the case of one edge, $L_e$ normalizes $F_e(D)$ and hence $B\vee F_e(D)$ by part (1), applied with $F_e(D)$ as the lower node. Since $B\vee F_e(D)$ contains $B$, this gives $F_e(B)\Le B\vee F_e(D)$. Monotonicity gives the reverse inclusion. If two successive operations $F,H$ have this property, then
+\begin{equation*}
+    HF(B)=F(B)\vee HF(D)=B\vee HF(D),
+\end{equation*}
+where $HF$ denotes composition. Apply the property for $H$ to $F(D)\Le F(B)$ and use $HF(D)\Ge F(D)$. This proves the path formula. Take a parent chain from $D$ to $B$ and join each node with $F_{uv}(D)$. Each step stays put or remains a parent step by Lemma~\ref{lem:chart-boundaries-exchange}. Now count the unit drops by Lemma~\ref{lem:chart-parents-immediate}.
+
+\textup{(3)}\enspace \emph{Transport.} For an edge $e:u\to v$ let $g_u,g_v$ be the component representatives of either action and $e'$ the transported edge. By Definition~\ref{def:chart-tuples-tree} and Definition~\ref{def:chart-tuples-transports} we have $L_{e'}=L_e$ and $g_vg_u^{-1}\in L_e$. Thus
+\begin{equation*}
+    F_{e'}(g_v D g_v^{-1})
+      = g_v F_e(D) g_v^{-1}
+      = g_u F_e(D) g_u^{-1}.
+\end{equation*}
+Normality of $L_e$ gives the first equality, and its normalization of the transported pointer gives the second.
+\end{proof}
+
+The pointer specifies a node at the preceding component. To restrict the difference between tuples we require the same actual map at this key. We give the group of allowed differences following \citet[Appendix~Q.3]{HJSub26}. It may exceed the set of differences of tuples passing all tests.
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::def::loop
+\begin{definition}\label{def:chart-tuples-loop}
+At a key $(v,D)$ let $J$ be an intersection of nodes containing $D$, allowing the empty intersection $G$. Take $U=K_0$ if $v=0$ and $U=L_e$ at an incoming edge otherwise. Set
+\begin{equation*}
+    B_D(U;J)=U\cap J\cap N_G(D),\qquad
+    W_D(U;J)=B_D(U;J)/(U\cap D).
+\end{equation*}
+The denominator is normal in the numerator because each element of the numerator normalizes both $U$ and $D$. The natural map to $(C\cap N_G(D))/(C\cap D)$ is injective. We take the derived series of $W_D(U;J)$ with the convention of Definition~\ref{def:chart-frames-cover}. The intersection $J$ will express requirements from several occurrences of maps in one component. It is separate from the group $J_D$ of Definition~\ref{def:chart-maps-movement}.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::lem::loop_difference
+\begin{lemma}\label{lem:chart-tuples-loop-difference}
+Suppose two passing tuples $g,h$ agree in whole maps at $(v,E)$ for each $E$ in the defining list of $J$, and at the incoming pointer of $(v,D)$ if present. If the destination name at $(v,D)$ is also the same, the relative whole map represented by $h_v^{-1}g_v$ gives a well-defined element of $W_D(U;J)$.
+
+Each prescription need only have one passing tuple realizing its whole maps jointly at $(v,D)$, at the indicated $(v,E)$ and at the incoming pointer if present. The prescribed maps determine the class.
+\end{lemma}
+
+\begin{proof}
+Write $x=h^{-1}g$. The hypotheses give $x_v\in C\cap J\cap N_G(D)$. At the root $x_v\in K_0$ suffices. At a child with edge $e:u\to v$, equality of the \emph{whole} pointer maps gives $x_u\in F_e(D)\Le L_eD$ by Lemma~\ref{lem:chart-tuples-predecessor}. As $x_v x_u^{-1}\in L_e$, write $x_v=\ell d_0$ with $\ell\in L_e$ and $d_0\in C\cap D$. As $D\Le J$, removing $d_0$ leaves $\ell\in B_D(L_e;J)$.
+
+In either case the class of $x_v$ comes from $W_D(U;J)$. It is independent of the representatives of $g_v,h_v$ by Lemma~\ref{lem:chart-maps-composition} and normality of $C\cap D$ in $C\cap N_G(D)$. Injectivity in Definition~\ref{def:chart-tuples-loop} gives the asserted independence in the smaller group.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::lem::loop_action
+\begin{lemma}\label{lem:chart-tuples-loop-action}
+Under a transport at a key, carrying $U,J$ to the corresponding subgroups at its destination by conjugation, the whole class induces an isomorphism on $W_D(U;J)$ and all its derived quotients. For a perfect group with local transport classes fixing the name $D$ at the component and with scalar in $T_D$, this action is trivial whenever defined on the fixed group. In particular it is trivial on all its abelian derived sections.
+\end{lemma}
+
+\begin{proof}
+Conjugation carries the intersection, normalizer and denominator to the corresponding groups. Changing the representative by right multiplication in $D$ leaves the induced map unchanged. Indeed $D$ normalizes $J$ by containment. If $d_0\in D$ and $b\in B_D(U;J)$, then $[d_0,b]$ belongs to $D$ since $b$ normalizes $D$, and to $U$ by normality in $G$. This proves independence and compatibility with composition. By Lemma~\ref{lem:chart-maps-coefficient} representatives for the perfect group belong to $D$, so the same calculation proves triviality.
+\end{proof}
+\fi
+
+\section{A simultaneous lift down a subtree}\label{sec:boundary-subtree}
+\ifoutline\else
+
+We are going to change the value at a single key while leaving some earlier values unchanged. To do so, we need a tuple in a subtree which is the identity at several specified names throughout that subtree. Merely imposing the same conditions at its root would leave the other coordinates uncontrolled.
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::def::subtree
+\begin{definition}\label{def:chart-tuples-subtree}
+Fix a component $v$. Retain its entire subtree with $v$ as root and height $j_v$. Use the edge tests inside it and the root subgroup $A=U^{[1]}$, where $U$ is as in Definition~\ref{def:chart-tuples-loop} at $v$. Since $U$ is normal in $G$, so is $A$. Write $\cT_v$ for the resulting group of passing tuples. For any subgroup $E\Le G$ put
+\begin{equation*}
+    K_E=\{g\in\cT_v:g_w\in E\ \text{at every retained component }w\}.
+\end{equation*}
+In particular $K_J$ imposes identity whole maps at the defining list of $J$ simultaneously in every retained component. The condition at $v$ alone would only require the root coordinate to lie in $J$. We continue to use $K_0$ for the original root condition in Definition~\ref{def:chart-tuples-tree}.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::lem::extend_identity
+\begin{lemma}\label{lem:chart-tuples-extend-identity}
+Each tuple in $\cT_v$ extends by identities to $\cT$ with its \emph{entire} initial output zero.
+\end{lemma}
+
+\begin{proof}
+At the original root this follows because $d$ is a homomorphism, hence kills $K_0^{[1]}$. At a proper subtree the only boundary edge entering it has parent value one. The new root value lies in $L_e^{[1]}$, which satisfies the ratio and lies in the kernel of $d_e$ since $d_e|_{L_e}$ is additive. All other outside tests are at the identity and the original root is unchanged.
+\end{proof}
+
+Here is the root projection estimate. For a subnormal subgroup of defect $a$ one can use an affine filtration of length $a+1$ to lift a sufficiently deep derived subgroup across one edge. Repeating this with a linear allowance $a+1$ per edge costs $j_v(a+1)$ derived steps. The argument of \citet[Appendix~P.9]{HJSub26} uses a logarithmic allowance per edge.
+
+We continue the filtration past the subnormal chain by the lower central series of the subgroup itself. This makes the loss additive in the lower central index. We then take a logarithm only once for the entire subtree. We write $\operatorname{pr}_v$ for projection to the coordinate at $v$, the root of this subtree.
+
+% PP Pseudo-Proofs/8_chart/13_tuples.md#8_chart/13_tuples::lem::root_lift
+\begin{lemma}\label{lem:chart-tuples-root-lift}
+For $D,J$ as in Definition~\ref{def:chart-tuples-loop} let $V_0=C\cap J$ and $a=2R+1$. Use $\gamma_1(X)=X$ and $\gamma_{i+1}(X)=[X,\gamma_i(X)]$. Set $\rho_v=\lceil\log(1+j_v a)\rceil$ with the logarithm to base two. Then
+\begin{equation*}
+    \operatorname{pr}_v K_J
+      \ \supseteq\ A\cap\gamma_{1+j_v a}(V_0)
+      \ \supseteq\ (A\cap J)^{[\rho_v]}.
+\end{equation*}
+Consequently, for every integer $b\Ge0$,
+\begin{equation*}
+    \operatorname{pr}_v\bigl(K_J^{[b]}\bigr)
+       \ \supseteq\ (A\cap J)^{[\rho_v+b]}
+       \ \supseteq\ B_D(U;J)^{[1+\rho_v+b]}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\emph{The filtration.} Since $C\Le P$, intersecting the subnormal chain of Lemma~\ref{lem:chart-parents-defect} with $C$ gives a chain
+\begin{equation*}
+    C=N_0\trianglerighteq N_1\trianglerighteq\cdots
+                   \trianglerighteq N_a=V_0,
+\end{equation*}
+of successive normal inclusions, using repetitions if necessary. In the empty intersection case take the constant chain $N_i=C$ for $0\Le i\Le a$. Continue it by $N_{a+i}=\gamma_{i+1}(V_0)$ for $i\Ge0$. For $i<a$ we have $V_0\Le N_{i+1}\triangleleft N_i$. Thus $[V_0,N_i]\Le N_{i+1}$ for all $i\Ge0$.
+
+\emph{One edge.} Fix an edge $e$ in the subtree. Put $Z_i=d_e(L_e\cap N_i)$, an additive subgroup since $L_e$ acts by translations. For $g\in V_0$ and $x\in L_e\cap N_i$, conjugating a translation gives
+\begin{equation*}
+    (m_e(g)-1)d_e(x)=d_e([g,x])\in Z_{i+1}.
+\end{equation*}
+Here $[g,x]\in L_e\cap N_{i+1}$. Also $d_e(V_0)\subseteq Z_0$ by Definition~\ref{def:chart-tuples-tree}. Linearize the action on $Z_0\oplus\Z$ by
+\begin{equation*}
+    g(z,t)=(m_e(g)z+t d_e(g),t).
+\end{equation*}
+This is a group action by the cocycle identity. Use the filtration
+\begin{equation*}
+       F_0=Z_0\oplus\Z,\qquad
+       F_i=Z_{i-1}\oplus0\quad(i\Ge1).
+\end{equation*}
+For $g\in V_0$ we have $(g-1)F_0\Le F_1$ by the two inclusions above. On $F_i$ for $i\Ge1$ the same operator is $m_e(g)-1$ on the first coordinate and zero on the second, so again $(g-1)F_i\Le F_{i+1}$. Hence for $g\in\gamma_m(V_0)$ we have $(g-1)F_i\Le F_{i+m}$ for every $i\Ge0$. Indeed for operators $x,y$ preserving the filtration in both directions,
+\begin{equation*}
+    [x,y]-1=\bigl((x-1)(y-1)-(y-1)(x-1)\bigr)x^{-1}y^{-1}.
+\end{equation*}
+Thus if $x-1$ and $y-1$ increase the filtration index by at least $h$ and $l$, respectively, the increase for $[x,y]-1$ is at least $h+l$. A fixed lower bound is preserved by products and inverses, by $xy-1=(x-1)y+(y-1)$ and $x^{-1}-1=-(x-1)x^{-1}$. Apply $g-1$ to $(0,1)$ to get $d_e(g)\in Z_{m-1}$.
+
+Thus if $m>a$, choose $\ell\in L_e\cap N_{m-1}=L_e\cap\gamma_{m-a}(V_0)$ with $d_e(\ell)=-d_e(g)$. The child value $\ell g$ lies in $\gamma_{m-a}(V_0)$ since $g$ already lies there. It passes the entire edge since its ratio to the parent is $\ell\in L_e$ and
+\begin{equation*}
+                 d_e(\ell g)=d_e(\ell)+d_e(g)=0.
+\end{equation*}
+
+\emph{All levels.} Starting from the prescribed root in $A\cap\gamma_{1+j_v a}(V_0)$, choose children by this rule down to relative depth $s$ with values in $\gamma_{1+(j_v-s)a}(V_0)$. All children of the same parent use its same attained value. At depth $j_v$ the lower central index is still one. Thus all coordinates are in $V_0=C\cap J$. This proves the first inclusion, also when $j_v=0$.
+
+\emph{Derived groups.} For $X$ put $D_i=X^{[i]}$. Then $[D_i,\gamma_t(X)]\Le\gamma_{t+2^i}(X)$ for $t\Ge1$, initially by definition.
+
+For the step put $h=2^i$, take $x,y\in D_i$ and $z\in\gamma_t(X)$. Write $xzx^{-1}=uz$ and $yzy^{-1}=vz$, with $u,v\in D_i\cap\gamma_{t+h}(X)$ by normality and induction. Modulo $\gamma_{t+2h}(X)$, the elements $u,v$ commute with $D_i$, hence also with each other. It follows in this quotient that
+\begin{equation*}
+            xy z(xy)^{-1}=vu z=uv z=yx z(yx)^{-1}.
+\end{equation*}
+Since $yx$ permutes the image of $\gamma_t(X)$ by conjugation, this shows that $[x,y]$ centralizes that image. The commutators generate $D_{i+1}$, proving the step.
+
+Now $D_i\Le\gamma_{2^i}(X)$ by induction, since $[D_i,D_i]\Le[D_i,\gamma_{2^i}(X)]$ whenever the inclusion holds for $i$.
+
+Apply this with $X=A\cap J\Le V_0$. Since $2^{\rho_v}\Ge1+j_v a$, the $\rho_v$-th derived subgroup of $X$ is contained in $A\cap\gamma_{1+j_v a}(V_0)$. Projection commutes with taking derived subgroups. This gives the first of the remaining inclusions. For the last one use $B_D(U;J)^{[1]}\Le U^{[1]}\cap J=A\cap J$.
+\end{proof}
+
+For comparison, at any edge we could have taken $N=V_0^{[l]}$ as the subgroup to be preserved. Appending $N$ to the initial subnormal chain gives defect at most $a+1$. The one-edge argument with this longer chain lifts $N^{[h]}$ into $N$ for $2^h\Ge a+2$. Thus either $h=a+1$ or $h=\lceil\log(a+2)\rceil$ suffices at each edge. Repeating the estimate requires an allowance $j_v h$ at the root. Lemma~\ref{lem:chart-tuples-root-lift} instead gives the allowance $\lceil\log(1+j_v a)\rceil$.
+
+We have obtained a lift with simultaneous restrictions through the subtree. Next we need a way of imposing different values at different parents which still agree on their common ancestors. We solve the corresponding congruences in a free group mapping onto the group of passing tuples.
+\fi

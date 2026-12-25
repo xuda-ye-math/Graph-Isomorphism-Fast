@@ -1,0 +1,678 @@
+\chapter{Comparing a family of matrix actions}\label{ch:phases}
+\ifoutline\else
+We prove the matrix comparison theorem stated at the end of this chapter. Recall the two actions of Definition~\ref{def:matrix-parameters-inputs}. The colors are given on $\Omega$. A second action, on the vector spaces $V_p$, has small total dimension, but an element acting trivially on these spaces may still permute $\Omega$.
+
+Consider a subgroup of the joint image. Its action on the nontrivial simple layers of the matrix algebras is a subgroup $Q$ of a product $P$ of classical groups, once all small layers have been dealt with. The kernel of this action is nilpotent. We use Proposition~\ref{thm:matrix-cells-target} at two different stages.
+\begin{itemize}[leftmargin=1.8em]
+\item First we ask whether $Q$ contains the entire elementary product $E$. If it does not, an orbit table on short tuples of vectors detects the failure. Here we can list the selected object's orbit under $Q$.
+\item If $E\Le Q$, we compare the colors on $\Omega$ through the nilpotent kernel. We either answer the comparison or find short tables on vectors which every solution must match, after a known translation, and on which $E$ acts nontrivially. Here the orbit under $Q$ can be large. We have to work with the proposed preimages separately.
+\end{itemize}
+An object with parameter $h$ gives a smaller group in either application. A forced quadratic refinement in the orbit test changes just the ambient factor, so we repeat the test. In the second application a forced refinement gives a smaller group. In all cases we keep the original comparison on $\Omega$.
+
+We follow the two procedures in \citet[Appendices~E.7 and~E.8]{CL26}. For the application to the algorithm of \citet{HJSub26}, the primes and their number may grow. We will need uniform bounds on the tuple lengths, the number of arguments in a correction, and the total number of comparisons issued during the calculation with the kernel.
+\fi
+
+\section{A lift of small total rank}\label{sec:matrix-detection}
+\ifoutline\else
+
+Consider two copies of a group, with the diagonal subgroup acting on their two natural spaces. The orbit tables on the separate spaces cannot distinguish this subgroup from the direct product. A mixed tuple can. We shall use a tuple containing a description of $g-1$ on all spaces together, so that agreeing on its entries suffices to give the same conjugate of $g$. We first need elements $g$ with short descriptions.
+
+% PP Pseudo-Proofs/4_matrix/15_detection.md#4_matrix/15_detection::def::cycle
+\begin{definition}\label{def:matrix-detection-cycle}
+Choose an odd prime $\ell\notin\cP$ with $\ell\Le M^{1/64}$. Put
+\begin{equation*}
+    s=\lceil\sqrt M\rceil,\qquad b=\ell+3,\qquad t=bs.
+\end{equation*}
+The choice of $\ell$ ensures that cyclic groups of $\ell$-power order act semisimply over every input field.
+\end{definition}
+
+Such a choice is possible uniformly in $\cP$. Indeed for $2h$ the largest even integer at most $M^{1/64}$, the central binomial coefficient is at least $2^{2h}/(2h+1)$ by summing the row. For each prime $q$ its valuation is at most $\lfloor\log_q(2h)\rfloor$, since each power of $q$ contributes at most one by the factorial valuation formula. Thus the number of primes up to $2h$ is at least $(2h-\log(2h+1))/\log(2h)$, exceeding $|\cP|+1$. Trial division suffices.
+
+We have $2M/s\Le t\Le t_0/10$ and $2t+2<M/D$ for sufficiently large $M$. We use the lifting lemma of \citet[Lemma~E.7.1]{CL26}. We give the argument since it shows which choice of $\ell$ works when the fields vary.
+
+% PP Pseudo-Proofs/4_matrix/15_detection.md#4_matrix/15_detection::lem::lift
+\begin{lemma}\label{lem:matrix-detection-lift}
+Let $A\Le\prod_j\GL(V_j)$ over finite fields $k_j$ of characteristics in $\cP$, with $\sum_j\dim_{k_j}V_j\Le M$. Suppose $A$ maps onto $\SL_t(k)$ for a finite field $k$ of characteristic in $\cP$. Some $g\in A$ maps to a single $\ell$-cycle on coordinate vectors and satisfies
+\begin{equation*}
+    \sum_j\rank_{k_j}(g|_{V_j}-1)\Le M/s.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A minimal preimage.} Take $D_0\Le A$ minimal by inclusion still mapping onto the indicated special linear group, with kernel $N_0$. The quotient $\SL_t(k)$ is perfect by Lemma~\ref{lem:matrix-geometry-natural}. Hence $D_0'$ still maps onto it, and minimality gives $D_0'=D_0$. For any Sylow subgroup $R$ of $N_0$ its conjugates by $D_0$ are conjugate under $N_0$, so $D_0=N_0 N_{D_0}(R)$. Minimality gives normality of $R$ in $D_0$. Thus $N_0$ is nilpotent.
+
+Every action of $D_0$ on at most $M^2$ points is trivial. Indeed a proper subgroup has proper image in the quotient, of index there no larger than its own index in $D_0$. In a nontrivial coset action of $\SL_t(k)$ the additive group of shears in the first row acts nontrivially because its conjugates generate. Diagonalizing this abelian group in the complex permutation module, we find a nontrivial additive character. The special linear group on the last $t-1$ vectors permutes the occurring characters and is transitive on all nontrivial ones by trace duality and elementary operations. Thus the index is at least $|k|^{t-1}-1>M^2$, using $t\Ge6\sqrt M$.
+
+\textup{(2)}\enspace \emph{Scalar on absolute layers.} Extend each $V_j$ to the algebraic closure of its own field and take a $D_0$-composition series. On one layer $X$ let the action be $\sigma$, and write $d=\dim X$. We claim that $\sigma(N_0)$ is scalar. First, any abelian normal subgroup of $\sigma(D_0)$ acts by scalars.
+
+To see this, successive restriction to nonzero eigenspaces gives a common eigenvector even in positive characteristic. All simultaneous eigenspaces together span by normality and irreducibility. Spaces of different characters sum directly, so at most $d$ of them occur. Their permutation by $D_0$ is trivial by step 1, and irreducibility leaves one character.
+
+If $\sigma(N_0)$ is nonscalar take the last lower central term $F$ of $N_0$ with nonscalar image. Then $\sigma([F,F])$ is scalar. For each $x\in F$ the matrix $\sigma(x)$ is an eigenvector for conjugation by $F$ in $\End(X)$. The resulting set of characters has size at most $d^2$, by independence of distinct simultaneous eigenspaces, so each character is fixed by $D_0$.
+
+For $a\in D_0$ the two matrices $\sigma(axa^{-1}),\sigma(x)$ therefore have the same character. Thus $\sigma(axa^{-1})\sigma(x)^{-1}$ belongs to the center of $\sigma(F)$. This center is abelian normal in $\sigma(D_0)$ since $F$ is characteristic in $N_0$, so consists of scalars. For fixed $x$ this scalar is multiplicative in $a$ by the conjugation formula, and trivial by perfectness. Thus $\sigma(x)$ commutes with the whole group. Any eigenspace of this matrix is invariant, forcing a scalar by irreducibility. This contradiction proves $\sigma(N_0)$ scalar.
+
+\textup{(3)}\enspace \emph{Removing scalar ambiguities.} Divide the quotient basis into $s$ blocks of $b$ coordinates each. On the first $\ell$ coordinates of block $i$ take a cycle $a_i$ and an involution $b_i$ inverting it by negation modulo $\ell$. If needed multiply the involution by a swap of the next two coordinates to make it even. Use the same labels in each block. Block permutations are even since $b$ is even. All these permutations are in the special linear group.
+
+Take any lifts $d_i,e_i$ to $D_0$ of $a_i,b_i$ and put $c_i=d_i e_i d_i^{-1}e_i^{-1}$, mapping to $a_i^2$. On an absolute layer put $A_i=\sigma(d_i)$, $B_i=\sigma(e_i)$, $C_i=\sigma(c_i)$. By step 2, $A_i^\ell$ is scalar and $B_i A_i B_i^{-1}=\lambda_i A_i^{-1}$ for a scalar $\lambda_i$. Thus
+\begin{equation*}
+    C_i=\lambda_i^{-1} A_i^2,\qquad
+    \lambda_i^\ell 1_X=A_i^{2\ell},\qquad
+    C_i^\ell=1,\qquad B_i C_i B_i^{-1}=C_i^{-1}.
+\end{equation*}
+The second equality follows by conjugating the scalar $A_i^\ell$ by $B_i$. A lift of any quotient element centralizing both $a_i,b_i$ conjugates the two lifts up to scalars, which cancel in their commutator. Consequently the $C_i$ commute, each $B_j$ fixes $C_i$ for $i\ne j$, and the lifts of block permutations permute the $C_i$ exactly.
+
+\textup{(4)}\enspace \emph{Rank.} The commuting $C_i$ act semisimply as $\ell$ is different from the characteristic. A joint character with $h$ nontrivial entries forces at least $2^h\binom{s}{h}$ characters by the independent inversions and permutations, since $\ell$ is odd. For $2\Le h\Le s-2$ this is at least $2s(s-1)>M$, and for $s-1\Le h\Le s$ at least $2^{s-1}>M$. Hence each character has at most one nontrivial entry. Thus $\sum_i\rank(C_i-1)\Le d$.
+
+A rank bound on the layers alone could miss motion between layers in a nonsplit module. Take a common positive integer $m$ prime to $\ell$ divisible by the prime-to-$\ell$ part of each order of $c_i$. Then $g_i=c_i^m$ has $\ell$-power order, hence acts semisimply on each original space. On every absolute layer $C_i$ has order dividing $\ell$, so this power preserves the rank just counted.
+
+The multiplicity of eigenvalue one adds along any composition series and equals the fixed dimension for these semisimple elements. Extending scalars preserves ranks. Summing the rank inequalities over all layers with multiplicity gives total rank at most $M$ over all $g_i$ and spaces. Some $g_i$ meets the desired bound, and its image is still a single $\ell$-cycle.
+\end{proof}
+\fi
+
+\section{A single orbit table}\label{sec:phases-orbits}
+\ifoutline\else
+
+We keep the setup of Definition~\ref{def:matrix-objects-setup}. In particular the sum of the dimensions of the natural spaces over their respective fields, counting just one member of each general linear pair, is at most $M$. Each of these dimensions is greater than $M/D$. The elementary group in each factor is the natural perfect group of Lemma~\ref{lem:matrix-geometry-natural}.
+
+% PP Pseudo-Proofs/4_matrix/15_detection.md#4_matrix/15_detection::lem::orbits
+\begin{lemma}\label{lem:matrix-detection-orbits}
+For $Q\Le P$ give every orbit on ordered tuples of up to $t$ vectors its own color, including mixed directions and all dual directions. Then $E$ preserves this table if and only if $E\Le Q$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Conjugating a small change.} Assume invariance. Take one natural component $V_j$ per factor. This determines any general linear dual. For $g\in Q$ satisfying the total rank bound of Lemma~\ref{lem:matrix-detection-lift}, write
+\begin{equation*}
+    g_j-1=\sum_{\nu=1}^{h_j} v_{j\nu}\lambda_{j\nu},\qquad
+    h_j=\rank(g_j-1),
+\end{equation*}
+by choosing a basis of its image. In a general linear factor record each image vector and dual functional. For a form use the unique vector representing the functional by $B(w,-)$. An isometry transports this vector as required for the inverse dual action on functionals, also for the Hermitian form. One tuple of length at most $2M/s\Le t$ records all components. For every $x\in E$ some $q\in Q$ agrees on this tuple, by the assumed invariance. Thus $x$ and $q$ act the same way by conjugation on all the rank-one summands. Therefore $xgx^{-1}=qgq^{-1}\in Q$.
+
+\textup{(2)}\enspace \emph{Producing a normal subgroup in one factor.} In a chosen factor $i$ use the span $W$ of $t$ coordinate vectors, in the first hyperbolic half for a form. Such a half has dimension at least $t$ by Lemma~\ref{lem:matrix-geometry-split} and the bound $2t+2<M/D$. The stabilizer of this span in $E_i$ induces at least $\SL(W)$ by shears. Preservation of the orbit of its ordered basis implies that the stabilizer in $Q$ also induces all of these maps. In the $Q$-stabilizer take the subgroup inducing determinant one on $W$. It maps onto $\SL(W)$. By Lemma~\ref{lem:matrix-detection-lift} it has an element $g$ with the small total rank bound across all factors and inducing one cycle on $W$.
+
+Although this lift may act on other factors, for $x\in E_i$ supported on just this factor the commutator $[x,g]=xgx^{-1}g^{-1}$ is trivial on all the others. By step 1 and normality in the full factor we obtain $[x,g]\in Q\cap E_i$. These commutators generate a normal subgroup $N$ of $E_i$ since for $x,y\in E_i$ we have
+\begin{equation*}
+    y[x,g]y^{-1}=[yx,g][y,g]^{-1}.
+\end{equation*}
+Use a shear sending a basis vector $e$ outside the cycle to $e+v$ with $v$ in the cycle and fixing the other basis vectors of $W$. Since $g_i$ fixes $e$ and moves $v$, the extension $x$ of this shear gives $[x,g]e=e+v-g_iv$. This moves a line, singular in the case of a form.
+
+\textup{(3)}\enspace \emph{Recovering the factor.} An element moving a line is nonscalar. By Lemma~\ref{lem:matrix-geometry-natural}, $E_i$ is perfect with simple quotient by its scalar center. Thus $N Z(E_i)=E_i$, and taking commutators gives $N=E_i$. This proves $E_i\Le Q$ for every $i$. The converse follows directly from the orbit definition.
+\end{proof}
+
+We can now use the orbit table to find a proper subgroup if a desired elementary factor is missing. Write $\Psi(G),\Phi(G)$ for the two sums of Definition~\ref{def:matrix-dimension-charges}, computed for the spans $B_p(G)$ in the \emph{original} representations. We keep those representations fixed under passage to subgroups. By a large direction we mean one with $r_i>M/D$ as in Definition~\ref{def:matrix-objects-setup}.
+
+% PP Pseudo-Proofs/4_matrix/15_detection.md#4_matrix/15_detection::thm::detect
+\begin{proposition}\label{thm:matrix-detection-detect}
+For a subgroup $G$ of the joint faithful image in Definition~\ref{def:matrix-parameters-inputs}, either produce a proper subgroup $G'<G$ satisfying one of
+\begin{equation*}
+    \begin{aligned}
+      \log[G:G']&\Le (LM/D)\bigl(\Psi(G)-\Psi(G')\bigr),\\
+      \log[G:G']&\Le 12LDM h/C,\qquad
+                      \Phi(G)-\Phi(G')\Ge Mh/(2D)
+                          \quad(1\Le h\Le M/(3D)),
+    \end{aligned}
+\end{equation*}
+or produce a surjection $\rho:G\twoheadrightarrow Q$ with $E\Le Q\Le P$ in large directions. In the quotient case the projection of $\rho$ to all its factors in a given characteristic $p$ factors through the original matrix image there by a map with $p$-group kernel. Its total kernel is nilpotent with prime divisors in $\cP$. An empty product is allowed. Setup and the cost per representative of right cosets of $G'$ are at most $2^{O(LMw)}(I+2)^{O(1)}$ deterministic bit operations.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Small layers.} Form the algebras and simple actions by Lemma~\ref{lem:matrix-dimension-algebra}. For any nontrivial type with $r_i\Le M/D$ take $G'$ to be the kernel of its action. This is proper because trivial action of the group would give scalar action through $\epsilon_p$ of its entire span.
+
+The index is at most $|\GL_{r_i}(K_i)|$. Thus
+\begin{equation*}
+    \log[G:G']\Le L f_i r_i^2
+                   \Le (LM/D)m_i\Le (LM/D)(\Psi(G)-\Psi(G')).
+\end{equation*}
+The last inequality uses that the whole layer becomes trivial under restriction. Compute the kernel on the vectors of this layer. Right cosets can be issued by stabilizer-chain enumeration of the image with actual lifts and inversion as necessary by Proposition~\ref{thm:basics-groups-operations}.
+
+\textup{(2)}\enspace \emph{Large layers.} Otherwise read the joint image on the nontrivial types. By Lemma~\ref{lem:matrix-adjoint-quotient} the factors give large directions. A nonalternating symmetric self-pairing in characteristic two is impossible, since the square root of self-pairing gives a nonzero linear functional represented by a unique nonzero fixed vector.
+
+This would contradict simplicity of the layer in its large dimension. The trivial line is a fixed type under the involution. In odd characteristic a symmetric form is represented by its quadratic form, dividing self-pairing by two.
+
+The kernel on the original matrix image in characteristic $p$ of the map to the actions on the selected types acts trivially on every simple layer of $Z_p$, including all repeated and trivial ones. Hence the kernel embeds in a unitriangular group over $\F_p$. Apply Lemma~\ref{lem:matrix-parameters-kernels} to get the total kernel claim. The group acts trivially on all layers when the product is empty.
+
+\textup{(3)}\enspace \emph{Orbit colors.} Use the table of Lemma~\ref{lem:matrix-detection-orbits} for this joint image $Q$ and test invariance on elementary generators. The listed tuple lengths are within the hypothesis of Proposition~\ref{thm:matrix-cells-target} by Definition~\ref{def:matrix-detection-cycle}. If invariant we have the desired quotient. Otherwise use that proposition with the orbit table on both sides.
+
+Here $Q$ may have large index in $P$. We will use orbit traversal inside $Q$, with the length bounded by the list of possible preimages. Indeed all of $Q$ consists of solutions to this table comparison, so failure is impossible. A forced quadratic correspondence must have identical endpoints by the identity solution and is fixed by $Q$. Replace the corresponding symplectic factor by the full orthogonal group for that refinement and take the new elementary product. Repeat the test of orbit colors. The quotient map has not changed. Each direction undergoes at most one such replacement.
+
+For an object $O$ with parameter $h$, the proposed preimages include $QO$. Compute its orbit and stabilizer and take $G'=\rho^{-1}(\Stab_Q O)$. This gives the second index bound. The span of $G'$ lies in $B[O]$ since each element and its inverse meet the linear conditions. Corollary~\ref{cor:matrix-dimension-decreasing} and Lemma~\ref{lem:matrix-objects-drop} give the stated drop in $\Phi$, proving properness. Invert orbit representatives to give right cosets and lift through $\rho$.
+
+\textup{(4)}\enspace \emph{Cost.} The orbit table size is at most $(1+D\,2^{LM})^{O(t)}$. All algebra, root and orbit computations are within the stated time by Lemma~\ref{lem:matrix-geometry-elementary} and the layer costs. The actual orbit of an object is at most the size of the explicitly constructed list from Proposition~\ref{thm:matrix-cells-target}, itself within the working time. Equality tests use ordered coordinates or reduced subspace bases. There are at most $M$ refinement changes, and no search for the existential lifts in Lemma~\ref{lem:matrix-detection-lift} is needed.
+\end{proof}
+\fi
+
+\section{The action on a fiber}\label{sec:matrix-corrections}
+\ifoutline\else
+
+Suppose that Proposition~\ref{thm:matrix-detection-detect} gives the surjection $\rho$. The kernel can still move positions and change the answer. We begin with positions on which it acts nontrivially. An orbit of a central elementary abelian subgroup of its permutation image is an affine space. On passing from a point in this space to a vector or a linear functional the translation part of the action disappears. It will reappear in the values to be compared.
+
+This is the reason for allowing corrections in the comparison of \citet[Appendix~E.8.1]{CL26}. We use $q$ for the \emph{prime} of the translations and $s$ for the \emph{prime} of the entries, unrelated to the numbers of blocks and their sizes in Definition~\ref{def:matrix-detection-cycle}. The set $\Omega$ and group $\Gamma$ in the next few sections will be the ones at the current step of a comparison.
+
+% PP Pseudo-Proofs/4_matrix/16_corrections.md#4_matrix/16_corrections::def::table
+\begin{definition}\label{def:matrix-corrections-table}
+Let $\Gamma$ be a generated group with a surjection $\rho:\Gamma\to Q$, where $E\Le Q\Le P$ is in large directions. Write $N=\ker\rho$, assumed nilpotent with prime divisors in $\cP$. Fix $H\Ge\max(1,\lceil\log|N|\rceil)$ throughout a calculation. A \emph{corrected table} is a function $v:\Omega\to\F_s$, with $s\in\cP$. Use a given action on positions and corrections $c_\gamma:\Omega\to\F_s$ with
+\begin{equation}\label{eq:fiber-law}
+    (\gamma\cdot v)(\gamma x)=v(x)+c_\gamma(x),\qquad
+    c_{\gamma\beta}(x)=c_\beta(x)+c_\gamma(\beta x).
+\end{equation}
+We seek all $\gamma$ carrying the source table to the target under this action. The same correction is used on both sides and is specified on generators. It gives an action on $(x,z)$ by $(\gamma x,z+c_\gamma(x))$. Adding a function $B$ to both tables replaces $c_\gamma(x)$ by $c_\gamma(x)+B(\gamma x)-B(x)$. The new coordinates give the very same transporter. A restriction to $\Gamma'\Le\Gamma$ uses the actual image $\rho(\Gamma')$ and kernel $\Gamma'\cap N$, including when other actions are introduced.
+\end{definition}
+
+For instance, identify $\Omega$ with an affine line over $\F_s$ and suppose a translation by $t$ adds $t$ to every entry as well. With $B(x)=-x$ a comparison under translations becomes an ordinary comparison. More generally we will choose $B$ separately on each of the following fibers.
+
+% PP Pseudo-Proofs/4_matrix/16_corrections.md#4_matrix/16_corrections::lem::torsors
+\begin{lemma}\label{lem:matrix-corrections-torsors}
+Suppose $\Gamma$ is transitive on $\Omega$ and $N$ acts nontrivially. For a prime $q\in\cP$ there is a system of fibers $\Delta$ of common size $q^d>1$, each a torsor over $U_\Delta\simeq\F_q^d$. The maps between fibers are affine, written $x\mapsto L_\gamma x+t_\gamma$ after choosing bases and origins. If $Q_q$ is the Sylow $q$-subgroup of $N$, then the setwise stabilizers of $\Delta$ in $N$ and in $Q_q$ both induce the full translation group of $\Delta$. On the attached positions with action
+\begin{equation*}
+    (\Delta,a,u)\longmapsto(\gamma\Delta,L_\gamma a,L_\gamma^{-\mathsf T}u),
+\end{equation*}
+for a tuple of vectors $a$ in $U_\Delta$ and an optional linear functional $u$, every later $N'\Le N$ has
+\begin{equation}\label{eq:fiber-orbit}
+    |N'(\Delta,a,u)|=|N'\Delta|
+            \Le |N\Delta|=|Nx|/q^d\qquad(x\in\Delta).
+\end{equation}
+The fibers, coordinates and translation lifts are computable in polynomial time in the explicit action sizes using the actual group.
+\end{lemma}
+
+\begin{proof}
+In the permutation image of $N$ choose a nontrivial Sylow $q$-subgroup. It is characteristic since this image is nilpotent. Take the last nontrivial term of its lower central series and then the last nontrivial subgroup obtained by successive $q$-th powers in that abelian term.
+
+The result $A$ is nontrivial, elementary abelian, characteristic in the image and central there. These computations use primary powers of generators, normal closures of commutators and powers in abelian groups by Proposition~\ref{thm:basics-groups-operations}. The number of strict changes is at most $\log|N|$.
+
+Normality of $A$ under the full permutation image gives equal orbit sizes by transitivity. The orbits are the fibers. On the fiber $\Delta$ through $x$, the stabilizer $A_x$ fixes every point because $A$ is abelian. Thus $U_\Delta=A/A_x$ acts regularly there. The fiber is a torsor, meaning that any point can be the origin for this additive group. Coordinates come from choosing an additive basis of this regular group and an origin. The Sylow $q$-subgroup of $N$ maps onto the Sylow $q$-subgroup of the image. Lift generators of $A$ in it. Starting with the trivial group on the fiber, adjoin a generator moving the origin outside its orbit as long as one exists. This gives a basis of $U_\Delta$. Orbit traversal then gives explicit coordinates and translation lifts.
+
+Conjugation by $\Gamma$ identifies the additive quotients and gives the linear parts of the affine maps. A kernel element stabilizing the fiber commutes with the translations there, hence acts by translation, with trivial linear part. Thus $N^\prime$ has the same stabilizer at $\Delta$ as at any of its attached positions, giving the first equality. The final equality uses the full translations present when the fibers were constructed.
+\end{proof}
+\fi
+
+\section{Differences in repeated directions}\label{sec:phases-differences}
+\ifoutline\else
+
+When $s=q$ we will bound the polynomial degree of a correction, after changing coordinates as in \citet[Appendix~E.8.2]{CL26}. The order of the differences needed to kill the correction can grow linearly with $q$. On a fiber of size $q^d$, letting each of $q$ arguments range independently over $U_\Delta$ would already cost $q^{dq}$ positions. We will use repeated directions within blocks of length at most $q-1$.
+
+The reason for this length is that a symmetric multilinear form in $r$ variables can be recovered from its diagonal when $r!$ is invertible. A difference of order $j$ is such a form in the directions if we start with a polynomial of degree at most $j$. We will also need a test valid for functions of higher degree.
+
+% PP Pseudo-Proofs/4_matrix/16_corrections.md#4_matrix/16_corrections::def::differences
+\begin{definition}\label{def:matrix-corrections-differences}
+For an additive group write $T_a v(x)=v(x+a)$ and $\partial_a=T_a-1$. A difference of order $j$ is a product of $j$ such commuting operators, repetitions allowed. In characteristic $q$ on $\F_q^d$, for $q$ prime, define the degree of a function by its unique polynomial of individual degrees less than $q$, using total degree. Set the degree of zero to $-\infty$. For the translation prime $q$ put
+\begin{equation*}
+    d_0=(q-1)\lceil\log_q(H+1)\rceil,\qquad
+    b_q=d_0+q+1,\qquad R=\lceil\log(H+1)\rceil+3.
+\end{equation*}
+For an order $0\Le j\Le b_q$ split $j$ into as many parts $q-1$ as possible and a final positive remainder if needed. The operator specified by a tuple with one vector $a_i$ for each part $r_i$ is
+\begin{equation*}
+    D_a=\prod_i\partial_{a_i}^{r_i}.
+\end{equation*}
+Use the empty tuple and the identity for order zero. For example, at $q=3$ and $j=5$ the test uses $\partial_a^2\partial_b^2\partial_c$. The number of parts is bounded by
+\begin{equation*}
+    \Bigl\lceil\frac{b_q}{q-1}\Bigr\rceil
+            =\lceil\log_q(H+1)\rceil+\Bigl\lceil\frac{q+1}{q-1}\Bigr\rceil
+            \Le R.
+\end{equation*}
+At $q=2$ all parts have length one and the same bound holds.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/16_corrections.md#4_matrix/16_corrections::lem::compression
+\begin{lemma}\label{lem:matrix-corrections-compression}
+On $\F_q$-valued functions on $\F_q^d$, invertible affine substitution preserves degree. For $0\Le j\Le b_q$, the condition that every $D_a$ of order $j$ vanish as a function is equivalent to degree less than $j$. On functions of degree at most $j$ every $D_a$ of this order is constant.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Ordinary differences.} Existence and uniqueness of the polynomial follow by interpolation in each variable. Substituting affine-linear forms and reducing by $X^q=X$ does not increase degree. Apply the inverse for equality. In the polynomial basis
+\begin{equation*}
+    B_\alpha(x)=\prod_i\binom{x_i}{\alpha_i},
+       \qquad 0\Le\alpha_i<q,
+\end{equation*}
+the basis difference $\partial_{e_i}$ lowers $\alpha_i$ by one, giving zero if it was zero. This identity holds as a polynomial over the prime field since the denominators are invertible. Every difference lowers degree by at least one. Conversely if the coefficient of $B_\alpha$ is nonzero with $|\alpha|$ maximal, applying $\alpha_i$ differences in coordinate $i$ for all $i$ extracts this coefficient. All other terms have some index smaller than the corresponding $\alpha_i$. Thus vanishing of all ordinary differences of order $j$ is equivalent to degree less than $j$.
+
+\textup{(2)}\enspace \emph{Polarization.} For $\deg v\Le j$ consider the map
+\begin{equation*}
+        (a_1,\ldots,a_j)\longmapsto
+              \partial_{a_1}\cdots\partial_{a_j}v.
+\end{equation*}
+Its values are constant functions on the fiber. The map is symmetric and multilinear in the directions. Indeed
+\begin{equation*}
+        \partial_{a+b}=\partial_a+\partial_b+\partial_a\partial_b,
+\end{equation*}
+and the extra term makes a difference of order $j+1$, which vanishes. Additivity implies linearity over the prime field. For a block of $r$ arguments, $1\Le r\Le q-1$, hold the other arguments fixed and write the resulting form as $F$. Then
+\begin{equation*}
+   r! F(v_1,\ldots,v_r)=
+      \sum_{J\subseteq\{1,\ldots,r\}}(-1)^{r-|J|}F(v_J,\ldots,v_J),
+           \qquad v_J=\sum_{i\in J}v_i .
+\end{equation*}
+Expansion cancels terms missing any argument. As $r!$ is invertible, applying this identity in each block recovers every ordinary difference of order $j$ from the $D_a v$.
+
+\textup{(3)}\enspace \emph{Higher degrees.} Suppose $\deg v=e\Ge j$ and all $D_a v$ of order $j$ vanish as functions. Take $e$ ordinary differences extracting a nonzero coefficient as in part 1. Apply the first $e-j$ to $v$, obtaining a function of degree at most $j$. All the $D_a$ of order $j$ still kill this function since differences commute. By part 2 the remaining $j$ ordinary differences give zero, a contradiction. The case $j=0$ just tests $v$ itself.
+\end{proof}
+
+Testing at a single origin would not suffice in part 3. For $q=3$ and $v(x_1,x_2)=x_1^2 x_2$ we have $\partial_a^2v(0)=v(a)+v(-a)+v(0)=0$ for every $a$. Yet $\partial_{(1,0)}^2v(0,1)=-1$, and the degree is three.
+\fi
+
+\section{Changing the coordinates of the entries}\label{sec:phases-normalize}
+\ifoutline\else
+
+We still have to control the degrees used in this test. We do so first on the pointwise stabilizer of a fiber in the kernel. Its image on the entries has small dimension and is invariant under translations. This will allow us to cancel the high-degree terms of the corrections of the translations themselves.
+
+% PP Pseudo-Proofs/4_matrix/16_corrections.md#4_matrix/16_corrections::lem::normalize
+\begin{lemma}\label{lem:matrix-corrections-normalize}
+In Lemma~\ref{lem:matrix-corrections-torsors} there is a common change of coordinates $B$ on both tables such that on every fiber, for every $\gamma\in\Gamma$, the adjusted correction is constant if $q\ne s$ and has degree less than $b_q$ if $q=s$. The change is computable in a fixed polynomial in the explicit action sizes, $q,s$ and $H$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Different characteristics.} On one fiber let $Q_q$ be the Sylow $q$-subgroup of $N$. On the subgroup of $Q_q$ fixing the fiber pointwise the correction restricted to that fiber is an additive homomorphism to an $s$-group and vanishes. Thus the correction $c_a$ of a translation $a$ lifted in the fiber stabilizer in $Q_q$ is independent of the lift. Take
+\begin{equation*}
+    B(x)=q^{-d}\sum_{a\in U_\Delta} c_a(x).
+\end{equation*}
+By \eqref{eq:fiber-law}, $c_{a+t}(x)=c_t(x)+c_a(x+t)$. Summing over $a$ gives $B(x+t)-B(x)=-c_t(x)$, so adjusted corrections for these translations vanish there. Carry this out separately on every fiber. For a translation lift $\tau\in Q_q$ preserving $\Delta$ compare $\gamma\tau=(\gamma\tau\gamma^{-1})\gamma$. The conjugate is in $Q_q$ and stabilizes the image fiber. This forces the adjusted correction of $\gamma$ to be constant on the initial fiber.
+
+\textup{(2)}\enspace \emph{The pointwise image in equal characteristic.} Suppose now $s=q$. The corrections of elements of $N$ fixing $\Delta$ pointwise, restricted to $\Delta$, form a prime-linear space of dimension at most $H$ by the homomorphism property. For $\eta$ fixing the fiber pointwise and $\tau$ a translation lift, the correction law gives
+\begin{equation*}
+             c_{\tau\eta\tau^{-1}}(\tau x)=c_\eta(x)
+                         \qquad (x\in\Delta).
+\end{equation*}
+Thus this space is invariant under translations.
+
+For a nonzero member choose a largest-degree term in the binomial basis in Lemma~\ref{lem:matrix-corrections-compression}, taking the lexicographically greatest index $\alpha$ among them. For $0\Le\beta\Le\alpha$ coordinatewise, apply $\prod_i\partial_{e_i}^{\beta_i}$. The leading term survives with index $\alpha-\beta$. Other indices either vanish or fall by the same vector, so these are distinct leading indices as $\beta$ varies. The resulting functions remain in the space and are independent by their distinct leading terms. Thus
+\begin{equation*}
+    H\Ge\prod_i(1+\alpha_i)\Ge q^{|\alpha|/(q-1)},
+\end{equation*}
+by concavity of $\log(1+t)$ on $[0,q-1]$. This bounds the degrees in the space by $d_0$.
+
+\textup{(3)}\enspace \emph{Integrating the large terms.} Choose lifts in $N$ of the basis translations with corrections $z_i$. The $q$-th power of such a lift and the two orders of multiplying two lifts give
+\begin{equation*}
+    \deg \partial_{e_i}^{q-1}z_i\Le d_0,\qquad
+    \deg(\partial_{e_i}z_j-\partial_{e_j}z_i)\Le d_0.
+\end{equation*}
+Indeed $1+T+\cdots+T^{q-1}=(T-1)^{q-1}$ in this characteristic, and the two products induce the same translation, so the difference of their corrections comes from a pointwise stabilizer. In detail, for lifts $g,h$ acting by the same translation, we have $c_g(x)-c_h(x)=c_{h^{-1}g}(x)$ on the fiber. The first bound excludes index $q-1$ in coordinate $i$ of any term of $z_i$ of degree at least $d_0+q$. In the binomial basis, write $[v]_\alpha$ for the coefficient of index $\alpha$. Set
+\begin{equation*}
+    [B]_\alpha=-[z_i]_{\alpha-e_i}
+               \quad (|\alpha|\Ge d_0+q+1,\ \alpha_i>0),
+\end{equation*}
+using any eligible $i$ and taking all other coefficients zero. For two eligible indices $i\ne j$, $|\alpha-e_i-e_j|\Ge d_0+q-1>d_0$. The second bound applied at that index makes the choice independent of $i$. Thus $z_i+\partial_{e_i}B$ has degree at most $d_0+q-1$.
+
+The same bound now holds for every lift in $N$ of a translation on that fiber, by composition and step 2. Indeed products of the chosen lifts realize all translations, and any other lift differs by an element fixing the fiber pointwise. Denote the adjusted corrections by $\widetilde c$. For a lift $\tau$ of translation by $e_i$, use $\gamma\tau=(\gamma\tau\gamma^{-1})\gamma$ to obtain
+\begin{equation*}
+    \partial_{e_i}\widetilde c_\gamma(x)
+          =\widetilde c_{\gamma\tau\gamma^{-1}}(\gamma x)
+                     -\widetilde c_\tau(x).
+\end{equation*}
+The conjugate acts by translation on the image fiber. Affine substitution preserves degree, so the right side has degree at most $d_0+q-1$. Applying the binomial basis rule in each coordinate shows $\deg\widetilde c_\gamma\Le d_0+q<b_q$. All polynomial coefficient calculations are on the $q^d$ function entries by interpolation and linear algebra. Translation lifts were provided by Lemma~\ref{lem:matrix-corrections-torsors}.
+\end{proof}
+\fi
+
+\section{Comparing phases in the same group}\label{sec:matrix-phases}
+\ifoutline\else
+
+With the coordinates fixed, we use the Fourier comparison of \citet[Appendix~E.8.3]{CL26}. A translation on a fiber fixes the frequencies and multiplies the corresponding coefficients by phases. We can compare the coefficients up to these phases and then use the exponents as entries of new corrected tables. The phases for different frequencies have to be supplied by the same group element. We describe the convention for keeping all the conditions together.
+
+% PP Pseudo-Proofs/4_matrix/17_phases.md#4_matrix/17_phases::def::sequencing
+\begin{definition}\label{def:matrix-phases-sequencing}
+At any stage let $\Gamma r$ be the remaining choices in a common original group. Compare the source after translation by $r$ to the target under $\Gamma$. A successful exact comparison with coset $\Gamma' r'$ updates the choices to $\Gamma' r'r$, keeping $\Gamma'$ as the full stabilizer of the target data processed so far. Here $r'$ acts after $r$. In particular we apply $r'$ to all pending source data that were expressed in the coordinates after $r$, using their own corrections. On failure the cross-comparison is empty. All further comparisons use the actual image of $\Gamma'$ under the same $\rho$, and kernel $\Gamma'\cap N$.
+
+A named bit table is a corrected table with zero correction, taking $0,1$ as values in any one of the allowed prime fields. Multiple bit tables use the same encoding on both sides. A call can work on one current orbit at a time, since the processed positions remain stable under later subgroups. Only unprocessed positions are split into new current orbits.
+\end{definition}
+
+For the Fourier comparison fix one orbit of positions moved nontrivially by the kernel. Work on its fibers simultaneously. When $s\ne q$ the correction on each fiber is constant. For $s=q$ we first take the differences of order $b_q$ to obtain an action with zero correction. We will recover the lost lower degrees in a separate step.
+
+% PP Pseudo-Proofs/4_matrix/17_phases.md#4_matrix/17_phases::def::transform
+\begin{definition}\label{def:matrix-phases-transform}
+Work with the transitive case of Lemma~\ref{lem:matrix-corrections-torsors} after Lemma~\ref{lem:matrix-corrections-normalize}. For a prime $h$ use the ring
+\begin{equation*}
+    R_h=\mathbb Q[X]/(1+X+\cdots+X^{h-1}),\qquad \xi_h=[X].
+\end{equation*}
+For $s=q$ use $R_q$ with just one generator, and put $j_0=b_q$. For $s\ne q$ use $R_s\otimes_{\mathbb Q} R_q$ with generators in their respective factors, and put $j_0=0$. Use $D_a$ of order $j_0$ from Definition~\ref{def:matrix-corrections-differences}. For a functional $u$ of $U_\Delta$ set
+\begin{equation*}
+    H_v(\Delta,a,u)
+           =\sum_{x\in U_\Delta}\xi_s^{D_a v(x)}\,\xi_q^{u(x)},
+\end{equation*}
+in the chosen coordinates of each fiber. Exponents are read modulo the respective primes. Thus for $s\ne q$ the transform uses the entries themselves. For $s=q$ it uses a difference of order $b_q$ that kills every normalized correction. The rings represent the phases exactly by rational arithmetic.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/17_phases.md#4_matrix/17_phases::lem::phase
+\begin{lemma}\label{lem:matrix-phases-phase}
+The requirement that all values of $H_v$ match under the corrected action reduces exactly to a sequence of corrected table comparisons on positions $(\Delta,a,u)$ or invariant subsets of them. For different characteristics this solves the original table condition. In equal characteristic it imposes equality of all indicated differences as functions.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Change of variables.} Write a fiber map as $x\mapsto L_\gamma x+t_\gamma$ and put $u'=L_\gamma^{-\mathsf T}u$. The difference $D_a c_\gamma$ is constant, say $C_\gamma$ on $\Delta$, and vanishes for $s=q$ by Lemma~\ref{lem:matrix-corrections-normalize} and Lemma~\ref{lem:matrix-corrections-compression}. Translation before the map becomes translation by the $L_\gamma$-image of the direction after it. Substitution gives
+\begin{equation*}
+    H_{\gamma\cdot v}(\gamma\Delta,L_\gamma a,u')
+                =\xi_s^{C_\gamma}\xi_q^{u'(t_\gamma)} H_v(\Delta,a,u).
+\end{equation*}
+Both exponents obey the additive correction law on these positions. For $C_\gamma$ use the original law if $s\ne q$, while for $s=q$ this exponent vanishes. For the translation term suppose $\beta$ acts first by $x\mapsto L_\beta x+t_\beta$, followed by $\gamma$ with linear part $L_\gamma$ and shift $t_\gamma$. With $u_1=L_\beta^{-\mathsf T}u$ and $u_2=L_\gamma^{-\mathsf T}u_1$, the composite contributes
+\begin{equation*}
+    u_2(L_\gamma t_\beta+t_\gamma)=u_1(t_\beta)+u_2(t_\gamma).
+\end{equation*}
+
+\textup{(2)}\enspace \emph{Free phases.} In $R_h$, $1-\xi_h^a$ is invertible for $a\ne0$ modulo $h$, since the two polynomials have no common complex root. This remains true in a tensor product. Thus a nonzero coefficient has free phase action in the single-ring case. In the two-prime case, if a product of phases fixes a nonzero coefficient, raising that product to the $q$-th power forces the $s$-exponent to vanish, and the $s$-th power does the same for the $q$-exponent. No field property of the tensor product is needed.
+
+Encode each phase orbit by its least coefficient in lexicographic order of the integer coordinates of the power bases. Compare these names as bit tables, using Definition~\ref{def:matrix-phases-sequencing}. A completed successful comparison leaves the nonzero support matched and invariant under the remaining target group.
+
+On that support each coefficient has unique phase exponents relative to the named representative. For example, with two primes and name $A$, there is exactly one pair $(i,j)$ with $H_v=\xi_s^i\xi_q^j A$. The action in part 1 sends the exponent pair to $(i+C_\gamma,j+u'(t_\gamma))$. Compare the entries as two corrected tables, translating the source again after the first. The single-prime case uses just one exponent table. Zero coefficients require no exponent comparison. This sequence tests exactly the Fourier requirement.
+
+\textup{(3)}\enspace \emph{Inversion.} Multiplying the coefficients by $\xi_q^{-u(y)}$ and summing over all functionals $u$ gives
+\begin{equation*}
+    \sum_u H_v(\Delta,a,u)\xi_q^{-u(y)}
+                      =q^d\,\xi_s^{D_a v(y)}.
+\end{equation*}
+For $x\ne y$ the functional values on $x-y$ take each residue equally often and the sum of the $q$-th roots is zero. The exponent on the right is uniquely determined by the free phase property, since the coefficient $q^d$ is nonzero. When $j_0=0$ these are the original adjusted values. Otherwise they are exactly the specified differences as functions.
+\end{proof}
+
+The remaining comparisons for $q=s$ can use fewer positions. At a fixed degree we take just enough differences to get a constant value on each fiber. The fiber directions suffice to index these constants, independently of the origins.
+
+% PP Pseudo-Proofs/4_matrix/17_phases.md#4_matrix/17_phases::lem::lower
+\begin{lemma}\label{lem:matrix-phases-lower}
+After successful matching of the Fourier data for $s=q$, at most $b_q$ further corrected tables on positions $(\Delta,a)$ suffice to finish the comparison exactly. Each uses at most $R$ vector entries.
+\end{lemma}
+
+\begin{proof}
+Keep the common coordinate change already chosen. Translate the source by the representative so far and write
+\begin{equation*}
+    h(x)=v_{\mathrm s}(x)-v_{\mathrm t}(x),\qquad
+    c'_\gamma(x)=v_{\mathrm t}(x)+c_\gamma(x)-v_{\mathrm t}(\gamma x).
+\end{equation*}
+Here $v_{\mathrm s}$ and $v_{\mathrm t}$ denote the current source and the fixed target, respectively. Subtracting the target from both tables gives the new correction $c'_\gamma$ and the match equation $h+c'_\gamma=0$. The translated source and the target have matching transforms. The same holds for the target and every translate of the target by the remaining group. Their respective differences are $h(x)$ at $x$ and $c'_\gamma(x)$ at $\gamma x$. By Lemma~\ref{lem:matrix-phases-phase}, Lemma~\ref{lem:matrix-corrections-compression} and affine invariance, all these functions have degree at most $b_q-1$ on each fiber.
+
+For $j=b_q-1,\ldots,0$ suppose all these degrees are at most $j$. Take $D_a$ of order $j$. The values of $D_a h$ and $D_a c'_\gamma$ are constants on the fiber, independent of origins by Lemma~\ref{lem:matrix-corrections-compression}. Use the former as source, zero as target, and the latter as correction. They obey the required law because the action sends directions by the linear part. For instance, if $\beta$ has linear part $L_\beta$ on $\Delta$, then
+\begin{equation*}
+     (D_a c'_{\gamma\beta})|_\Delta
+       =(D_a c'_\beta)|_\Delta+
+          (D_{L_\beta a}c'_\gamma)|_{\beta\Delta}.
+\end{equation*}
+If the comparison succeeds with representative $\tau$, update $v_{\mathrm s}$ by its current action. Then
+\begin{equation*}
+    h_{\mathrm{new}}(\tau x)=h(x)+c'_\tau(x),\qquad
+    D_a(h+c'_\tau)=0,\qquad D_a c'_\eta=0,
+\end{equation*}
+for every indicated tuple and every $\eta$ of the returned stabilizer. Thus the degrees decrease to less than $j$ by Lemma~\ref{lem:matrix-corrections-compression} and affine invariance. At $j=0$ the tuple is empty and the differences are the fiber constants themselves. After this step only zero functions remain. Each test was necessary, and the final equation now holds for every surviving element. This covers even $b_q>d(q-1)$, when the initial high differences all vanish and the descent does the entire comparison.
+\end{proof}
+
+We give the count before subdividing any of the new tables. Their positions can have many orbits under the groups left from earlier comparisons.
+
+% PP Pseudo-Proofs/4_matrix/17_phases.md#4_matrix/17_phases::lem::count
+\begin{lemma}\label{lem:matrix-phases-count}
+Suppose the initial domain in a sequence of recursive calls has size at most $2^T$ and the current fiber size is $q^d\Le2^T$. Before splitting into current orbits, the number of tables issued by the reduction in Lemmas~\ref{lem:matrix-phases-phase} and~\ref{lem:matrix-phases-lower} is at most
+\begin{equation*}
+    C_0\bigl(sq(1+T)+1+b_q\bigr),
+\end{equation*}
+where $C_0$ is absolute. Each table receives at most $q^{d(R+1)}$ positions from this fiber. The parameter $b_q$ of Definition~\ref{def:matrix-corrections-differences} can be included as an upper bound also for $s\ne q$. Direct arithmetic is polynomial in these counts and in the explicit action sizes, $q,s,H$.
+\end{lemma}
+
+\begin{proof}
+There are at most $q^{dR}$ tuples of directions at each order and at most $q^d$ functionals. A coefficient or any of its phase multiples is a sum of $q^d$ products of powers. After reducing exponents modulo the primes, only the top power needs expansion into minus the sum of all lower powers. Each summand therefore has coefficients of modulus at most one in a basis of size at most $sq$, also when using the single ring. Signed entries take $O(1+T)$ bits.
+
+A common bound may be used for all fibers in the current transitive call. Testing the at most $sq$ possible phase multiples and comparing the names uses the asserted number of bit tables, followed by at most two exponent tables and $b_q$ further orders. Differences are computable by repeated translation and subtraction on the explicit fibers. The polynomial cost includes the factors $s,q$ themselves and is uniform in the primes.
+\end{proof}
+\fi
+
+\section{Corrections at fixed positions}\label{sec:matrix-readings}
+\ifoutline\else
+
+At the end of the fiber reductions, $N$ fixes all current positions but may still change entries. Following \citet[Appendices~E.8.4 and~E.8.5]{CL26}, we divide the space of entries by the corrections supplied by $N$. If the quotient class of the target table is fixed by $E$ under the corrected action, the small index of $E$ in $Q$ will suffice for an exact answer.
+
+Otherwise we must find a change in the quotient class that can be detected on a short orbit. A coordinate of the original table need not be well defined on the quotient. To produce a functional which is well defined we use a product of differences coming from commuting perfect groups. The following fact works over any field, even when the characteristic divides the orders of some of the groups.
+
+% PP Pseudo-Proofs/4_matrix/18_readings.md#4_matrix/18_readings::lem::product
+\begin{lemma}\label{lem:matrix-readings-product}
+For $l\Ge1$ let $B_1,\ldots,B_l$ be perfect groups with pairwise commuting actions on a vector space $W$ of dimension less than $2^l$ over any field. For $b_i\in B_i$ one has
+\begin{equation*}
+    (b_1-1)\cdots(b_l-1) W=0.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For a $B_i$-invariant subspace $U$ put
+\begin{equation*}
+              D_i U=\sum_{b\in B_i}(b-1)U .
+\end{equation*}
+This preserves invariance under $B_i$ and any other factors preserving $U$. On subspaces invariant under both factors the operations $D_i,D_j$ commute. Also $D_i^2 U=D_i U$. Indeed on $U/D_i^2 U$ the group $B_i$ acts trivially on the subspace $D_i U/D_i^2 U$ and on the corresponding quotient. The changes $b-1$ on this quotient have pairwise zero products, so their composition law is addition. The action is abelian, hence trivial by perfectness.
+
+We prove by induction that $D_1\cdots D_l W\ne0$ implies $\dim W\Ge2^l$. This holds for one group since an action on a line is abelian. Extend scalars to an algebraic closure. Put $U=D_1\cdots D_l W$ and take a nonzero simple quotient $V$ of $U$ for the joint action. Each $D_i U=U$ by idempotence, so $D_i V=V$.
+
+Some $b\in B_1$ acts by a nonscalar matrix on $V$, again by perfectness. Take an eigenvalue $\lambda$ of this matrix. The kernel and image of $b-\lambda$ are nonzero spaces invariant under $B_2,\ldots,B_l$. On either space $Y$ we must have
+\begin{equation*}
+                        D_2\cdots D_l Y\ne0 .
+\end{equation*}
+Otherwise the same product would vanish on every $B_1$-translate of $Y$ by commutation. These translates span $V$ by simplicity, contrary to $D_i V=V$ for all $i$. By induction the kernel and image both have dimension at least $2^{l-1}$. Their dimensions sum to $\dim V$ by rank-nullity. No direct sum is needed.
+\end{proof}
+
+We return to the corrected comparison. In this section a \emph{cocycle} on a group with a linear action is a function $z$ satisfying $z(ab)=z(a)+a z(b)$. We use the ordinary permutation action for this linear action even when the given comparison includes corrections.
+
+% PP Pseudo-Proofs/4_matrix/18_readings.md#4_matrix/18_readings::def::quotient
+\begin{definition}\label{def:matrix-readings-quotient}
+Suppose $N$ fixes the current positions $\Omega$ pointwise in a corrected table. Let $B_0=\F_s^\Omega$ have its ordinary linear permutation action, factoring through $Q$. For any table $v$ put
+\begin{equation*}
+    z_v(\gamma)=\gamma\cdot v-v,\qquad
+    z_v(\gamma\beta)=z_v(\gamma)+\gamma z_v(\beta),
+\end{equation*}
+where the dot uses the correction and the action on the right is linear. On $N$ this is an additive homomorphism independent of $v$, with image $W\Le B_0$ of dimension at most $H$. It is invariant under $Q$ by conjugation, since $z_v(\gamma n\gamma^{-1})=\gamma z_v(n)$ for $n\in N$. The target and source maps induce cocycles $z,z'$ on $Q$ in $B_0/W$, respectively. Evaluation uses any lift of the argument in $\Gamma$, since changing the lift changes the value only by an element of $W$.
+
+Use the dual action $(t\mu)(y)=\mu(t^{-1}y)$ on linear functionals. An actual match projecting to $t$ necessarily satisfies
+\begin{equation*}
+    z(tat^{-1})=t z'(a) \qquad (a\in Q).
+\end{equation*}
+Indeed, if $\gamma$ is the match and $\beta$ lifts $a$, then
+\begin{equation*}
+    (\gamma\beta\gamma^{-1})\cdot v_{\mathrm t}-v_{\mathrm t}=\gamma\cdot(\beta\cdot v_{\mathrm s})-\gamma\cdot v_{\mathrm s}
+    =\gamma(\beta\cdot v_{\mathrm s}-v_{\mathrm s}).
+\end{equation*}
+The last equality uses the linear action because the two corrections from $\gamma$ cancel. Pass to the quotient by $W$.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/18_readings.md#4_matrix/18_readings::lem::exact
+\begin{lemma}\label{lem:matrix-readings-exact}
+Suppose $z|_E=0$. The corrected comparison can be solved exactly, with the full target stabilizer mapping onto a group containing $E$. The deterministic bit cost is $2^{O(LM)}$ times a fixed polynomial in the group and corrected action descriptions.
+\end{lemma}
+
+\begin{proof}
+The cocycle $z$ is constant on cosets of $E$ and has values fixed by $E$, since $z(ae)=z(a)$ and $z(ea)=e z(a)$ for $e\in E$, with $E$ normal. Put $\bar h=v_{\mathrm s}-v_{\mathrm t}$ modulo $W$. The required equation in the quotient is
+\begin{equation*}
+    z(t)+t\bar h=0.
+\end{equation*}
+Since $z(t)$ is fixed by $E$ and $t$ normalizes $E$, the equation implies $\bar h$ is fixed by $E$. Test this first. If the test passes, both terms depend only on $tE$. It suffices to traverse $Q/E$, whose size is at most $2^{O(LM)}$ by Lemma~\ref{lem:matrix-geometry-elementary}. Lift any successful representative to the current group. Its error is in $W$ and can be canceled by multiplying on the left by a member of $N$. This uses a basis from the images of kernel generators and linear equations, realizing the additive correction by products of their powers.
+
+For the target against itself perform the same test with $\bar h=0$. Lift and correct one element for each successful quotient coset and every generator of $E$. Together with the kernel in $N$ of the additive map, found by its action on $\Omega\times\F_s$, these generate the full target stabilizer by their images and kernel. Thus the whole cross-coset is known when nonempty. To test $z|_E=0$ it suffices to take values on generators, by the cocycle rule. All group operations use Proposition~\ref{thm:basics-groups-operations}. The argument also applies to an empty product of factors.
+\end{proof}
+\fi
+
+\section{Detecting a change on a short orbit}\label{sec:phases-small-orbit}
+\ifoutline\else
+
+If the target cocycle is nonzero on $E$, we will test its values by functionals of small orbit. We have to find such a functional in a subquotient of the space of tables. A position of $\Omega$ gives a coordinate functional on $B_0$. Applying enough differences first makes that functional vanish on $W$, by Lemma~\ref{lem:matrix-readings-product}. We need a second argument if this makes every coordinate vanish on the subquotient of interest as well.
+
+% PP Pseudo-Proofs/4_matrix/18_readings.md#4_matrix/18_readings::lem::small_orbit
+\begin{lemma}\label{lem:matrix-readings-small-orbit}
+Assume $H\Le M^3+1$ and take a nonzero $Q$-invariant subspace $Z\Le B_0/W$. There is a computable nonzero $\lambda\in Z^*$ with
+\begin{equation*}
+    \log|Q\lambda|\Le\log(2+|\Omega|)+O(LM(l+1)),
+                  \qquad l=\lceil\log(H+1)\rceil.
+\end{equation*}
+The time for finding it and traversing the orbit is $2^{O(LM(l+1))}$ times a polynomial in the current explicit sizes.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Small groups on disjoint supports.} A block in a linear factor consists of three independent vectors and three dual vectors with identity matrix of cross pairings. Use the common kernel of the dual vectors for the complement. In a form factor take three hyperbolic pairs with their orthogonal complement.
+
+In each case take the special linear group on the three indicated vectors, with the required inverse dual or inverse adjoint on partners, fixing the complement. It is perfect by the elementary commutator calculation and is in $E$. Every short root occurs in such a block by Lemma~\ref{lem:matrix-geometry-elementary} and completion of its defining vectors. For example, for a form root complete its two defining vectors as in Lemma~\ref{lem:matrix-geometry-natural}, taking one as a member of the second half. These choices include arbitrary adapted bases in even-characteristic symplectic spaces.
+
+Call blocks disjoint if in different factors or each lies in the specified complement of the other, imposing the dual condition as well in the linear case. Their groups commute. Enumerate up to $l$ disjoint blocks with an element $b_i$ in each group, keeping the supporting frames in the enumeration. Each needs only a bounded number of vectors and field parameters, so the total count is $2^{O(LM(l+1))}$ including choices of factors.
+
+\textup{(2)}\enspace \emph{A nonzero coordinate.} For each length-$l$ choice put $T=\prod_i(b_i-1)$. By Lemma~\ref{lem:matrix-readings-product}, $TW=0$ since $2^l>H$. Thus $T$ gives a map $B_0/W\to B_0$. If it is nonzero on $Z$, choose a position $x$ giving a nonzero functional $\lambda(z)=(T\widetilde z)(x)$ there, for any lift $\widetilde z\in B_0$ of $z$. For $g\in Q$ one has
+\begin{equation*}
+    (g\lambda)(z)=((gTg^{-1})\widetilde z)(gx).
+\end{equation*}
+The translates are determined by the images of $x$ and of the chosen blocks with their elements. This gives the asserted orbit bound. To make the test, lift a basis of $Z$ and apply each operator by successive differences of permuted vectors.
+
+\textup{(3)}\enspace \emph{A fixed complement.} If every map $B_0/W\to B_0$ tested in part 2 vanishes on $Z$, each corresponding product on $Z$ itself is zero, by projecting back to the quotient. Every length-$l$ product also vanishes on $Z^*$ by replacing the elements with their inverses and transposing in reverse order. Choose a longest product of this kind acting nontrivially on $Z^*$ among lengths at most $l$, allowing the empty product. Its length is less than $l$. Take any nonzero $\lambda$ in its image. Every group on a block disjoint from the chosen ones fixes $\lambda$, since otherwise one more factor would give a nonzero product.
+
+The complements have lost at most $6l=o(M/D)$ dimensions in each factor. Every short root there still lies in an available three-index block, so the product of the elementary groups on those complements fixes $\lambda$. The pointwise stabilizer in $Q$ of the chosen ordered frames acts faithfully in the product of the full groups on the complements. It contains their elementary product since the latter is generated by short roots of the original spaces and $E\Le Q$.
+
+By Lemma~\ref{lem:matrix-geometry-elementary} its index over the elementary product there is at most $2^{O(LM)}$. Counting choices of frames proves the orbit bound also in this case. The enumeration, linear tests, and subsequent orbit traversal use polynomial work in the indicated bounds.
+\end{proof}
+
+We test on the short roots of the large factors. We do not have to know a functional that detects every change. We will use the full orbit of one functional and the fact that a perfect group has no nonzero homomorphism to the additive group of a field.
+
+% PP Pseudo-Proofs/4_matrix/18_readings.md#4_matrix/18_readings::lem::reading
+\begin{lemma}\label{lem:matrix-readings-reading}
+Suppose $z|_E\ne0$, $H\Le M^3+1$ and $\log(2+|\Omega|)\Le M^{8/5}$. In deterministic time $2^{O(LMw)}$ times a polynomial in the explicit sizes one can reject or obtain two named vector tables of arity at most $t_0/10$, necessarily matched by the projection of every solution, with the target not invariant under $E$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Read the cocycle.} Compute
+\begin{equation*}
+    Z=\Span_{\F_s} Q\,z(E),
+\end{equation*}
+by linear closure of values on elementary generators under $Q$, sufficient by the cocycle identity. The corresponding source space must agree by Definition~\ref{def:matrix-readings-quotient} and normality of $E$. Reject if it does not. Use $\lambda$ of Lemma~\ref{lem:matrix-readings-small-orbit}. For each short root $u$ of one factor and $\mu\in Q\lambda$ record target and source colors
+\begin{equation*}
+    \mu(z(u)),\qquad\mu(z'(u)).
+\end{equation*}
+A projected match $t$ moves a position $(u,\mu)$ to $(tut^{-1},t\mu)$. The set of positions is closed under this action. By Definition~\ref{def:matrix-readings-quotient} the color there is $(t\mu)(t z'(u))=\mu(z'(u))$, proving the necessary match.
+
+\textup{(2)}\enspace \emph{Noninvariance.} If $E$ preserved the target, compare the position with its image under $t\in E$. By
+\begin{equation*}
+    z(tut^{-1})=t z(u)+(1-tut^{-1}) z(t),
+\end{equation*}
+we get $\mu((1-u)t^{-1} z(t))=0$. Since $t^{-1}z(t)=-z(t^{-1})$, this gives $\mu((u-1)z(t))=0$ for every $t\in E$ and every root $u$. Expanding a product minus one using $uv-1=(u-1)+u(v-1)$ and translating the functional within its listed orbit gives the same identity for every $u\in E$. Thus $\mu(u z(t))=\mu(z(t))$ for $u,t\in E$. The cocycle law now makes $\mu\circ z|_E$ additive, hence zero by perfectness. As this holds on the whole orbit of $\lambda$, the latter annihilates $Z$, contrary to construction.
+
+\textup{(3)}\enspace \emph{Short arguments.} Choose a $Q$-orbit of these positions witnessing noninvariance. Its log size is at most $M^{8/5}+O(LM(l+1))=O(M^{8/5})$ by Lemma~\ref{lem:matrix-readings-small-orbit} and the vector descriptions of roots. This is $o(f_i r_i^2)$ uniformly in the factors. In Lemma~\ref{lem:matrix-cosets-vector-reading} the deletion costs are therefore
+\begin{equation*}
+    h_i=O(1+D M^{3/5}),\qquad
+    \sum_i h_i=O(D+D^2 M^{3/5})=o(t_0).
+\end{equation*}
+There are at most $D$ refinements. Thus the resulting arity is at most $t_0/10$ for sufficiently large $M$. The frame enumeration cost has logarithm $O(LM(1+D M^{3/5}))=O(LMw)$, apart from polynomial factors in explicit sizes. This proves the desired bounds and preserves noninvariance by Lemma~\ref{lem:matrix-cosets-vector-reading}.
+\end{proof}
+\fi
+
+\section{The comparison through a nilpotent kernel}\label{sec:matrix-reductions}
+\ifoutline\else
+
+We now put the two cases together. A kernel moving some position gives a sequence of comparisons on new positions. At fixed positions we either solve a comparison or return a necessary condition on short tuples. In counting all comparisons we use the orbit weights of \citet[Appendix~E.8.6]{CL26}. The exponent of the weight will depend on the largest prime through its bit length.
+
+There are two different counts. A factor polynomial in $q$ in the number of tables adds only $O(\log q)$ to the logarithm of the work per step. In the number of arguments of a single table the same factor could be too expensive. This is where we need Lemma~\ref{lem:matrix-corrections-compression}.
+
+% PP Pseudo-Proofs/4_matrix/19_reductions.md#4_matrix/19_reductions::def::recursive
+\begin{definition}\label{def:matrix-reductions-recursive}
+Use a group $\Gamma$ on the joint faithful image as in Definition~\ref{def:matrix-parameters-inputs}, with $\rho:\Gamma\twoheadrightarrow Q$ as in Proposition~\ref{thm:matrix-detection-detect}, $E\Le Q\Le P$. For the two ordinary tables of one invocation, write $\Omega_0$ for their common domain with $\log(2+|\Omega_0|)\Le M^{3/2}$ as in Definition~\ref{def:matrix-parameters-inputs}. Put
+\begin{equation*}
+    H=\max(1,\lceil\log|\ker\rho|\rceil),\quad
+    T=1+\lceil\log(2+|\Omega_0|)\rceil,\quad
+    R=\lceil\log(H+1)\rceil+3.
+\end{equation*}
+Use these same parameters in all the corrected-table calls derived from the invocation. By a \emph{kernel comparison} we mean the following problem. The required output is either an exact cross-comparison or a necessary pair of named vector tables $V_{\mathrm s},V_{\mathrm t}$ and one actual translation $a\in\Gamma$ such that
+\begin{equation}\label{eq:kernel-filter}
+    g\text{ solves the original comparison}
+              \quad\Longrightarrow\quad
+                 \rho(ga^{-1}) V_{\mathrm s}=V_{\mathrm t}.
+\end{equation}
+In the second case $V_{\mathrm t}$ must fail invariance under $E$, and the arity is at most $t_0/10$. The displayed implication is in just one direction. We will have to compare the original data in each surviving branch. A nonempty exact result must include its full target stabilizer, with image containing $E$.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/19_reductions.md#4_matrix/19_reductions::lem::weight
+\Needspace{9\baselineskip}
+\begin{lemma}\label{lem:matrix-reductions-weight}
+Start with one bit table. Process current orbits, replacing those moved by the kernel as in Lemmas~\ref{lem:matrix-phases-phase} and~\ref{lem:matrix-phases-lower}. Split new positions into current orbits at their turn. Allow subgroup restrictions throughout. Fiber replacements have depth at most $T$. Nonempty orbit calls and positions, counted with multiplicity, total at most
+\begin{equation*}
+    2^{O(T(L+\log(2+M)))}.
+\end{equation*}
+In particular for sufficiently large $M$ the log size $\log(2+|\Omega|)$ of each current position set is at most $M^{8/5}$.
+\end{lemma}
+
+\begin{proof}
+At each replacement an attached position has current kernel orbit shorter by a factor at least $q^d\Ge2$ by \eqref{eq:fiber-orbit}. Later restrictions only decrease that size. Even if the domain grows, the product of fiber sizes along any replacement path is at most $|\Omega_0|$. This proves the depth bound and $q^d\Le 2^T$ at each fiber.
+
+For an integer $\sigma$ to be chosen, give a position $x$ weight $|Nx|^\sigma$ using the current kernel. In Lemma~\ref{lem:matrix-phases-count} the number of tables per fiber is bounded by
+\begin{equation*}
+    C_0(sq(1+T)+1+b_q)\Le 2^{C_1(L+\log(2+M))},
+\end{equation*}
+for an absolute $C_1$, since $q,s\Le2^L$, $b_q=O(q(1+\log(H+1)))$, $H\Le M^3+1$ and $T\Le M^{3/2}+2$. Choose
+\begin{equation*}
+    \sigma=R+1+\lceil C_1(L+\log(2+M))\rceil.
+\end{equation*}
+Each child table receives at most $q^{d(R+1)}$ positions. Their total weight summed over all issued tables from one fiber is bounded by
+\begin{equation*}
+    2^{C_1(L+\log(2+M))}q^{d(R+1)}
+                 \Bigl(\frac{|Nx|}{q^d}\Bigr)^\sigma
+           \Le q^d |Nx|^\sigma.
+\end{equation*}
+Indeed $\sigma-(R+1)$ absorbs the table count because $q^d\Ge2$. The right side is the old fiber weight, since all $q^d$ points are in one kernel orbit.
+
+When a table is processed in successive orbits, the remaining positions are unprocessed and invariant under the restricted group. Thus splitting never charges a position twice at this depth. At each depth the weight is bounded by the initial weight $2^{T(1+\sigma)}$, which counts all positions and bounds the number of nonempty calls there. Multiplying by $T+1$ gives the claimed bound. Finally $L\Le M^{1/8192}$ implies the exponent is $o(M^{8/5})$.
+\end{proof}
+
+We describe the order of the comparisons carefully. When a new table has been solved, the translation of the source and the restriction to a stabilizer apply also to the tables still waiting to be solved, even ones over a different prime.
+
+% PP Pseudo-Proofs/4_matrix/19_reductions.md#4_matrix/19_reductions::thm::kernel
+\begin{proposition}\label{thm:matrix-reductions-kernel}
+A kernel comparison can be performed in deterministic bit time $2^{O(L M w)}(I+2)^{O(1)}$.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Sequential procedure.} Number original colors by the same names on both sides. Use successive bit tables with zero correction over any one prime in $\cP$. Begin with the identity translation and $\Gamma$. Follow Definition~\ref{def:matrix-phases-sequencing} throughout. Work on one current orbit of the table to be imposed. The kernel of the current subgroup on the fixed quotient map is a subgroup of the original nilpotent kernel. The prime and order bounds persist. We check inductively that every successful exact operation retains an image containing $E$.
+
+\textup{(2)}\enspace \emph{Fixed positions.} When the current kernel fixes the positions, compute the data of Definition~\ref{def:matrix-readings-quotient}. If the target cocycle vanishes on $E$ use Lemma~\ref{lem:matrix-readings-exact}, giving the required image property on success. Otherwise use Lemma~\ref{lem:matrix-readings-reading}, applicable by Lemma~\ref{lem:matrix-reductions-weight}. Either failure ends the cross-comparison. Return any necessary table immediately with the product $a$ of all source translations performed since entrance.
+
+Indeed any original solution still belongs to the surviving coset $\Gamma' a$ at this point. Its left factor $ga^{-1}$ must match the current data since every comparison imposed along the way was necessary for a match of its parent. The subgroup projection used in the reading is the restriction of the original $\rho$. Thus the returned table has exactly the implication of Definition~\ref{def:matrix-reductions-recursive}, even though its construction used a possibly smaller subgroup.
+
+\textup{(3)}\enspace \emph{Moving positions.} Otherwise form the fibers and normalize the coordinates by Lemma~\ref{lem:matrix-corrections-torsors} and Lemma~\ref{lem:matrix-corrections-normalize}. Invoke the procedure recursively on the tables of Lemma~\ref{lem:matrix-phases-phase}, followed in equal characteristic by Lemma~\ref{lem:matrix-phases-lower}. Each resulting recursive call has a strictly smaller kernel orbit by Lemma~\ref{lem:matrix-reductions-weight}. Each exact success translates the affected source tables and restricts to the full new target stabilizer.
+
+If a deeper call returns a necessary table, step 2 already accounts for all earlier translations, including those inside this orbit. Coordinate changes add the same function on both sides and need no group translation. When the entire sequence succeeds, the two phase lemmas prove exact agreement on the orbit, so only remaining orbits of the parent table need to be processed. This proves the image assertion and exactness by induction on the kernel orbit size within an orbit, and then by sequential comparison over all orbits and bits.
+
+\textup{(4)}\enspace \emph{Bit cost.} Keep the faithful entry action and the actions on current tables along the active path, using $(x,z)$ for corrected entries. Their total sizes are bounded by a polynomial in the explicit input, the count of Lemma~\ref{lem:matrix-reductions-weight}, $2^L$, and the sizes of the original vector domains. Orbit and stabilizer computations use Proposition~\ref{thm:basics-groups-operations} on these paired actions. After each operation prune generators on the faithful action by membership, giving at most $M^3$ generators that strictly enlarge a subgroup.
+
+For each operation use the current subgroup generators on the paired actions. Evaluate the straight-line programs obtained in this computation on every action currently needed, then retain only the resulting explicit actions. Temporary orbits and phase supports need only be invariant under the subgroup at this operation. No prior temporary data become new input of successively higher polynomial degree.
+
+Each node thus costs a fixed polynomial in these bounds apart from the stated work in Lemma~\ref{lem:matrix-readings-reading}, itself within $2^{O(LMw)}(I+2)^{O(1)}$. The number of calls per bit has logarithm $o(M^{8/5})$, less than $Mw$ for large $M$. Different original bits add at most a polynomial factor in $I+2$. This proves the deterministic time bound.
+\end{proof}
+\fi
+
+\section{The matrix comparison theorem}\label{sec:matrix-matrix}
+\ifoutline\else
+
+There are now three ways of passing to a smaller group. A small layer lets us try all actions on that layer. A geometric object gives a list of proposed preimages for a single target choice. A forced quadratic correspondence gives at most one continuation. In the first two cases we bound the branching by a decrease in one of the sums $\Psi$ and $\Phi$ from Definition~\ref{def:matrix-dimension-charges}. We use the same sums throughout the search, including through changes of the large quotient. This is the accounting of \citet[Appendix~E.1.3]{CL26}, here with all the losses for the primes included.
+
+% PP Pseudo-Proofs/4_matrix/20_matrix.md#4_matrix/20_matrix::thm::strings
+\begin{theorem}\label{thm:matrix-matrix-strings}
+Under Definitions~\ref{def:matrix-parameters-scale} and~\ref{def:matrix-parameters-inputs}, two ordinary strings on $\Omega$ have a complete deterministic comparison in bit time
+\begin{equation*}
+    2^{O(M^{\,2-1/256})}(I+2)^{O(1)},
+\end{equation*}
+with absolute constants. The answer is on the supplied group, including all kernels. A coset of allowed maps can be used by a single initial identification.
+\end{theorem}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Search states.} Pass to the joint faithful image on $\Omega$ and the original vector actions, retaining the quotient map and full kernel by Proposition~\ref{thm:basics-groups-operations}. The bounds and kernel properties persist by Lemma~\ref{lem:matrix-parameters-kernels}. It suffices to compute the exact cross-coset or report emptiness, repeating on each side for the full answer.
+
+A node represents $G c$ in this image and asks which $g\in G$ send the original source translated by $c$ to the original target. When we take a child $G'd\subseteq G$, the new node is $G'dc$ with group $G'$. Solve the original string condition in each child. If a child returns a local coset $H y\subseteq G'$, use $H y d$ in $G$ at the parent, since $y(dc)=(yd)c$. Merge the successful cosets by Proposition~\ref{thm:basics-model-answer}. Only coverage of all solutions is needed, and children may overlap.
+
+\textup{(2)}\enspace \emph{Branching.} Apply Proposition~\ref{thm:matrix-detection-detect}. For a restriction take all right cosets of $G'$ in $G$ as children. Otherwise use the large quotient $\rho:G\twoheadrightarrow Q$ and apply Proposition~\ref{thm:matrix-reductions-kernel}. An exact answer finishes the node. In the other case use the returned translation $a$ and the necessary vector tables in Proposition~\ref{thm:matrix-cells-target}. A certified mismatch finishes with emptiness. For the remaining outputs fix the single target object $O$ before considering any preimage and put
+\begin{equation*}
+    G'=\rho^{-1}(\Stab_Q O).
+\end{equation*}
+For a forced quadratic correspondence take its one proposed source refinement. For an object with parameter $h$ use every proposed source object. For each such $O_{\mathrm s}$ use Proposition~\ref{thm:matrix-objects-transporter} to compute
+\begin{equation*}
+    \{x\in Q:x O_{\mathrm s}=O\}.
+\end{equation*}
+This is within the stated node cost since $E\Le Q$. If nonempty choose one representative $x$ and lift it to $\tilde x\in G$. Take $G'\tilde x a$ as a child, including the full kernel.
+
+To see coverage, let $g\in G$ satisfy the string condition at this node. By \eqref{eq:kernel-filter}, $y=\rho(ga^{-1})$ matches the vector tables. Thus $O_{\mathrm s}=y^{-1}O$ occurs on the list by Definition~\ref{def:matrix-spans-target}. The representative for it satisfies $yx^{-1}\in\Stab_Q O$. Consequently $ga^{-1}\tilde x^{-1}\in G'$, as required. No tuple used to find $O_{\mathrm s}$ is imposed in the child. Retesting the string condition removes any extra maps.
+
+\textup{(3)}\enspace \emph{Strict descent.} In the quadratic case $E$ contains the full symplectic factor by Lemma~\ref{lem:matrix-geometry-elementary}. A refinement in these large dimensions has nonzero singular and nonsingular vectors by Lemma~\ref{lem:matrix-geometry-split}. Since the symplectic group is transitive on nonzero vectors, its refinement stabilizer is proper.
+
+The quadratic case has at most one continuation and needs no charge for branching. For an object with parameter $h$, the span of $G'$ lies in $B[O]$ by the target conditions, so Lemma~\ref{lem:matrix-objects-drop} gives a decrease of at least $Mh/(2D)$ in $\Phi$. In the restrictions from Proposition~\ref{thm:matrix-detection-detect} properness was proved there. Thus all nonterminal steps have proper subgroups. Depth is at most $M^3$.
+
+\textup{(4)}\enspace \emph{Total cost.} Write $b$ for the number of children actually pursued at a node with at least one child. In any charged restriction the bounds in Proposition~\ref{thm:matrix-detection-detect} and Definition~\ref{def:matrix-spans-target} give one of
+\begin{equation*}
+    \log b\Le (LM/D)(\Psi(G)-\Psi(G')),\qquad \log b\Le 12LDM h/C\Le(24LD^2/C)(\Phi(G)-\Phi(G')).
+\end{equation*}
+All children of the node use the same subgroup $G'$ because the target object, if any, was fixed before the preimage search. Both charges are nonincreasing even under the intervening restrictions by Corollary~\ref{cor:matrix-dimension-decreasing}. They start at most $M$ and $2M^2$, respectively. Along any path the sum of the log branching counts is at most
+\begin{equation*}
+    LM^2/D+48LM^2D^2/C=O(M^{2-1/256}),
+\end{equation*}
+by Lemma~\ref{lem:matrix-parameters-slack}. Give the root unit weight and split each internal node's weight equally among its children. Every leaf receives weight $\prod b^{-1}$ along its path, at least two to the negative of this bound. The leaf weights sum to one. Multiplying the resulting leaf count bound by the depth plus one bounds the number of nodes.
+
+The cost per node plus per issued child is $2^{O(LMw)}(I+2)^{O(1)}$ by the invoked subroutines. In the proposed-object case even discarded options are bounded by the actual explicit list construction time. Compression on the original faithful actions bounds the input of every node by a fixed polynomial in the initial sizes and $2^{O(LM)}$. The same holds after lifting and merging.
+
+By Lemma~\ref{lem:matrix-parameters-slack} this yields the claimed bound. For the bounded range of $M$ before the numerical estimates apply, enumerate the joint faithful image, of log order at most $M^3$, at an absolute constant cost times a polynomial in the supplied sizes. Finally take the full preimage of each homogeneous group and representative on the original input.
+\end{proof}
+
+The theorem uses the matrices only as representations of an acting group. A nonempty cross-comparison gives a coset in the original group even when the common kernel of the matrix actions moves string positions. This feature will be important when the positions stand for parts of a permutation action that must be extended together.
+\fi

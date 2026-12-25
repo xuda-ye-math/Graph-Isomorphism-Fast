@@ -1,0 +1,698 @@
+\chapter{Affine coordinates on perfect subgroups}\label{ch:names}
+\ifoutline\else
+Consider the group $(V\oplus V)\rtimes\SL_E(V)$. It acts on two affine spaces by
+\begin{equation*}
+            x\longmapsto gx+u,\qquad y\longmapsto gy+v,
+\end{equation*}
+where $(u,v,g)$ denotes a group element. On a third copy it acts by $z\mapsto gz+u+v$. Fixing the origin in the first action makes the second and third actions equal. Fixing both of the first two origins forces the third origin to be fixed as well. These conclusions use the same group element in all three coordinates.
+
+We will work with a perfect group over a special linear group, allowing any $p$-group as kernel in characteristic $p$. The linear expressions in the translations in this example will be replaced by cohomology classes. Two operations are needed. We can restrict the linear group by fixing paired axes. When the kernel supplies all the translations of an affine action we can prescribe a fixed point and retain a perfect group over the same linear group. Which affine actions can we reconstruct from their restrictions? Which fixed points can be prescribed together?
+
+We follow \citet[Appendices~T.6 and~T.7]{HJSub26} in answering these questions. We give a direct argument for pasting across two ordinary restrictions. After extending a translation by its commutators we use two commuting elementary matrices to check equivariance. For the last question we will allow separate lists of vectors and forms, with no pairing condition. This is important when we drop one coordinate at a time from many affine points.
+
+We first record a measure of the action on an abelian group. It will allow us to control the number of coordinates in equations even when their coefficient group has large exponent.
+\fi
+
+\section{Disjoint cycles on abelian groups}\label{sec:flags-cycles}
+\ifoutline\else
+
+A natural vector module has a useful local test. Two coordinate permutations with disjoint supports have differences whose product is zero, since the first difference lands on coordinates fixed by the other permutation. The width test of \citet[Appendix~V]{HJSub26} measures how many disjoint cycles are needed for this vanishing on more general coefficient groups. We use commuting lifts of the entire family even when the extension over the full scalar does not split.
+
+All groups are finite. Let $E=\F_q$ of characteristic $p$ and let $\pi:G\to S=\SL_E(V)$ be a cover with $p$-kernel $P$ (see Definition~\ref{def:chart-frames-cover}).
+
+We need the following case of the Schur--Zassenhaus theorem, including its assertion on conjugacy. We give the averaging argument so as to specify which fixed points can be lifted.
+
+% PP Pseudo-Proofs/9_flags/5_cycles.md#9_flags/5_cycles::lem::complements
+\begin{lemma}\label{lem:flags-cycles-complements}
+In any extension with $p$-kernel $R$ and quotient $T$ of order prime to $p$, homomorphic sections exist and any two are conjugate by $R$. If $T$ acts on a $p$-group $U$ and preserves $N\triangleleft U$, then the natural map $C_U(T)\to C_{U/N}(T)$ is onto.
+\end{lemma}
+
+\begin{proof}
+Induct on $|R|$. When $R$ is nontrivial, take the characteristic nonzero elementary abelian subgroup $A$ of the center of $R$ killed by $p$. First split modulo $A$, and take the preimage of this complement. A section as a set map $s$ there has factor set $c(g,h)=s(g)s(h)s(gh)^{-1}\in A$, written additively. Associativity gives
+\begin{equation*}
+    c(g,h)+c(gh,x)=g c(h,x)+c(g,hx).
+\end{equation*}
+Averaging in $x$ gives $c(g,h)=b(g)+g b(h)-b(gh)$ for $b(g)$ the average of $c(g,x)$. Left correction by $-b(g)$ gives a homomorphic section.
+
+For conjugacy, first use induction to make the sections agree modulo $A$. Their difference on the left is then a cocycle $a(gh)=a(g)+g a(h)$ in $A$. Averaging gives $a(g)=u-gu$ for $u$ the average of $a(h)$. This is conjugation by $u$. Both averages exist since $|T|$ is invertible on $A$. The trivial-kernel case is immediate.
+
+Finally if $vN$ is fixed, then $vTv^{-1}$ and $T$ are complements in $N\rtimes T$ inside $U\rtimes T$. Conjugate the first to the second by an element of $N$. The corrected representative normalizes $T$ and acts trivially on its projection, so centralizes $T$.
+\end{proof}
+
+% PP Pseudo-Proofs/9_flags/5_cycles.md#9_flags/5_cycles::def::width
+\begin{definition}\label{def:flags-cycles-width}
+In an arbitrary basis of $V$, take disjoint coordinate cycles of length three when $p\ne3$ and of length five when $p=3$. Write $c_p$ for this length. The cycles lie in $S$ and generate a subgroup of order prime to $p$. A \emph{simultaneous lift} means the images of these cycles under one homomorphic section of $\pi$ over that subgroup.
+
+A finite abelian $p$-group $M$ with $G$-action has \emph{width at most $d$}, for an integer $d\Ge0$, if every simultaneous lift $\widehat t_1,\ldots,\widehat t_{d+1}$ of $d+1$ such cycles $t_1,\ldots,t_{d+1}$ satisfies
+\begin{equation*}
+    \prod_{i=1}^{d+1}(\widehat t_i-1)M=0.
+\end{equation*}
+By Lemma~\ref{lem:flags-cycles-complements} one lift for each scalar family suffices. Larger families then give zero too, by commutation. For a normal kernel $P$ use $M_P=M/\langle um-m:u\in P,\ m\in M\rangle$ for the coinvariants. Their action factors through $S$.
+
+\end{definition}
+
+For $M=V$ with its usual scalar action the width is at most one. In fact the image of one cycle difference is supported on its own axes. The dual has the same support property. The next lemma shows that an extension of either space by a module on which the cycles act trivially still has width at most one.
+
+The simultaneous requirement matters. Over $\F_2$ in dimension at least six take $G$ to be the group of all matrices on $V\oplus V$ of the form
+\begin{equation*}
+    \begin{pmatrix}g&z\\0&g\end{pmatrix},\qquad g\in S,\quad z\in\End_E V,
+\end{equation*}
+with projection to $g$. The diagonal section gives width at most one. Take $t=(123)$ and $u=(456)$ in a basis $e_i$ of $V$, writing the same letters for their diagonal lifts. Let $b$ have identity diagonal blocks and upper block $e_1 e_4^\vee$. If only the first lift is conjugated then
+\begin{equation*}
+    (btb^{-1}-1)(u-1)(0,e_4)=(e_2-e_1,0).
+\end{equation*}
+In reverse order the same two differences give zero on $(0,e_4)$, since $(btb^{-1}-1)(0,e_4)$ has first coordinate supported on the first three axes and second coordinate zero. Thus the two order-three lifts do not commute. Conjugating the entire section would preserve the vanishing.
+
+An invariant filtration might have many sections on which the same product of differences vanishes. Passing from one section to the next by multiplying the products would lose the width bound. The following idempotent argument keeps it unchanged.
+
+% PP Pseudo-Proofs/9_flags/5_cycles.md#9_flags/5_cycles::lem::exact
+\begin{lemma}\label{lem:flags-cycles-exact}
+A bound on width passes to subquotients and to restrictions over supported blocks. A uniform bound on the sections of a finite invariant filtration holds for the entire module.
+For an action of $G$ it is enough to test on a subgroup covering the same scalar. These assertions also hold for one specified family of simultaneous lifts on a filtration stable under those lifts.
+\end{lemma}
+
+\begin{proof}
+For an operator $t$ of order $b$ prime to $p$ put
+\begin{equation*}
+    E_t=1-b^{-1}\sum_{i=0}^{b-1}t^i.
+\end{equation*}
+Division means multiplication by the inverse modulo the exponent of $M$. The operator is idempotent, zero on the fixed summand, and $t-1=(t-1)E_t$. Conversely $E_t=b^{-1}\sum_i(1-t^i)$ is a multiple of $t-1$.
+Thus for commuting operators vanishing of the product of differences is equivalent to vanishing of the product of these idempotents. If the difference product vanishes on each section of a filtration $0=M_0\Le\cdots\Le M_s=M$, the corresponding idempotent $D=\prod_i E_{\widehat t_i}$ sends $M_j$ into $M_{j-1}$. Hence $D=D^s=0$ for a nonempty filtration. This proves the same bound on $M$ without a factor for the number of layers.
+Restriction to supported blocks extends a basis by complementary axes. A lift in any subgroup over that scalar exists and is conjugate to the original lift in the full preimage, by Lemma~\ref{lem:flags-cycles-complements}.
+The filtration argument for the original group only requires invariance under the chosen lifts.
+\end{proof}
+
+In the applications we can often make the necessary calculation after taking coinvariants by the kernel. The following elementary observation allows us to prove a generation statement this way.
+
+% PP Pseudo-Proofs/9_flags/5_cycles.md#9_flags/5_cycles::lem::coinvariants
+\begin{lemma}\label{lem:flags-cycles-coinvariants}
+For a finite $p$-group $P$ acting on a finite abelian $p$-group $M$, a $P$-invariant sum of subgroups mapping onto $M_P$ equals $M$.
+\end{lemma}
+
+\begin{proof}
+Otherwise the nonzero quotient $Q$ by this sum would have zero coinvariants. Reducing modulo $p$ leaves a nonzero elementary quotient. Its $k$-dual, $k=\F_p$, has a nonzero fixed vector.
+Indeed the number of fixed vectors is divisible by $p$ by orbit counting and includes zero. The resulting invariant nonzero functional on $Q$ contradicts zero coinvariants.
+\end{proof}
+\fi
+
+\section{Cycles in a change of basis}\label{sec:names-block-ideal}
+\ifoutline\else
+
+We give two ways of using the freedom to change the basis in Definition~\ref{def:flags-cycles-width}. In the first we replace a cycle by an arbitrary element of a special linear group on the same block. In the second we choose the cycles to delete specified coordinates of a signed mark.
+
+% PP Pseudo-Proofs/9_flags/5_cycles.md#9_flags/5_cycles::lem::block_ideal
+\begin{lemma}\label{lem:flags-cycles-block-ideal}
+Suppose the action factors through the scalar $S$ and has width at most $d$. Take $d+1$ disjoint paired blocks of dimension at least the cycle length $c_p$ of Definition~\ref{def:flags-cycles-width}, meaning coordinate blocks in a common basis with the corresponding dual blocks. Choose an arbitrary special linear element supported on each block. The product of their differences is zero.
+\end{lemma}
+
+\begin{proof}
+On one such block take the indicated coordinate cycle $t$, let $\theta$ be the sum of the dual coordinates on it and put $v=e_1-e_2$ on two consecutive axes. Then $\theta(v)=0$, $\theta t=\theta$ and $tv-v\ne0$. The commutator satisfies
+\begin{equation*}
+    t(1+v\theta)t^{-1}(1+v\theta)^{-1}
+        =1+(tv-v)\theta.
+\end{equation*}
+This is a nontrivial transvection. Its special linear conjugates contain every nontrivial transvection by completing the prescribed vector and covector to adapted bases and correcting the determinant on a spare axis. Indeed one basis vector is the prescribed vector in the kernel of the form and a second has value one. A third lies in the kernel and can still be rescaled. This works already in dimension three. Transvections generate the special linear group by elimination. Hence the normal closure of $t$ is the full block group.
+
+In its integral group ring the two-sided ideal of $t-1$ therefore contains each group difference. This follows by passing to the quotient where $t$ and all its conjugates become one.
+Expand the chosen differences in these ideals. Since distinct block groups commute, each summand is a left and right multiple of the original product of cycle differences.
+The result follows. Commutation here is in the scalar action.
+\end{proof}
+
+The second construction addresses a question about a prescribed basis. Suppose that we want to clear one coordinate in each of two lists, one primal and one dual. We have to carry both lists by the same group element. We can afford to change coordinates in a prescribed set of pivots, but on all the other axes we want exactly the two deletions. Moreover, we want the group element to be a cycle in some basis, so that we can use the width bound itself. We give a simultaneous construction for several desired deletions. In Chapter~\ref{ch:coinvariants} this will allow us to align the two signs in one application of the width bound.
+
+% PP Pseudo-Proofs/9_flags/5_cycles.md#9_flags/5_cycles::lem::controlled_shears
+\begin{lemma}\label{lem:flags-cycles-controlled-shears}
+Write $V=J\oplus B$ in a given basis. Let $A=(A^+,A^-)$ be a signed mark with
+\begin{equation*}
+        |A|=\dim A^++\dim A^-\Le\dim J ,
+\end{equation*}
+such that projection to $J$ and to its paired dual is injective on the respective lists. Choose $m$ distinct axes of $B$ with $\dim B\Ge c_p m$.
+
+There are $m$ disjoint cycles as in Definition~\ref{def:flags-cycles-width}, in a single possibly different basis, with the following effect in the given basis. On both lists of $A$ any subproduct sets the corresponding selected coordinates in $B$ to zero and leaves every other coordinate of $B$ unchanged. The coordinates in $J$ may change.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Separating the two readings.} Let $X$ and $L$ be the projections of $A^+$ and $A^-$ to $J$ and $J^\vee$, respectively. We need a decomposition $J=X\oplus Y$ such that restriction of forms from $L$ to $Y$ is injective. By the size assumption the annihilator of $L$ in $J$ contains an $X'$ with $\dim X'=\dim X$. Take a common complement $Y$ of $X$ and $X'$ in $J$. The condition on restriction holds since $X'+Y=J$.
+
+For existence of the common complement, pass to the quotient by $X\cap X'$. There the two images are disjoint and of the same dimension. Pair their basis vectors and take the span of the sums of corresponding vectors. Adjoin a complement to the sum of the two images. The resulting subspace is complementary to each image. Lifting a basis gives the required $Y$.
+
+\textup{(2)}\enspace \emph{Prescribing arbitrary block coordinates.} Use the order $X,B,Y$. For $H:X\to B$ and $K:B\to Y$ take the determinant-one map $b$ with primal and dual actions
+\begin{equation*}
+      b=\begin{pmatrix}
+          1&0&0\\ H&1&0\\0&K&1
+         \end{pmatrix},\qquad
+      (b^{-1})^\vee=\begin{pmatrix}
+          1&-H^\vee&H^\vee K^\vee\\
+          0&1&-K^\vee\\0&0&1
+         \end{pmatrix}.
+\end{equation*}
+Thus the $X$ coordinate on vectors and the $Y^\vee$ coordinate on forms are preserved. Each is injective on its respective list by part 1 and the projection assumptions. In the middle block we add $H$ of the first reading on vectors and subtract $K^\vee$ of the second on forms. Hence the two middle coordinates can be prescribed independently as arbitrary linear maps from the two lists. For the negative sign extend the required map on the image in $Y^\vee$ to the whole space and use duality to choose $K$.
+
+\textup{(3)}\enspace \emph{Realizing the deletions.} Inside $B$ take disjoint coordinate blocks of $c_p$ axes, one for each selected axis $i$, containing that axis. In each block choose a cycle $t_i$ in some basis so that the images of $t_i-1$ in the two actions contain $e_i$ and $e_i^\vee$ respectively. Indeed in the standard cycle basis the images contain $e_2-e_1$ and $e_2^\vee-e_3^\vee$. These pair to one, including in characteristic two. A linear change of basis takes this pair to $e_i,e_i^\vee$, as is seen by completing the vector by a basis of the kernel of the form.
+
+On the two signs write $e_i^+=e_i$, $e_i^-=e_i^\vee$, and $x_i$ for the original coordinate of $x$. Choose the middle coordinates in part 2 so that for every selected $i$,
+\begin{equation*}
+            (t_i-1)b x=-x_i e_i^\epsilon,\qquad x\in A^\epsilon,
+\end{equation*}
+using the action of the corresponding sign. Indeed on each block use $-x_i$ times a preimage of $e_i^\epsilon$. The blocks are disjoint. Their cycles fix both readings, so applying $b^{-1}$ after any subproduct undoes the same additions on the middle coordinates. Consequently
+\begin{equation*}
+     \operatorname{pr}_{B^\epsilon}
+        \Bigl(b^{-1}\Bigl(\prod_{i\in I}t_i\Bigr)b x\Bigr)
+       =\operatorname{pr}_{B^\epsilon}x-\sum_{i\in I} x_i e_i^\epsilon.
+\end{equation*}
+The conjugates $b^{-1}t_i b$ are disjoint cycles in one common basis, as required.
+\end{proof}
+
+The change on the pivot block can be necessary even for a single paired axis. Take $J=\langle e_1,e_2\rangle$ and $\dim B\Ge c_p$, with an axis $e_3$ in $B$. Use the lists spanned by $e_1+e_3$ and $e_2^\vee+e_3^\vee$. Deleting the third coordinate on both lists without changing any of the others would change the pairing from one to zero. The construction allows the paired contribution of the third axis to move into $J$.
+\fi
+
+\section{Names, origins and cuts}\label{sec:flags-names}
+\ifoutline\else
+
+We turn to the two restrictions described at the beginning of the chapter. Following \citet[Appendix~T.6]{HJSub26}, we use a name for the data of an affine action up to change of origin. A subgroup will be specified by a name \emph{and} an origin. We keep track of both.
+
+Throughout $E=\F_q$, $q=p^f$, $k=\F_p$ and $S=\SL_E(V)$. We use the supported scalar of a paired complement in Definition~\ref{def:chart-frames-frame} as the new $S$ after a restriction. We take an absolute lower bound $n_*$ for the scalar dimension. Choose $n_*\Ge64$ so large that dimensions at least $n_*-16$ suffice for the signed modules, scalar cohomology, elementary frame geometry and equal-scalar intervals of Lemmas~\ref{lem:chart-thin-signed-maps}, \ref{lem:chart-thin-hom-quotient}, \ref{lem:chart-extensions-scalar-extensions} and~\ref{lem:chart-parents-equal-interval}. We require dimension at least $n_*$ at the ends of restrictions unless indicated otherwise. Temporary comparisons may use the sixteen extra axes.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::def::name
+\begin{definition}\label{def:flags-names-name}
+Write $\pi:F\to S$ for a finite perfect cover with $p$-kernel $P_F$, and $V^+=V$, $V^-=V^\vee$ for the two signed $E$-spaces. A \emph{name} of sign $\epsilon$ is a class in the $E$-space
+\begin{equation*}
+    N^\epsilon(F)=H^1(F,V^\epsilon).
+\end{equation*}
+Use the additive signed space, with scalar action via $\pi$. A representative satisfies
+$\lambda(gh)=\lambda(g)+\pi(g)\lambda(h)$.
+We quotient by the coboundaries $\delta_b(g)=b-\pi(g)b$. The affine reading of $g$ sends $v$ to $\pi(g)v+\lambda(g)$. Thus an origin $b$ is fixed by a subgroup precisely when the restricted representative there equals $\delta_b$.
+
+Let $N(F)$ denote the pair of name spaces. A signed list $T\Le N(F)$ means a pair of $E$-subspaces $T^\epsilon\Le N^\epsilon(F)$. Take sums, intersections and kernels separately in the two signs, and add dimensions when a single number is wanted. Its reading space is
+\begin{equation*}
+    X(T)=\bigoplus_{\epsilon\in\{+,-\}}
+             \Hom_E(T^\epsilon,V^\epsilon).
+\end{equation*}
+Choose representatives for a basis in each sign and extend linearly. They give a joint cocycle $\lambda_T:F\to X(T)$. An origin $o\in X(T)$ specifies the zero condition $\lambda_T-\delta_o=0$.
+We use compatible representatives and origins on all sublists of a given list. Changing a representative by $\delta_b$ corresponds to changing the chosen origin by $b$.
+
+\end{definition}
+
+We use the coboundary sign of Definition~\ref{def:chart-thin-cocycle}. Thus $ga-a$ in Lemma~\ref{lem:chart-sections-displacement} is the coboundary with parameter $-a$ when $a$ belongs to the module in question.
+
+For example, in $V\rtimes S$ the reading $\lambda(a,g)=a$ gives the usual affine action. For this one name, the zero condition at $0$ cuts out the subgroup $\{(0,g):g\in S\}$. At $b$ it cuts out the conjugate $\{(b-gb,g):g\in S\}$. These subgroups are distinct for $b\ne0$ since $V^S=0$.
+
+Our first observation is that a name is completely determined by the translations of the kernel. Moreover, independent names give independent translations, simultaneously in both signs. We will use this when imposing more than one zero condition.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::lem::translations
+\begin{lemma}\label{lem:flags-names-translations}
+For $\Phi(P)=P^p[P,P]$ one has
+\begin{equation*}
+    N^\epsilon(F)\simeq\Hom_{k[S]}(P_F/\Phi(P_F),V^\epsilon).
+\end{equation*}
+The joint map $g\mapsto(\lambda_T(g),\pi(g))$ is onto $X(T)\rtimes S$. In particular arbitrary origins in this one list are reached by a single element of $P_F$. If a subgroup covers $S$, it can fix at most one origin on each such reading.
+\end{lemma}
+
+\begin{proof}
+A cocycle restricts to an additive equivariant map on the kernel, unchanged by coboundaries. If that map is zero the cocycle is inflated from $S$ and so is a coboundary by the stable first cohomology vanishing (see Lemma~\ref{lem:chart-thin-hom-quotient}).
+Conversely take such an additive map $u$, a section $s:S\to F$ with $s(1)=1$, and the factor set
+$c(g,h)=s(g)s(h)s(gh)^{-1}$. Associativity in $F$ gives
+\begin{equation*}
+ c(g,h)c(gh,l)=s(g)c(h,l)s(g)^{-1}c(g,hl).
+\end{equation*}
+Applying $u$ shows that $u(c(g,h))$ is a two-cocycle with the indicated action. By Lemma~\ref{lem:chart-extensions-scalar-extensions} it is of the form
+\begin{equation*}
+    v(g)+g v(h)-v(gh).
+\end{equation*}
+For $a,b\in P_F$ the product of $a s(g)$ and $b s(h)$ has kernel coordinate
+\begin{equation*}
+    a\, \bigl(s(g)b s(g)^{-1}\bigr)c(g,h).
+\end{equation*}
+Applying $u$ gives $u(a)+g u(b)+v(g)+g v(h)-v(gh)$. Thus $a s(g)\mapsto u(a)+v(g)$ satisfies the cocycle rule, which proves the isomorphism.
+
+The translation image of $P_F$ is an $S$-submodule of the semisimple sum $X(T)$. If proper, a projection of the quotient to a simple gives a nonzero linear combination in one sign vanishing on $P_F$.
+Indeed the signed simples have endomorphism ring $E$ and no cross maps (see Lemma~\ref{lem:chart-thin-signed-maps}). By the isomorphism just proved, this linear combination would give the zero name, contrary to basis independence.
+This proves surjectivity. Two fixed origins differ by a scalar-fixed vector, necessarily zero.
+\end{proof}
+
+When we impose a point condition we retain the terminal of the point stabilizer. We give these subgroups an order. The order goes in the same direction as inclusion of the lists of conditions.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::def::occurrence
+\begin{definition}\label{def:flags-names-occurrence}
+Write $B^\infty$ for the terminal of the derived series, the largest perfect subgroup of $B$. Under a surjection terminals map onto terminals by iteration.
+\begin{itemize}[leftmargin=1.8em]
+\item For a full paired frame $C$ and its complementary scalar $S_C$, \emph{ordinary restriction} gives $F[C]=(\pi^{-1}S_C)^\infty$. A name restricts by restricting the cocycle and projecting to the signed complement.
+\item For a list $T$ with chosen origin write $F(T,o)$, or $F(T)$ when the origins are understood, for the terminal of its zero condition. A \emph{cut} uses a single nonzero name. An \emph{occurrence} in $F$ is the result of a finite chain of cuts, possibly empty. Over a frame $C$ we start the cuts in $F[C]$.
+\item For perfect $L\Le F$ covering the same scalar use the relative elementary grades of Definition~\ref{def:chart-orbits-grades} between $P_F$ and $P_L=P_F\cap L$ with the action of $L$. When these grades are thin in the sense of Definition~\ref{def:chart-thin-thin}, $\mu_F(L)$ is the total multiplicity of moving signed simples. The number for an occurrence over $C$ is computed in $F[C]$.
+\end{itemize}
+We call $\mu_F(L)$ the \emph{rank} of an occurrence $L$ in $F$. It counts moving simple summands over $k$, whereas a frame rank counts paired axes over $E$. We order occurrences over a fixed frame by reverse inclusion. A larger element of this order imposes more conditions.
+\end{definition}
+
+A chain of cuts can use names which are defined only after previous cuts. Its rank is nevertheless intrinsic to the two end groups. We first compute the cost of imposing a list of names already defined on $F$.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::lem::cut
+\begin{lemma}\label{lem:flags-names-cut}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item For a joint quotient $F\to X\rtimes S$ from a list $T$ with its chosen origins, with $X=X(T)$, let $F_Y$ be the terminal of the preimage of $Y\rtimes S$ for $Y\Le X$ an $S$-submodule. Put $H=F_0$. Then $F_Y$ covers $Y\rtimes S$ in that quotient, has thin relative grades above $H$, and
+\begin{equation*}
+    \mu_{F_Y}(H)=\operatorname{length}_{k[S]}Y,\qquad
+    \ker\bigl(N^\epsilon(F_Y)\to N^\epsilon(H)\bigr)
+       =\Hom_{k[S]}(Y,V^\epsilon).
+\end{equation*}
+In particular $\ker(N(F)\to N(F(T)))=T$. Imposing the independent names of a list successively gives exactly its simultaneous terminal.
+\item A perfect subgroup $L$ covering $S$ is an occurrence in $F$ exactly when its relative grades are thin. Every cut chain to it has length $\mu_F(L)$. In any such interval strict subgroup inclusion increases rank in the reverse order.
+\item Suppose $F$ acts on a position $y$ with $F_y$ covering $S$ and thin grades between $P_F$ and $P_y=P_F\cap F_y$. Then $L_y=(F_y)^\infty$ is an occurrence of that same moving count.
+A name vanishes as a class on $L_y$ exactly when its translation map is zero on $P_y$. If the count is positive, there is a nonzero such name. Its affine reading can be centered at $y$, giving an equivariant map of $Fy$ onto the full corresponding affine space.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Joint quotients.} Center the readings by subtracting the stated coboundaries. Since $S$ is perfect and $[Y,S]=Y$, the image $Y\rtimes S$ is perfect. Surjectivity follows from Lemma~\ref{lem:flags-names-translations} and passage to terminals.
+Let $R$ be the kernel of the joint quotient. This group normalizes $H$ and each $F_Y$, by their characteristic definition in the corresponding preimages. In particular
+$[R,H]\Le P_H$. The relative layers from $R\cap F_Y$ down to $P_H$ are static for $H$, and the quotient of $P_{F_Y}$ by $R\cap F_Y$ is exactly $Y$. This computes the moving count by the equivariant refinement of Lemma~\ref{lem:chart-orbits-refinement}.
+To see why the layers inside the kernel contribute zero, take an $H$-invariant elementary section with both endpoints between $P_H$ and $R\cap F_Y$. The lower endpoint contains every commutator of $H$ with the upper endpoint.
+
+A name on $F_Y$ restricting to zero on $H$ has a translation map $u$ vanishing on $P_H$. For $r\in R\cap F_Y$ and $h\in H$ we have $hrh^{-1}r^{-1}\in P_H$, hence $\pi(h)u(r)=u(r)$. Since $H$ covers $S$, the restriction of $u$ to $R\cap F_Y$ vanishes.
+Conversely every scalar map from $Y$ gives the indicated cocycle by the affine quotient. This proves the kernel identity by Lemma~\ref{lem:flags-names-translations}.
+For a partial list $T_0\Le T$ the remaining directions $Y$ are the readings that vanish on $T_0$. The kernel of restriction from $F$ to the terminal for $T_0$ is $T_0$ itself by the formula applied to $T_0$. Thus on this terminal each name independent of $T_0$ has full translation image. Taking consecutive terminals is equivalent to imposing the zeros together, since every perfect subgroup satisfying all the zeros survives every step.
+
+\textup{(2)}\enspace \emph{First available cut.} Relative grades are additive over nested perfect groups covering one scalar. To see this, for $L\Le J\Le F$ insert $P_J$ between $P_F$ and $P_L$, use the constituent filtrations on the two intervals, and compare to the original by Lemma~\ref{lem:chart-orbits-refinement}.
+On simple sections the normal $p$-kernel acts trivially by the fixed vector argument. Thus restricting the $J$-action to $L$ preserves these sections as simple modules, since both groups have the same scalar image. Thin elementary extensions split by Lemma~\ref{lem:chart-thin-thin-split}. In particular when the grades are thin,
+\begin{equation*}
+    \mu_F(L)=\mu_F(J)+\mu_J(L).
+\end{equation*}
+Thus thinness on the two shorter intervals suffices and also follows from thinness on the whole. By the first part a cut consumes one moving constituent.
+
+Conversely suppose $L<F$ has thin relative grades. Write $P=P_F$ and
+$Q=P/(P_L\Phi(P))$. The denominator is normal in $P$ because it contains $\Phi(P)$, and $L$ normalizes it. The quotient is nonzero by the finite $p$-group Frattini property. Indeed $P_L<P$ lies in a maximal subgroup, which is normal of index $p$ and contains $\Phi(P)$. The equality $F=PL$ gives the epimorphism
+\begin{equation*}
+    F\longrightarrow Q\rtimes S,\qquad
+    a l\longmapsto (\bar a,\pi(l)).
+\end{equation*}
+Its well-definedness uses $P\cap L=P_L$. The action on $Q$ is the actual conjugation action since $P$ acts trivially there. The elementary quotient $Q$ is thin by refinement and splitting. Indeed $P_L\Phi(P)$ is $L$-invariant, and all the simple constituents above it occur in the interval under consideration.
+Perfection of $F$ excludes any nonzero trivial quotient. Projection to one signed simple therefore yields a cut retaining $L$. Repeat on its proper zero terminal.
+Finiteness ends the chain at $L$, and additivity gives the asserted strictness and count.
+
+\textup{(3)}\enspace \emph{A genuine position.} The group $F_y$ normalizes $L_y$, so $[P_y,L_y]\Le P_{L_y}$ and the added grades are fixed. Also $L_y$ covers $S$. Apply part 2. If a name is zero on $L_y$, make its representative zero there by a change of origin. For $a\in P_y$ and $l\in L_y$ the cocycle identity then gives
+\begin{equation*}
+    0=\lambda(ala^{-1})=(1-\pi(l))\lambda(a).
+\end{equation*}
+Thus the translation on $P_y$ is zero. Conversely, vanishing there gives a cocycle on $S$ after restriction to $F_y$. This is a coboundary by Lemma~\ref{lem:chart-thin-hom-quotient}. When the count is positive the first cut from part 2 gives a nonzero such name.
+Center it so that $\lambda(F_y)=0$. Now $w(gy)=\lambda(g)$ is well defined and equivariant for the affine action. Its image is full by Lemma~\ref{lem:flags-names-translations}.
+\end{proof}
+
+The loss of ordinary axes is measured separately. If we project an affine action off those axes, the lost coordinates can no longer move under a perfect group with the smaller scalar.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::lem::ordinary_restriction
+\begin{lemma}\label{lem:flags-names-ordinary-restriction}
+Nested ordinary restrictions compose. Restriction of names to $F[C]$ is injective, sends cuts to cuts with the projected origins, and preserves the rank of an occurrence. A perfect group inside $F$ with scalar $S_C$ lies in $F[C]$.
+\end{lemma}
+
+\begin{proof}
+Terminal maximality gives composition and the final containment. In a one-name affine quotient $V^\epsilon\rtimes S$, the preimage of $S_C$ has terminal image $V_C^\epsilon\rtimes S_C$, where $V_C$ denotes the paired complement.
+Indeed the other coordinates are fixed by $S_C$ and all of $V_C^\epsilon$ is spanned by scalar differences. Hence a nonzero name remains nonzero on perfect restriction.
+
+On $F[C]$ the other coordinates of the cocycle give a homomorphism to an additive abelian group, which is zero by perfection. The largest perfect subgroup satisfying a cut with scalar restricted to $S_C$ is consequently both the restricted cut terminal and the cut terminal on $F[C]$ using the projected origin.
+Iterate through the cuts and apply Lemma~\ref{lem:flags-names-cut} for the rank.
+\end{proof}
+\fi
+
+\section{Pasting across two affine restrictions}\label{sec:names-affine}
+\ifoutline\else
+
+We now prove three assertions of the same form. In each square of Figure~\ref{fig:restrictions} the arrows denote restriction of names. The labels are groups, with the name spaces understood. For any one sign and any two classes at the upper right and lower left, agreement at the lower right is necessary and sufficient for them to come from a \emph{unique} class at the upper left. Such a diagram is called a pullback. In the notation $U\times_W V$ we take the pairs in $U\times V$ with equal images in $W$.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/restrictions}
+    \caption{The three pullbacks of name spaces. The affine square uses $Y_1+Y_2=X$. The ordinary square uses orthogonal disjoint frames $B,C$. In the mixed square $L$ is obtained by cuts in $F$.}
+    \label{fig:restrictions}
+\end{figure}
+
+For the first square, remove the common part of two classes by extending their restriction at $H=F_0$. After this, only linear maps on $Y_1,Y_2$ remain. The extension at $H$ is the step where we use the result on intervals with a common scalar from Chapter~\ref{ch:nodes}.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::lem::affine
+\begin{lemma}\label{lem:flags-names-affine}
+In a joint quotient with terminals $F_Y$ as in Lemma~\ref{lem:flags-names-cut}, let $Y_1,Y_2$ be $S$-submodules with $Y_1+Y_2=X$. In both signs restriction induces an isomorphism
+\begin{equation*}
+    N(F)\ \longrightarrow\
+    N(F_{Y_1})\times_{N(F_{Y_1\cap Y_2})} N(F_{Y_2}).
+\end{equation*}
+In particular take lists $A,B$ of imposed names with representatives and origins restricted from $A+B$. Two names on $F(A)$ and $F(B)$ agreeing on $F(A+B)$ paste uniquely to $F(A\cap B)$. The required lower bound on the scalar dimension is independent of the number of names.
+\end{lemma}
+
+\begin{proof}
+\emph{Generating the two sides.} Write $H=F_0$. For a decomposition of $Y$ as a sum of simple submodules $W$, the groups $F_W$ together with $H$ generate $F_Y$. Indeed they generate its full image in $Y\rtimes S$. The residual kernel in $F_Y$ normalizes every one of them, so their join is normal in $F_Y$ with $p$-group quotient. Perfection gives equality.
+
+\emph{Extending the common part.} Fix a sign, and suppose the two classes on $F_{Y_i}$ agree on $F_{Y_1\cap Y_2}$. To reduce to maps on $Y_i$ we need one extension of their common restriction $\lambda$ on $H$ to $F$. If it is zero use zero.
+Otherwise choose one representative and one cut $H_0$ of $H$ at that representative. For each simple summand $W$ in either of the two chosen decompositions, put $U=F_W$.
+On $U$ restrict the corresponding given class. Its representative can be adjusted by a coboundary to agree exactly on $H$. Cut $U$ with this representative at the chosen origin and call the result $U_0$.
+We have $H_0\Le U_0$ by perfection, while $H\not\Le U_0$ because the chosen name on $H$ is nonzero. The two chains give
+\begin{equation*}
+    \mu_U(H_0)=\mu_U(H)+\mu_H(H_0)=2,\qquad
+    \mu_{U_0}(H_0)=2-\mu_U(U_0)=1.
+\end{equation*}
+Here relative thinness follows along the chain through $H$ and then by refinement on the other chain. The join of perfect subgroups is perfect. Since $U_0$ is not contained in $H$ (they have equal rank over $H_0$ and are distinct), the rank-one interval from $H$ to $U$ gives $\langle H,U_0\rangle=U$.
+As $W$ varies, the subgroups $U=F_W$ together with $H$ generate $F$ since $Y_1+Y_2=X$. Replacing each $U$ by $U_0$ now shows that $F$ is generated by the immediate perfect overgroups $H,U_0$ of $H_0$ just constructed.
+The full relative grades from $F$ to $H_0$ are thin, using first the actual quotient $X$ and the static remainder above $H$, then the single cut in $H$.
+
+Apply Lemma~\ref{lem:chart-parents-equal-interval} to this family in the common scalar $S$. Put
+\begin{equation*}
+    Q=P_F/(P_{H_0}\Phi(P_F)).
+\end{equation*}
+This pointed elementary quotient contains the image of $P_H$ as one simple summand. The natural surjection from $P_H/(P_{H_0}\Phi(P_H))$ to this summand is an isomorphism, since the former is nonzero, has no trivial quotient and has at most one moving constituent by the one-cut rank. Here we used the same Frattini quotient argument as in part~2 of Lemma~\ref{lem:flags-names-cut}, applied to $H_0<H$.
+The translation of $\lambda$ thus gives a scalar map on this summand. Extend by a scalar-module complement in $Q$. The resulting name on $F$ extends $\lambda$ by Lemma~\ref{lem:flags-names-translations}.
+The required dimension is independent of the number of summands in either decomposition.
+
+\emph{Pasting the remainders.} Subtract that extension on the two sides. By the restriction-kernel formula in Lemma~\ref{lem:flags-names-cut} the remainders are scalar maps $u_i$ on $Y_i$. They agree on the intersection. Therefore $y_1+y_2\mapsto u_1(y_1)+u_2(y_2)$ gives their unique common extension on $X$.
+This proves existence. A name restricting to zero on both sides vanishes on $H$, and the corresponding scalar map on $X$ vanishes on $Y_1+Y_2$. This proves uniqueness.
+For actual representatives agreeing on the common terminal, the two coboundary adjustments use the same vector since this terminal has no fixed moving vector.
+
+For the final assertion use $X(A+B)$ and the residual directions $Y_A,Y_B$ of readings vanishing on $A,B$ respectively. Their sum consists of all readings vanishing on $A\cap B$, and their intersection consists of the readings vanishing on $A+B$. These equalities follow by choosing bases adapted to the two subspaces in each sign.
+Work in the terminal for their sum, using its genuine joint quotient. All indicated smaller terminals are unchanged by maximality among perfect subgroups.
+\end{proof}
+\fi
+
+\section{Pasting across two ordinary restrictions}\label{sec:names-kernel-join}
+\ifoutline\else
+
+For ordinary restrictions we have two groups $F[B]$ and $F[C]$, both normalized by the full kernel $P_F$. Their own kernels can be smaller. We first show that they generate all of $P_F$. We will use no description of the intersection of the two kernels.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::lem::kernel_join
+\begin{lemma}\label{lem:flags-names-kernel-join}
+Assume the ambient scalar $S$ has dimension at least $n_*-16$. For disjoint mutually orthogonal full paired frames $B,C$ whose sum has complementary dimension at least three, let $P=P_F$, $P_B=P_{F[B]}$ and $P_C=P_{F[C]}$. Then
+\begin{equation*}
+    \langle F[B],F[C]\rangle=F,\qquad P=P_B P_C.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Both terminals are normalized by $P$. Their images generate $S$ by Lemma~\ref{lem:chart-frames-join}, so their join is normal with $p$-group quotient, hence all of $F$.
+The two kernel subgroups are normal in $P$, and
+\begin{equation*}
+    [P,F[B]]\Le P_B,\qquad [P,F[C]]\Le P_C.
+\end{equation*}
+Thus $P_B P_C$ is a subgroup normalized by both terminals. Each terminal acts trivially on $P/(P_B P_C)$. As the two terminals generate $F$, this quotient is central in the perfect group $F/(P_B P_C)$, an extension of $S$.
+If the kernel is nonzero, factor out an index-$p$ subgroup of this central kernel. This gives a perfect central extension of the \emph{ambient} $S$ by a group of order $p$. It splits by Lemma~\ref{lem:chart-extensions-scalar-extensions}, contradicting perfection.
+\end{proof}
+
+On $F[B]$ the translations are initially known only on $P_B$, and their values lack the coordinates in $B$. We use vanishing of first cohomology to extend the translation map from $P_B$ to $P_F$. Its values still lie in $V_B$. The map on the other side supplies the missing $B$ coordinates. The question is then whether the resulting vector transforms correctly even under matrices which mix the different summands.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::lem::ordinary
+\begin{lemma}\label{lem:flags-names-ordinary}
+Let $B,C$ be disjoint mutually orthogonal full paired frames. Outside $B+C$ assume dimension at least $n_*$, or $n_*-1$ if both frames are single axes. Restriction induces an isomorphism
+\begin{equation*}
+    N(F)\ \longrightarrow\
+    N(F[B])\times_{N(F[B+C])}N(F[C]).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Injectivity follows from Lemma~\ref{lem:flags-names-ordinary-restriction}. We work with the two full frames at once. Let $P=P_F$. Write $V_D$ for the complementary primal space at a full frame $D$, and $P_D=P_{F[D]}$.
+We prove the primal case. Interchanging the paired spaces and using the inverse transpose action gives the dual case.
+
+\textup{(1)}\enspace \emph{Extending each translation to the full kernel.} Let $f_B,f_C$ be compatible names. Any $a\in P_C$ normalizes $F[B]$ and $F[B+C]$. Conjugating $f_C$ by $a$ does not change its class because the action is inner. More explicitly, on a cocycle $z$ and an inner transporter $a$ one has
+\begin{equation*}
+    \pi(a)z(a^{-1}ga)=z(g)+(\pi(g)-1)z(a).
+\end{equation*}
+Therefore $a f_B$ agrees with $f_B$ on $F[B+C]$, and by injectivity on $F[B]$. The translation $u_B:P_B\to V_B$ is invariant under conjugation by $P_B$ since it is additive. It is also invariant under $P_C$ by the preceding argument. Thus it is invariant under all of $P$ by Lemma~\ref{lem:flags-names-kernel-join}.
+
+For $x\in P$ define a cocycle on $F[B]$ by
+\begin{equation*}
+    c_x(a)=u_B(axa^{-1}x^{-1}).
+\end{equation*}
+The argument of $u_B$ lies in $P_B$ by Lemma~\ref{lem:flags-names-kernel-join}. To check the cocycle formula write
+\begin{equation*}
+ (ab)x(ab)^{-1}x^{-1}
+   =a(bxb^{-1}x^{-1})a^{-1}\,(axa^{-1}x^{-1}).
+\end{equation*}
+Equivariance of $u_B$ gives $c_x(ab)=\pi(a)c_x(b)+c_x(a)$. For $a\in P_B$ the elements $a$ and $xa^{-1}x^{-1}$ have opposite images by the $P$-invariance just proved. Thus $c_x$ descends to $S_B$. Also $c_{xy}=c_x+c_y$, since
+\begin{equation*}
+ axy a^{-1}(xy)^{-1}=(axa^{-1}x^{-1})\,x(aya^{-1}y^{-1})x^{-1}.
+\end{equation*}
+
+By Lemma~\ref{lem:chart-thin-hom-quotient} and $V_B^{S_B}=0$ there is a unique $\widetilde u_B(x)\in V_B$ with
+\begin{equation*}
+    c_x(a)=(\pi(a)-1)\widetilde u_B(x)
+    \qquad(a\in F[B]).
+\end{equation*}
+Uniqueness gives additivity. For $x\in P_B$ equivariance of $u_B$ gives $c_x(a)=(\pi(a)-1)u_B(x)$, hence agreement on $P_B$. Also $c_{axa^{-1}}(g)=\pi(a)c_x(a^{-1}ga)$ for $a,g\in F[B]$, proving equivariance for $F[B]$. Since an additive map to $V_B$ kills $\Phi(P)$, we have an $S_B$-equivariant $k$-linear map $\widetilde u_B:M=P/\Phi(P)\to V_B$.
+Here the action of $F$ on $M$ factors through $S$ since inner conjugation by $P$ acts trivially. Construct $\widetilde u_C$ the same way. Their projections to $W=V_{B+C}$ agree on the image of $P_{B+C}$ by hypothesis, hence on $M$. Indeed the remaining quotient is $S_{B+C}$-trivial since $[P,F[B+C]]\Le P_{B+C}$, and $W$ has no nonzero fixed vectors.
+
+\textup{(2)}\enspace \emph{Two commuting shears.} Use the primal decomposition $V=B\oplus C\oplus W$, denoting the primal lists by $B,C$. The agreement of the two $W$ components gives a unique $k$-linear $u:M\to V$ with the two prescribed projections. On $\Hom_k(M,V)$ let $S$ act by $g\cdot u=g u g^{-1}$. Set $\Delta_g=g\cdot u-u$. Then
+\begin{equation*}
+    \im\Delta_g\Le B\quad(g\in S_B),\qquad
+    \im\Delta_h\Le C\quad(h\in S_C).
+\end{equation*}
+These containments follow by projecting, since $S_B$ commutes with projection off $B$ and $S_C$ with projection off $C$. Take paired bases and let $g=1+\lambda e_i e_j^\vee$ be an elementary shear of $S_B$, with distinct axes $i,j$ in $C\oplus W$. Take a basis vector $w$ of $W$ different from both, possible since $\dim W\Ge3$, and any $\beta\in B^\vee$, extended by zero on $C\oplus W$. Then $h=1+w\beta$ belongs to $S_C$ and commutes with $g$, since $\beta(e_i)=0$ and $e_j^\vee(w)=0$. On the space of maps this gives
+\begin{equation*}
+    (g-1)\Delta_h=(h-1)\Delta_g.
+\end{equation*}
+In evaluating the left side at $x$ we take $g\Delta_h(g^{-1}x)-\Delta_h(x)$. Thus its values lie in $gC+C$. Similarly the values on the right lie in $hB+B$. Consequently the two images lie in $C+Ee_i$ and $B+Ew$ respectively. These subspaces are disjoint, so both sides vanish. The $W$ component on the right at $x\in M$ is $w\beta(\Delta_g(h^{-1}x))$. Varying $x$ and $\beta$ gives $\Delta_g=0$.
+
+These shears generate $S_B$. Interchanging $B,C$ also gives equivariance for $S_C$. Together the two groups generate $S$ by Lemma~\ref{lem:flags-names-kernel-join}. The isomorphism of Lemma~\ref{lem:flags-names-translations} now supplies the required class on $F$.
+\end{proof}
+\fi
+
+\section{Combining the two restrictions}\label{sec:names-mixed}
+\ifoutline\else
+
+The third square in Figure~\ref{fig:restrictions} puts ordinary and affine restrictions together. Its proof reduces it to the ordinary square by using one extra axis. We are also going to paste along a path of cuts, where each next name might be defined only at its own step.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::lem::mixed
+\begin{lemma}\label{lem:flags-names-mixed}
+For an occurrence $L$ of $F$ and a full frame $B$, restriction induces an isomorphism
+\begin{equation*}
+    N(F)\ \longrightarrow\
+    N(F[B])\times_{N(L[B])}N(L).
+\end{equation*}
+If two actual representatives agree on $L[B]$ after projecting the second to the complement, there is a representative on $F$ matching them both with these same coordinate conventions.
+\end{lemma}
+
+\begin{proof}
+Consider first one axis $B$ and one cut with name $t$ giving $L$. Let $f$ on $F[B]$ and $g$ on $L$ have the stated agreement. Use an element of $L$ to carry $B$ to an orthogonal disjoint axis $C$, possible since $L$ covers $S$.
+The transported name $f'$ on $F[C]$ agrees with $g$ on $L[C]$ because $g$ is invariant under inner transport. Thus the restrictions of $f,f'$ differ on $F[B+C]$ by a name vanishing on $L[B+C]$.
+By Lemma~\ref{lem:flags-names-ordinary-restriction} and Lemma~\ref{lem:flags-names-cut} this difference is zero or a multiple of the restriction of $t$ in its sign.
+If $f|_{F[B+C]}-f'|_{F[B+C]}$ is $\alpha$ times the restriction of $t$, add $\alpha t|_{F[C]}$ to $f'$. It still agrees with $g$ on $L[C]$ because $t$ vanishes on $L$. Only one auxiliary axis beyond $B$ is needed here, within the scalar spare.
+
+The original $f$ and the adjusted $f'$ paste by Lemma~\ref{lem:flags-names-ordinary}. The restriction of the result to $L$ agrees with $g$ on $L[B]$, so equals $g$ by ordinary injectivity.
+Uniqueness follows by the same injectivity on $F$. For the general case choose a decomposition into paired axes and a sequence of cuts
+\begin{equation*}
+ B=b_1+\cdots+b_m,\qquad F=L_0\Ge L_1\Ge\cdots\Ge L_s=L.
+\end{equation*}
+In the grid with entry $N(L_i[b_1+\cdots+b_j])$ at $(i,j)$, the given classes supply row $s$ and column $m$ by restriction. By Lemma~\ref{lem:flags-names-ordinary-restriction} each small square is of the type just proved.
+Take the remaining rows in decreasing order of $i$, and in each take the columns in decreasing order of $j$. At $(i,j)$ paste the entries at $(i+1,j)$ and $(i,j+1)$ agreeing at $(i+1,j+1)$. This proves the assertion for arbitrary finite lengths.
+
+Finally choose a representative on $F$ matching the given one exactly on $L$ by a coboundary. Its difference from the prescribed representative on $F[B]$ is a coboundary vanishing on $L[B]$.
+Its defining vector is therefore fixed by the full complementary scalar and equals zero. This proves the assertion on representatives.
+\end{proof}
+
+We record the consequence for a list of additional conditions. Independence on the final group allows us to move them back past every step of the path. In applying the result it is important that all origins in this additional list are prescribed together.
+
+% PP Pseudo-Proofs/9_flags/6_names.md#9_flags/6_names::lem::exchange
+\begin{lemma}\label{lem:flags-names-exchange}
+Let $L$ be an occurrence of $F$. Suppose $R\Le N(F)$ restricts injectively to $L$. Fix common origins for this list. Write $F'=F(R)$ and $L'=L(R|_L)$. Then $L'$ is an occurrence in $F'$ of the same relative rank as $L$ in $F$, and
+\begin{equation*}
+    \begin{gathered}
+        L'=(L\cap F')^\infty,\qquad N(F)\simeq N(L)\times_{N(L')} N(F'),\\
+        \ker(N(F')\to N(L'))=\im \bigl(\ker(N(F)\to N(L))\to N(F')\bigr).
+    \end{gathered}
+\end{equation*}
+One may also take $L$ to be an occurrence in an ordinary restriction $F[C]$ and $R$ a list on $F$ restricting injectively to $L$ after projection off $C$. In this case $L'$ is an occurrence in $F'[C]$ of rank $\mu_{F[C]}(L)$, and the displayed identities hold with ordinary projection in the maps to $N(L)$ and $N(L')$.
+\end{lemma}
+
+\begin{proof}
+At any parent on a cut path to $L$ the names of $R$ are still independent. The next cut name is independent of them since it vanishes as a class on $L$, whereas no nonzero combination of the additional names does. Impose these two lists together in the parent's joint quotient.
+By Lemma~\ref{lem:flags-names-cut}, imposing either first leaves a genuine independent list for the other. The common terminal is the terminal of the intersection, since every perfect subgroup satisfying both sets of zeros lies in both iterated terminals.
+This also shows that the corresponding residual cut still has rank one. Iterating gives an occurrence in $F'$ of the same rank, with terminal $(L\cap F')^\infty$.
+
+By Lemma~\ref{lem:flags-names-affine} the square of the four name spaces is a pullback. Paste these squares down the path. Explicitly, a pair of compatible classes at the final child and the first restricted parent determines data on the last square by restricting the latter class down the whole restricted path.
+Paste on that last square, then proceed backward one parent at a time. This proves existence and uniqueness. A class on $F'$ vanishing on $L'$ pastes with zero on $L$, giving the kernel identity.
+For an initial ordinary restriction use the pullbacks
+\begin{equation*}
+    N(F)\simeq N(F[C])\times_{N(F'[C])}N(F'),\qquad N(F[C])\simeq N(L)\times_{N(L')}N(F'[C]).
+\end{equation*}
+The first is Lemma~\ref{lem:flags-names-mixed} for the occurrence $F'$. The second is the result just proved inside $F[C]$, since Lemma~\ref{lem:flags-names-ordinary-restriction} identifies $F'[C]$ with the terminal for the projected list and origins. Substitution gives the desired pullback and hence the kernel identity. The rank assertion holds inside $F[C]$. Finally a perfect subgroup of $L\cap F'$ lies in $F'[C]$, so the terminal of the intersection is still $L'$.
+\end{proof}
+\fi
+
+\section{A joint witness on a partial mark}\label{sec:flags-witness}
+\ifoutline\else
+
+Now take a finite cover $\pi:H\to\SL_E(V)$ with $p$-kernel. We allow $H$ to be imperfect. Keep $V^+=V$, $V^-=V^\vee$ and the bound $n_*$ from Section~\ref{sec:flags-names}. We follow the argument of \citet[Appendices~T.6 and~T.7]{HJSub26} for simultaneous choices of lifts.
+
+Consider again the three affine actions at the beginning of the chapter. Suppose we want one group element over a given $g$ to fix $x,y,z$ in these actions. Fixing $x,y$ determines $u,v$. With these translations, the last condition is
+\begin{equation*}
+               g(z-x-y)=z-x-y .
+\end{equation*}
+Thus the individual points may occupy three axes, even though their joint stabilizer projects onto the full pointwise stabilizer of a single vector. The analogous criterion for many actions will be given by a quotient of the multiplicity space of each sign.
+
+% PP Pseudo-Proofs/9_flags/7_witness.md#9_flags/7_witness::def::support
+\begin{definition}\label{def:flags-witness-support}
+For a signed mark $D=(D^+,D^-)$ let $T_D$ be its pointwise scalar stabilizer and write $|D|=\dim_E D^++\dim_E D^-$ for its size. A witness at $D$ for a tuple in an $H$-set means that the \emph{joint} pointwise stabilizer of that tuple maps onto a group containing $T_D$. We use this also for a set by listing its members.
+
+In particular, if the entries are $z_i$, the test is
+\begin{equation*}
+    T_D\Le\pi\bigl(\bigcap_i H_{z_i}\bigr).
+\end{equation*}
+The intersection is taken before projection. A witness of size at most $b$ is one at a mark with $|D|\Le b$. The size bounds the minimum rank of a paired frame completing the mark. A line of vectors and a line of forms have total size two. The minimum rank is two if the line of forms annihilates the vector line and one otherwise (see Lemma~\ref{lem:chart-frames-completion}).
+
+Use a size limit $b$ with $\dim V\Ge n_*+2b$. When comparing to a full frame $X$, require at least $n_*+b$ axes off $X$. The full frame itself need not have size at most $b$.
+\end{definition}
+
+If two marks witness the same tuple, their pointwise scalar stabilizers lie in the same image. When the dimension permits the scalar generation argument, the intersection of the marks is again a witness mark.
+
+% PP Pseudo-Proofs/9_flags/7_witness.md#9_flags/7_witness::lem::least
+\begin{lemma}\label{lem:flags-witness-least}
+If a tuple has a witness on a mark of size at most $b$, it has a least such mark, contained sign by sign in every qualifying mark of size at most $b$. This least mark is also contained in every full frame $X$ with the specified spare at which the tuple has a witness. A subtuple has a weakly smaller least mark.
+\end{lemma}
+
+\begin{proof}
+For two small marks the sum of the signed dimensions is at most $2b$. By Lemma~\ref{lem:chart-frames-join} their pointwise stabilizers generate the pointwise stabilizer of the intersection.
+Both are contained in the image of the same joint stabilizer. Intersect the finitely many qualifying marks. For comparison against $X$, first complete the small mark in projection off $X$ at cost at most $b$ by Lemma~\ref{lem:chart-frames-completion}.
+Thus Lemma~\ref{lem:chart-frames-join} applies also to these two marks. Their intersection is small, so the claimed containment follows from minimality.
+The last assertion follows by enlarging the joint stabilizer.
+\end{proof}
+
+For a partial mark $D$ one must distinguish $V/D^+$ from the middle natural module, which can be smaller. For instance, when $D^+=0$ and $D^-$ has dimension one, $V/D^+$ has a trivial quotient of dimension one. Yet it has no nonzero fixed vector. We will need both this last property and the vanishing of first cohomology.
+
+% PP Pseudo-Proofs/9_flags/7_witness.md#9_flags/7_witness::lem::affine_origin
+\begin{lemma}\label{lem:flags-witness-affine-origin}
+Suppose the middle dimension of $T_D$ is at least $n_*$. Then
+\begin{equation*}
+    (V^\epsilon/D^\epsilon)^{T_D}=0,\qquad
+    H^1(T_D,V^\epsilon/D^\epsilon)=0.
+\end{equation*}
+Fix a subgroup of $H$ mapping onto $T_D$ and take $M$ minimal by inclusion among its subgroups still mapping onto $T_D$. On every affine space acted on by $M$ with linear part the pullback of a sum of the full signed modules, $M$ has a fixed point.
+The same subgroup works simultaneously on any number of such spaces. On passage to the quotient by the corresponding copies of $D^+$ and $D^-$, the fixed point is unique.
+\end{lemma}
+
+\begin{proof}
+\emph{The quotient action.} Write $X=D^+\cap\ker D^-$ and $W=\ker D^-/X$. We view $W$ inside $V/D^+$ via the natural injection. For $g\in T_D$ and $a\in V$, the displacement $ga-a$ lies in $\ker D^-$. Its class in $W$ vanishes for every $g$ exactly when $a\in D^+$, by Lemma~\ref{lem:chart-sections-displacement} with the two marks equal. Here we take a minimum completion of $D$ and its full middle group as the common support. This proves the zero fixed space.
+
+The action modulo $W$ is trivial. Every cocycle into $V/D^+$ therefore lands in $W$ by perfection of $T_D$ (see Lemma~\ref{lem:chart-frames-normal-generation}). By the same displacement formula the cocycle has values $ga-a\bmod X$ for one $a\in V$. Inside $V/D^+$ it is the coboundary of $-a\bmod D^+$. Dualizing gives both conclusions for the other sign.
+
+\emph{Lifting an origin.} The chosen $M$ is perfect, since its terminal still covers $T_D$. Consider one primal affine coordinate. Choose an origin and project to $V/D^+$. The displacement modulo $W$ is a homomorphism to an abelian group, so all displacements lie in $W$ by perfection.
+The translations of the kernel over $T_D$ thus form a submodule of $W$ for the middle special linear group. If nonzero they fill $W$ by Lemma~\ref{lem:chart-thin-signed-maps}. Then the stabilizer in $M$ of any point of this quotient coordinate still covers $T_D$, since kernel translations correct the entire displacement.
+It is proper, contradicting minimality. Thus the action on the quotient factors through $T_D$, where the cocycle calculation supplies a fixed point. Its full fiber has linear action trivial along $D^+$, so its translations are a homomorphism from the perfect group $M$.
+Every point in the fiber is fixed. The same argument in each signed coordinate of each space uses this very $M$. Uniqueness in the quotient follows from the zero fixed space.
+\end{proof}
+
+We apply the preceding result to the product of all the fibers of a tuple. A point above one entry will be called a lift. The same lower point can occur several times with different lifts.
+
+% PP Pseudo-Proofs/9_flags/7_witness.md#9_flags/7_witness::def::affine_step
+\begin{definition}\label{def:flags-witness-affine-step}
+Let $\cU\to\cB$ be a surjective map of finite $H$-sets. For each $z\in\cB$ suppose the fiber is an affine space with direction
+\begin{equation*}
+    \bigoplus_{\epsilon} V^\epsilon\otimes_E I_z^\epsilon,
+\end{equation*}
+where $I_z^\epsilon$ are finite-dimensional multiplicity spaces. The stabilizer $H_z$ acts by affine maps with linear part $\pi$ on the signed factor and identity on multiplicities.
+We allow one or both directions to be zero. For a tuple $(z_i)$ use the direct sums $I^\epsilon=\bigoplus_i I_{z_i}^\epsilon$. Repetitions are allowed in the tuple.
+The joint stabilizer of the lower tuple acts on the product of these fibers.
+\end{definition}
+
+In each multiplicity space we will obtain a subspace $J^\epsilon$. Adding a term in $V^\epsilon\otimes_E J^\epsilon$ to a tuple of lifts will preserve the existence of a joint witness at each of the marks under consideration. Its projected stabilizer outside the specified scalar group may change. Such a term need not itself be available as a translation in the original fibers. It suffices to correct the displacement modulo the mark and then use perfection on the remaining coordinates.
+
+% PP Pseudo-Proofs/9_flags/7_witness.md#9_flags/7_witness::lem::witness
+\begin{lemma}\label{lem:flags-witness-witness}
+In the preceding setting let a tuple $(z_i)$ have least witness mark $D$. There exist a tuple $a_*$ of lifts with a witness at $D$ and subspaces $J^\epsilon\Le I^\epsilon$ with the following property. For any mark $C\Ge D$ with at least $n_*$ middle axes, a tuple $a$ of lifts has a witness at $C$ exactly when
+\begin{equation}\label{eq:joint-witness}
+    (a-a_*)^\epsilon\ \in\
+    V^\epsilon\otimes_E J^\epsilon+C^\epsilon\otimes_E I^\epsilon
+    \qquad(\epsilon=+,-).
+\end{equation}
+One may replace $a_*$ by $a_*+\sum_\epsilon w^\epsilon$ with $w^\epsilon\in V^\epsilon\otimes_E J^\epsilon$ without changing the criterion. To test the displayed membership, project the multiplicity space to $I^\epsilon/J^\epsilon$. All the residual vectors or covectors of the difference must lie on $C^\epsilon$.
+\end{lemma}
+
+\begin{proof}
+\emph{Finding the common translation space.} Take the joint stabilizer $B$ of the lower tuple and put $L=(B\cap\pi^{-1}T_D)^\infty$, $R=L\cap\ker\pi$. Choose one minimal subgroup of $L$ over $T_D$. It fixes a tuple $a_*$ by Lemma~\ref{lem:flags-witness-affine-origin}. Thus $L$ is the product of $R$ and this chosen subgroup.
+
+Write
+\begin{equation*}
+    C_D^\epsilon=V^\epsilon/D^\epsilon,\qquad
+    W_D^\epsilon=((D^{-\epsilon})^\perp+D^\epsilon)/D^\epsilon.
+\end{equation*}
+The latter is the copy of the signed middle module used in Lemma~\ref{lem:flags-witness-affine-origin}. The action on $C_D^\epsilon/W_D^\epsilon$ is trivial, so the displacement of $a_*$ there is a homomorphism from $L$ and vanishes by perfection. Hence the joint translation image of $R$ modulo $D$ lies in the two $W_D^\epsilon$ isotypes.
+It is invariant under their full middle special linear group. They are nonisomorphic simple additive modules with endomorphism field $E$ by Lemma~\ref{lem:chart-thin-signed-maps}. The joint image is therefore of the form
+\begin{equation*}
+    \bigoplus_\epsilon W_D^\epsilon\otimes_E J^\epsilon.
+\end{equation*}
+Indeed this sum of simple ambient modules is semisimple, and every embedding of a simple summand is a tuple of $E$-scalar maps into the corresponding sign. Any correlations within a sign are retained by $J^\epsilon$.
+
+\emph{Necessity.} A witness for $a$ at $C$ yields a perfect subgroup covering $T_C$ inside $L$, by taking the terminal of the appropriate preimage in the joint stabilizer of $a$.
+Here $T_C\Le T_D$ and the joint stabilizer of $a$ is contained in $B$. Project the signed differences to
+\begin{equation*}
+  (V^\epsilon/C^\epsilon)\otimes_E(I^\epsilon/J^\epsilon).
+\end{equation*}
+All displacements of $a_*$ under $L$ vanish in this projection, since $L$ is the product of $R$ and the chosen subgroup fixing $a_*$. Thus the projected $a-a_*$ is invariant under $T_C$.
+It vanishes by Lemma~\ref{lem:flags-witness-affine-origin}, proving necessity.
+
+\emph{Sufficiency.} Suppose the stated membership holds. For $s\in T_C$ lift $s$ first to an element $h$ of the subgroup fixing $a_*$. For $r\in R$ the remaining displacement satisfies
+\begin{equation*}
+    (a-rha)^\epsilon=(1-s)(a-a_*)^\epsilon-(r a_*-a_*)^\epsilon.
+\end{equation*}
+We first make this zero modulo $C^\epsilon\otimes_E I^\epsilon$ in each sign.
+The $C^\epsilon$-supported term is fixed, and the image of $1-s$ on $V^\epsilon$ annihilates the opposite list of $C$. This annihilator lies in that of the opposite list of $D$.
+Thus modulo $C^\epsilon$ the required displacement lies in the projection of $W_D^\epsilon\otimes_E J^\epsilon$. One element of $R$ corrects both signs at all entries modulo $C$.
+Consequently the group fixing the projected tuple in the preimage of $T_C$ covers $T_C$. Its terminal still covers $T_C$. On the remaining fibers the translations along $C^\epsilon$ are homomorphisms since $T_C$ fixes those axes.
+They vanish on the terminal. This gives a witness at $C$ for the actual tuple. The membership test is unchanged by adding the indicated terms to $a_*$, and taking $C=D$ shows that the new tuple also has a witness at $D$.
+\end{proof}
+
+For the actions on $x,y,z$ above, take the single lower point with all three coordinates in its fiber. Then $D=0$, the center may be the zero tuple, and
+\begin{equation*}
+       I^+=E^3,\qquad J^+=\Span_E\{(1,0,1),(0,1,1)\}.
+\end{equation*}
+The joint translations are $(u,v,u+v)$. Projection modulo $J^+$ gives $z-x-y$.
+
+A change in the flexible directions preserves the specified witnesses. It can still change the full image of the stabilizer. To see this, take $E=\F_3$ and $H=V\rtimes\SL_E(V)$ acting on affine hyperplanes. Over each hyperplane take a copy of the affine space $V$, with the diagonal action on pairs. At the hyperplane $R=\ker e_1^\vee$ the lower stabilizer is $R\rtimes\Stab_S(R)$, with $R$ acting by translations. The least mark is $D=(0,Ee_1^\vee)$. Indeed it is a witness, and zero cannot be a witness since $\Stab_S(R)<S$.
+
+Here $J^+=E$ since $R\rtimes T_D$ is perfect and contains all translations in the middle space $R$. Perfection follows from that of $T_D$ and $[T_D,R]=R$, using the supported special linear group on $R$. Both $0$ and $e_1$ over $R$ have a witness at $D$. But the scalar $\diag(-1,-1,1,\ldots,1)$ lifts to an element fixing $0$, while no translation in $R$ can correct its displacement at $e_1$.
+\fi
+
+\section{One sequence of projections for all faces}\label{sec:names-deletions}
+\ifoutline\else
+
+Maps chosen separately on each tuple need not commute with taking faces. We choose one center over each lower point and use smaller tuples only to check this choice.
+
+% PP Pseudo-Proofs/9_flags/7_witness.md#9_flags/7_witness::lem::deletions
+\begin{lemma}\label{lem:flags-witness-deletions}
+Let $A\subseteq\cB$ have a witness of size at most $i$ and let $D$ be its least mark. Use the spare in Definition~\ref{def:flags-witness-support} with $b\Ge \max(1,i)$.
+Let $\cU_A$ be all lifts over $A$. We also allow the version in which we restrict to the lifts fixed by a specified subgroup $Q\Le H$ with $\pi(Q)=S_X$ for a full frame $X$ with the stated spare, assuming at least one such lift over every point of $A$.
+
+There is a sequence of set maps of $\cU_A$ over $A$, beginning at the identity, with these properties.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Every tuple with a witness of size at most $r\Le \min(i,b-1)$ has an image under each map with a witness of size at most $r$.
+\item Its images under two consecutive maps together have one witness of size at most $r+1$.
+\item The final image of all $\cU_A$ has a common witness at $D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Centers and projections.} Choose by Lemma~\ref{lem:flags-witness-witness} one center $a^0$ for the tuple of all distinct points of $A$, with a witness at $D$.
+In the restricted version take first a tuple of $Q$-fixed lifts. It has a witness at $X$, so $D\Le X$ by Lemma~\ref{lem:flags-witness-least}. By \eqref{eq:joint-witness} its difference from the center is the sum of a term in the flexible spaces $V^\epsilon\otimes_E J^\epsilon$ and a term on $X^\epsilon$.
+Add only the former to the center. The new center still has a witness at $D$ and is fixed by $Q$, since the omitted term is fixed by the scalar $S_X$.
+
+In each sign choose coordinates extending $D^\epsilon$ and, in the restricted version, adapted also to $X^\epsilon$. Center every lift at the chosen point over its own lower vertex.
+Successively delete one coordinate axis outside $D^\epsilon$ in one sign, on all fibers at once. If $P_0$ denotes the cumulative projection in each sign, use the map
+\begin{equation*}
+                a\longmapsto a^0+P_0(a-a^0),
+\end{equation*}
+where $P_0$ acts as the identity on multiplicities.
+The sets of fixed lifts are preserved, since the differences of $Q$-fixed lifts lie on $X^\epsilon$ and the projection preserves this list.
+
+For a tuple of lifts with a witness at a mark $C$ of size at most $r$, let $D'$ be the least mark of its lower tuple. Repeated lower vertices use the same center entry. By Lemma~\ref{lem:flags-witness-least} we have $D'\Le C$ and $D'\Le D$.
+Apply Lemma~\ref{lem:flags-witness-witness} to this lower tuple with its own multiplicities. The restricted center has a witness on $D$, so by \eqref{eq:joint-witness} we can adjust the tuple's own baseline $b'$ by its own flexible terms to differ from the restricted center only on $D$.
+Write $a^0$ also for this restricted center. The point map uses $a^0$ throughout. Only the check of the witness uses $b'$. Because $P_0$ is the identity on $D$ we obtain in the signed coordinates
+\begin{equation*}
+    a^0+P_0(a-a^0)-b'
+      =P_0(a-b')+(1-P_0)(a^0-b')
+      =P_0(a-b').
+\end{equation*}
+The projection preserves the whole flexible spaces and sends the other term into $P_0(C^\epsilon)\otimes_E I^\epsilon$.
+Since $D'\Le D$ and $P_0$ fixes $D$, those projected lists still contain $D'$ and have size at most $r$. The independent projections in the two signs need not preserve a pairing, which is why the witness test uses partial marks. Applying \eqref{eq:joint-witness} at this projected mark proves the assertion.
+
+\textup{(2)}\enspace \emph{Consecutive maps.} Enlarge the witness mark of the first image by the one axis about to be deleted. Intersect its joint stabilizer with the preimage of the pointwise scalar of this enlargement. The intersection still maps onto that scalar.
+The second image differs from the first only on that axis. The restricted group fixes this difference, hence fixes both images. Only one list has grown, and by at most one dimension. Thus its size has increased by at most one.
+
+\textup{(3)}\enspace \emph{Final map.} Every final lift differs from its center only on the fixed lists of $D$. The joint stabilizer chosen for the center over $T_D$ therefore fixes them all.
+\end{proof}
+
+In particular the extra cost for two consecutive maps is one axis, independent of the number of points in the tuple and the dimensions of their multiplicity spaces. We will use this fact in Chapter~\ref{ch:placements} to fill chains of choices of initial lifts.
+
+
+\fi

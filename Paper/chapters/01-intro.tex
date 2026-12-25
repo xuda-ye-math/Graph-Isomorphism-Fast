@@ -1,0 +1,183 @@
+\chapter{The isomorphism problem}\label{ch:intro}
+\ifoutline\else
+Suppose that we know how the parts of one graph should be paired with the parts of another. How can we tell whether this pairing comes from an isomorphism? Even if there are only two vertices in each part, the answer can depend on the choices around an arbitrarily long cycle.
+\fi
+
+\section{Three pairs of vertices}\label{sec:pairs}
+\ifoutline\else
+In each drawing of Figure~\ref{fig:pairs}, put the two vertices of each column in one part. Between any two parts we have a perfect matching. If we compare any two columns of the first graph with the corresponding columns of the second, two maps carry one matching onto the other. Can we make all three comparisons agree?
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/pairs}
+  \caption{Two matchings through the middle column and a third matching between the outer columns. The row labels belong to $\F_2$.}
+  \label{fig:pairs}
+\end{figure}
+
+Let $a,b,c\in\F_2$ say whether we exchange the vertices of $A,B,C$, respectively, when going from the first drawing to the second. In the first drawing all three matchings join equal labels. In the second drawing the last matching joins unequal labels. Thus the three tests are
+\begin{equation}\label{eq:pairs}
+           a+b=0,\qquad b+c=0,\qquad c+a=1.
+\end{equation}
+Any two of them have a solution. Adding all three gives $0=1$. In fact the two graphs are different even if we erase the columns. The first is the union of two triangles and the second is a cycle of length six.
+
+The separate comparisons of the two graphs with themselves still have answers. In both cases the right sides in \eqref{eq:pairs} become zero, so the subgroup preserving the columns individually has order two. After erasing the columns, we can permute the vertices of either triangle arbitrarily and exchange the triangles. The resulting group has order $2(3!)^2=72$. On the cycle we can specify the image of one vertex and then either neighbor as the image of its successor. The rest of the map is forced, giving $12$ automorphisms. A failed comparison between the drawings tells us little about either group.
+
+For $s\Ge3$ columns in a ring with a matching between each consecutive pair, write $e_i$ for the difference between the two matchings at the $i$th step. Thus $e_i$ is zero for identical matchings and one otherwise. With the columns prescribed, the test is
+\begin{equation*}
+       a_i+a_{i+1}=e_i\quad(1\Le i\Le s),\qquad a_{s+1}=a_1.
+\end{equation*}
+Starting with either choice of $a_1$ determines the other entries. We return to that choice exactly when $\sum_i e_i=0$. Here a single equation on all the data decides whether the local maps can be joined. No proper subset of the steps can detect the obstruction.
+
+In a general comparison, eliminating a family of private choices also leaves conditions on the maps still to be made. We shall have to count how many directions in a vector space suffice to describe the conditions. Even in the ring example the number of entries in one condition is unbounded.
+\fi
+
+\section{The running time}\label{sec:result}
+\ifoutline\else
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::def::scale
+A graph $G$ is finite, simple and undirected. We use its vertex set $V(G)$ and its edge set $E(G)$, a set of unordered pairs of distinct vertices. An isomorphism $a$ from $G$ to $H$ is a bijection of the vertex sets such that, for all distinct $u,v\in V(G)$,
+\begin{equation}\label{eq:adjacency}
+       \{u,v\}\in E(G)\quad\Longleftrightarrow\quad
+                     \{au,av\}\in E(H).
+\end{equation}
+Write $\Aut(G)$ for the group of isomorphisms of $G$ to itself. We compose maps from right to left.
+
+Use $n=\max\{|V(G)|,|V(H)|\}$. All logarithms have base two. We count bit operations on explicit input and output, using the two adjacency matrices with their orders and lists of images for permutations. Replacing the matrices by neighbor lists changes the cost by at most a polynomial in $n+2$. We assume no restriction on connectedness or degree.
+
+% PP Pseudo-Proofs/13_assembly/3_theorem.md#13_assembly/3_theorem::thm::isomorphism
+\begin{maintheorem}\label{thm:main}
+There is a deterministic algorithm that decides isomorphism of two graphs $G,H$ and gives generators of both $\Aut(G)$ and $\Aut(H)$ on every input. When the graphs are isomorphic it also gives an isomorphism from $G$ to $H$. With $K=\lceil\log(2n+2)\rceil$, its worst-case bit cost satisfies
+\begin{equation}\label{eq:main}
+             T(n)\Le 2^{C K^2/(\log(2+K))^{1/4}},
+\end{equation}
+for an absolute constant $C$. In particular, as $n$ tends to infinity,
+\begin{equation*}
+             T(n)=n^{O\bigl(\log n/(\log\log n)^{1/4}\bigr)}.
+\end{equation*}
+\end{maintheorem}
+
+If $a$ is one isomorphism, the set of all isomorphisms from $G$ to $H$ is
+\begin{equation*}
+              a\Aut(G)=\Aut(H)a .
+\end{equation*}
+Indeed $a^{-1}b$ preserves $G$ for each isomorphism $b$, and $ba^{-1}$ preserves $H$. Conversely composition on either side with a symmetry of that side gives an isomorphism. We shall ask for such a description in intermediate problems as well. Empty graphs, graphs of different orders and the cost of recovering the two groups are included in \eqref{eq:main}.
+
+The divisor in the exponent of $n$ tends to infinity. Hence for every fixed $c>0$ the bound is eventually smaller than $n^{c\log n}$. It is still larger than any fixed power of $n$. The algorithm makes a single choice of scale from the input order. It never takes a sequence of progressively faster algorithms indexed by $c$.
+\fi
+
+\section{Comparison with earlier bounds}\label{sec:prior}
+\ifoutline\else
+By \eqref{eq:adjacency}, a color on the ordered pairs of vertices can record equality and adjacency. Finding all permutations that carry one such coloring to another is a string comparison, in the action induced on the pairs. More generally we can prescribe a permutation group by generators and require the match to belong to an allowed coset. This makes it possible to use a comparison of one part of the data to restrict the group available on the rest. Luks \citep{Luks82} used this principle for graphs of bounded degree. For general graphs, Babai \citep{Babai16,BabaiMS} proved a quasipolynomial bound by analyzing the large alternating actions in comparisons of strings.
+
+There are two results of Hajiaghayi and JafariRaviz relevant here. Their earlier paper \citep[version~2, Proposition~7.2]{HJ26} gives an algorithm for strings on $m$ positions in time $2^{O(\log^2(m+2))}$ times a polynomial in the description length. Applied on pairs, this gives $n^{O(\log n)}$. Their subsequent preprint \citep[Theorem~1.1]{HJSub26} gives the graph bound
+\begin{equation}\label{eq:hj}
+                n^{O\bigl(\log n/(\log\log n)^{1/6}\bigr)}.
+\end{equation}
+We use the method of that preprint, including its reduction at large alternating sections, the equations for a shared map and the two comparisons on flags over a finite field. We give the arguments needed for these steps here. The bound \eqref{eq:hj} is the point of comparison.
+
+Independently, Chen and Li \citep[Theorem~1.1]{CL26} obtained a $2^{o(\log^2 n)}$ bound by common extensions of local bijections. As \citet[p.~1, footnote~1]{HJSub26} observe, several terms in the analysis of Chen and Li involve the iterated logarithm. Write $\log^* t$ for the least number of binary logarithms needed to reduce $t$ to at most one. For $L=\lceil\log(n^2+2)\rceil$, the parameter $g$ in \citet[equation~(6.3)]{CL26} is $\max\{2,\log^* L\}$. Their estimate for large labels in Section~9.5 includes a term $O(L^2/g)=O((\log n)^2/\log^* n)$ in the logarithm of the direct cost. For the total cost, \citet[Theorem~9.1 and Section~10]{CL26} fix a trial table for each target coefficient of $L^2$ before letting $L$ tend to infinity. The overall rate remains implicit.
+
+The matrix theorem of \citet[Theorem~5.1]{CL26} fixes a finite set of characteristics. In Part~\ref{part:comparison} we adapt their argument in Appendix~E to let the characteristic vary with the input. In particular we track the dependence on the prime in an estimate for sums over a prime field.
+
+We use several results of Ye, Chu and Lin \citep{YeChuLin} on group algorithms, modules and comparisons with many specified representations. For the comparison of tuples of a fixed length under an alternating group, we shall use their Proposition~4.15 with exponent two. It gives full transport of binary strings by the earlier algorithm of Hajiaghayi and JafariRaviz. A common binary encoding of the two tuple colorings suffices. For the comparison of linear actions we shall need the individual costs of constructing tables in \citet[Chapters~19--22]{YeChuLin}. Applying just the final graph bound of that paper to a graph of maximum degree $n-1$ would give the exponent $O(\log n)$ again. For a related use of transport on a fixed set of original points, see \citet[Section~3]{YeChuZhang}.
+
+We use the results of \citet{YeChuLin} and the classical theorems listed in Appendix~\ref{app:external} with their stated hypotheses. In particular our reconstruction of the argument leading to \eqref{eq:hj} retains the earlier string result as an input.
+\fi
+
+\section{Equations for the same map}\label{sec:intro-equations}
+\ifoutline\else
+Suppose a permutation of some common data has already been chosen. We have to decide whether each of a number of comparisons admits an extension with this permutation. Even in the case of vector spaces, the extension can involve constraints which are visible only after we allow for the private parts of the maps.
+
+For a linear example over a field $E$, write $u$ for the common vector and $v_i$ for the vector used only in comparison $i$. The equations take the form
+\begin{equation}\label{eq:intro-rows}
+                A_i u+B_i v_i=c_i .
+\end{equation}
+A vector $u$ works exactly when, for each $i$ and every row $d$ with $dB_i=0$,
+\begin{equation*}
+                        dA_i u=dc_i .
+\end{equation*}
+Indeed these equalities say that $c_i-A_i u$ belongs to the image of $B_i$. Once they hold, the choices of the $v_i$ can be made separately. If two equations share one private coordinate, they must be grouped before making this test. Treating its two occurrences as separate unknowns can lose a condition on $u$.
+
+A group comparison can give rise to \eqref{eq:intro-rows} when two lifts of the same map differ by an element of a normal subgroup acting by translations. One fixes a lift and uses the displacement from it. As we change the underlying permutation, the equations, their right sides and their indices can all change. Our aim is to impose them without enumerating the possible images of a basis. This is where the linear action seen in the preface enters.
+
+Consider, for example, a finite list of equations whose coordinates are indexed by vectors in $V=\F_q^h$. The row which is one on every vector of a subspace $U$ and zero elsewhere is fixed by every linear transformation fixing $U$ pointwise. Describing a basis of $U$ takes $(\dim U)h$ field entries, even though the row has $q^{\dim U}$ nonzero entries. If a family of equations is generated by rows of this form with small $\dim U$, each generator can be handled on a small subspace. One does not have to keep one subspace containing the supports of all the generators.
+
+In the actual problem, we need vectors and linear forms together. We also have a group mapping onto the special linear group with kernel of order a power of the characteristic. We ask for one subgroup fixing the occupied positions and the values of a row simultaneously, with image containing the special linear action on the complementary space. A statement that each position separately has a large stabilizer would not provide this subgroup. The proof passes through a local extension problem. Can we prescribe the values of a map on a whole family of positions if we can do so on every sufficiently small subspace? By duality, an affirmative answer says that the equations are generated by the equations on these subspaces.
+
+An earlier choice may have made the subgroup smaller and may have fixed a substantial part of the coordinates. For this reason the extension problem must allow earlier prescribed values. It must also allow several copies of the same comparison with conditions between the values of the copies at the same position. Otherwise the induction would lose the condition illustrated by a shared coordinate in \eqref{eq:intro-rows}.
+
+% PP Pseudo-Proofs/9_flags/3_gram.md#9_flags/3_gram::cor::placements
+One part of the extension argument uses moments of placements of paired vectors and forms. For matrices $A,B$ of a placement the pairing condition is $BA=I$. In Chapter~\ref{ch:moments} we first use partial permutation matrices with $B=A^{\mathsf T}$. Then the error $Z=I-BA$ is diagonal and its entries indicate the omitted inputs. We take advantage of this form of the error. Add rows $S$ of full column rank to $A$ and columns $ZR_S$ to $B$, where $R_SS=I$. The new matrices satisfy
+\begin{equation*}
+              \begin{pmatrix}B&ZR_S\end{pmatrix}
+              \begin{pmatrix}A\\S\end{pmatrix}=BA+Z=I.
+\end{equation*}
+Thus we have a placement in a larger space. We choose signed sums, first over the partial permutations and then over $S$, which preserve all required moments on the original axes and cancel the contribution from the added coordinates. This gives a direct proof of the step for which \citet[Appendix~U.3]{HJSub26} use the ideal of Gram entries.
+\fi
+
+\section{Relative rank and simultaneous correction}\label{sec:intro-rank}
+\ifoutline\else
+There are two costs in describing a restriction of a map in the group over the special linear action. We may have prescribed vectors and forms on the scalar side. We may also have restricted the kernel of the map to the scalar group. Write $P$ for the kernel of the projection onto $\SL(V)$. We consider perfect subgroups $D$ projecting onto the pointwise stabilizer of the prescribed vector and form spaces. The rank of $D$ counts the total dimension of these two spaces together with the number of moving simple factors in successive elementary abelian sections from $P$ down to $P\cap D$. This interval makes sense even if $P\cap D$ is not normal in $P$. Here we use the special linear group on the remaining coordinates, acting by lifts in $D$. We count each copy of its natural module or the dual as one factor. We restrict attention to subgroups for which each section under this action is a direct sum of a trivial module and copies of the natural module and its dual.
+
+Here is the smallest example of a change from one cost to the other. Let $V$ be a vector space of dimension at least four, and act on $V$ by
+\begin{equation*}
+                         y\longmapsto gy+t,\qquad g\in\SL(V).
+\end{equation*}
+The stabilizer of a point $a$ requires $t=(1-g)a$ and still projects onto $\SL(V)$. The translation group has lost one natural module. To fix a second point $b\ne a$ we must also fix $b-a$ by $g$. We still have only the one loss in the translation group. The two point conditions together have cost two, of which one is now visible in the linear action. Charging both original translation costs and the new vector would overcount.
+
+% PP Pseudo-Proofs/8_chart/19_intervals.md#8_chart/19_intervals::lem::meet
+For the perfect subgroups in Chapter~\ref{ch:chains}, smaller groups have larger ranks. Suppose $D_i\Le B$ are several such subgroups. In the allowed range we prove the existence of a greatest common lower subgroup $Z$ among the groups under consideration, with
+\begin{equation}\label{eq:intro-meet}
+             r(Z)-r(B)\Le\sum_i\bigl(r(D_i)-r(B)\bigr).
+\end{equation}
+It suffices that the right side fit in the rank allowance left at $B$, or that a common lower subgroup already exist. At a step involving $m$ moving factors, suppose the kernel realizes $z$ of them as translations of the new values. These $z$ factors can be lost from the kernel. At most $m-z$ remain to require new vectors or forms. The proof makes this subtraction before passing to the next elementary section. Thus \eqref{eq:intro-meet} has coefficient one even when applied repeatedly inside an interval.
+
+% PP Pseudo-Proofs/8_chart/20_correction.md#8_chart/20_correction::thm::correction
+Fixing a single map can entail correcting a whole table of maps. A change required at a subgroup must agree with changes made at its overgroups. Appendix~P of \citet{HJSub26} treats simultaneous congruences among immediate overgroups. The cost of that solution depends on how many of them meet at one subgroup, and on the height of the interval they generate.
+
+For the tables here there are two chains to consider. One follows the addresses of the earlier comparisons. An address records the sequence of points reached along a path. Different types and lists of choices can distinguish several blocks at the same address. The other follows the components of a tuple back to its root. We retain enough steps to immediate overgroups to reach every prescribed entry. When two such steps start at the same subgroup, we also retain the two steps from their endpoints to their join. At each subgroup, all the steps kept there lie in a short interval even if the original table has large rank. The proof has to do more than reach the entries separately. A test may read several maps on the way to an address, and one tuple must still supply all of them. We apply \eqref{eq:intro-meet} to give the test a common place where its tuple can be read. Moving from the table at one address to the table at the next, we retain the old values on their overlap. The rank estimate and the correction on two chains are statements about the groups and tables alone.
+\fi
+
+\section{Where the fourth root enters}\label{sec:fourth-root}
+\ifoutline\else
+Write the desired bit cost as $2^{O(K^2/x)}$. To use a large $x$, we need bounds on the lengths of lists which the algorithm constructs at earlier comparisons and uses again later. We describe the estimates for their logarithms, leaving the choices of absolute constants to Chapter~\ref{ch:algorithm}.
+
+Consider one comparison over a field of size $q$, and put $z=\log(2q)$. In the range of this calculation $z=O(x)$. For a local test we use a subspace of vectors and a subspace of forms which pair perfectly. Their common dimension is the \emph{paired rank}. Thus one vector and a form taking value one on it give paired rank one, though they contribute two to the subgroup rank. The radius bounds the paired rank through which we need to test feasibility. The rank and the number of moving factors for one new record, conditional on its address, are bounded by a constant times $w=O(\sqrt{x/z})$. An address may have $O(\sqrt x)$ successive extensions of this kind and have rank $M=O(x/\sqrt z)$. The difference between these two estimates affects both the size and the number of the steps in the calculation.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Quantity & Argument & Uniform bound\\
+\midrule
+Logarithm of one locality multiplier & Chapters~\ref{ch:exposure}, \ref{ch:radii} & $O(x^{3/2})$\\
+Map quotients at one grade & Chapters~\ref{ch:chains}, \ref{ch:differences} & $O(x^{3/2})$\\
+Grades per block & Chapter~\ref{ch:schedule} & $O(\sqrt x)$\\
+Logarithm of the multiplier per block & Chapter~\ref{ch:radii} & $O(x^{7/2})$\\
+Sum of the charged depths & Chapters~\ref{ch:tree}, \ref{ch:recovery} & $O(\sqrt x)$\\
+Logarithm of the list allowance & Chapters~\ref{ch:earlier}, \ref{ch:algorithm} & $O(x^4)$\\
+\bottomrule
+\end{tabular*}
+\caption{Bounds used for the lists in a field comparison. The depth sum is along one chain of dependencies on earlier lists.}
+\label{tab:fourth-root}
+\end{table}
+
+In \citet[Appendices~Q and~S]{HJSub26} the logarithmic allowance for one step and the number of steps in a full comparison are each $O(x^3/\sqrt z)$. The first estimate uses the rank of an entire record with its address. We fix a block, including its address and all the labels distinguishing it from other blocks at this address. For the new occurrences in that block we can use $w$ in the estimate for one step. In particular, the cubic term in the logarithm is now $O(w^3z)$. To justify this change one has to preserve the current group and all earlier tests on its restrictions. The whole table of subgroups still has rank of order at most $M$.
+
+Within each block we give a map a grade equal to its additional rank in its component plus the depth of that component. This gives $O(\sqrt x)$ grades per block. With all immediate overgroups present, the number of successive abelian quotients needed for the maps at one grade would be bounded by $O(x^2)$. The short intervals just described replace the term quadratic in the full rank, of size $O(M^2z)$, by a term of size $O(Mwz)$. Including the cost of the component tree gives the second row of Table~\ref{tab:fourth-root}.
+
+Two features of the induction come from \citet[Appendices~Q, W and~X]{HJSub26}. Within one sequence of quotients a step either completes a prescription or lowers the moving count. If $t$ quotients and $u$ moving factors remain, there are at most $t+u$ such steps along a dependency path. Also an earlier list has to be charged only through the part of a comparison which first determines the whole required map. We use the first observation on the same set of positions throughout a sequence. For the second we locate the actual entry of the list in the tree of blocks.
+
+To see the effect of the location, suppose that on entering a child at depth $d$ we must prescribe in full an earlier list of length $L$ that can still move. After allowing for all other costs, let $b$ be the radius already found for the child. The parent has to allow for a sum involving $b$ and $L$. If each block multiplies the radius by at most $Q$, the length term contributes at most $(2+x)^{C_0}LQ^d$ at the root, for a fixed $C_0$. The polynomial allows for the coordinates needed to specify the list. Since $d\Ge1$, we can include it by increasing $Q$ by a polynomial factor. The part from the bottom of the tree can pass through many more blocks. Keeping these contributions separate gives the two distinct terms in the bound of Chapter~\ref{ch:radii}.
+
+The comparison that produced such a list has larger shared height, by some $\Delta\Ge1$. We prove that $d=O(1+\Delta)$. Along a chain of earlier lists the increases in height sum to $O(\sqrt x)$, so the depths charged to these lists also sum to $O(\sqrt x)$. Since $\log Q=O(x^{7/2})$, their total contribution to the logarithm is $O(x^4)$. The terminal contribution satisfies the same bound. Earlier affine directions can occur at the same height. They enter through the maximum of their widths, as we show in Chapter~\ref{ch:earlier}.
+
+The lists enter the logarithm of the work through a fixed polynomial in their length bound, $x$ and $\log(2+K)$, multiplying $O(K\log(2+K))$. To see how this term fits, choose a sufficiently large absolute $C_*$ and take
+\begin{equation*}
+           x=\max\{2^j:j\in\Z,\ j\Ge1,\ C_*2^{4j}\Le\lfloor\log K\rfloor\},
+\end{equation*}
+for all sufficiently large $n$. The lengths are at most $2^{O(x^4)}$ with constants fixed before $C_*$. Hence we can make the polynomial at most $K^{1/10}$, and the term in question is $o(K^2/x)$. The other costs, including the reductions at large alternating sections, fit the same scale $O(K^2/x)$. This gives the fourth root in \eqref{eq:main}.
+
+Parts~\ref{part:problem} and~\ref{part:alternating} reduce the graph question to an action with bounded alternating sections. Parts~\ref{part:comparison}--\ref{part:coefficients} isolate the equations arising on a shared permutation and give the algorithms used between field comparisons. Parts~\ref{part:chart}--\ref{part:locality} develop the group and module arguments for extending local choices. Parts~\ref{part:return} and~\ref{part:paths} apply them to the original comparisons and complete the proof of Theorem~\ref{thm:main} in Section~\ref{sec:assembly-theorem}.
+\fi

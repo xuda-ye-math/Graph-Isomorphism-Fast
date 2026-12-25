@@ -1,0 +1,662 @@
+\chapter{Initial lifts and the complex of placements}\label{ch:placements}
+\ifoutline\else
+In the affine group of $V$, let $A_z$ be the subgroup fixing the point $z$. The intersection of $A_z$ and $A_{z'}$ has scalar image the stabilizer of the vector $z'-z$. If we protect a paired axis containing this difference, then on its complement both point conditions can still be satisfied by a lift of every scalar. This is the first case of a relation we will use between the dimension of a family of affine choices and the rank needed to compare them.
+
+We will put a perfect subgroup over each frame. More precisely, for each frame there will be a set of possible subgroups. Enlarging the frame allows us to pass to a smaller subgroup. A path comparing two choices over the same frame can go up and down in the resulting order. Our first goal is to show that paths between base vertices need only ranks zero and one. For a cycle of dimension $j$ we will obtain an integral filling result on any interval of $j+2$ consecutive ranks, with the exterior dimension specified below.
+
+The second goal is to allow coefficients that vary from frame to frame. We will do this for the images of one equivariant map on placements. By passing to polynomial moments we can use the operators of Chapter~\ref{ch:moments}. Their comparison on a single flag will give the same rank increment in every degree. We then return to the choices of subgroups by a comparison of the two orders.
+\fi
+
+\section{Choosing the origins}\label{sec:flags-lifts}
+\ifoutline\else
+
+We use the initial lifts and simultaneous retention of \citet[Appendix~T.5--T.7]{HJSub26}. Our groups are finite. A tagged start in the construction below keeps the choices of origins and the intervening cosets. In the order on which we will compute homology, we keep only the final subgroup at each frame.
+
+Let $\pi:K\to\SL_E(V)$ be a finite perfect $p$-cover, with $E=\F_q$ of characteristic $p$. We use the paired frames and pointwise complementary scalars $S_X$ of Chapter~\ref{ch:frames}. All ranks in a relative source are measured from its base. We require each scalar complement in use to have dimension at least $n_*$ as in Chapter~\ref{ch:names}. Further dimension requirements will be given as the number of spare axes outside a specified frame.
+
+Recall the two operations of Definition~\ref{def:flags-names-occurrence}. On enlarging to $X$ we may take the derived terminal of the preimage of $S_X$. At a fixed frame we may impose the zero condition for a list of names and pass to the derived terminal of that stabilizer. We will call the latter operation an \emph{activation} of the list. The names on a group obtained in this way may include classes that did not come from the parent group. This accounts for the repeated rounds in the definition.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::def::start
+\begin{definition}\label{def:flags-lifts-start}
+Fix an integer $m\Ge0$ and use the same word of $m$ consecutive rounds $(+,-)$ at every frame. Call a chain using all the indicated names at each of the $2m$ steps a \emph{universal chain}. At a full frame $X$ put $D_0=K[X]$ using ordinary restriction (see Definition~\ref{def:flags-names-occurrence}). In step $i$ with sign $\epsilon_i$ do the following.
+\begin{itemize}[leftmargin=1.8em]
+\item Use the entire space $N^{\epsilon_i}(D_{i-1})$ of names of that sign, with representatives chosen on a basis. Choose an origin for its joint affine reading. Let $B_i\Le D_{i-1}$ be the stabilizer of the origin and $D_i=B_i^\infty$.
+\item If the list is empty take $B_i=D_i=D_{i-1}$.
+\end{itemize}
+The group $A=D_{2m}$ is an \emph{allowed terminal} at $X$. Vary the origins at every step, always using all names of the indicated sign on the current group. For $m=0$ the sole allowed terminal is $K[X]$.
+
+Fix one reference chain ending in $A$. We call the elements of $D_0/A$ \emph{tagged starts}. Their successive projections are the cosets with denominators
+\begin{equation*}
+    D_0,\ B_1,\ D_1,\ B_2,\ D_2,\ \ldots,\ B_{2m},\ D_{2m}.
+\end{equation*}
+For $m=0$ there is only the starting denominator. A step from $D_{i-1}$ to $B_i$ is an affine choice. From $B_i$ to $D_i$ there is a tag with stabilizer of index a power of $p$, since $D_i$ still covers the perfect scalar and is normal in $B_i$.
+The stabilizer of a final coset $gA$ is $gAg^{-1}$. Distinct cosets can give the same stabilizer when $A$ has a larger normalizer. Only the frame and this terminal will label vertices. We use the same activation construction starting in any perfect subgroup covering the indicated scalar when comparing choices.
+\end{definition}
+
+The subgroups at larger frames will always be obtained from $K$ by the original rule. If we want to work inside a particular subgroup, we restrict the resulting set of choices by containment. We will prove that all the needed comparisons survive this restriction.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::def::source
+\begin{definition}\label{def:flags-lifts-source}
+Let $B$ be a full paired base and $H\Le K[B]$ a perfect subgroup covering $S_B$, the scalar off $B$. Suppose $H$ contains at least one allowed terminal at $B$. The \emph{relative source} $\cY(H,B)$ consists of the decorated vertices
+\begin{equation*}
+    x=(X,A_x),\qquad B\Le X,\qquad A_x\Le H,
+\end{equation*}
+where $A_x$ is an allowed terminal of the original construction at $X$. Require that the complementary scalar have stable dimension. Write
+\begin{equation*}
+    x\Le y \quad\Longleftrightarrow\quad X\Le Y\ \text{ and }\ A_y\Le A_x.
+\end{equation*}
+The group $H$ acts on frames by the scalar and on terminals by conjugation. The unrestricted source uses $B=0$, $H=K$. For a reference terminal $A$ at $B$ contained in $H$, use the tagged base starts $O=H/A$, with the projections of Definition~\ref{def:flags-lifts-start} restricted to this orbit.
+Use a reference chain ending at this $A$. At an upper vertex $v$ put
+\begin{equation*}
+    O_v=\{o\in O:A_v\Le A_o\},
+\end{equation*}
+where $A_o$ is the stabilizer of $o$ in $H$. Thus $O_v$ consists of the starts fixed by $A_v$.
+
+A \emph{cap} of height $w$ consists of all vertices of relative rank at most $w$. A \emph{strict lower link} of a vertex $v$ of relative rank $w$ consists of $x<v$ in the source. A signed partial mark on the paired complement of $B$ imposes containment of both its lists in the frame of a vertex.
+\end{definition}
+
+The two defining inclusions make incidence a partial order. We will also need strict increase of frame rank on strict incidences. This follows from the conjugacy at equal frames proved below.
+
+\emph{The affine example.} Take $K=V\rtimes\SL_E(V)$ and $m\Ge1$. For a full frame $X$, put $W=(X^-)^\perp$, so $V=X^+\oplus W$. In the preimage $V\rtimes S_X$ the translations on $X^+$ are central. The commutators with the scalar generate the translations on $W$, since $W$ is simple with nontrivial action. Consequently
+\begin{equation*}
+       K[X]=W\rtimes S_X.
+\end{equation*}
+By Lemmas~\ref{lem:flags-names-translations} and~\ref{lem:chart-thin-signed-maps} there is one independent primal name and no dual name. We can use translation as the primal reading. After choosing its origin we have a copy of $S_X$, with no further names.
+
+The allowed terminal at origin $a\in W$ consists of all $(a-ga,g)$ with $g\in S_X$. Its common fixed points in $V$ are exactly $a+X^+$. In particular the choices over $X$ can be indexed by all cosets of $X^+$. For $X\Le Y$ the incidence is given by
+\begin{equation*}
+   (X,a+X^+)\Le (Y,b+Y^+)
+       \quad\Longleftrightarrow\quad a+X^+\subseteq b+Y^+.
+\end{equation*}
+Indeed the second group lies in the first precisely when it fixes $a$. The comparison still requires both ordinary frame inclusions, including $X^-\Le Y^-$.
+
+With zero base and $H=K$, take $E=\F_2$ and two coordinate axes of a large paired space. Write $ij$ for $ie_1+je_2$. Figure~\ref{fig:affine-choices} shows the four starts below the vertex $v$ of this coordinate plane with origin zero, together with the upper vertices of the two coordinate directions below $v$. We write $*j$ for the coset of the first line with second coordinate $j$, and $i*$ for the coset of the second line with first coordinate $i$.
+\begin{figure}[htbp]
+    \centering
+    \input{figures/affine-choices}
+    \caption{Three ranks over the coordinate subframes of a binary plane. Each line joins two incident vertices. Other full subframes of the plane are omitted.}
+    \label{fig:affine-choices}
+\end{figure}
+
+The four starts admit the path $00, *0, 10, 1*, 11$ from one corner to the opposite corner. The only rank-one frames used in this path are coordinate frames. One can also go by a single noncoordinate frame whose vector line is $E(e_1+e_2)$. In either calculation the group at each intermediate upper vertex is required to lie in both of its neighboring point stabilizers.
+\fi
+
+\section{Retaining a subgroup}\label{sec:placements-synchronization}
+\ifoutline\else
+
+In a general cover we cannot describe the choices of origins by cosets of one vector subspace. We will compare different chains of choices by retaining a common subgroup. A subgroup minimal over a given scalar here means one with image exactly that scalar, minimal by inclusion among subgroups with this image. When a larger image is available we first restrict to the preimage of the given scalar.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::lem::synchronization
+\begin{lemma}\label{lem:flags-lifts-synchronization}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item At one scalar, all universal chains from the same starting group are conjugate under its $p$-kernel. A subgroup minimal over that scalar is contained in a unique such chain of terminals. A subgroup minimal over a smaller scalar off a full paired frame can be retained in at least one chain.
+\item Suppose a chain at frame $X$ and a universal chain at $Y\Ge X$ both retain a perfect subgroup $M$ covering $S_Y$, with the second starting group contained in the perfect restriction to $Y$ of the first.
+At every step the second terminal lies in the perfect restriction of the corresponding first terminal. The first chain may stop earlier and may activate just a sublist of the prescribed sign at each step. Here $M$ need not be minimal.
+\item At one frame a universal terminal retaining a perfect cover $M$ of the whole current scalar lies in every occurrence of rank at most $m$ from the same starting group containing $M$. At a larger frame $Y$ take any universal chain from $K[Y]$ retaining $M$ with $\pi(M)=S_Y$. Its terminal lies in all such occurrences from $K[X]$ at frames $X\Le Y$ which contain $M$ over the new scalar.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One scalar and smaller scalars.} Within a step all choices of origins are conjugate by the joint kernel translations of Lemma~\ref{lem:flags-names-translations}.
+After matching that step, use the kernel of the matched terminal for the next. This matches whole chains. It also shows that conjugation by an element transporting the original scalar and the frame transports the allowed terminals, since changing bases of names and representatives simply changes the coordinates of the chosen origins.
+
+A subgroup minimal over a perfect scalar is perfect. At each step Lemma~\ref{lem:flags-witness-affine-origin} for the relevant full frame gives fixed origins for this subgroup on all the current affine coordinates.
+It belongs to the terminal of that stabilizer by perfection. If it covers the entire current scalar, the origin is unique on every moving coordinate, giving uniqueness by induction through the word.
+
+\textup{(2)}\enspace \emph{Two chains with one retained subgroup.} At a matched pair of prefixes, restrict each old activation to the second parent and project to the new moving coordinates.
+The remaining coordinates of its cocycle vanish there because they give a homomorphism from a perfect group into a fixed additive group. Each projected class belongs to the activated sign on the second parent.
+Write $\lambda$ for the projected cocycle of any one old name and $a$ for its projected origin. On the second parent we may write
+\begin{equation*}
+    \lambda=\sum_i c_i\lambda_i+\delta_b ,
+\end{equation*}
+where the $\lambda_i$ represent its activated basis. On the second terminal $\lambda_i=\delta_{a_i}$ for the chosen origins $a_i$. Thus on that terminal $\lambda$ is a coboundary at $b+\sum_i c_i a_i$. Since the same $M$ fixes that origin and the prescribed projected origin $a$, the difference belongs to the space of $S_Y$-fixed vectors of a signed module on the complement of $Y$. That space is zero.
+This applies even if the restricted class is zero. Thus the new terminal satisfies all the old origin conditions and belongs to their terminal by perfection. This proves the assertion inductively, including the case of the same scalar for two nested starting groups.
+
+\textup{(3)}\enspace \emph{Many occurrences.} By Lemma~\ref{lem:flags-names-cut} a chain of cuts for an occurrence of rank at most $m$ has length at most $m$. Put the successive cuts of one occurrence into different rounds of the word, one cut at its own sign in each such round. All other old activations are empty.
+The previous part compares the universal terminal to that chain, retaining the given $M$. Use the same universal terminal in the comparison for each occurrence.
+At a larger frame the same reasoning uses the projected origins, equivalently Lemma~\ref{lem:flags-names-ordinary-restriction}.
+\end{proof}
+
+For a subgroup $J$ whose image contains $S_X$, write
+\begin{equation*}
+    J[X]=(J\cap\pi^{-1}S_X)^\infty .
+\end{equation*}
+This convention includes intersections $J$ which may themselves fail to be perfect. It gives a perfect subgroup with image $S_X$. If $Y\Ge X$, then $J[X][Y]=J[Y]$. Indeed every perfect subgroup in $J$ with image in $S_Y$ lies already in $J[X]$. We apply this observation repeatedly below.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::thm::retention
+\begin{proposition}\label{thm:flags-lifts-retention}
+Work in $\cY(H,B)$. Let $B\Le X\Le Y$ be full frames with the stated scalar room. Write $x,y$ for vertices over $X,Y$ when needed.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Every allowed terminal at $X$ contained in $H$ belongs to $H[X]$. Such terminals exist and constitute one conjugacy orbit under the kernel of $H[X]\to S_X$. At the base they are exactly the images of the tagged starts. Inclusion at equal frames implies equality.
+\item A minimal subgroup $M\Le H$ covering $S_Y$ is retained in an allowed terminal over each $X$ inside $H$. Over $Y$ there is a unique such terminal $A_Y(M)$. For each $X\Le Y$ the group $A_Y(M)$ lies in every allowed terminal at $X$ containing $M$ and in every occurrence of rank at most $m$ from $K[X]$ containing $M$.
+A finite family of such requirements can therefore be imposed inside $H$ whenever the intersection of $H$ with all the prescribed subgroups has scalar image containing $S_Y$. Given a prescribed upper vertex, one can retain a minimal subgroup of it to obtain incidences with lower frames.
+\item Over a full frame $X$ the source with frames containing $X$ is exactly $\cY(H[X],X)$. Above one vertex $x$ it is $\cY(A_x,X)$. If several terminals in this source have intersection $J$ with $\pi(J)\Ge S_X$, and $X$ contains all their frames, then the common upper vertices with frames containing $X$ form $\cY(J[X],X)$.
+A prescribed common upper vertex with frame containing $X$ remains in that source.
+\item An incident pair admits an intermediate vertex at each intermediate full frame. The group $A_x$ is transitive on its upper vertices of any one fixed rank. The normalizer of $A_y$ in $H$ maps onto the setwise stabilizer of $Y$ in $S_B$.
+For $z\Le y$, the same assertion holds in $A_z$ with its own scalar, and this normalizer in $A_z$ acts transitively on intermediate vertices of each fixed rank.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The orbit in a relative group.} First work at one frame $X$ in any perfect subgroup $H_0\Le K[X]$ over $S_X$ containing one allowed terminal $A_0$. Choose a minimal subgroup of $A_0$ over $S_X$ and retain it in a universal chain starting in $H_0$.
+By Lemma~\ref{lem:flags-lifts-synchronization} its terminal lies in $A_0$. All universal terminals built inside $H_0$ are conjugate under its kernel. Thus each is contained in an original allowed terminal conjugate to $A_0$ by that kernel.
+If an original terminal $A'$ lies in $H_0$, choose a minimal subgroup $M'$ of $A'$ over $S_X$ and retain it in an internal chain, meaning a universal chain in $H_0$. For its last group $D$ we have
+\begin{equation*}
+    M'\Le D\Le h A_0 h^{-1},\qquad h\in H_0\cap\ker\pi.
+\end{equation*}
+Both $A'$ and $hA_0h^{-1}$ are original terminals retaining $M'$. Their equality follows from uniqueness in the original construction.
+In particular all minimal subgroups of $H_0$ over $S_X$ are retained in original allowed terminals inside $H_0$.
+
+Now use a terminal $A_b\Le H$ at $B$. Take a minimal subgroup in $A_b[X]$ over $S_X$. Retain it in the original chain at $X$. Part 2 of Lemma~\ref{lem:flags-lifts-synchronization} puts the resulting terminal inside $A_b$ and thus in $H[X]$.
+Every allowed terminal over $X$ contained in $H$ is already in $H[X]$ by perfection. This proves the orbit assertion with $H_0=H[X]$. Conjugate subgroups have equal finite order, so inclusion forces equality.
+The cosets $H/A_b$ give all the required base terminals.
+
+\textup{(2)}\enspace \emph{Both directions of retention.} Perfection puts $M$ in $H[X]$. Run an internal chain in $H[X]$ retaining it by smaller-scalar fixation. As just proved, this internal terminal lies in an original allowed terminal at $X$ inside $H[X]$.
+At $Y$ use same-scalar uniqueness. For any other terminal containing $M$, comparison of the original chains at the two frames gives the required containment by Lemma~\ref{lem:flags-lifts-synchronization}.
+For the occurrences use part 3 of that lemma. For the joint requirements first restrict the intersection inside $H$ to the inverse image of $S_Y$ and then choose one minimal subgroup there. If a requirement is at an upper vertex already chosen over $Y$, taking $M$ inside that vertex recovers exactly its terminal by uniqueness.
+
+\textup{(3)}\enspace \emph{Identifying the restricted sources.} For any vertex with frame containing $X$, membership of its terminal in $H$ implies membership in $H[X]$ by perfection.
+For one lower vertex replace $H$ with its terminal. In the joint case choose a minimal subgroup of $J[X]$ and use part 2 to obtain an allowed base terminal contained in the entire joint subgroup.
+Perfection puts it inside $J[X]$. For any larger frame, containment of a terminal in all the lower terminals is precisely containment in $J[X]$, using again perfection. This also keeps the prescribed upper vertex.
+
+\textup{(4)}\enspace \emph{Motion within an incidence.} For an intermediate frame between $z$ and $y$, use part 2 in the source of $A_z$ retaining a minimal subgroup of $A_y$. The resulting terminal contains $A_y$ by the comparison in that part.
+For transitivity above $x$, first match the ordinary frames by the complementary scalar of $A_x$, extending bases with a determinant correction on an exterior axis.
+The kernel of the lower host at the new frame then matches the terminals by part 1.
+
+A scalar preserving $Y$ setwise normalizes its pointwise scalar $S_Y$. Lift it in $H$ and correct the transported upper terminal by the kernel of $H[Y]$, using part 1.
+Conversely the fixed spaces of $S_Y$ are exactly $Y^\pm$, so a normalizer must preserve them. This proves the normalizer assertion, also in the relative source of $A_z$.
+
+For two intermediate vertices of the same rank, first take a lift in $A_z$ of a scalar preserving $Y$ and matching their frames inside $Y$. We can prescribe an arbitrary change of basis on the paired difference between $Z$ and $Y$, correcting its determinant outside $Y$. Use the correction from part 1 inside $A_z$ at the new intermediate frame to match the intermediate terminals.
+This may move $A_y$ but keeps its frame $Y$. Correct at $Y$ inside the new intermediate terminal, again by part 1. The latter correction preserves that intermediate vertex and restores $A_y$.
+\end{proof}
+
+It follows that an incidence of equal frame ranks is an equality. We can now assign the degree of a flag by counting strict rank increases. Note also that the transitivity assertion within an incidence is about the normalizer of the actual upper terminal. Correcting just the upper frame would leave a further choice over that frame.
+\fi
+
+\section{Chains on the choices at the base}\label{sec:placements-tower}
+\ifoutline\else
+
+There may be many tagged starts associated with one base vertex. They are useful because the passage from a single point to the whole set of starts is a sequence of projections with simple fibers. We need to describe these fibers after two restrictions. We first choose a host $H$. We may then require the starts to be fixed by the terminal of a specified upper vertex.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::lem::tower
+\begin{lemma}\label{lem:flags-lifts-tower}
+In the sequence of projections of $O$ to its intermediate coset sets, each step is an affine step as defined in Definition~\ref{def:flags-witness-affine-step} on the full paired complement of $B$, or a stationary tag. Every perfect subgroup fixing a given lower point fixes all its stationary tags.
+
+For $v$ an upper vertex, the projections of $O_v$ are exactly the points of the respective stages fixed by $A_v$. In particular every such point has a next lift fixed by $A_v$.
+\end{lemma}
+
+\begin{proof}
+Over a given lower coset, first use the full $K[B]$-orbit. Its affine fiber is the full joint reading space by Lemma~\ref{lem:flags-names-translations}.
+Identify it using a representative of the lower coset, transporting its vector coordinates by that representative's scalar. The linear action of the lower stabilizer on those coordinates is then its own scalar, with fixed multiplicities.
+
+Let $L$ be the lower stabilizer in $H$ and extend the lower point to some final start in $O$. Its terminal $A_o$ lies in $L$ and covers $S_B$, so
+\begin{equation*}
+    L=(L\cap\ker\pi) A_o.
+\end{equation*}
+The prescribed next point of this start is fixed by $A_o$. If two points of the relative fiber are reached by elements $h,h'\in H$ from the same reference point, then $h'h^{-1}$ belongs to $L$. Thus the prescribed next point has $L$-orbit the entire relative fiber. This orbit is the translate at that point of the translation image of $L\cap\ker\pi$.
+This image is invariant under the \emph{full} base scalar. Consequently it is a sum of full signed spaces with its own multiplicities, by semisimplicity and the signed endomorphism calculation used in Lemma~\ref{lem:flags-names-translations}.
+Centering inside this very fiber gives the asserted affine action. A tag fiber has action through a subgroup of the conjugate of $B_i/D_i$, a $p$-group. Any perfect subgroup of the preceding stabilizer acts trivially on it.
+
+For the last assertion, a projection from a fixed start is fixed. Conversely take a partial coset in the relative orbit fixed by $A_v$ and choose a minimal subgroup $M$ of $A_v$ over its scalar.
+Extend the partial coset inside the relative orbit while retaining $M$, one step at a time. At the affine steps use Lemma~\ref{lem:flags-witness-affine-origin} on the relative fiber just described.
+At a tag step any lift is fixed by $M$. The final terminal contains $M$, hence it contains $A_v$ by Proposition~\ref{thm:flags-lifts-retention}. Thus the whole extended start is fixed by $A_v$.
+\end{proof}
+
+We use the integral cells of \citet[Appendix~T.7]{HJSub26} with one modification. An $r$-cell there allows $r$ axes in each of the two lists of a witness. We will allow only $r$ in total. This suffices because a projection in Lemma~\ref{lem:flags-witness-deletions} deletes just one coordinate in one sign. A cell will therefore require at most its own dimension in paired rank to complete its witness.
+
+We use $A$ here for a set of points. The notation $A_x$ with a subscript continues to denote a terminal.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::def::cells
+\begin{definition}\label{def:flags-lifts-cells}
+On a stage of the tagged orbit, or on a subset of it, use the following augmented free integral complex. We call the basis elements cells. They are formal generators, so we specify their boundaries directly. Witnesses are always taken in the same original $H$ acting at the base, even on the subset of $A_v$-fixed points.
+\begin{itemize}[leftmargin=1.8em]
+\item In degree zero take the points with augmentation one, each supported on its singleton.
+\item In degree $r\Ge1$ take a basis element $(A,c)$ for each finite nonempty set $A$ of points admitting a joint witness of size at most $r$ in the sense of Definition~\ref{def:flags-witness-support}, and each integral $(r-1)$-cycle $c$ of previously defined cells supported in $A$.
+When $r=1$ the cycle condition uses the augmentation. The support of a chain is the union of the supports of the basis elements occurring with nonzero coefficient. Give this cell support $A$ and boundary $c$.
+\end{itemize}
+For instance, two starts $s,t$ admitting a joint witness of size at most one support the one-cell $(\{s,t\},t-s)$. A one-cell is also allowed to have a larger supporting set when the whole set has one witness of size at most one.
+
+The complex on a subset consists of all cells whose supports are contained in that subset. In particular a cycle supported on one set of witness size at most $r$ can be filled there in dimension $r$ if it has dimension $r-1$.
+A map of points preserving the prescribed support bounds induces a map of complexes in the indicated dimensions by sending $(A,c)$ to the cell with image support and the already mapped boundary. Zero boundaries are allowed.
+\end{definition}
+
+For example, over the plane in Figure~\ref{fig:affine-choices} any two distinct starts have a witness of size one, the line spanned by their difference. The three starts $00,10,01$ have a common witness of size two, given by the plane on the primal side. The oriented triangle on these starts can be filled by one two-cell. At each edge the witness may be different.
+
+The cells on any subset are defined without changing the group of witnesses. Thus, when we impose the fixed-point condition of $A_v$, each eligible set of points still has to admit the indicated joint witness in $H$.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::lem::cells
+\begin{lemma}\label{lem:flags-lifts-cells}
+Through degree $j\Ge0$ the complexes of $O$ and $O_v$ are augmented exact. It suffices to have $n_*+2(j+1)$ axes at the base and, in the second case, at least $n_*+j+1$ outside the upper frame.
+Each filling through degree $j$ uses only cells of dimension at most $j+1$. In particular every zero-sum on base starts bounds by cells each supported on one set with a common witness of at most one axis in total.
+All bounds are independent of the number of activation steps.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Maps on cells and comparison.} A vertex at every stage has a witness of size zero because its stabilizer contains an allowed base terminal. This also holds for the selected $A_v$-fixed vertices, using the original ambient group $H$.
+For point maps $f,g$ preserving the support bounds through degree $i$, suppose the union of the two image supports of every $r$-cell has a witness of size at most $r+1$ for $r\Le i$.
+We construct a chain homotopy $h$ through degree $i$, zero at the augmentation. For an $r$-cell $e$ form the chain
+\begin{equation*}
+    g_*(e)-f_*(e)-h(\partial e).
+\end{equation*}
+By the induction identity in lower degrees this is a cycle. For $r=0$ its augmentation is zero. It is supported on the union of the two image supports since the boundary cells have smaller or equal supports. Take as $h(e)$ the next allowed cell with that cycle as boundary and that union as support.
+
+\textup{(2)}\enspace \emph{Fillings over the support of a lower cell.} For a single projection to the preceding stage, take a nonempty set $A$ of lower points with a witness of size at most $i$, $0\Le i\Le j$.
+In the fixed case restrict both stages to points fixed by $A_v$. Let $\cU_A$ be the upper points projecting into $A$. The fibers are nonempty by Lemma~\ref{lem:flags-lifts-tower}, giving degree $-1$ exactness.
+
+We need fillings in $\cU_A$ of cycles of degrees $i-1$ and $i$. For an affine step use Lemma~\ref{lem:flags-witness-deletions} with size limit $j+1$.
+The optional subgroup in that lemma is exactly $A_v$. Consecutive projections give the chain homotopies from the first step above. On the final image one common witness of size at most $i$ applies to all points.
+Therefore an $(i-1)$-cycle for $i\Ge1$, or an $i$-cycle for $i\Ge0$, bounds there by a single cell of the required next degree. To be explicit, write $f_0=\id,\ldots,f_N$ for the point maps and let $h_t$ have difference $f_{t+1,*}-f_{t,*}$. For the original cycle $z$, if $\partial b=f_{N,*}z$ then
+\begin{equation*}
+             \partial\Bigl(b-\sum_{t=0}^{N-1}h_t(z)\Bigr)=z.
+\end{equation*}
+For a stationary tag take the perfect terminal over the witnessing scalar in the joint stabilizer of $A$. It fixes all lifts by Lemma~\ref{lem:flags-lifts-tower}, so the final common witness is already available.
+
+\textup{(3)}\enspace \emph{Comparison across any number of steps.} Let $p$ denote the projection of one stage to the preceding one, inducing $p_*$ on cells since a witness fixes the projected points.
+Lift the lower complex by a chain map $t$ through degree $j$, taking any lift of each vertex. For a lower $i$-cell with support $A$, the lifted boundary is an $(i-1)$-cycle in $\cU_A$.
+Fill it there by the second step. This makes $t$ compatible with the boundary and each lift stays over its assigned support. Indeed the boundary of a lower cell involves only cells on subsets of $A$, for which the previous choices have this property.
+
+To compare $t p_*$ to the identity on the upper complex, on an upper $i$-cell take $A$ to be its projected support. The difference of the two chains minus the homotopy already defined on the boundary is now an $i$-cycle in $\cU_A$. Fill by the second step. This yields a homotopy through $j$.
+
+For a cycle of degree $j$, its projection may require a lower filling \emph{in degree $j+1$}. To lift such a filling, extend $t$ to that degree. For a lower $(j+1)$-cell of support $A$, only a $j$-cycle over that support needs filling.
+Repeat the second step with the least mark of $A$ of size at most $j+1$. The projection homotopies are needed only on cells through dimension $j$, so the union witnesses are still of size at most $j+1$.
+The final common witness of size at most $j+1$ fills the $j$-cycle. This uses precisely the case $i=b=j+1$ of Lemma~\ref{lem:flags-witness-deletions}.
+
+The bottom stage is a point. Its augmented complex is exact, since all its cells are supported on one point with a witness of size zero. Each projection now carries exactness through $j$ from the lower to the upper stage, using the lift of a filling and the homotopy to the identity.
+More explicitly, if $z$ is an upper $j$-cycle and $\partial b=p_*z$ at the lower stage, then $\partial t(b)=t p_*z$. The homotopy supplies a chain with boundary $z-t p_*z$. The same proof applies in every smaller degree. No step reduces the degree through which the next stage is exact. This proves the assertion simultaneously at the stated ranks, including in the tower of points fixed by $A_v$.
+\end{proof}
+\fi
+
+\section{Completing a partial mark}\label{sec:placements-reserve}
+\ifoutline\else
+
+We next study flags whose frames must contain a fixed pair of lists. There are two problems, even with constant coefficients. A smallest full frame containing the lists can be far from unique. Also, imposing a condition on the terminals may become a restriction to a relative source only after we have completed the lists. We handle both problems by the choices of mates in \citet[Appendix~T.2]{HJSub26}.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::def::reserve
+\begin{definition}\label{def:flags-lifts-reserve}
+For $j\Ge-1$ put
+\begin{equation}\label{eq:interval-spare}
+    g_j=j+1,\qquad e_j=n_*+2(j+1).
+\end{equation}
+Write $w$ for the last permitted rank, so the cap has height $w$ and in the strict case the prescribed vertex has rank $w+1$. Measure the exterior spare beyond the cap or beyond this prescribed vertex, respectively. For a partial mark $D$ in the complement of the base write
+\begin{equation}\label{eq:interval-completion}
+    b(D)=|D|-\rank\bigl(\langle\, ,\,\rangle|_{D^+\times D^-}\bigr).
+\end{equation}
+This is its minimum completion rank by Lemma~\ref{lem:chart-frames-completion}. In a strict link all imposed marks must lie in the upper frame.
+
+A witness of size at most $h$ in Definition~\ref{def:flags-witness-support} costs at most $h$ paired axes. Thus the identity $g_j=h+g_{j-h}$ for $0\Le h\Le j+1$ pays the entire completion cost of the support of an $h$-cell.
+\end{definition}
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::lem::partial
+\begin{lemma}\label{lem:flags-lifts-partial}
+Suppose that for all relative sources the unmarked caps and strict lower links with last permitted rank at least $g_i$ and spare $e_i$ are acyclic through $i$, for $-1\Le i\Le t$. In a cap or strict lower link require the partial mark $D$. With spare $e_t$ the result is acyclic through $t$ if
+\begin{equation*}
+    w\Ge b(D)+g_t.
+\end{equation*}
+One may impose a further condition on the vertices provided that over each full completion $F$ of $D$ the surviving order is exactly an unmarked genuine relative cap or strict link at $F$ with last permitted rank $w-\rank F$. Here $\rank F$ is measured from the old base. The surviving vertices keep their frames, so any further containment of lists can still be tested in that relative source. Use all completions of rank at most $w$, inside the prescribed upper frame in the strict case.
+\end{lemma}
+
+\begin{proof}
+The argument replaces the condition of containing a mark by a choice of mates for each unpaired vector or form. All possible choices over a fixed flag form a product of simplices. Varying a mate within one cell introduces a difference in the opposite list, which explains the drop in homology degree below.
+
+\textup{(1)}\enspace \emph{Reduction to annihilating lists.} For $t=-1$ take a minimum completion, of rank at most $w$. The relative nonemptiness assertion suffices even at equality, where one may use a vertex at the new base. For any $t$ split off a perfectly paired submark of rank equal to the cross rank and rebase there. Concretely take bases making the cross matrix $\diag(I_s,0)$ with the zero part possibly rectangular. The first $s$ basis vectors and forms specify the new base in the old complement.
+This costs that rank and removes that many dimensions from each list. By Proposition~\ref{thm:flags-lifts-retention} all further vertices containing this submark belong to the actual relative source at that base.
+The remaining lists $U,L$ annihilate each other, and the remaining completion cost is $\dim U+\dim L$. The hypothesis concerning full completions is preserved. All rebasing subtracts the same rank from ambient dimension and last permitted rank.
+
+\textup{(2)}\enspace \emph{One sign with no further condition.} We first prove the assertion simultaneously for both pure signs through every degree up to $t$ by induction on that degree.
+Write $i\Ge0$ for the current degree. For a primal list $U$ fix a basis $u_1,\ldots,u_d$. The mates are forms $f_s$ with $f_s(u_r)=\delta_{sr}$.
+Use as cells the product of full simplices on these choices, made in the prescribed upper frame in the strict case. For the dual statement interchange the signs.
+
+Pair each cell with the decorated flags whose first frame contains every choice in that cell, retaining $U$. Over a flag the choices form a nonempty product of full simplices by the perfect pairing at its first frame.
+Over a cell of dimension $h$, take one reference choice per basis vector. Together with the $u_r$ they make a full base of rank $\dim U$. The remaining $h$ choices differ from their references by forms vanishing on every $u_r$. Hence these differences lie in the dual part of the paired complement of the reference base. Thus the corresponding flags are the flags of an actual relative cap or strict link with just a pure opposite list of dimension at most $h$.
+
+For example, with $U=Eu$ an edge of the choice simplex gives two forms $f,f'$ with $f(u)=f'(u)=1$. After taking $(Eu,Ef)$ as base, requiring the second form amounts precisely to requiring the line $E(f'-f)$ in the dual complement. This edge uses one degree of the comparison and leaves just a one-sign condition.
+
+At $h=0$ the unmarked hypothesis applies through $i$. For $1\Le h\Le i+1$ apply the lower-degree pure assertion through $i-h$. There is enough height since
+\begin{equation*}
+    w-\dim U\Ge g_i\Ge h+g_{i-h}.
+\end{equation*}
+The inequality includes the case of nonemptiness at $h=i+1$. The two augmentations of Lemma~\ref{lem:flags-interval-comparison} now compare the desired complex to the full product of simplices, which is acyclic by Lemma~\ref{lem:flags-interval-integral-tools}.
+
+\textup{(3)}\enspace \emph{Two signs with the additional condition.} Use the product for dual mates to $U$ first. As in the one-sign case a product with no factors is one point. We keep the given further condition throughout. For an $h_1$-cell retain its full reference base of rank $\dim U$. In its complement the required negative list is $L$ together with the differences from the references, of total dimension at most $\dim L+h_1$.
+Apply a second product of simplices for primal mates to a basis of this entire negative list inside the paired complement. Over a flag these choices again form a nonempty product since its first frame is full and contains the reference base.
+
+At an $h_2$-cell of the second product the two reference bases together give a full completion of the original mark, of rank at most $\dim U+\dim L+h_1$ in the complement left after step 1.
+By hypothesis the additional condition there gives a genuine relative cap or strict link. Only the differences of the primal mates remain, a pure list of at most $h_2$ more axes in the resulting complement. In particular none of the extra choices in this second product has to be included in the full base. Thus step 2 gives exactness through $t-h_1-h_2$ when $h_1+h_2\Le t+1$, since
+\begin{equation*}
+    g_t\Ge h_1+h_2+g_{t-h_1-h_2}.
+\end{equation*}
+If $h_1=t+1$, just choose the second reference mates and use nonemptiness. All these completions have rank at most $w$. At equality the completed frame is still allowed, also in the strict case. For fixed $h_1\Le t$, Lemma~\ref{lem:flags-interval-comparison} with the second product gives acyclicity through $t-h_1$ on the flags compatible with that first cell. Apply the comparison again with the first product through degree $t$. This proves the assertion.
+\end{proof}
+\fi
+
+\section{The gap between prescribed ranks}\label{sec:placements-interval}
+\ifoutline\else
+
+We now prove the unmarked assertions needed above and pass to a prescribed interval. We follow \citet[Appendix~T.2]{HJSub26} for the comparison with cells at the base. For the last step we will use the link of an ordinary vertex in an order containing both kinds of vertices. A high rank gives a large lower link and a low rank gives a large upper link. The sum of their contributions is enough even on the shortest interval in the next theorem.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::thm::interval
+\begin{theorem}\label{thm:flags-lifts-interval}
+In any relative source and for $j\Ge-1$, the following orders are acyclic through $j$ when the exterior spare of Definition~\ref{def:flags-lifts-reserve} is at least $e_j$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item An unmarked cap of height $w\Ge g_j$, or the strict lower link of a vertex of rank $w+1$ with $w\Ge g_j$.
+\item Either order with a signed partial mark $D$ when $w\Ge b(D)+g_j$, also with the extra condition permitted in Lemma~\ref{lem:flags-lifts-partial}.
+\item The order on all vertices in a prescribed relative rank interval $[l,a]$ with $0\Le l\Le a$ and $a\Ge l+g_j$, measuring the exterior spare beyond rank $a$.
+\end{enumerate}
+The same assertions hold with any constant abelian coefficients.
+\end{theorem}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Induction on the degree.} For degree $-1$ choose a base start. In a strict lower link retain a minimal subgroup of the given upper terminal at the base by Proposition~\ref{thm:flags-lifts-retention}.
+The prescribed vertex then has rank at least one, so this is a strict incidence. Suppose the unmarked statements proved in every smaller degree for all relative sources. We may therefore use Lemma~\ref{lem:flags-lifts-partial} in each such degree.
+
+For $j\Ge0$ take the integral complex of cells of the base starts $O$, or $O_v$ in the strict lower link of $v$. Couple an $h$-cell with support $A$ to a decorated $k$-flag $x_0<\cdots<x_k$ precisely when
+\begin{equation*}
+    A_{x_0}\Le J_A,\qquad J_A=\bigcap_{o\in A} A_o.
+\end{equation*}
+Use a free generator for each such pair. The cell boundary keeps only supports inside the old support. Deleting the first decorated vertex replaces its terminal by a subgroup, preserving the condition. The two differentials commute.
+
+Over a fixed decorated flag with first vertex $x$, the compatible cells are exactly the cells on $O_x$. The condition $A_x\Le J_A$ says that $A_x$ fixes every start of $A$. In the strict case $x<v$ implies $O_x\subseteq O_v$. They are augmented exact through $j$ by Lemma~\ref{lem:flags-lifts-cells}, as are the cells for the entire base.
+The base has at least $n_*+2(j+1)$ axes, and even outside the largest frame in use we have at least $n_*+j+1$. Thus the same size bound $j+1$ applies in both comparisons.
+
+For a fixed zero-cell the compatible decorated order has an initial vertex, the base vertex of that start, so gives a cone. For a positive $h$-cell with $1\Le h\Le j+1$, write $J=J_A$ for the joint stabilizer of its supporting starts.
+Take its least witness mark $D$ by Lemma~\ref{lem:flags-witness-least}, using size limit $j+1$. The mark has $|D|\Le h$, since the least mark is contained in a supporting mark for the cell. In a strict link $A_v\Le J$ implies that $D$ lies in the frame of $v$.
+Every compatible vertex has frame containing $D$ by the same least-mark assertion.
+
+The further condition on a vertex is precisely membership of its terminal in $J$. At each full completion $F$ of $D$, the group $J$ has image containing $S_F$.
+Part 3 of Proposition~\ref{thm:flags-lifts-retention} proves that the order over $F$ is the genuine source of $J[F]$ there, clipped to the cap or to the given strict lower link.
+In the latter case use only completions in the prescribed upper frame, so $A_v$ lies in $J[F]$ by perfection. For these positive cells $j-h<j$, so the induction has already supplied the unmarked hypothesis needed in Lemma~\ref{lem:flags-lifts-partial}. By \eqref{eq:interval-completion} and \eqref{eq:interval-spare} we have $b(D)\Le h$ and $g_j=h+g_{j-h}$. This gives acyclicity through $j-h$.
+The two augmentations of Lemma~\ref{lem:flags-interval-comparison} prove the unmarked statement through $j$. The auxiliary free cell groups can have infinitely many basis elements, since the allowed integral cycles have no coefficient bound.
+Every chain and every cancellation in that comparison uses a finite sum.
+
+\textup{(2)}\enspace \emph{Marked orders.} With part 1 established for every degree and source, Lemma~\ref{lem:flags-lifts-partial} gives the stated rank exactly.
+
+\textup{(3)}\enspace \emph{Prescribed intervals.} Form the disjoint union of the ordinary and decorated orders at ranks $[l,a]$, adding $W<x$ exactly for an ordinary $W$ contained in the frame of the decorated $x$. This order retracts to the ordinary order by forgetting the decorations. The composite back is pointwise below the identity, so by Lemma~\ref{lem:flags-interval-prism} the union has the homology of the ordinary order. This is a cone if $l=0$, and otherwise has $a-l+1$ proper ranks. Lemma~\ref{lem:flags-interval-paired-interval} gives acyclicity through $j$.
+
+Delete the ordinary vertices in decreasing rank order. At an ordinary vertex $W$ of rank $r$, the remaining strict lower order is the ordinary interval inside $W$ on ranks $[l,r-1]$. It is acyclic through $r-l-2$, with no requirement at $r=l$. The remaining strict upper order is the decorated cap at $W$ of height $a-r$ by Proposition~\ref{thm:flags-lifts-retention}. By part 1 it is acyclic through $s=\min(j,a-r-1)$, with $e_s\Le e_j$. This includes nonemptiness at $r=a$. In particular we have kept all decorated vertices with frame equal to $W$.
+The link of $W$ is the join of these orders, hence acyclic by Lemma~\ref{lem:flags-interval-integral-tools} through
+\begin{equation*}
+    (r-l-2)+s+2=\min(r-l+j,a-l-1)\Ge j.
+\end{equation*}
+The relative complex of the current order modulo the order obtained by deleting $W$ is the augmented link complex shifted up one degree. Indeed orient flags containing $W$ with $W$ placed first, and its deletion is zero in the quotient. Thus the relative homology vanishes through $j+1$. The homology sequence preserves acyclicity through $j$ at each deletion. Only the decorated order remains.
+
+All the decorated orders are finite, so their augmented integral complexes are finite free. Exactness for arbitrary constant coefficients follows from Lemma~\ref{lem:flags-interval-integral-tools}.
+\end{proof}
+
+The gap $j+1$ is best possible as a uniform assertion about prescribed intervals. For $j\Ge0$ take $K=\SL_E(V)$ and $m=0$, so there is just one vertex per frame. Use ranks $1$ through $j+1$ and take $j+2$ distinct axes of one paired basis. Their nonempty proper coordinate subframes give the barycentric subdivision of the boundary of a $(j+1)$-simplex. Its oriented fundamental cycle is nonzero as an integral chain, with augmentation zero when $j=0$. The full selected order has no chains in degree $j+1$, so this cycle survives. We may make the exterior dimension arbitrarily large.
+
+For moving chains, only the boundary of the image of a flag needs filling. A flag of dimension $k$ has its first vertex at least $k$ ranks below the input cutoff. This removes one of the two rank allowances when we also impose a mark.
+
+% PP Pseudo-Proofs/9_flags/19_lifts.md#9_flags/19_lifts::cor::transport
+\begin{corollary}\label{cor:flags-lifts-transport}
+Fix a covariant coefficient system on the source and let $b,l\Ge0$. Chains entering through rank $b$ admit a chain map through degree $j\Ge0$ to ranks
+\begin{equation*}
+    [l,a],\qquad a=\max(l+j,b) ,
+\end{equation*}
+whose composite with inclusion is homotopic to the entering inclusion through that degree. For an additional required partial mark $D$ use $a=\max(l+j,b+|D|)$, where $|D|$ is the sum of the two list dimensions.
+Require exterior spare $e_j$ at the final top rank. The homotopy uses only ranks through that top. It preserves a lower bound or mark already satisfied by the entire input.
+The integral carriers can be used simultaneously for all coefficient systems and their natural maps.
+
+Alternatively, without an additional mark, one may require an increase of at least $g\Ge0$ \emph{from the first input vertex to the first vertex of each output term}. The top rank can then be $b+g$ with the same exterior spare there.
+\end{corollary}
+
+\begin{proof}
+For each entering $k$-flag ($0\Le k\Le j$) with first vertex $x$ of rank $r$, use the upper vertices above or equal to $x$ in the destination interval. By Proposition~\ref{thm:flags-lifts-retention} this is an actual relative interval in $A_x$, with bounds $\max(0,l-r)$ and $a-r$.
+The first rank satisfies $r+k\Le b$. The gap is therefore $a-\max(l,r)\Ge k=g_{k-1}$, exactly enough for acyclicity through $k-1$. These carriers shrink on taking faces and have the required acyclicity by Theorem~\ref{thm:flags-lifts-interval}. Thus Lemma~\ref{lem:flags-interval-shift} applies.
+The cones in its homotopy use only upper vertices and the original inputs.
+
+For the partial mark first move the original flags by carriers above each first vertex, imposing the two projected lists of $D$ on its complement. Their completion costs at most $|D|$. The first rank of a $k$-flag through $b$ is at most $b-k$, so the available height through $b+|D|$ is at least $|D|+k$.
+Indeed, writing $X$ for the frame of the first vertex, a full frame above $X$ contains $D$ if and only if its part off $X$ contains the two projected lists. This description by containment of the original $D$ makes the carriers nested. Part 2 of Theorem~\ref{thm:flags-lifts-interval} gives acyclicity through $k-1$. Now apply the unmarked move with entering rank $b+|D|$. The mark remains in force because all new vertices are above their inputs. Both homotopies use integral chains transported by incidence, giving the asserted naturality.
+
+For the last assertion let the carrier of a flag beginning at $x$ consist of all vertices above or equal to $x$ at ranks from $r+g$ through $b+g$. It shrinks on taking faces since the first vertex can only rise. In the relative order at $x$ the interval is $[g,b+g-r]$. Its endpoints differ by $b-r\Ge k$. The same interval argument and homotopy apply. This gives a shift of the form used in Lemma~\ref{lem:flags-chains-shift-error}.
+\end{proof}
+\fi
+
+\section{The rank needed for ordinary moments}\label{sec:flags-moments}
+\ifoutline\else
+
+We return to the ordinary frames of Chapter~\ref{ch:moments}, without any hypothesis on the dimension outside the frames. Let $E=\F_{p^f}$ and $k=\F_p$. Fix the indexed sources of Definition~\ref{def:flags-injections-moment}. Write the map from the free letters to their moments as
+\begin{equation*}
+     \cF(V)\xrightarrow{\mu_V} L(V)\ \Le\ \cA(V),
+\end{equation*}
+where the ambient space is the direct sum of the duals of the polynomial spaces. The degree of the polynomial tests is at most $D$. A natural subsystem of $\cA$ is preserved under all placements. Its maps are injective, so it makes sense to add elements supported on different frames inside the ambient space.
+
+We will prove a uniform exactness result for any such subsystem generated through rank $u$. Following \citet[Appendix~U.5]{HJSub26}, we reduce cycles to sums of cycles in proper paired subspaces and use surjectivity of the transition on homology to repeat the argument there. We use one integral map on the original flags for all the proper subspaces. As in the last proof the first frame of a flag has a tighter rank bound than the last. This will make the cost of the reduction independent of the dimension of the flag.
+
+% PP Pseudo-Proofs/9_flags/20_moments.md#9_flags/20_moments::def::cutoff
+\begin{definition}\label{def:flags-moments-cutoff}
+For an ordinary paired space $V$ and a covariant system $N$ on its full frames, let $C_{\Le R}(V,N)$ be the chains on paired subframes of ranks from zero through $R$, with coefficients at the first vertex and augmentation by incidence to $N(V)$. A fixed base, when present, stays outside all of $V$. Its rank is excluded from every bound here.
+
+For a degree-$D$ moment subsystem generated through rank $u$ use $y(D,u)$ of \eqref{eq:moment-block} and put
+\begin{equation}\label{eq:moment-cutoff}
+    \Delta(D,u)=2y(D,u),\qquad
+    T_j(D,u)=u+(j+1)\Delta(D,u)\qquad (j\Ge-1).
+\end{equation}
+In particular $T_j(D,u)=O((j+1)(1+D+u))$ for $j\Ge0$.
+\end{definition}
+
+% PP Pseudo-Proofs/9_flags/20_moments.md#9_flags/20_moments::lem::completions
+\begin{lemma}\label{lem:flags-moments-completions}
+In an arbitrary paired space $O$, the order of full frames containing a signed mark $P$ and of rank at most $w$ is integrally acyclic through $j\Ge-1$ when $w\Ge b(P)+g_j$. No exterior rank is needed.
+\end{lemma}
+
+\begin{proof}
+Use the mark calculation of Lemma~\ref{lem:flags-lifts-partial} with no decorations or further condition. Here is why no scalar hypothesis from that calculation is necessary.
+Every unmarked ordinary cap has the zero frame as an initial vertex, and passing above a completed full frame takes the cap in its paired complement. Thus every use of the unmarked hypothesis in that proof is valid with zero exterior requirement.
+The remaining argument uses only perfect pairings and integral simplicial chains.
+
+In detail, split off the paired part of $P$ of rank equal to its cross rank, leaving mutually annihilating signed spaces. For a single sign choose a basis and take the product of full simplices of its possible dual mates.
+Over a compatible flag each basis vector has a nonempty choice simplex inside the first frame. Over an $h$-cell choose one reference mate per vector. This gives a paired base of the size of the original list, with at most $h$ further differences in the opposite sign on the complement.
+For $h=0$ the remaining order has an initial vertex. For $1\Le h\Le j+1$ apply induction on $j$ to that one opposite list in degree $j-h$, using $g_j\Ge h+g_{j-h}$.
+Nonemptiness at $j=-1$ is given by Lemma~\ref{lem:chart-frames-completion}. For two signs take the same product for the first list. On each cell the opposite list on the complement now consists of the original opposite list and at most $h$ differences.
+The one-sign result through $j-h$ applies, including $h=0$. The two augmentations of Lemma~\ref{lem:flags-interval-comparison} give the assertion, since the products of simplices are acyclic by Lemma~\ref{lem:flags-interval-integral-tools}.
+\end{proof}
+
+To apply the operators $P_i$ of Lemma~\ref{lem:flags-injections-operators} to chains, project each frame off a whole block $M$ and then put back a subframe $M_i$ of that block. The two lists projected to the complement need not pair perfectly.
+
+For example, let $\rank M=y$ and take two further blocks of that rank with bases $e_i,f_i$ in the complement of $M$. If $(m_i)$ is the given basis of $M$, take as basis vectors and forms of $W$ the pairs
+\begin{equation*}
+       m_i+e_i,\qquad m_i^\vee+f_i^\vee
+       \qquad(1\Le i\Le y).
+\end{equation*}
+These give a paired frame of rank $y$. The projections off $M$ are the $e_i$ and the $f_i^\vee$, which annihilate one another. Their minimum completion rank is $2y$. This accounts for one of the two summands $y$ in the increment $\Delta(D,u)$. The second summand will allow us to compare all the operators with the input.
+
+% PP Pseudo-Proofs/9_flags/20_moments.md#9_flags/20_moments::lem::proper
+\begin{lemma}\label{lem:flags-moments-proper}
+Let $N\Le\cA$ be natural and generated through $u$. Use $j\Ge-1$ and $R\Ge0$. If $\rank V>R+\Delta(D,u)$, the image of each augmented $j$-cycle from $C_{\Le R}(V,N)$ in homology at $R+\Delta(D,u)$ is a sum of images of augmented cycles in proper paired subspaces at this same enlarged cutoff.
+\end{lemma}
+
+\begin{proof}
+\emph{One integral map.} Write $y=y(D,u)$ and decompose $V=M\oplus O$ as in Definition~\ref{def:flags-injections-block}. In degree $j=-1$ the conclusion follows immediately from the decomposition of each $v\in N(V)$ as a sum of $P_i v\in N(M_i\oplus O)$ by Lemma~\ref{lem:flags-injections-operators}. Let $j\Ge0$. For a frame $W\Le V$ of rank $r\Le R$, write $P_W$ for the two projected lists in $O$.
+On ordered paired bases of $W$, the matrix of pairings after projection to $O$ is $I_r$ minus the contribution from $M$, the latter of rank at most $y$. Its rank is at least $r-y$. The projected lists have dimensions at most $r$ each, so Lemma~\ref{lem:chart-frames-completion} gives
+\begin{equation*}
+    b(P_W)\Le 2r-(r-y)=r+y.
+\end{equation*}
+The lists grow under inclusion of frames. Assign to a flag $\sigma=(W_0<\cdots<W_h)$ the carrier of all full $U\Le O$ containing $P_{W_0}$ and of rank at most $R+y$.
+It shrinks on taking a face. Here $\rank W_0+h\Le R$ since all $h$ inclusions are strict. Thus
+\begin{equation*}
+    b(P_{W_0})+g_{h-1}\Le\rank W_0+y+h\Le R+y.
+\end{equation*}
+By Lemma~\ref{lem:flags-moments-completions} the carrier is acyclic through $h-1$. This includes nonemptiness for a vertex. Choose integral chains $B(\sigma)$ of degree $h$ there for all $h\Le j$, taking mass one at vertices and successively filling the already assigned boundary on higher flags.
+The resulting integral chain map has the same choices for all operators below. In particular, in degree one its two endpoint images are the endpoints already chosen in degree zero, in the sense that
+\begin{equation*}
+          \partial B(W_0<W_1)= B(W_1)-B(W_0).
+\end{equation*}
+There is no need to select nested minimum completions for all the frames. The extra $y$ in $R+y$ allows for loss of pairing rank when projecting to $O$. The other $y$ in $\Delta(D,u)$ allows us to put the entire block $M$ back.
+
+\emph{The full and proper images.} Replace each $U$ of a flag in $B(\sigma)$ by $M\oplus U$. Each such frame contains $W_0$. Use its incidence to carry the input coefficient from $N(W_0)$ to the first frame.
+This gives a map $F$ at ranks at most $R+2y$. The cone construction of Lemma~\ref{lem:flags-interval-shift} compares $F$ to inclusion by a chain homotopy through degree $j$.
+Indeed all the faces of $\sigma$ also have their chosen full images above $W_0$, and coning at $W_0$ keeps the same rank bound.
+
+For each operator $P_i$ of Lemma~\ref{lem:flags-injections-operators} replace $U$ instead by $M_i\oplus U$ and use the coefficient $P_i v$ for input $v\in N(W_0)$. In other words, if $B(\sigma)=\sum_\nu a_\nu (U_{\nu,0}<\cdots<U_{\nu,h})$, use
+\begin{equation*}
+    F_i(v,\sigma)=
+     \sum_\nu a_\nu\bigl(P_i v,\, M_i\oplus U_{\nu,0}<\cdots<M_i\oplus U_{\nu,h}\bigr).
+\end{equation*}
+Here $P_i v$ is computed on the global moment space.
+It belongs to $N(M_i\oplus U_{\nu,0})$ by part 1 of that lemma. This gives a chain map $F_i$ into the proper ambient $M_i\oplus O$. In a face changing $W_0$, applying $P_i$ after incidence to $W_1$ gives the same element of the global moment space as applying it before.
+The smaller coefficient groups inject into that space, so all the boundary identities from $B$ hold. In degree $-1$ use $P_i:N(V)\to N(M_i\oplus O)$, also given by part 1.
+This proves that even in degree zero each image cycle is augmented in its own ambient.
+
+\emph{Comparison in the original ambient.} Include each $F_i$ into $V$. On every flag in $B(\sigma)$ take the inclusion prism from $M_i\oplus U$ to $M\oplus U$, with coefficient $P_i v$.
+The formula of Lemma~\ref{lem:flags-interval-prism} applies to this flag, and the terms from its boundary match the prisms assigned to the faces of $\sigma$ by the common choice of $B$.
+The first-face identity on coefficients is the one just proved. Thus $F_i$ is homotopic to the full-image map using coefficient $P_i v$ included into $M\oplus U$.
+At each such full first vertex those coefficients sum to $v$, by the ambient identity of Lemma~\ref{lem:flags-injections-operators} and injectivity.
+Summing the prisms compares the sum of the included $F_i$ with $F$. This gives the required proper cycles at the stated cutoff.
+\end{proof}
+
+Reducing the ambient space costs a fixed increase in rank. Iterating that reduction might appear to cost one such increase for every ambient dimension lost. The following argument pays only once in each homology degree. It uses the smaller dimension after first lowering the cutoff in the smaller ambient.
+
+% PP Pseudo-Proofs/9_flags/20_moments.md#9_flags/20_moments::thm::fixed_block
+\begin{proposition}\label{thm:flags-moments-fixed-block}
+For every natural subsystem $N\Le\cA$ generated through $u$, the augmented chains $C_{\Le R}(V,N)$ are exact through $j\Ge-1$ at every $R\Ge T_j(D,u)$, uniformly over all paired spaces $V$.
+\end{proposition}
+
+\begin{proof}
+Generation is precisely the assertion in degree $-1$. Assume the result in degree $j-1$ in every ambient, where $j\Ge0$.
+
+\emph{Surjectivity by rank addition.} For a rank addition from $\ell-1$ to $\ell$ the quotient of augmented complexes has zero group in degree $-1$. In degree $i\Ge0$ each surviving flag ends in a unique frame $W$ of rank $\ell$.
+Removing $W$ gives a flag of degree $i-1$ in $C_{\Le\ell-1}(W,N)$, with the empty flag carrying $N(W)$ at $i=0$. The relative boundary has no term deleting $W$ and all other terms are exactly the lower boundary with this augmentation.
+The quotient thus has homology in degree $j$ given by the direct sum over $W$ of the lower homologies in degree $j-1$. For $\ell-1\Ge T_{j-1}(D,u)$ these vanish. The exact sequence therefore gives the following surjections.
+\begin{equation*}
+    H_j(C_{\Le R}(V,N))\longrightarrow H_j(C_{\Le R'}(V,N)),\qquad
+    R'\Ge R\Ge T_{j-1}(D,u).
+\end{equation*}
+At $j=0$ the relative group uses degree $-1$ in $W$. Vanishing then means generation.
+
+\emph{Vanishing by ambient induction.} Fix such an $R$ and take $R'=R+\Delta(D,u)$. We show the transition is zero by induction on $\rank V$. If $V$ itself occurs at the larger cutoff, the terminal contraction from Lemma~\ref{lem:flags-interval-prism} proves this.
+Otherwise use Lemma~\ref{lem:flags-moments-proper}. Each resulting class in a proper ambient comes from that ambient at cutoff $R$ by the surjectivity just proved.
+Ambient induction kills it there at $R'$. Thus the induction on ambient rank always starts from the same $R$. All the resulting fillings include into $V$ at $R'$ itself.
+
+Taking $R=T_{j-1}(D,u)$, we conclude from \eqref{eq:moment-cutoff} that the map onto homology at $T_j(D,u)$ is both zero and surjective. Surjectivity gives vanishing at all larger cutoffs. This proves the induction.
+\end{proof}
+\fi
+
+\section{The relations of one equivariant test}\label{sec:placements-test}
+\ifoutline\else
+
+We now have exactness for natural subspaces of the space of moments. The next step is to obtain such a space from a single equivariant test, following \citet[Appendices~T.4 and U.4--U.5]{HJSub26}. The test itself takes values in a representation attached to one space $Y$. The subspaces that it determines at the working ranks will have a natural extension to arbitrary paired spaces. We will construct that extension before applying exactness.
+
+A letter at a frame $X$ is an index $\alpha$ and a placement of its ordered source into $X$. We use the same family of indices at every frame. Incidence along an inclusion is postcomposition on the placements.
+
+% PP Pseudo-Proofs/9_flags/20_moments.md#9_flags/20_moments::def::test
+\begin{definition}\label{def:flags-moments-test}
+Use the fixed indexed sources of ranks at most $s$. Let $Y$ be one paired space of rank $r$. Suppose given a $k$-linear $\SL_E(Y)$-equivariant map
+\begin{equation*}
+    e:\cF(Y)\longrightarrow Q,
+\end{equation*}
+to a finite semisimple $k[\SL_E(Y)]$-module of pure degree at most $d$ as in Definition~\ref{def:flags-type-field-type}. The indices remain fixed. Choose a working rank $a_0\Ge0$ and use
+\begin{equation}\label{eq:test-constants}
+    D=2d+2,\quad u=x(D,s),\quad y=y(D,s),\quad M=2D+s+1,\quad b_*=\max\{u,T_0(D,s)\}.
+\end{equation}
+Require $r\Ge a_0+M$. At each $X$ of rank at most $a_0$ let $\cK(X)$ be the kernel of the map on $\cF(X)$ obtained by a placement into $Y$ followed by $e$.
+This kernel is independent of the placement, since two choices are related by $\SL_E(Y)$ by completing the paired bases and correcting the determinant on an unused axis. These kernels are natural on the working ranks.
+\end{definition}
+
+For instance take $E=k$, one source of rank one, and $Q=Y^+$. Use the test sending a letter $(v,f)$ with $f(v)=1$ to $v$. A letter in $X$ can give a different value after a change of placement into $Y$, but a linear combination vanishes exactly when the corresponding linear combination of the source vectors in $X$ vanishes. It is the kernel, and hence the abstract quotient by this kernel, that is independent of the placement.
+
+For a general source we use the extra dimensions off a working frame twice. We will take a fixed copy of the source there in order to write the test by a polynomial. We will also need to extend a block to use the second assertion of Lemma~\ref{lem:flags-injections-operators}.
+
+% PP Pseudo-Proofs/9_flags/20_moments.md#9_flags/20_moments::lem::section
+\begin{lemma}\label{lem:flags-moments-section}
+On any paired $Y_0\Le Y$ with $\rank Y-\rank Y_0\Ge s$, the value of the test on each index is polynomial of degree at most $2d$ in the prime coordinates of its placement into $Y_0$. In particular the test on $\cF(Y_0)$ factors through $L(Y_0)$.
+\end{lemma}
+
+\begin{proof}
+On $Q$ the entries of the action of $g\in\SL_E(Y)$ are polynomials of degree at most $d$ in the prime coordinates of $g,g^{-1}$. To see this, extend scalars to $\bar k$.
+The module stays semisimple. Indeed for a simple over $k$ the sum of the simple submodules after extension is nonzero and invariant under Frobenius, which permutes the simple submodules since all action matrices were defined over $k$. Its unique reduced echelon basis is Frobenius fixed and hence defined over $k$, so simplicity over $k$ makes that sum the entire module.
+The assertion follows by taking sums. On each absolute simple use the pure type hypothesis. Each twisted signed slot acts by entries linear in the prime coordinates of $g$ or $g^{-1}$, since Frobenius is prime-linear.
+Taking tensor products gives the degree bound and a subquotient uses fixed linear sections and projections. Finally the coefficients of a polynomial formula are unknowns in a linear system over $k$, since both the action and the input prime coordinates are defined over $k$. Solvability over $\bar k$ implies solvability over $k$ by elimination.
+
+For a source of rank $t\Le s$ take a fixed paired copy $Z$ off $Y_0$ and use the paired splitting $Y=Z^\perp\oplus Z$. View a placement into $Y_0$ as $(A,B)$ in the complement. With $BA=I_t$, take
+\begin{equation*}
+    g=
+    \begin{pmatrix}I-AB&A\\-B&0\end{pmatrix},
+    \qquad
+    g^{-1}=
+    \begin{pmatrix}I-AB&-A\\B&0\end{pmatrix}.
+\end{equation*}
+The matrix $g$ sends the primal basis of $Z$ to the specified columns and its dual basis to the specified rows. Indeed the last block of columns of $g$ is $\bigl(\begin{smallmatrix}A\\0\end{smallmatrix}\bigr)$ and the last block of rows of $g^{-1}$ is $(B,0)$. The matrices are inverse by multiplication. In fact
+\begin{equation*}
+    g=
+    \begin{pmatrix}I&A\\0&I\end{pmatrix}
+    \begin{pmatrix}I&0\\-B&I\end{pmatrix}
+    \begin{pmatrix}I&A\\0&I\end{pmatrix},
+\end{equation*}
+so $g$ has determinant one. Equivariance computes the test by acting on the value at the fixed copy. Both matrices have prime-coordinate degree at most two. This gives the bound and the factorization by evaluation of the polynomial formulas.
+\end{proof}
+
+We distinguish $\cK(X)$, defined on \emph{free} letters, from $K(X)$, the kernel after passing to moments. The map from free letters to moments itself has relations. We will account for these by a filling in degree zero.
+
+% PP Pseudo-Proofs/9_flags/20_moments.md#9_flags/20_moments::thm::test
+\begin{proposition}\label{thm:flags-moments-test}
+Use the single test of Definition~\ref{def:flags-moments-test}.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item On ranks through $a_0$ the test factors through the moment space $L(X)$, with kernel $K(X)$ there. This kernel is independent of the placement and is generated on those ranks by its members on subframes of rank at most $u$.
+In every abstract ambient define $\overline K$ as the subsystem of $L$ generated by these same kernels of ranks at most $\min(u,a_0)$. On working ranks one has natural identifications
+\begin{equation*}
+    \overline K(X)=K(X),\qquad
+    \cF(X)/\cK(X)\simeq Q_0(X),\qquad Q_0=L/\overline K.
+\end{equation*}
+\item For every rank through $a_0$, the free kernel $\cK(X)$ is the sum of the images of $\cK(W)$ for $W\Le X$ of ranks at most $b_*$. Both $b_*$ and the testing reserve $M$ are $O(1+d+s)$ independently of the indices, test, field and working rank.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The moment kernel.} The factorization follows from Lemma~\ref{lem:flags-moments-section}, and independence of the chosen placement for its kernel follows from that for $\cK$.
+Use induction on the rank of the working frame $X$. At ranks at most $u$ take $X$ itself. Otherwise place $X$ in $Y$ and choose $Y_0\Le Y$ containing $X$ with exactly $s+1$ axes off $Y_0$. In $X$ use the block $M_{\mathrm{block}}$ of rank $y=u+1$ with paired complement $O$.
+Since the rank of $O$ is at most $a_0-y$ and $D\Ge2$, the testing reserve gives
+\begin{equation*}
+    \rank Y_0-\rank O
+      \Ge r-(s+1)-(a_0-y)
+      \Ge y+2D.
+\end{equation*}
+Apply Lemma~\ref{lem:flags-injections-operators} on $X$ with support bound $s$ and with $Y_0$ as the larger space.
+
+Let $v\in K(X)$. Each $P_i v$ belongs to $L$ on its proper output inside $X$, since $L$ is generated through $s$. After inclusion into $\cA(Y_0)$ it is the signed sum of transforms of $v$ given by the whole-block assertion there.
+These transforms are under $\SL_E(Y_0)$ and extend by identity to $\SL_E(Y)$. Their test values are zero by equivariance. By Lemma~\ref{lem:flags-moments-section} the common moment in $L(Y_0)$ has only one test value, hence the proper output has test zero as well.
+Each $P_i v$ is therefore in the kernel at its proper output. Their sum is $v$. Induction stays inside the original $Y$ and proves generation. The subsystem generated from the actual small kernels is natural under all placements by construction.
+It coincides with the actual kernel at every working rank by generation and naturality there. In particular on these ranks we have
+\begin{equation*}
+            \cK(X)=\mu_X^{-1}\bigl(\overline K(X)\bigr).
+\end{equation*}
+Surjectivity of $\mu_X$ onto $L(X)$ gives the quotient identification.
+
+\textup{(2)}\enspace \emph{Free letters.} First take a free relation with zero moment, in any $X$. Put each letter of the relation at its own paired image frame, of rank at most $s$.
+Its evaluated moment there gives a coefficient at that vertex. With the input weights these make an augmented zero-cycle in $C_{\Le T_0(D,s)}(X,L)$. It bounds by Proposition~\ref{thm:flags-moments-fixed-block}.
+For each edge of the filling choose a lift of its entry to free letters at the smaller vertex, and transport those very letters to the larger vertex. Subtract the boundary of the lifted edge chain from the free vertex chain.
+Its aggregate in $\cF(X)$ is unchanged, since each lifted edge contributes compatible opposite terms. The new chain has zero moment separately at each vertex.
+This expresses the original relation by moment-zero relations through rank $T_0(D,s)$.
+
+For an arbitrary relation of the test, its moment is a sum of small kernel elements by part 1. Lift each such element to free letters on its own frame of rank at most $u$ inside $X$.
+These are test relations there. Removing them leaves a zero-moment relation to which the preceding argument applies, with all vertices still inside $X$. Equations \eqref{eq:moment-cutoff} and \eqref{eq:test-constants} give the claimed bounds on $b_*$ and $M$.
+\end{proof}
+
+The ordinary comparison uses the generated system even at frames which have no placement into $Y$. At the decorated vertices only the working ranks will enter. In the notation of Definition~\ref{def:flags-lifts-source} our current $V$ denotes the paired complement of the base. Thus the ordinary frame associated to a decorated vertex is its part in $V$.
+
+% PP Pseudo-Proofs/9_flags/20_moments.md#9_flags/20_moments::cor::ordinary
+\begin{corollary}\label{cor:flags-moments-ordinary}
+Use the systems of Proposition~\ref{thm:flags-moments-test}. For $j\Ge0$ take $T=T_j(D,u)=O((j+1)(1+d+s))$. Here $u=x(D,s)$ from \eqref{eq:test-constants}, so the cutoff in \eqref{eq:moment-cutoff} now uses $y(D,u)$. In every abstract paired ambient $V$ the augmented ordinary chains for $L,\overline K,Q_0$ are exact through $j$ at every cutoff at least $T$.
+
+For a genuine relative source on this ambient take $l\Ge0$ and
+\begin{equation*}
+    a_0\Ge\max\{l,T\}+g_j,\qquad
+    \rank V\Ge a_0+e_j.
+\end{equation*}
+On the decorated interval of relative ranks $[l,a_0]$ the pullback of the free test quotient along the map forgetting the decoration is exact through $j$ with its augmentation to $Q_0(V)$. In particular its ordinary positive homology through $j$ vanishes on this same interval.
+\end{corollary}
+
+\begin{proof}
+By \eqref{eq:moment-block} we have $u=O(1+d+s)$ and $y(D,u)=O(1+d+s)$. Both $L$ and $\overline K$ are generated through $u\Ge s$. Apply Proposition~\ref{thm:flags-moments-fixed-block} to them. The short exact sequence of their augmented complexes and that of $Q_0$ gives exactness for $Q_0$, using degree $i$ of $L$ and degree $i-1$ of $\overline K$ for degree $i$ of the quotient.
+
+Take as auxiliary ordinary order all frames of ranks at most $T$. Below a fixed decorated frame $X$ the auxiliary flags augment exactly through $j$ to $Q_0(X)$ by the same ordinary result inside $X$.
+If $X$ itself occurs it is terminal. For a fixed auxiliary frame $W$, the decorated vertices over frames containing $W$ in the interval form a relative source at $W$ by Proposition~\ref{thm:flags-lifts-retention}, with relative bounds
+\begin{equation*}
+    \max\{0,l-\rank W\},\qquad a_0-\rank W.
+\end{equation*}
+Their difference is $a_0-\max(l,\rank W)\Ge g_j$, and the exterior spare is unchanged. Thus Theorem~\ref{thm:flags-lifts-interval} gives augmented exactness through $j$ with any constant coefficients. For each $W'\Le W$ take $Q_0(W')$. Thus an auxiliary flag $W_0<\cdots<W_h$ uses the interval above $W_h$ with coefficient $Q_0(W_0)$.
+Apply Corollary~\ref{cor:flags-interval-mixed-flags} with the common augmentation to $Q_0(V)$. The identification on the working ranks from Proposition~\ref{thm:flags-moments-test} proves the conclusion.
+The ambient $Q_0(V)$ uses only the generated subsystem, so no test in $V$ beyond the chosen working ranks is required.
+\end{proof}
+
+In later applications the rank $l$ will be fixed before choosing the test. There can then be many successive tests. For each test we can fill the projected cycle using just $[l,a_0]$. The number of tests will not appear in the rank bound. To make the next comparison we must find generators that are stable under suitable subgroups at the original anchors. This will be the purpose of the normalizer calculation in the next chapter.
+\fi

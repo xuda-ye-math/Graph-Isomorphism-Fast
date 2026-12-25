@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    point/.style={circle,minimum size=9pt,inner sep=0pt,draw=Ink,line width=.65pt},
+    dark/.style={point,fill=Ink},light/.style={point,fill=white},
+    box/.style={draw=Accent!65,rounded corners=5pt,fill=Accent!4}]
+  \foreach \a/\b in {0/0,5.75/1} {
+    \begin{scope}[xshift=\a cm]
+      \foreach \x/\name in {0/b,3/ub} {
+        \draw[box] (\x-.54,-.04) rectangle (\x+.54,1.70);
+        \node at (\x,2) {$\name$};
+      }
+      \node[dark] (l) at (0,1.26) {};
+      \node[light] (m) at (0,.4) {};
+      \ifnum\b=0
+        \node[dark] (r) at (3,1.26) {};
+        \node[light] (t) at (3,.4) {};
+      \else
+        \node[light] (r) at (3,1.26) {};
+        \node[dark] (t) at (3,.4) {};
+      \fi
+      \draw[gi arrow] (l)--node[above] {$u$}(r);
+      \draw[gi arrow] (m)--node[above] {$u$}(t);
+      \node[below=3pt] at (0,-.04) {$dA$};
+      \node[below=3pt] at (3,-.04) {$udA$};
+    \end{scope}
+  }
+\end{tikzpicture}
+

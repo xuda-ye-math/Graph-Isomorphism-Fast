@@ -1,0 +1,392 @@
+\chapter{Two actions of a field group}\label{ch:measurements}
+\ifoutline\else
+A field group is chosen at the comparison where a bound on width is needed. A displacement on which we must prove that bound can have been recorded at an earlier comparison. Even when the group at the new comparison projects to the old one, the image of its kernel can be a proper subgroup of the kernel used in defining the displacement space.
+
+We shall take two steps, following \citet[Appendices~N.5--7, O.1 and~O.4--5]{HJSub26}. First we project a pair of lifts, one inside the other, to the old compact quotient. We then take \emph{all} old maps over their images. The two lifts of Chapter~\ref{ch:groups} can now be compared inside a common group.
+
+Second, in the full old group we shall remove a subgroup of order prime to $p$. To do this we will change the positions to orbits, the coefficients to invariant coefficients and the corrections to maps commuting with the removed subgroup. We must determine which original equations these operations give. We will also have to read a whole local map at an original operand, even though only the orbit of that operand is present in the new action.
+\fi
+
+\section{Corrections at a prescribed motion}\label{sec:return-system}
+\ifoutline\else
+
+Recall the entrance of Definition~\ref{def:literal-field-entrance}. We spell out which groups occur there. The distinction between fixing the top and fixing the shared motion is important. We shall select a Sylow subgroup in the first kernel and read a translation in its intersection with the second.
+
+% PP Pseudo-Proofs/11_return/4_system.md#11_return/4_system::def::side
+\begin{definition}\label{def:return-system-side}
+Fix one homogeneous side of a pure translation comparison. Let $\Gamma$ be its true group and $\Gamma^\circ$ its literal envelope as in Definition~\ref{def:interfaces-model-system}. They have the same attained top image in $C_{\mathrm{in}}\times L_{\mathrm{top}}$. Write $C$ for the attained projection to the original compact coordinate $C_{\mathrm{in}}$. We write $\sigma$ for the shared motion and reserve $h$ for the rank of a field block.
+
+The top map $\nu$ factors through $\sigma$. At top identity we have the groups $T,V$ below. At identity of the whole shared motion we have $B,A_0$, respectively. Thus
+\begin{equation*}
+    T=\ker(\nu|_{\Gamma^\circ}),\quad V=\ker(\nu|_\Gamma),\quad B=\ker(\sigma|_{\Gamma^\circ}),
+    \quad A_0=\ker(\sigma|_\Gamma)=B\cap V.
+\end{equation*}
+Write $\cM=\bigoplus_{i\in I}\cM_i$ for the original direct sum of coefficient spaces over $\F_p$. Retain its genuine affine action $(m,d)$, including the permutations of positions in $m$. In a translation comparison $B$ acts trivially on the positions and $m(B)=1$. Put
+\begin{equation}\label{eq:old-annihilators}
+    U=d(B),\qquad D'=U^\perp,\qquad D=d(A_0)^\perp.
+\end{equation}
+All annihilators here are in the ordinary linear dual, identified with the additive character dual by a nonzero character of $\F_p$. For $E\Le\cM^*$ write $E[Y]$ for the subspace of rows vanishing outside $Y\subseteq I$.
+
+If a true map $g$ realizes the specified motion, its lifts with that motion in the two groups are $Bg$ and $A_0g$. Their respective displacements range over
+\begin{equation*}
+    d(g)+U,\qquad d(g)+d(A_0).
+\end{equation*}
+Indeed $d(bg)=d(b)+d(g)$ for $b\in B$. Thus $D'\Le D$ gives the equations common to both correction problems. The additional equations for correcting by true maps are represented by $D/D'$ once those in $D'$ hold.
+
+In the compact projection $C$ take the residual part $R=R_p$, its $p$-core $Z=O_p(R)$ and the quotient $Q=R/Z$ of Definition~\ref{def:return-sizes-residual}. In the original envelope put
+\begin{equation*}
+    \cR=\nu^{-1}(R\times1),\qquad
+    T^+=\nu^{-1}(Z\times1),\qquad
+    \pi_b:\cR\longrightarrow Q,\qquad
+    \Lambda=I/T^+.
+\end{equation*}
+The map $\pi_b$ sends $g$ with $\nu(g)=(r,1)$ to $rZ$. For the true group take the same map on the intersections of these preimages with $\Gamma$. The set $\Lambda$ consists of the $T^+$-orbits on $I$. For $R\ne1$ the alternatives of Lemma~\ref{lem:literal-field-detector} are the \emph{moving case} when $Q$ acts nontrivially on $\Lambda$ and the \emph{stationary case} when $Q$ fixes every class. In the latter case individual positions within a class can still move.
+\end{definition}
+
+Consider the homogeneous example with $\cM=\F_p^2$ and displacements $(a,b)$ given by all translations. Take the second coordinate $b$ as the shared motion and the top trivial. Impose $a=b$ on the true group. Here $U$ is the first axis, $D'$ the second dual axis and $D$ the whole dual space. At a prescribed motion $b$ the second displacement is the same for every lift, whereas only the true lifts have first displacement $b$. In the general case we need the projection of the \emph{joint} displacement, including after a restriction at a specified position.
+
+% PP Pseudo-Proofs/11_return/4_system.md#11_return/4_system::lem::public
+\begin{lemma}\label{lem:return-system-public}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item $\pi_b$ is surjective with kernel $T^+$. The groups $\cR,T^+$ are normal in $\Gamma^\circ$ and $T^+/T$ is a $p$-group. The same assertions hold on $\Gamma$ with the corresponding intersections and with $V$ in place of $T$.
+\item In \eqref{eq:old-annihilators} the space $U$ is invariant under the linear action $m(\Gamma^\circ)$. The spaces $D'$ and $D$ are invariant under the dual actions of $m(\Gamma^\circ)$ and $m(\Gamma)$, respectively. For $Y\subseteq I$, the annihilator of $\operatorname{pr}_Y U$, extended by zero outside $Y$, is exactly $D'[Y]$.
+\item In the representation with earlier private witnesses exposed, one obtains the same joint public images for these preimages, kernels, and the stabilizers of specified original readings. One can use this representation to prove statements about the spaces in part 2. The prescribed domain of an older affine point condition must still be retained.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Top.} By Lemma~\ref{lem:literal-field-detector}, the joint top contains $R\times1$ for both $\Gamma^\circ$ and $\Gamma$. The two preimages are normal since $R,Z$ are characteristic in $C$. Thus $\pi_b$ induces $\cR/T^+\cong Q$, and $\nu$ induces $T^+/T\cong Z$. The same maps on the true intersections give the corresponding isomorphisms.
+
+\textup{(2)}\enspace \emph{Linear images.} The affine law gives
+\begin{equation*}
+    d(gbg^{-1})=m(g)d(b)\qquad (b\in B,\ g\in\Gamma^\circ),
+\end{equation*}
+since $m(b)=1$. The map $d|_B$ is a homomorphism, so $U$ is a subspace. Apply the same formula on $A_0$ for $g\in\Gamma$. Dualize, and use $(\operatorname{pr}_Y^*\varphi)(u)=\varphi(\operatorname{pr}_Y u)$ for the support identity.
+
+\textup{(3)}\enspace \emph{Public data.} By Proposition~\ref{prop:literal-field-representation}, the joint image includes $\nu,\sigma$, all active positions, their true indicated paths and local maps, and the pair $(m,d)$. It is unchanged for the envelope and, separately, for the true reference.
+The conditions selecting the subgroups in part 1, the shared identity and the indicated fixed readings all take inverse images of conditions on this one joint image. Thus their further projections are also unchanged. In particular the orbit of a second position after one such fixing condition is the same orbit. The argument makes no identification of the extra hidden choices in the two presentations.
+\end{proof}
+\fi
+
+\section{The lifts of a later field group}\label{sec:measurements-later}
+\ifoutline\else
+
+In the notation of Lemma~\ref{lem:return-sizes-retained} we now pass from $C$ to $C_1$. For a new field block in $Q_{1,p}$, the question is how to act on the original positions in $I$. We will use the same compact element in both comparisons. The second component of each joint top needs a separate check.
+
+% PP Pseudo-Proofs/11_return/4_system.md#11_return/4_system::def::later
+\begin{definition}\label{def:return-system-later}
+Allow either Definition~\ref{def:return-system-side} or the packet entrance of Definition~\ref{def:literal-field-entrance}. Both use the same definitions of $\nu,\Gamma^\circ,\Gamma,T,V,\cR,T^+$ and $\pi_b$. The packet case uses these groups here only for the top argument. The formulas with $d(B)$ in \eqref{eq:old-annihilators} will be used only in the pure translation case.
+
+In an \emph{aligned test} the current group of allowed maps retains the original compact coordinate and access to the required earlier references. At a completed product take the preimage over its \emph{entire} recorded exterior. At a live affine condition take its group after the predecessors and before this new point condition. Take the full preimage of a restriction while the projections needed by the test are still present.
+
+Let $C_1\Le C$ be the current compact projection and use the residual at the same cut. The current joint top contains $R_{1,p}\times1$, as it does for a medium second coordinate by part 4 of Lemma~\ref{lem:return-sizes-retained}. Choose a heavy defining-$p$ factor in $Q_{1,p}$ and nested field and prime blocks as in Definition~\ref{def:return-sizes-field}. On the compact coordinate take nested minimal lifts under $R_{1,p}\to Q_{1,p}$,
+\begin{equation}\label{eq:compact-blocks}
+    \widehat S_0\Le\widehat L_q\Le R_{1,p},\qquad
+    \widehat L_q\twoheadrightarrow S_q,\qquad
+    \widehat S_0\twoheadrightarrow S_p\Le S_q.
+\end{equation}
+Here $\widehat L_q$ is chosen first, then $\widehat S_0$ inside it. The current test is allowed to be the one at the original comparison.
+
+The projection of a current map to an earlier reference keeps its actual compact value. The other earlier top readings satisfy the original stationary bound on sections, or are prescribed linear readings in a different characteristic at fixed parents. Read each on the kernel fixing its predecessors. For an affine step in characteristic $p$, the top and preceding data determine the linear part. At a prescribed child its image then fixes the displacement, as in Lemma~\ref{lem:literal-state-vertical}. This gives no extra independent whole-map coordinate.
+
+The projections in this definition use the joint data of Proposition~\ref{prop:literal-field-representation}. In particular all the readings on an earlier reference use one projection to that reference. A later use of an earlier affine direction concerns its designated reference. A private copy indexed by a moving word need not be fixed by the current group. Its test stays in the transported family of copies.
+\end{definition}
+
+% PP Pseudo-Proofs/11_return/4_system.md#11_return/4_system::lem::compatible
+\begin{lemma}\label{lem:return-system-compatible}
+Make an aligned later test using \eqref{eq:compact-blocks}. There is a genuine minimal field lift $F$ in the actual preserving group over $\widehat L_q\times1$ and a minimal prime lift $U_*$ over $\widehat S_0\times1$ inside $F$. Both can be chosen to normalize the same Sylow $p$-subgroup of a designated normal vertical group retained in the top kernel.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item They are minimal over $S_q,S_p$ respectively. In a compatible old reference with the same compact coordinate they project into the preimages of the pure components. In its $Q$ the respective images $L_q^0,S_0$ are minimal lifts of the \emph{same} $S_q,S_p$, with $p$-group kernels.
+\item In the old original group the full preimage over $L_q^0$ maps onto $S_q$ with vertical kernel extended by $p$-groups. The corresponding preimage over $S_0$ has kernel over $S_0$ excluding $\PSL_h(p)$. This holds both for the envelope and the true reference. Here the preimage retains the entire old top with the second component at identity.
+\item The current nested choice can be constructed on the actual supplied permutation covers in polynomial time in their explicit sizes and the supplied chart sizes. No recovery of a chosen earlier proof lift is required.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Choose the field first.} Work in the full preimage of $\widehat L_q\times1$ in the current preserving group. If the normal vertical group $N$ is retained, fix $\Pi\in\operatorname{Syl}_p(N)$. Each map sends $\Pi$ to another Sylow subgroup of $N$, so left correction by an element of $N$ puts it in the normalizer without changing its top. We therefore still have the entire prescribed top image.
+
+Inside this normalizer, or the given preimage when no such choice is needed, take the first minimal lift $F$. Take the second lift $U_*$ in $F$ over $\widehat S_0\times1$. Suppressing the identity top components, we obtain two chains of surjections, the second by restricting the first.
+\begin{equation*}
+    F\twoheadrightarrow \widehat L_q \twoheadrightarrow S_q,
+    \qquad U_*\twoheadrightarrow \widehat S_0 \twoheadrightarrow S_p.
+\end{equation*}
+A subgroup covering the last group in either chain already covers the middle group by its minimality. The first group is therefore minimal over the last one.
+
+Under an earlier retained projection the whole compact value is unchanged. By Lemma~\ref{lem:return-sizes-retained}, $R_{1,p}$ lies in the old $R_p$ and the old $p$-core intersects it only inside $Z_{1,p}$. This last statement is made \emph{before} restricting to either block. It ensures that the maps to $S_q,S_p$ are still defined after projection to $Q$. Part 3 of Lemma~\ref{lem:return-sizes-retained} gives minimality and the two kernel assertions.
+
+For the other earlier top coordinates first consider a stationary projection on this same $F$. The image of a nontrivial action would have the field simple section by Lemma~\ref{lem:return-sizes-minimal}, impossible at the stationary bound by Lemma~\ref{lem:return-sizes-margins}. At an original fixed parent use this test on each designated whole map after its predecessors have been fixed. In particular all the restrictions of $F$ used in this way have the \emph{same} domain $F$.
+For the prescribed opposite-characteristic linear maps use Lemma~\ref{lem:return-sizes-valuation}. The same exclusions apply to any subgroup or image of these stationary actions. Since $U_*\Le F$, it inherits all the resulting identities. This uses no comparison of the prime block order with the stationary cutoff.
+
+\textup{(2)}\enspace \emph{Separate original domains.} Take the \emph{full old} preimage $E_q=\pi_b^{-1}(L_q^0)$. It maps onto $L_q^0$ by part 1 of Lemma~\ref{lem:return-system-public}, which uses only the attained top and vertical bounds and applies to the packet entrance too. The kernel $N_q$ of $E_q\to S_q$ satisfies
+\begin{equation*}
+    T\Le T^+\Le N_q,\qquad
+    T^+/T\cong Z,\qquad
+    N_q/T^+\cong\ker(L_q^0\to S_q).
+\end{equation*}
+Both displayed quotients are $p$-groups. For the full preimage $E_p=\pi_b^{-1}(S_0)\Le E_q$ the kernel of $\pi_b$ is $T^+$, also an extension of $T$ by a $p$-group. The vertical bound in Lemma~\ref{lem:literal-state-vertical} and the prime margin in Lemma~\ref{lem:return-sizes-margins} exclude $\PSL_h(p)$ from these kernels.
+
+In the true preimage the same proof starts with $V$. In either presentation the image of $F$ in the old preimage over $L_q^0$ can be proper. Keeping the whole preimage preserves every original map at top identity.
+
+\textup{(3)}\enspace \emph{Actual computations.} After taking the pure preimages, use Proposition~\ref{thm:basics-groups-operations} for the Sylow normalizer if needed and Lemma~\ref{lem:basics-groups-minimal} for the successive minimal choices. Each minimalization uses its actual projection. In particular a normalizer in an earlier preimage can be chosen separately for a proof there. It is never imposed on the later group as an extra condition.
+\end{proof}
+
+Figure~\ref{fig:reference} shows why the subgroup in the old group must be specified by a preimage. We need both the projected current lift, to keep its prescribed action, and the whole kernel of $\pi_b$, to calculate the old equations. If $F$ maps to a subgroup $F^0$ of $E_q$, then $E_q=T^+ F^0$ since $\pi_b(F^0)=L_q^0$. The analogous identity holds over $S_0$. We will choose the lift used to prove width \emph{inside} the old group, separately from the one chosen in the current test.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/reference}
+  \caption{Two compatible projections. Within each box the lower group is a subgroup of the upper one. Double arrowheads denote surjections. The old groups shown are in the envelope. In the true group the kernel on the lower horizontal arrow is $T^+\cap\Gamma$.}
+  \label{fig:reference}
+\end{figure}
+\fi
+
+\section{Fixing the successive observations}\label{sec:return-measured}
+\ifoutline\else
+
+The two blocks in Figure~\ref{fig:reference} may now be used on one path. To fix the successive observations on that path we can test against the order of the field block, as in \citet[Appendix~O.1]{HJSub26}. The prime block can be much smaller. For instance the two log orders for equal ranks differ by a factor of order $f$ when $q=p^f$. We must show that the first test has put the observed image below the smaller bound before using the prime group.
+
+A bare record here is a tuple of actual tagged operands before any tests on the values of whole maps there. We use each reading in the sense of Definition~\ref{def:interfaces-model-reading}. The value of a whole map is tested on the actual stabilizer of its role. In particular, a later step may require that a preceding map have value the identity before the later reading is even a homomorphism.
+
+% PP Pseudo-Proofs/11_return/5_measured.md#11_return/5_measured::lem::restriction
+\begin{lemma}\label{lem:return-measured-restriction}
+Take the full preimage over $L_q^0$ as in Lemma~\ref{lem:return-system-compatible}, possibly for the original factor itself. Use its map to $S_q$. We call the image of a map in $S_q$ its scalar and use the identity on all axes outside a supported block. One can work with the true group or the literal envelope.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item At a fixed bare record, suppose the stabilizer covers a supported field scalar $S'$ of rank at least $h/2$. For part 1 start in the full preimage of $S'$ in this stabilizer. Impose successively the identity on any specified stationary whole maps, linear readings of characteristic different from $p$ of retained log degree, and stationary coefficient actions at the indicated roles.
+Each is taken on the actual group left by its predecessors. The joint stabilizer still covers $S'$. The image on each reading, just before imposing its identity, is already the image on the kernel over $S'$ at that stage. A perfect lift in the bare stabilizer over $S'$ with solvable scalar kernel acts trivially on all those readings.
+\item Take a perfect lift with solvable scalar kernel of the corresponding prime block inside the same bare stabilizer. It too acts trivially on the stated readings. More generally, the field test of part 1 may omit a further $O_A(M)$ axes, provided the remaining field support still contains a prime subblock of rank at least $h/2$ of the prime block being lifted. The conclusion is for the original perfect prime lift.
+\item For a single current output $i$ a minimal field lift $L$ over $S_q$ has a subgroup $L_i$ fixing $i$ and acting trivially on $\cM_i$, minimal over the complementary scalar to a paired frame of rank $O_A(w)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Successive kernels.} Let $J$ be the preimage of $S'$ in the bare stabilizer. Use $\varpi:J\to S'$ for the scalar map and $J_0=J$. After fixing the first $a$ readings, let $J_a$ be the group left and $\theta$ the next reading on this group. Use the coefficient actions at their actual fixed parents by Lemma~\ref{lem:literal-state-coefficients}.
+
+The image of $\theta$ has no section isomorphic to $S'/Z(S')$. Indeed use the stationary cut for the stationary actions and Lemma~\ref{lem:return-sizes-valuation} for linear readings of different characteristic, with the exclusions of Lemma~\ref{lem:return-sizes-margins}. Starting from $\varpi(J_0)=S'$, part 2 of Lemma~\ref{lem:return-sizes-minimal} gives
+\begin{equation}\label{eq:observed-kernel}
+    J_{a+1}=\ker\theta,\qquad
+    \varpi(J_{a+1})=S',\qquad
+    \theta(J_a)=\theta(J_a\cap\ker\varpi).
+\end{equation}
+The last group is an image of a subgroup of the original top kernel extended by $p$-groups. Its sections therefore satisfy the smaller vertical cutoff by Lemma~\ref{lem:literal-state-vertical}.
+
+A perfect lift in $J$ with solvable scalar kernel has the field simple section in every nontrivial quotient. Indeed a quotient by a normal subgroup with full scalar image is solvable and perfect, and a proper normal image in $S'$ is central. Thus the lift acts trivially on the first reading and successively on all others.
+
+\textup{(2)}\enspace \emph{Finer test.} The vertical cutoff excludes the prime simple section at the stated rank by Lemma~\ref{lem:return-sizes-margins}. To realize a further omission, expand each omitted vector and form entrywise in a fixed prime basis of $\F_q$. Keeping all the resulting vectors and forms costs $O_A(fM)$ prime axes by Lemma~\ref{lem:chart-frames-completion}. For instance if $v=\sum_{j=1}^f e_jv_j$ with $(e_j)$ a basis of $\F_q$ over $\F_p$, then $g v=v$ for a prime matrix $g$ is equivalent to $gv_j=v_j$ for every $j$. The dual computation uses the contragredient action. Since $f\Le z$ and $M=O_A(x/\sqrt z)$, the loss is $O_A(x\sqrt z)=o(h)$.
+
+Let $H_p$ be the given perfect prime lift. At each step use the observation homomorphism on the full bare stabilizer fixing the earlier readings. Its restriction to the field preimage is the $\theta$ of part 1. Let $S''$ be the remaining prime scalar and $K$ its full preimage in $H_p$. Assuming the earlier readings fixed on $H_p$, we have $K\Le J_a$. Thus by \eqref{eq:observed-kernel}, $\theta(K)$ satisfies the vertical bound of part 1.
+
+By part 2 of Lemma~\ref{lem:return-sizes-minimal} the kernel on $K$ still covers $S''$. It has noncentral image in the original prime block, so it normally generates $H_p$ by part 3 of that lemma. The kernel of this reading on $H_p$ is normal and contains the kernel on $K$. Hence $H_p$ fixes this reading. Repeating on the successive kernels gives the conclusion, also when there was no additional omission. The argument compares the prime simple section with the vertical cutoff only.
+
+\textup{(3)}\enspace \emph{One output.} Let $L_i^{\mathrm{pt}}$ denote the stabilizer of $i$ in $L$ and let $\varpi$ here denote the scalar map on $L$. By Lemma~\ref{lem:literal-field-rank},
+\begin{equation*}
+    \log[S_q:\varpi(L_i^{\mathrm{pt}})]\Le\log[L:L_i^{\mathrm{pt}}]
+         =\log|L\cdot i|=O_A(k).
+\end{equation*}
+By Lemma~\ref{lem:basics-classical-support} the image contains the scalar off a frame of rank $O_A(k/(h\log q))$. This argument uses the index alone, so any $p'$-part in the kernel of $L$ causes no difficulty. Take $L_i$ minimal over this complementary scalar inside $L_i^{\mathrm{pt}}$.
+Its kernel is nilpotent by Lemma~\ref{lem:return-sizes-minimal}. By part 1 the successive whole stationary maps controlling the current coefficient are fixed on this lift. In a scalar evaluation the address includes the indicated covector, so the linear and contragredient transports cancel in the pairing. In each case this gives trivial action on the current coefficient.
+\end{proof}
+\fi
+
+\section{An action with a kernel of prime power order}\label{sec:measurements-plane}
+\ifoutline\else
+
+The full preimage $E_q$ of Figure~\ref{fig:reference} need not have a $p$-group kernel over $S_q$. Even a minimal lift can have a nontrivial part of its kernel of order prime to $p$. We will take invariants for this part. The name \emph{measurement} will refer to this choice of groups and the resulting observations of the old rows.
+
+There are two choices to make. If the action on the classes $\Lambda$ is moving we work at one output $i$ at a time. We need its full coefficient space, which we preserve by making the choice \emph{after} fixing $i$. In the stationary case we shall use one choice on the entire family. We then need a larger group of motions of the positions, up to $T^+$, but still use the original kernel $T$ for corrections. In both cases these are actions used to prove the width bound. The comparison algorithm keeps its original allowed maps.
+
+% PP Pseudo-Proofs/11_return/5_measured.md#11_return/5_measured::def::plane
+\begin{definition}\label{def:return-measured-plane}
+Use the original envelope in Definition~\ref{def:return-system-side}, with the required private witnesses exposed by Lemma~\ref{lem:return-system-public}. Work inside
+\begin{equation*}
+    \pi_b^{-1}(L_q^0)\ \twoheadrightarrow\ L_q^0\ \twoheadrightarrow\ S_q.
+\end{equation*}
+For a later aligned test put its projected $L_q^0$ into this same preimage on the old comparison. The kernels $T,B,T^+$ still refer to the old comparison. In what follows $C$ denotes a centralizer of the Hall subgroup as in Definition~\ref{def:interfaces-hall-data}. The compact coordinate will always be named explicitly.
+
+Make either of the following choices.
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Marked output.} Choose $\Pi\in\operatorname{Syl}_p(T)$ and a minimal lift $L$ of $S_q$ in the normalizer of $\Pi$. Put $R'$ equal to the Hall $p'$-subgroup of its scalar kernel. For the chosen $i$ take $L_i$ as in Lemma~\ref{lem:return-measured-restriction}, with scalar image $S$. Put
+\begin{equation*}
+    A=A_i=R'\cap L_i,\qquad C=C_\Pi(A),\qquad
+    \widetilde G=C L_i.
+\end{equation*}
+\item \emph{Augmented position.} In the stationary case choose $\Pi^+\in\operatorname{Syl}_p(T^+)$ and put $\Pi=\Pi^+\cap T$. Take a minimal lift $L$ of $S=S_q$ in the normalizer of $\Pi^+$. Let $A$ be the Hall $p'$-subgroup of its scalar kernel and put
+\begin{equation*}
+    C^+=C_{\Pi^+}(A),\qquad C=C^+\cap T,\qquad
+    \widetilde G=C^+ L.
+\end{equation*}
+\end{itemize}
+Use the following maps, groups and spaces in both cases, writing $\pi$ for the induced scalar map.
+\begin{equation}\label{eq:measured-data}
+    \begin{gathered}
+        \bar G=\widetilde G/A,\qquad \pi:\bar G\longrightarrow S,\qquad P=\ker\pi,\qquad K_0=C\cap B,\qquad C_j=C\cap K_j,\\
+        \bar I=I/A,\qquad \cN=\cM^A,\qquad E=(d(K_0))^\perp\Le\cN^*.
+    \end{gathered}
+\end{equation}
+First take the intersections with $B$ and the whole private kernels $K_j$ in the original envelope. As in Lemma~\ref{lem:interfaces-products-private}, $j$ designates a \emph{transport-closed collection} of attachments at an older completed comparison. Take this collection before choosing a particular selector. Include all permuted attachments together, with each coupled set of slots in its joint family. The private kernel fixes the entire exterior of the collection.
+
+The positions in $\bar I$ are orbits. At $[i]\in\bar I$ use the space $\cN_{[i]}$ of invariant vectors supported on that orbit and its dual as row coefficient. Keep zero spaces. For a tuple of operands use its simultaneous $A$-orbit, including all required incidences. For example, if $A$ shifts two copies of $\Z/3\Z$ diagonally, the pairs $(0,0)$ and $(0,1)$ give different records even though their individual projections give the same two orbits.
+\end{definition}
+
+The invariants $\cN$ in \eqref{eq:measured-data} use only the linear transport $m$. Thus the translation part of the original action of $A$ does not enter $\cN$. The displacements of elements of $K_0$ define $E$.
+
+% PP Pseudo-Proofs/11_return/5_measured.md#11_return/5_measured::lem::measure
+\begin{lemma}\label{lem:return-measured-measure}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item In their respective cases both choices of Definition~\ref{def:return-measured-plane} exist. They give finite $p$-covers $\bar G\to S$ of rank $h-O_A(w)$, with $C=C_\Pi(A)$ embedded normally in $\bar G$ and contained in $P$. The normalizing representatives in $\widetilde G$ act on this $C$ by genuine conjugation and the action descends to $\bar G$.
+\item One has $d(K_0)=U^A$. Evaluation at one representative gives $\cN_{[i]}\cong\cM_i^{A_i^{\mathrm{pt}}}$ for $A_i^{\mathrm{pt}}=\Stab_A(i)$. Restriction identifies $(\cM^*)^A$ with $\cN^*$, equivariantly for $\bar G$.
+\item This identification takes $(D')^A$ to $E$. If $Y\subseteq I$ is $A$-invariant, it takes $D'[Y]^A$ to $E[Y/A]$. This holds on the whole invariant domain before any restriction.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Actual lifts.} Sylow conjugacy in $T$ or $T^+$ permits correction of each lift to the specified normalizer. Choose $L$ minimal there over $S_q$. Its image covers $L_q^0$ by minimality of $L_q^0$ over $S_q$. The kernel of $L\to S_q$ is nilpotent by Lemma~\ref{lem:return-sizes-minimal}. Its Hall $p'$-subgroup is characteristic in it, and lies in $T$ since the layers above $T$ in the scalar kernel are $p$-groups by Lemma~\ref{lem:return-system-compatible}.
+
+In the marked case $L_i\Le L$ normalizes $\Pi$. Its own scalar kernel has Hall $p'$-subgroup $R'\cap L_i$. Indeed both parts of any element in a finite nilpotent group are powers of it, so the decomposition into $p$- and $p'$-parts passes to subgroups.
+
+In the augmented case $\Pi=\Pi^+\cap T$ is Sylow in $T$ by normality of $T$ in $T^+$. The group $L$ normalizes both Sylow subgroups. Hence $C^+\cap T=C_\Pi(A)$.
+
+In each case the chosen lift over $S$ normalizes $A$ and the indicated centralizers. Thus $A\triangleleft\widetilde G$. In $\widetilde G/A$ the kernel over $S$ is a product of the normal image of $C$ or $C^+$ with the image of the lift's scalar kernel. Both images are $p$-groups, since dividing by $A$ removes the entire Hall $p'$-part from the second. In the augmented case $C=C^+\cap T$ is normal in $C^+L$ since both factors normalize $C^+$ and $T$ is normal in the original envelope. In the marked case $C$ is already normal in $C L_i$. The embedding of $C$ follows from $C\cap A=1$, and $[C,A]=1$ gives independence of lifts in the conjugation action. The rank assertion is Lemma~\ref{lem:return-measured-restriction}.
+
+\textup{(2)}\enspace \emph{Invariant values.} By Lemma~\ref{lem:interfaces-hall-centralize}, the full translation image of $\Pi\cap B$ is $U$ and its $A$-fixed image is attained on $C\cap B$. Hence $d(K_0)=U^A$. To recover a vector of $\cN_{[i]}$ from its value $v$ at $i$, put $m(a)v$ at $ai$ for every $a\in A$. This gives one well-defined vector precisely when $A_i^{\mathrm{pt}}$ fixes $v$. For the dual identification use
+\begin{equation*}
+    e_A=|A|^{-1}\sum_{a\in A}m(a).
+\end{equation*}
+This is a projection onto $\cN$ commuting with every normalizer action. The inverse to restriction on duals is $\lambda\mapsto\lambda e_A$. Both actions on invariants factor through $\bar G$ since $A$ fixes the invariant spaces pointwise.
+
+\textup{(3)}\enspace \emph{Invariant rows.} Invariance of $U$ gives $e_A U=U^A$. Thus extension by $e_A$ kills all of $U$ precisely when the original functional kills $d(K_0)$. Both extension and restriction respect support on unions of $A$-orbits. This is also the dual of the identity $\operatorname{pr}_Y(U^A)=(\operatorname{pr}_Y U)^A$, since an invariant vector in the projection has an invariant lift by averaging.
+\end{proof}
+
+Let $p$ be odd and $A$ interchange the coordinates of $\F_p^2$. The restriction of the invariant row $(b,b)$ to the fixed line sends $(t,t)$ to $2bt$. A row $t\mapsto t$ on the fixed line therefore extends to $(1/2,1/2)$. The value on one representative labels the invariant vector, but dual restriction must account for the whole orbit.
+
+In the marked choice the orbit of $i$ has just one member, and $A_i$ fixes $\cM_i$ pointwise by Lemma~\ref{lem:return-measured-restriction}. There is no loss on that coefficient. On another orbit the invariant space can be smaller, even zero.
+\fi
+
+\section{The rows to be generated}\label{sec:measurements-query}
+\ifoutline\else
+
+We can now state precisely the application of the row condition of Definition~\ref{def:flags-rows-row-condition}. We shall specify the allowance $a$ and a sufficient floor $D_0$ later. Throughout, the subscript in a bound $O_A$ refers to the original degree constants, independently of the Hall subgroup denoted by $A$.
+
+% PP Pseudo-Proofs/11_return/5_measured.md#11_return/5_measured::def::query
+\begin{definition}\label{def:return-measured-query}
+Use the joint displacement image $d(K_0)$ on \emph{all} of $\cN$. Every initial position, including one already fixed by the group, is counted once at this initial layer. Its row space $E$ identifies with the whole $(D')^A$ by Lemma~\ref{lem:return-measured-measure}. A return from a smaller support still uses these same outputs.
+
+We require the row condition with paired allowance $a$ and relative floor $D_0$, where
+\begin{equation*}
+    a\Ge1,\qquad D_{\mathrm{in}}\Le D_0\Le k^{3/4}.
+\end{equation*}
+For every paired block $W$ of the field scalar with $\dim W\Ge D_0$, take any subgroup $H'\Le\bar G$ with $\pi(H')=S(W)$. For any finite fixed index set of copies $J$ and any $H'$-transported family of subgroups $\cL_y\Le(\cN_y^*)^J$ put
+\begin{equation*}
+    E(J,\cL)= E^J\cap\bigoplus_{y\in\bar I} \cL_y.
+\end{equation*}
+We require $E(J,\cL)$ to be generated by terms in this intersection of the following kind. For each term there is \emph{one} perfect subgroup of $H'$ over the full complementary scalar off at most $a$ paired axes in $W$. It fixes separately every occupied position and its value in the term. The subgroup can depend on the term.
+
+This requirement also applies after transported positionwise homomorphisms or output support restrictions, as in Lemma~\ref{lem:flags-rows-derived}. For instance imposing zero off an invariant subset of $\bar I$ still uses the whole original displacement image in defining $E$. The comparison algorithm need not search for the generating terms.
+\end{definition}
+
+The intersection in this definition is taken \emph{before} decomposing a row. For example, two copies of a coefficient at $y$ may be required to agree. Separate decompositions of the two copies would then give no reason for the summands to obey this agreement. The fixed set $J$ permits the use of such a test even when the group permutes the positions $y$.
+\fi
+
+\section{Whole maps on a representative}\label{sec:measurements-tower}
+\ifoutline\else
+
+An invariant coefficient at $[i]$ is a vector on the entire orbit. For the proof we may have to calculate with the particular point $i$, using a list of maps there. A priori a lift of a map fixing $[i]$ can send $i$ to any other member of $[i]$. In the next lemma we fix one representative of all the operands simultaneously. We can choose a single subgroup of the original group, before taking any of the whole-map readings, which will preserve each of the readings to which the exclusion applies.
+
+% PP Pseudo-Proofs/11_return/5_measured.md#11_return/5_measured::lem::tower
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:return-measured-tower}
+Let $r=[t]$ be one simultaneous orbit of a bare record under $A$. The representative $t$ identifies the actual occupied path and all bare tags required for the readings below. Suppose the scalar image of $\bar G_r$ contains the pointwise stabilizer $T(U_+,U_-)$ of a mark of ordinary size $O_A(M)$. The middle field group is the special linear group of Lemma~\ref{lem:chart-frames-structure} for this stabilizer. Use
+\begin{equation}\label{eq:record-terminal}
+    D_r=(\bar G_r\cap\pi^{-1}T(U_+,U_-))^\infty.
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item One can choose a perfect subgroup $J_*$ of the genuine stabilizer of $t$ in $\widetilde G$, determined by $t$ and $D_r$, which maps onto $D_r$ and contains the actual representatives in $C$ of $C\cap D_r$. The same $J_*$ works for all the following readings. Every whole-map reading at $t$ whose fixed-role action lacks the middle field simple section is fixed by $J_*$. This holds successively for any ordered list of such readings, using each original homomorphism only after fixing its required predecessors. The quotient action on an invariant coefficient or on an induced orbit alphabet is then trivial on $D_r$ when determined by these readings and the bare fixation.
+\item The assertion applies to the fixed-parent stationary readings, to the linear readings in different characteristic, and to the low part of the original entrance top when needed. On actual $C\cap D_r$ it also gives identity of the older designated higher maps built from the compact coordinate and these readings, with the stipulated affine readings and occupied children included. For an affine linear ambiguity in the \emph{current} characteristic one uses its original top and the small normal ambiguity group at the fixed parent.
+\item A later perfect terminal in this chart acting over a supported scalar, fixing $r$ and the projections of the two signed marks, inherits these conclusions for the same readings. The qualifying marks can be chosen equivariantly. For $c,c'\in C$ in the same coset $c(C\cap D_r)$, all the indicated readings at the original tagged source agree.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Work before the Hall quotient.} By Lemma~\ref{lem:chart-frames-structure} the pointwise stabilizer maps onto a middle special linear group with $p$-group kernel. The middle rank is at least $h/2$ by Lemma~\ref{lem:return-sizes-margins}. By Lemma~\ref{lem:return-measured-measure} and passage to the derived terminal, $D_r$ in \eqref{eq:record-terminal} maps onto this middle group with a $p$-group kernel. Thus every nontrivial quotient of $D_r$ has the middle projective simple section, by the perfect quotient argument in Lemma~\ref{lem:return-measured-restriction}.
+
+For the stabilizer $J_0$ of the \emph{joint} representative $t$ in the preimage of $D_r$ in $\widetilde G$ we get the exact sequence
+\begin{equation*}
+    1\longrightarrow A_t\longrightarrow J_0
+                 \xrightarrow{\ \psi\ }D_r\longrightarrow1.
+\end{equation*}
+Indeed, a lift $g$ of an element of $D_r$ satisfies $gt=at$ for some $a\in A$, since it fixes the orbit $r$. Thus $a^{-1}g$ fixes the representative at all its operands. The kernel is the stabilizer $A_t$ of $t$ in $A$. Here $A_t$ is a nilpotent $p'$-group since $A$ lies in the nilpotent kernel of a minimal lift in both choices of Definition~\ref{def:return-measured-plane}. Take
+\begin{equation*}
+    J_*=J_0^\infty,\qquad \psi(J_*)=D_r,\qquad J_0=A_t J_*,
+\end{equation*}
+by Lemma~\ref{lem:return-sizes-minimal} and perfection of $D_r$. In particular $J_0/J_*$ has order prime to $p$. The kernel of $J_*$ over the middle group is solvable, being an extension of $J_*\cap A_t$ by a $p$-group. The perfect quotient argument of Lemma~\ref{lem:return-measured-restriction} therefore gives the middle simple section in every nontrivial quotient of $J_*$. Consequently every homomorphism on $J_*$ whose image lacks this simple section is trivial. Apply this argument to the readings in order. Fixing the predecessors makes the next map a homomorphism on the same $J_*$.
+
+Each actual representative in $C$ of $C\cap D_r$ fixes $t$ by Lemma~\ref{lem:interfaces-hall-decode} and is a $p$-element, so lies in $J_*$. Changing the representative to $at$ for $a\in A$ conjugates $J_*$ by $a$ and leaves each of these $C$-elements unchanged. For an action downstairs determined by these observations, triviality on $J_*$ implies triviality on $D_r$ by surjectivity. Arbitrary normalizing lifts need not fix $t$.
+
+\textup{(2)}\enspace \emph{Which readings qualify.} First use the stationary or smaller actions, including displayed stationary coefficient and frame actions, at their original parents. Use Lemma~\ref{lem:return-sizes-valuation} for the prescribed linear actions of characteristic different from $p$. These exclusions use the same large-rank margins as Lemma~\ref{lem:return-measured-restriction}. They apply also when the low part of the first top is read as a separate homomorphism. Each action used at this stage is on the actual stabilizer of the original tagged data. Where a local conjugation on an affine ambiguity group $M_0$ is needed, include this action here. A generating set of size at most $\log|M_0|$ gives
+\begin{equation*}
+    \log|\Aut(M_0)|\Le(\log |M_0|)^2.
+\end{equation*}
+The bound on $M_0$ in Lemma~\ref{lem:literal-physical-old-affine} excludes the large field simple section as well.
+
+Up to here the observations on $J_*$ use the actual parent and child addresses, the low actions and the conjugation just described. They do not use the full affine linear part in characteristic $p$.
+
+Now work just on the genuine $C\cap D_r$ lifts. The common compact coordinate is identity since $C\Le T$. The fixed low part puts the original entrance top at identity. In a tagged affine comparison the two tag values and this top determine the local linear map by the tag transport rule.
+For an older linear ambiguity now in characteristic $p$, Lemma~\ref{lem:literal-physical-old-affine} puts its image in $M_0$ and gives $O_p(Z(M_0))=1$. With conjugation on $M_0$ already trivial its image belongs to that center and has $p$-power order, hence is identity. The fixed designated child then determines the shift whenever it is needed. This uses no kernel of a potentially large defining-characteristic linear action.
+
+Read the earlier higher maps in their actual order of construction. A pinned stationary step uses its whole map. An affine step uses the preceding data and its stipulated child. A specified endpoint or incidence uses its real tagged occurrence with the preceding maps. A composition, projection or inverse of maps so fixed is fixed. This proves the assertion about the earlier higher maps on the given operands by Theorem~\ref{thm:literal-physical-placement}. A common motion specified by many independent path readings is tested at its actual positions. We need no $O_A(k)$ bound on the logarithm of the number of possible whole maps at a position.
+
+\textup{(3)}\enspace \emph{Restriction and equality.} A supported transformation fixes the two earlier signed spaces pointwise as soon as it fixes their two projections. The smaller group therefore lies in $\bar G_r\cap\pi^{-1}T(U_+,U_-)$, and its perfect terminal lies in $D_r$. Thus it acts trivially on the indicated quotients and we have the claims on its intersection with $C$.
+
+For this perfect terminal $D_1\Le D_r$ take $(\psi^{-1}D_1)^\infty$ in $J_0$. It lies in $J_*$ and so fixes the same readings. As above it maps onto $D_1$ and has index prime to $p$ in $\psi^{-1}D_1$, retaining every actual $C$-representative of $C\cap D_1$.
+
+By Corollary~\ref{cor:chart-frames-minimal-mark} the two smallest signed spaces defining an eligible stabilizer at $r$ commute with transport. On restriction keep their projections as required columns and take the smallest eligible spaces there. Mates added only for the proof of an exclusion need not be distinguished.
+
+Finally $c^{-1}c'\in C\cap D_r$ fixes all the values at the source by parts 1 and 2. The composition law gives equality of the indicated readings on $c,c'$. The equality uses one source and the same genuine tagged operands.
+\end{proof}
+
+One can also describe $J_*$ as the subgroup generated by all elements of $p$-power order in $J_0$. Indeed all these elements belong to $J_*$ since $J_0/J_*$ has order prime to $p$. They generate a normal subgroup containing a Sylow $p$-subgroup of $J_*$. The quotient of $J_*$ by this subgroup has order prime to $p$, so it must be trivial by the simple section assertion.
+
+The argument with the derived series also explains why no bound on the number of whole-map readings appears in the lemma. Once the operands are specified, the same subgroup works on the entire list. For the affine linear part in characteristic $p$ we used the additional condition of compact identity only on the representatives in $C$.
+\fi
+
+\section{The groups for a row at smaller rank}\label{sec:measurements-raw}
+\ifoutline\else
+
+To prove the row condition we shall restrict the scalar group and then solve systems of equations on parts of the original domain. The subgroup prescribed by the row condition need not contain $C$. Even when it does, it is useful to separate the two tasks. We need $C$ for the possible values of the original maps. We need a subgroup of the prescribed group to fix the terms of a row.
+
+% PP Pseudo-Proofs/11_return/5_measured.md#11_return/5_measured::lem::raw
+\Needspace{8\baselineskip}
+\begin{lemma}\label{lem:return-measured-raw}
+For each request in Definition~\ref{def:return-measured-query} take $H_1\Le H'$ minimal over $S(W)$ and put
+\begin{equation}\label{eq:operating-groups}
+    G_0=CH_1,\qquad P_0=C\ker(\pi|_{H_1}).
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item $H_1$ is perfect and $G_0\to S(W)$ is a $p$-cover with kernel $P_0$. The needed normal groups of raw maps $C,K_0$ and the private groups $C_j$ are retained with their actual conjugation actions. The full domain can be used for the tests on $C$ even when the permitted constraints on the output are only $H'$-equivariant. The final fixing groups may all be taken inside $H_1$ if the row conclusion is proved there.
+\item On any stipulated simultaneous bare record of original log orbit $O_A(L_0 k)$ with $1\Le L_0\Le1+H$, the high measured action gives a paired mark and a bound on the number of moving terms in the thin grades, both $O_A(L_0 w)$. They are inherited on genuine supported restrictions in this chart in the sense of Lemma~\ref{lem:return-labels-broad}. The same holds in particular with $L_0=1$ at an original single output. The fixed-parent readings of Lemma~\ref{lem:return-measured-tower} are available at the actual orbit records.
+\item $P_0$ fixes the older marked selector values. The attachments of a selector can still move. Use the complete pre-zero domain of each completed marked family. If its characteristic is $p$, use an $A$-fixed origin and a private correction from the destination $C_j$ for the entire selected family. In a different characteristic use a $\Pi$-fixed origin. In this latter case, after recognition on the pre-zero system, it suffices that the operands of each rebased equality agree jointly with those of a genuine $C$-map. The earlier augmented children instead keep their actual reference, bare anchor, decorations, incidence and tests.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Operating groups.} By Lemma~\ref{lem:return-measured-measure}, $C$ is normal in $\bar G$ and centralizes $A$ before passage to that group. Taking the scalar of a product gives the kernel $P_0$ of \eqref{eq:operating-groups} and Lemma~\ref{lem:return-sizes-minimal} gives perfection of $H_1$. Conjugation on $C$ is independent of the chosen normalizing lift. Intersect with the kernel $B$ of the whole shared motion and separately with the private kernels of Lemma~\ref{lem:interfaces-products-independence}.
+A complete transport-closed collection and its outside data are carried to themselves by the acting group. Its full kernel $K_j$ is therefore normal under the acting preimage. Since $C$ embeds and the conjugation descends, $C_j=C\cap K_j$ and $K_0$ are normal in $G_0$, including any $C_j$ not contained in $K_0$. An individual test inside this collection and its destination use those full groups. This requires no action of every element of $K_j$ on the orbit records.
+
+One may use the presentation of Lemma~\ref{lem:interfaces-hall-decode} to test the genuine $C$-moves. It uses the original diagonal orbit records and checks the corresponding whole maps at their real operands. It is faithful on $C$ by uniqueness of the induced point maps on the original faithful domain. The group $H_1$ acts on the orbit presentation.
+Its representatives for verifying these claims on original points are taken in $\widetilde G$. There is no asserted action of $H_1$ on individual unquotiented anchors. In particular the raw corrections are elements of $C$, whereas the final scalar lifts need to lie in $H'$. Any output constraints allowed for $H'$ are allowed for $H_1$. A proof under $H_1$ therefore suffices. No such constraint is used to discard part of the domain on which $C$ is recognized.
+
+\textup{(2)}\enspace \emph{Bare grades.} Orbit projection does not increase the original orbit size by Lemma~\ref{lem:interfaces-hall-decode}. Apply Lemma~\ref{lem:return-labels-broad} with the full scalar kernel $P$, using the original record bounds of Lemma~\ref{lem:literal-field-rank}. This gives the bounds, including $O_A(M)$ for the whole allowed packet. Apply Lemma~\ref{lem:return-measured-tower} to the corresponding signed marks.
+For the high invariant coefficient at a single output the action of its complementary perfect terminal is trivial by that lemma. Thus the transported value of a covector is known there. For $b\in K_0$ the pairing with $d(b)$ is unchanged by simultaneous transport, since $d(gbg^{-1})=m(g)d(b)$ for $g\in\widetilde G$. On smaller genuine groups one uses the projected signed marks and compares the actual smaller orbit grades by Lemma~\ref{lem:chart-orbits-inheritance}. No new orbit-size division at the smaller rank is needed.
+
+\textup{(3)}\enspace \emph{Older observations.} We check the hypotheses of Definition~\ref{def:return-labels-letters} on the actual older letters retained before imposing the new zero equations. They are read through the retained compact coordinate in the earlier outer branch, with any indicated type action, by Proposition~\ref{prop:literal-field-representation}. Their degrees are the original ones of Lemma~\ref{lem:literal-field-rank}. In particular $A_{\mathrm{let}}$ in \eqref{eq:letter-rank} can be fixed before the list lengths. The Hall subgroup $A$ lies in the kernel $T$ of the original top. Hence the old letter actions descend to $\bar G$.
+
+In Definition~\ref{def:literal-field-marked} each open branch already fixes its individual factors and acts by inners. Even counting transport between charts of a single original comparison, the type group has order bounded by the factorial of the number of factors times the product of their outer orders. Its log order is at most $\poly_A(x)\log(2+k)=o(k)$ by the factor count and Lemma~\ref{lem:basics-classical-outer}. A closed split supplies no further type. This verifies the bound on $\ell_p(\Theta)$ separately at the birth of each letter.
+
+At a moving attachment use the actual transport of Lemma~\ref{lem:literal-physical-words}, with the corresponding eligible list. The group $C$ is in $T$ and acts trivially on the letters. In the augmented case we make no such assertion about all of $C^+$. Apply Lemma~\ref{lem:return-labels-kernel} to $P_0$. For a prescribed list use Lemma~\ref{lem:return-labels-word} only at its complete prescription, together with the independent marks of the attachment if needed.
+
+For the completed marked tests use Lemma~\ref{lem:interfaces-hall-origins}. In characteristic $p$ the displacement of a genuine parent transport normalizing $A$ lies in the invariant private image at the destination. One element of $C_j$ there clears all the selected slots together.
+
+In a different characteristic every $C$-map fixes the chosen origin since $C\Le\Pi$. For each slot require a joint agreement with one such map, including the destination and the required local readings. The map can vary from slot to slot. The assembled rebased displacement vanishes on every slot, and the recognized pre-zero transport carries the old private directions. This proves the projected equation without changing the component. Recovery of a witness with the original zero displacement can still require an element of the full private kernel. These arguments require all original private choices over the full exterior. By Lemma~\ref{lem:interfaces-products-independence} a completed augmented product can instead be kept with all its actual internal restrictions, at its original attachments. It need not offer a private translation correction of the marked kind.
+\end{proof}
+
+We now have two descriptions of the old equations. One is in the space $D'$ at its original comparison. The other is the space $E$ in \eqref{eq:measured-data}, on orbits for a chosen Hall subgroup. We shall prove the row condition in the latter description in Chapter~\ref{ch:recovery}. In the next two chapters we first derive its consequences in $D'$ and then take account of the earlier affine equations in $D/D'$.
+\fi

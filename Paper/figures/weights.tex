@@ -1,0 +1,26 @@
+\begin{tikzpicture}[x=1.44cm,y=1.05cm,gi label,
+    site/.style={draw=Ink!40,circle,fill=white,minimum size=5.8mm,inner sep=1pt},
+    active/.style={site,draw=Accent,thick,fill=Accent!9},
+    change/.style={-{Stealth[length=2mm]},thick,draw=Ink!82,densely dashed},
+    same/.style={-{Stealth[length=2mm]},thick,draw=Accent}]
+    \draw[-Stealth,draw=Ink!70] (-.55,-.55) -- (4.58,-.55) node[right] {$s$};
+    \draw[-Stealth,draw=Ink!70] (-.55,-.55) -- (-.55,4.5) node[above] {$v$};
+    \foreach \i in {0,...,4}{
+        \node at (\i,-.88) {$\i$};
+        \node at (-.79,\i) {$\i$};
+    }
+    \foreach \i/\j in {0/0,0/1,0/2,0/3,0/4,1/0,1/1,1/2,1/3,2/0,2/2,3/0,3/1,4/0}{
+        \pgfmathtruncatemacro{\val}{2*\i+\j}
+        \node[site] (w\i\j) at (\i,\j) {$\val$};
+    }
+    \node[active] (src) at (2,1) {$5$};
+    \draw[same] (src) -- (w22);
+    \draw[change] (src) -- (w12);
+    \draw[change] (src) -- (w02);
+    \node[anchor=west,font=\small\bfseries] at (4.75,3.62) {Weight $2s+v$};
+    \draw[same] (4.85,2.68) -- (5.58,2.68);
+    \node[anchor=west] at (5.69,2.68) {Same first label};
+    \draw[change] (4.85,1.77) -- (5.58,1.77);
+    \node[anchor=west] at (5.69,1.77) {New first label};
+\end{tikzpicture}
+

@@ -1,0 +1,37 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    group/.style={draw=Accent,line width=.63pt,rounded corners=2pt},
+    old/.style={group,fill=Accent!10},
+    request/.style={group,densely dashed,fill=white},
+    labeltext/.style={anchor=west,font=\small\bfseries},
+    vector/.style={inner sep=1pt,font=\small\ttfamily}]
+  \foreach \x in {0,7.45}{
+    \begin{scope}[shift={(\x,0)}]
+      \draw[old] (-.18,2.68) rectangle (5.82,3.46);
+      \node[labeltext] at (0,3.07) {In $L$};
+      \node[vector] at (2.39,3.07) {100};
+      \node[labeltext] at (0,1.37) {Requests};
+    \end{scope}
+  }
+  \node at (2.82,3.98) {$L=\langle x\rangle$};
+  \node at (10.27,3.98) {$L=\langle x,y\rangle$};
+  \draw[request] (1.88,1.52) rectangle (4.22,2.31);
+  \draw[request] (1.88,.42) rectangle (4.22,1.21);
+  \node[vector] at (2.39,1.915) {010};
+  \node[vector] at (3.71,1.915) {110};
+  \node[vector] at (2.39,.815) {001};
+  \node[vector] at (3.71,.815) {101};
+  \node at (5.09,1.915) {$y+L$};
+  \node at (5.09,.815) {$z+L$};
+  \draw[-{Stealth[length=2mm]},draw=Accent,thick] (5.98,2.21) -- (7.09,2.21);
+  \node at (6.54,2.66) {$+y$};
+  \begin{scope}[shift={(7.45,0)}]
+    \node[vector] at (3.71,3.07) {010};
+    \node[vector] at (5.03,3.07) {110};
+    \draw[request] (1.88,.42) rectangle (4.22,2.31);
+    \node[vector] at (2.39,1.915) {011};
+    \node[vector] at (3.71,1.915) {111};
+    \node[vector] at (2.39,.815) {001};
+    \node[vector] at (3.71,.815) {101};
+    \node at (5.09,1.37) {$z+L$};
+  \end{scope}
+\end{tikzpicture}

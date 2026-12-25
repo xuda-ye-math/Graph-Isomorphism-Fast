@@ -1,0 +1,21 @@
+% A vertex labelled D stands for the pair of vector spaces N(D).
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={gi label,inner sep=3pt}]
+ \foreach \x/\lab/\topgroup/\sidegroup/\lastgroup in {
+  0/Affine/{F_{Y_1}}/{F_{Y_2}}/{F_{Y_1\cap Y_2}},
+  5.1/Ordinary/{F[B]}/{F[C]}/{F[B+C]},
+  10.2/Mixed/{F[B]}/{L}/{L[B]}}{
+   \begin{scope}[xshift=\x cm]
+    \node[font=\small\bfseries,text=Accent] at (1.36,.71) {\lab};
+    \node (a) at (0,0) {$F$};
+    \node (b) at (2.72,0) {$\topgroup$};
+    \node (c) at (0,-1.23) {$\sidegroup$};
+    \node (d) at (2.72,-1.23) {$\lastgroup$};
+    \draw[gi arrow] (a)--(b);
+    \draw[gi arrow] (a)--(c);
+    \draw[gi arrow] (b)--(d);
+    \draw[gi arrow] (c)--(d);
+    \draw[Accent!80,line width=.55pt] (.12,-.36)--(.36,-.36)--(.36,-.12);
+   \end{scope}
+ }
+\end{tikzpicture}
+

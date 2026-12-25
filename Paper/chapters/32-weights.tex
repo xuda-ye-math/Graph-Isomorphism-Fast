@@ -1,0 +1,504 @@
+\chapter{Weights in different characteristics}\label{ch:weights}
+\ifoutline\else
+Suppose a large classical group acts in a characteristic different from its defining characteristic. When the module is small enough, the rank estimate of Chapter~\ref{ch:products} gives a nonzero weight space whose weight can be specified on just a few natural coordinates. How many more coordinates must we specify for the full group on the complement to fix a vector?
+
+For a linear group the answer was immediate once we took a weight of maximum rank. In the presence of a form the unused coordinates can still act on the weight space. We will find a basis in the fourth tensor power of a factor of the weight space. Its individual vectors are fixed after specifying a few more coordinates. We will then return to an arbitrary coefficient representation, determine which simple factors act on each of its parts and locate those factors on the original permutation sets.
+
+We follow the argument for a single constituent in \citet[Appendix~L.1]{HJSub26}. Two observations will help us with the tensor step. A nonzero projector suffices to put the entire complementary action in a known matrix algebra. And once we have an invariant line in the fourth power, varying just the first two tensor places produces a basis.
+\fi
+
+\section{The algebra on a weight space}\label{sec:coefficients-symbols}
+\ifoutline\else
+
+Retain the notation for a space with a form from Chapter~\ref{ch:products}. In particular $\ell$ is the characteristic of the matrix field $F$, and $p\ne\ell$ is the characteristic of the coefficient space. The operators on the coefficient space are extended to a field containing the required roots of unity. In the structural argument we may work over its algebraic closure.
+
+% PP Pseudo-Proofs/7_coefficients/4_symbols.md#7_coefficients/4_symbols::def::space
+\begin{definition}\label{def:coefficients-symbols-space}
+Use a group with a form and a positive rank $r$ as in Lemma~\ref{lem:coefficients-unipotents-rank}. Fix its length-$r$ choice with rank matrix invertible and write $B_A$ for the full weight space with parameter $A$. Let
+\begin{equation*}
+    D=\Hom_F(X',W),
+\end{equation*}
+viewed over $\F_\ell$. For each $t\in D$ choose $u_t$ satisfying the unipotent equations. Take $u_0=0$, and for odd $\ell$ use $u_t=-(\eps/2)t^\dagger Bt$. In even characteristic take $u_t=0$ whenever the columns of $t$ span a totally isotropic space, totally singular in the quadratic case.
+Write $L_t$ for the operator of $n(t,u_t)$ on $B_A$, the \emph{symbol} of $t$. This is defined since $Z_X$ is central in the unipotent group. For example, using $u_t+z$ in place of $u_t$ multiplies $L_t$ by $\chi(\lambda_A(z))$, since $n(t,u_t+z)=n(0,z)n(t,u_t)$.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/4_symbols.md#7_coefficients/4_symbols::lem::algebra
+\begin{lemma}\label{lem:coefficients-symbols-algebra}
+There is an alternating nonsingular prime-field pairing $b$ on $D$ with
+\begin{equation}\label{eq:weights-symbol-law}
+    L_tL_s=\alpha(t,s)L_{t+s},\qquad
+    L_tL_sL_t^{-1}L_s^{-1}=\chi(b(t,s))\,I.
+\end{equation}
+For odd $\ell$ one has $\alpha(t,s)=\chi(b(t,s)/2)$. For $\ell=2$ the multipliers are signs. Over an algebraic closure of the coefficient field,
+\begin{equation*}
+    B_A=H\otimes D_0,\qquad
+    \Span\{L_t:t\in D\}=\End(H)\otimes 1,
+    \qquad (\dim H)^2=|D|.
+\end{equation*}
+On a subgroup of $D$ on which the symbols multiply genuinely, meaning $\alpha(t,s)=1$ there, every character occurs on $H$ with the same positive multiplicity.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Multiplication and pairing.} By Lemma~\ref{lem:coefficients-unipotents-shape} the arguments of $\chi$ in the product and commutator are respectively
+\begin{equation*}
+    \lambda_A(u_t+u_s-u_{t+s}-\eps t^\dagger Bs),\qquad
+    \lambda_A(\eps(s^\dagger Bt-t^\dagger Bs)).
+\end{equation*}
+The second defines $b(t,s)$. In the first expression, individual summands need not themselves be allowed central parameters. The whole argument is a central parameter because the two group elements compared have the same $t+s$. For odd $\ell$ the first is $b(t,s)/2$. Taking adjoints in the field trace of the matrix trace uses $B^\dagger=\eps B$ and $A^\dagger=-\eps A$, so the two cross terms have opposite traces before subtraction. Thus
+\begin{equation*}
+    b(t,s)=2\eps\Tr\tr(A s^\dagger Bt).
+\end{equation*}
+For $\ell=2$ we get
+\begin{equation*}
+    b(t,s)=
+    \begin{cases}
+    \Tr\tr(A t^\dagger Bs)&\text{unitary},\\
+    \Tr\tr(\Delta t^{\mathsf T} Bs)&\text{symplectic or orthogonal}.
+    \end{cases}
+\end{equation*}
+In unitary type the two terms of the commutator supply a trace from $F$ to its fixed field, followed by the trace to $\F_2$. For the other two types transposing one term replaces $A$ by $A^{\mathsf T}$. The formula before simplification gives alternation. Nondegeneracy follows from the invertible rank matrix, the nonsingular $B$ and nondegeneracy of the field trace pairing on matrix entries.
+
+\textup{(2)}\enspace \emph{Simplicity.} Let $\cR$ be the span of the $L_t$ over the algebraic closure. It is an algebra by the multiplication rule. The $L_t$ are linearly independent, since conjugation by the $L_s$ assigns them distinct simultaneous characters by nondegeneracy. Any nonzero two-sided ideal is invariant under these conjugations.
+In fact conjugation by $L_s$ multiplies $L_t$ by $\chi(b(s,t))$. For a nonzero element $Z=\sum_t z_t L_t$ of the ideal with $z_a\ne0$, averaging gives
+\begin{equation*}
+    |D|^{-1}\sum_{s\in D} \chi(-b(s,a))L_s Z L_s^{-1}=z_a L_a.
+\end{equation*}
+This average lies in the ideal. Here $|D|$ is invertible in characteristic $p$. The inverse of $z_a L_a$ is in $\cR$ by the multiplication rule, so $\cR$ is simple.
+
+\textup{(3)}\enspace \emph{Matrix units.} Take a minimal nonzero invariant subspace $H$. The restriction $\cR\to\End(H)$ is injective by simplicity. We give the surjectivity argument to keep track of the field used. Every endomorphism commuting with $\cR$ on $H$ is scalar since one eigenspace is nonzero and invariant. For independent $h_1,\ldots,h_d$ of $H$ one can prescribe their images simultaneously by an element of $\cR$.
+For $d=1$ this is irreducibility. Given surjectivity for the first $d-1$, look at the possible images of $h_d$ while killing the earlier vectors. They are an invariant subspace. If zero, the image of $h_d$ would be an $\cR$-linear function of the first $d-1$ images, hence their linear combination with scalar coefficients. Applying this at the identity contradicts independence.
+Thus the final image can be adjusted arbitrarily. Taking a basis proves surjectivity. This is the only step here that uses the algebraic closure to supply an eigenvalue.
+
+Consequently $(\dim H)^2=|D|$. On $B_A$ take $D_0=e_{11} B_A$ for matrix units $e_{ij}$ of $\cR$. The maps $e_{i1}$ identify this space with the summands $e_{ii}B_A$, giving the tensor product with $\cR$ acting on the first factor.
+
+\textup{(4)}\enspace \emph{Character counts.} For an additive subgroup on which the operators multiply genuinely, let $h$ be a vector of weight $\theta$. Then $L_sh$ has weight $u\mapsto\theta(u)\chi(b(u,s))$. All characters occur as such twists since every linear functional on a subspace extends and $b$ is nonsingular. At least one character occurs, since the subgroup is elementary abelian of order prime to $p$. The twists give all the others with equal multiplicities.
+\end{proof}
+\fi
+
+\section{The complementary group acts on one factor}\label{sec:weights-complement}
+\ifoutline\else
+
+The operators just constructed account for a full matrix algebra on the first factor. A group normalizing this algebra could still act on both factors. We use the maximality of the rank to exclude an action of the complementary group on the second one.
+
+% PP Pseudo-Proofs/7_coefficients/4_symbols.md#7_coefficients/4_symbols::lem::complement
+\begin{lemma}\label{lem:coefficients-symbols-complement}
+Suppose $W$ has sufficiently large dimension. The natural perfect group $T'$ on $W$, acting identically on $X,X'$, preserves $B_A$ and acts there on $H$ alone in the decomposition of Lemma~\ref{lem:coefficients-symbols-algebra}. Every other group commuting with the operators of $T$ acts on $D_0$ alone.
+\end{lemma}
+
+\begin{proof}
+Write $G_g$ for the operator of $g\in T'$ on $B_A$. It is defined since $T'$ centralizes $Z_X$. Direct conjugation sends $n(t,u_t)$ to $n(gt,u_t)$, so
+\begin{equation*}
+           G_g L_t G_g^{-1}=\sigma(g,t)L_{gt}.
+\end{equation*}
+For odd $\ell$ our choice of $u_t$ depends only on $t^\dagger Bt$, so $\sigma(g,t)=1$. For $\ell=2$ it is a sign. Hence $G_g$ normalizes the algebra $\cR=\End(H)\otimes1$ of Lemma~\ref{lem:coefficients-symbols-algebra}.
+
+We need a simple observation. If $G_g$ fixes pointwise the image of some nonzero $e\in\cR$, then $G_g$ belongs to $\cR$. Indeed $G_g e=e$, and for $a,b\in\cR$ we have
+\begin{equation*}
+        G_g a e b=(G_g a G_g^{-1}) e b\in\cR .
+\end{equation*}
+Since $\cR$ is simple there is a sum $\sum_i a_i e b_i=1$. Apply the formula to its summands.
+
+To find such an $e$, take a two-dimensional totally isotropic $Y\Le W$ with partners, totally singular in quadratic type. The matrices $n(t,0)$ for $t\in D_Y=\Hom_F(X',Y)$ are the cross entries in the enlarged central subgroup $Z_{X+Y}$. Indeed in the new order the map from $X'$ to $Y$ is $t$ and the one from the partners of $Y$ to $X$ is determined by the adjoint condition. All remaining off-identity blocks vanish. On this subgroup our choice is $u_t=0$ and the symbols multiply genuinely. Consider the projector
+\begin{equation*}
+           e=|D_Y|^{-1}\sum_{t\in D_Y} L_t.
+\end{equation*}
+By Lemma~\ref{lem:coefficients-symbols-algebra} its image $H^{D_Y}\otimes D_0$ is nonzero. Every vector in that image has the prescribed weight on $Z_X$ and is fixed by all the cross entries.
+
+Consider the separate $Y$-block $Z_Y$ in $Z_{X+Y}$. In symplectic type when $\ell=2$ use just its subgroup of alternating matrices. In all cases the indicated subgroup must act trivially on $eB_A$. Otherwise choose a nontrivial occurring weight on it in $eB_A$ and extend to an occurring weight on $Z_{X+Y}$. The rank matrix of the extension has the form
+\begin{equation*}
+          \begin{pmatrix}R_X&0\\0&R_Y\end{pmatrix},
+          \qquad \rank R_X=r,\qquad R_Y\ne0.
+\end{equation*}
+Here $R_X$ is the original rank matrix. The zero blocks follow by varying the free cross entries one at a time and applying the trace pairings of Lemma~\ref{lem:coefficients-unipotents-rank}. In the two polar cases a paired entry reads exactly an off-diagonal coefficient of the polar. For $\ell=2$ in symplectic type this is why we required nontriviality on an alternating matrix on $Y$. It guarantees $R_Y\ne0$ even though a diagonal character alone would not. We have contradicted the maximality of $r$.
+
+The tested subgroup on $Y$ contains a nonidentity unipotent $g$ of $T'$, for example one with a nonzero off-diagonal pair. By the observation above $G_g\in\cR$. Those elements of $T'$ whose operators belong to $\cR$ form a normal subgroup, since $\cR$ is normalized by $T'$ and contains the inverses of its invertible elements. The normal closure of $g$ is all of $T'$ by perfection, simplicity modulo the center and noncentrality of $g$. Hence $T'$ acts on $H$ alone. A commuting group preserves $B_A$ and commutes with all the symbols, so by the matrix units of $\cR$ it acts on $D_0$ alone.
+\end{proof}
+\fi
+
+\section{A basis from two free parameters}\label{sec:weights-four}
+\ifoutline\else
+
+Now we use the four places of \citet[Appendix~L.1]{HJSub26}. They allow us to find a line invariant under the diagonal action. To turn this line into a basis we shall apply symbols in two of the four places. These operations are used only to prove a spanning assertion.
+
+% PP Pseudo-Proofs/7_coefficients/4_symbols.md#7_coefficients/4_symbols::lem::four
+\begin{lemma}\label{lem:coefficients-symbols-four}
+Under Lemma~\ref{lem:coefficients-symbols-complement} suppose $\dim W\Ge4r+n_0$, with $n_0$ a sufficiently large absolute floor for the natural perfect groups. Then $H^{\otimes4}$ has a basis of vectors each fixed by a full supported perfect subgroup of $T'$ obtained by removing a nonsingular space of dimension at most $4r$.
+\end{lemma}
+
+\begin{proof}
+For a tuple $\mathbf t\in D^4$ denote its operator on $H^{\otimes4}$ by
+\begin{equation*}
+            L_{\mathbf t}=L_{t_1}\otimes L_{t_2}\otimes L_{t_3}\otimes L_{t_4}.
+\end{equation*}
+The commutator form on $D^4$ is the orthogonal sum of four copies of $b$.
+
+If $\ell$ is odd take $a,c\in\F_\ell$ such that $a^2+c^2=-1$. The sets of squares and of $-1$ minus squares each have size $(\ell+1)/2$, so they intersect. For $\ell=2$ take $a=1$ and $c=0$. Use the additive subgroup
+\begin{equation*}
+       \Lambda=\{(u,v,au-cv,cu+av):u,v\in D\}.
+\end{equation*}
+For odd $\ell$ the summed pairing vanishes here. The two mixed terms in each order cancel and the coefficient of each remaining pairing is $1+a^2+c^2$. Thus the symbols on $\Lambda$ multiply genuinely by the formula for $\alpha$ in Lemma~\ref{lem:coefficients-symbols-algebra}. For $\ell=2$ the entries are $(u,v,u,v)$, so the signs in the product law cancel in pairs.
+
+The group $\Lambda$ has order $|D|^2=\dim H^{\otimes4}$. Its symbols act diagonally in a common basis over the algebraic closure. Conjugation by an arbitrary tensor symbol twists the characters by the corresponding restriction of the commutator form. All characters occur with equal multiplicities by nonsingularity, as in Lemma~\ref{lem:coefficients-symbols-algebra}. Hence every multiplicity is one.
+
+The diagonal action of $T'$ preserves the fixed line. Indeed $g$ takes the two parameters to $gu,gv$, with the same linear rule for the last two parameters, and any conjugation signs for $\ell=2$ cancel in pairs. By perfection $T'$ fixes the line pointwise. Choose a nonzero vector $w$ on this line.
+
+For $s,t\in D$ put
+\begin{equation*}
+       w_{s,t}=(L_s\otimes L_t\otimes 1\otimes 1)w .
+\end{equation*}
+For $\mathbf u=(u,v,au-cv,cu+av)$ the commutator identity in \eqref{eq:weights-symbol-law} gives
+\begin{equation*}
+       L_{\mathbf u}w_{s,t}=\chi\bigl(b(u,s)+b(v,t)\bigr)w_{s,t}.
+\end{equation*}
+As $u,v$ vary freely, distinct pairs $(s,t)$ give distinct characters by nonsingularity. The $|D|^2$ nonzero vectors $w_{s,t}$ therefore give a basis.
+
+An element of $T'$ fixing the columns of $s,t$ commutes with both symbols. In fact conjugation fixes $n(s,u_s)$ and $n(t,u_t)$, including the indicated upper-right parameters, so no sign remains. Such an element fixes $w_{s,t}$. The columns span at most $2r$ dimensions. As in the proof of Lemma~\ref{lem:coefficients-frames-intersection}, enlarge their span to a nonsingular subspace by adjoining at most $2r$ partners to its radical. The full supported perfect group on the orthogonal complement fixes $w_{s,t}$.
+\end{proof}
+
+For example, at $\ell=3$ we can use $\Lambda=\{(u,v,u-v,u+v):u,v\in D\}$. The two parameters needed to obtain a basis are already present at the first two places. To see the role of the other two places, the dot product on $\F_3^2$ has no nonzero isotropic vector. The last two entries allow the commutator values in the first two to cancel.
+\fi
+
+\section{Computing a common weight space}\label{sec:weights-symbol}
+\ifoutline\else
+
+The preceding argument took place over an algebraic closure. For the algorithm we will compute the original weight spaces and lists of supporting groups. This needs only a field containing the relevant roots of unity. In particular the basis constructed in the proof of Lemma~\ref{lem:coefficients-symbols-four} need never be written down.
+
+% PP Pseudo-Proofs/7_coefficients/4_symbols.md#7_coefficients/4_symbols::thm::symbol
+\begin{proposition}\label{thm:coefficients-symbols-symbol}
+Let $T_0$ be a product of at most $P$ natural perfect groups in characteristics different from $p$, with parameters satisfying
+\begin{equation*}
+    P\Ge 2,\qquad n_i\Ge k/P,\qquad n_i\log q_i\Le Pk,\qquad
+    \log q_i\Le P,\qquad \log p\Le Pk.
+\end{equation*}
+Let $M\ne0$ be a supplied $\F_p T_0$-module of dimension at most $2^{Pk}$. Suppose natural generators and elements of the indicated unipotent subgroups can be evaluated in the module. At a polynomial floor in $P$ one can find a field extension $E$ and a nonzero subspace $B_0\Le E\otimes M$ selected by commuting weight projections, with the following properties.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item One full supported perfect group in each factor, omitting $P^{O(1)}$ dimensions there, preserves $B_0$.
+\item Over the algebraic closure there is a decomposition $B_0=H_0\otimes D_0$. These supported groups act on $H_0$ alone. Operators of the group algebra over the algebraic closure preserving $B_0$ induce $\End(H_0)\otimes 1$ as a subalgebra. Every group commuting with the whole given action therefore acts on $D_0$ alone.
+\item The fourth power $H_0^{\otimes4}$ is spanned by vectors fixed by further full supported perfect groups. The total omissions per factor stay $P^{O(1)}$. If an entire factor acts trivially at entry to its weight test, one may retain that factor in full.
+\item The construction costs $2^{P^{O(1)} k}$ times a polynomial in the input and the costs of the given evaluations. It computes the full weight subspace and allows enumeration of the supporting frames. It does not require the tensor decomposition over the algebraic closure.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Existence of the supported groups.} Process the factors in order on the whole space left by the previous weight tests. Other factors commute with every weight projection. The estimates in Lemma~\ref{lem:coefficients-unipotents-linear} and Lemma~\ref{lem:coefficients-unipotents-rank} give a common search bound
+\begin{equation*}
+    r_0=\lceil 32(1+P^2)\rceil.
+\end{equation*}
+Indeed the general linear order factor in those estimates is at least $1/4$, by keeping $1-1/2$ and using $\prod_{j\Ge2}(1-2^{-j})\Ge 1-\sum_{j\Ge2}2^{-j}$. For $n_i\Ge8$ the exponent before passing to special linear groups is at least $r n_i/8$ in both estimates. The loss in orbit size is at most $q_i^2$. Thus
+\begin{equation*}
+    r n_i/8\Le Pk/\log q_i+4 ,
+\end{equation*}
+which suffices since $n_i\Ge k/P$.
+For the linear group the loss in natural dimension is $2r$. For a form we first remove the $2r$ dimensions of $X\oplus X'$ and eventually at most $4r$ more dimensions of $W$. So it suffices to have $n_i\Ge 6r_0+n_0$ in each factor, increasing $n_0$ for all the list extensions.
+
+In linear type the supporting group fixes the whole selected space, so its $H$ factor is one-dimensional. The same conclusion with the whole natural group holds in rank zero. In the remaining cases apply Lemma~\ref{lem:coefficients-symbols-algebra}, Lemma~\ref{lem:coefficients-symbols-complement} and Lemma~\ref{lem:coefficients-symbols-four}.
+Take the floor large enough that the remaining natural summands have all the indicated spare pairs and large dimensions.
+
+\textup{(2)}\enspace \emph{The matrix factors.} After each step the following factors act only on the multiplicity space for the preceding operators. Thus the next projection has the form $1\otimes e$ on this decomposition and the existence and rank of a weight are exactly those for the multiplicity action. The new full matrix algebra acts on another tensor factor. The earlier matrix units still act on the whole of their factors, since the new projection commutes with them and has nonzero image. At the end take their tensor product to obtain $H_0$.
+
+\textup{(3)}\enspace \emph{Fourth powers.} If the successive first spaces are $H_i$, we have the equivariant reordering
+\begin{equation*}
+    H_0^{\otimes4}
+      =\bigl(\bigotimes_i H_i\bigr)^{\otimes4}
+      \ \cong\ \bigotimes_i H_i^{\otimes4}.
+\end{equation*}
+This lets us take tensor products of the individual spanning vectors. Each product is fixed by the product of its associated supported groups. This uses four tensor places in total, independently of the number of factors. The projection to $B_0$ is the product of the character projections, with the identity for trivial actions.
+
+\textup{(4)}\enspace \emph{Field and weight search.} Adjoin an $\ell$-th root different from one for each required prime $\ell$ by taking a field factor of $E_1[X]/(X^\ell-1)$ over the current field $E_1$, starting at $\F_p$. This algebra is a product of fields since $\ell\ne p$. Its $p$-power fixed algebra is a product of copies of $\F_p$. Compute a basis of this algebra from the linear equations $z^p=z$ over $\F_p$. The basis separates the factors, since two projections agreeing on the basis would agree on the coordinate idempotents.
+Successive simultaneous eigenspaces for multiplication by these basis elements on the entire quotient algebra, trying the $p$ prime values, give precisely the nonzero field summands. Use one where $X\ne1$, which exists since the polynomial has $\ell$ distinct roots over an algebraic closure. The absolute degree of the resulting field is at most the product of the required primes, at most $2^{P^2}$. These are polynomial operations in $p$ and the explicit degrees.
+
+On a linear factor enumerate bases of spaces $X$ of dimension at most $r_0$ and left inverses specifying their complementary spaces $Y$. Try all characters $A:Y\to X$. For a group with a form enumerate isotropic or singular lists of length at most $r_0$ with their dual partners.
+Compute the whole character spaces for $Z_X$ of each list using Definition~\ref{def:coefficients-unipotents-parameters}. The rank lemmas show these bounded lists attain the maximum. Use a weight with full rank matrix on a list of that rank, taking the identity projection if the maximum is zero.
+For character $\theta$ on the chosen elementary abelian group and a prime-field generating set $D_1$, the test takes the full intersection
+\begin{equation*}
+    \bigcap_{u\in D_1}\ker\bigl(\rho(u)-\theta(u)I\bigr),
+\end{equation*}
+in the space left by the previous projections, with $\rho$ the supplied action extended to $E$. The projection itself can also be computed from the simultaneous eigenspaces.
+
+In dimension $n$ and field size $q$ this uses $q^{O(nr_0+r_0^2)}$ trials. The same bound covers enumerating the extra lists of column spaces and partners of Lemma~\ref{lem:coefficients-symbols-four}. The products over the at most $P$ factors, the field work and the stated linear algebra meet the claimed cost. The enumerated subgroup lists need contain a group fixing each required spanning vector.
+The spanning vectors themselves are used only in the proof.
+\end{proof}
+\fi
+
+\section{Linear tests at distinct positions}\label{sec:coefficients-slots}
+\ifoutline\else
+
+For an affine equation, linear forms in the dual give a family of scalar tests. We need a short family on which the acting group permutes the tests, and a bound on the action left when one test is prescribed. We group linear forms into subspaces and retain a coset as the position of each subspace. We use the relative line construction and the retained primitive actions of \citet[Appendices~L.1 and~L.6]{HJSub26}.
+
+Two cosets can give the same subspace. Merging them would enlarge its stabilizer and could lose the bound on its linear action. The position records which subgroup produced the bound.
+
+% PP Pseudo-Proofs/7_coefficients/5_slots.md#7_coefficients/5_slots::def::slot
+\begin{definition}\label{def:coefficients-slots-slot}
+Let $J$ be an acting permutation section with a cover $\pi:D\to J$. Write $V$ for the direction of an affine action on which the \emph{linear} part is an action of $J$. Thus $J$ acts on the dual by $f\mapsto f\circ\rho(a)^{-1}$ for $a\in J$, where $\rho$ denotes the linear part. Let $E$ be a finite field of characteristic $p$. Take a subgroup $D'\Le D$ and a subspace $Y$ of $E\otimes_{\F_p}V^*$ stable under $D'$. Let $J'=\pi(D')$.
+The linear action on $Y$ factors through $J'$ since the linear action on $V$ factors through $J$.
+A slot consists of the space $Y$ and a tag recording the coset of $J'$. For each $aJ'$ retain the slot $aY$, even if another coset gives the same subspace. Its value at $v$ is the $E$-linear form $f\mapsto f(v)$ on $aY$.
+
+Write $gv=\rho(g)v+d(g)$ for the affine action, allowing $g$ to lie in a further cover with genuine offsets. In expressions for the slot label or the linear part use the projection of $g$ to $J$. The value on $aY$ goes to the form on $gaY$ given by
+\begin{equation*}
+    f\longmapsto f(gv)=(g^{-1}f)(v)+f(d(g)).
+\end{equation*}
+Here the first term uses only the previously stored value and the given linear part. Since the offsets obey the cocycle identity these are genuine affine actions between slots, including in prime-field coordinates. If the spaces of the slots span the whole dual after scalar extension, their values determine $v$. For different groups of slots one may use different finite extensions, provided their combined evaluations separate rational points.
+\end{definition}
+
+For example, take the coordinate permutation action on $V=\F_p^3$ with $J=\Sym(3)$ and $J'=1$. Take $Y$ to be the full dual. There are six tagged copies of the same space. Fixing a tag forces the permutation to be the identity. Fixing just the space permits every permutation and keeps its entire matrix action.
+
+% PP Pseudo-Proofs/7_coefficients/5_slots.md#7_coefficients/5_slots::lem::prepare
+\begin{lemma}\label{lem:coefficients-slots-prepare}
+Let $D$ have retained degree and let the direction have a permutation witness flag on $D$ as in Definition~\ref{def:interfaces-contracts-witness}. Let $B\triangleleft J$, with $\widehat B=\pi^{-1}(B)$ fine. Alternatively take $B=J$ and $\widehat B=D$ medium. One can refine the direction by a $J$-invariant flag and, at each grade, produce a retained set of slots separating its values. Each slot has $[D:D']\Le 2^{O_A(k)}$. The linear image of $B\cap J'$ on the tagged space has log order
+\begin{equation*}
+    \begin{cases}
+    O_A(k^2/x)&\text{in the fine case},\\
+    O_A(k^2)&\text{in the medium case}.
+    \end{cases}
+\end{equation*}
+A subgroup of $J$ centralizing $B$ preserves each underlying slot space, possibly permuting the tags for identical spaces. The work is polynomial in the original degree, $p$ and explicit data, at the polynomial floor of the relative line bound.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Grades.} Use the dual flag or its reversal to treat one witness grade at a time. Each has dimension bounded by a retained alphabet size. For the dual $Z$ of a grade let $\cB$ be the algebra generated there by $B$ and $\mathfrak r$ its radical. Use the filtration
+\begin{equation*}
+    Z\ \Ge\ \mathfrak r Z\ \Ge\ \mathfrak r^2 Z\ \Ge\ \cdots\ \Ge\ 0.
+\end{equation*}
+Its terms are invariant under $J$ since $B$ is normal, so conjugation preserves the algebra and its radical.
+For explicit construction compute a composition flag and take in the algebra the simultaneous kernel of its actions on the simple quotients. This ideal is nilpotent since it lowers the flag. It equals the radical since the radical annihilates simple modules and every nilpotent ideal is contained in the radical. Each new grade is killed by $\mathfrak r$. Thus it is semisimple for $B$ by the radical quotient structure in \citet[Lemma~5.10]{YeChuLin}.
+Dualizing the resulting filtration gives the desired order of quotients on the direction. The procedure and all subquotients use Proposition~\ref{thm:basics-groups-operations} and Lemma~\ref{lem:interfaces-cover-inherit}.
+
+\textup{(2)}\enspace \emph{An absolute type.} Work on one semisimple dual grade. For each orbit of rational simple types take the finite commuting field of one representative as an extension. This field splits that representative into the conjugate absolute types. Indeed its simple image algebra is a full matrix algebra over the commuting field, whose center splits into its distinct embeddings after this extension.
+Conjugates under $J$ have the same field degree. Use each such orbit separately. There is no compositum over the whole list. Within this orbit use every $J$-orbit of absolute types, even when two of them are related by Frobenius. They can all be obtained over that field from the matrix algebra coordinates or by isotypic decomposition, using \citet[Proposition~5.13]{YeChuLin} with $p$ within the retained bound.
+
+An absolute isotypic component is $S\otimes W$ with the simple space $S$ and its multiplicity space $W$. The group $B$ acts by $R(b)\otimes 1$. The stabilizer of the component acts by $T(a)\otimes M(a)$, with
+\begin{equation*}
+    T(a)R(b)T(a)^{-1}=R(aba^{-1}).
+\end{equation*}
+Conjugation preserves the full first matrix algebra, so an intertwiner for its simple modules gives $T(a)$ and the remaining factor commutes with that algebra. In particular the equation is exact, and the ambiguity in $T(a)$ is only a scalar, by absolute simplicity. Thus $T(ab)$ is proportional to $T(a)T(b)$ on the stabilizer and $T(b)$ is proportional to $R(b)$ for $b\in B$. These matrices are computed by linear equations. The stabilizer of a type and its translates are obtained by traversal among at most the dimension many types.
+
+\textup{(3)}\enspace \emph{Applying the line bound.} Let $D_S$ be the preimage of the stabilizer of this absolute type. It contains $\widehat B$. Use the permutation alphabet supporting $S$, afforded by the original witness and Lemma~\ref{lem:interfaces-cover-inherit}. If $K$ is the kernel of the $D_S$-action on this alphabet, $K\cap\widehat B$ acts trivially on $S$. For $a\in K$ and $b\in\widehat B$ the commutator belongs to $K\cap\widehat B$. The conjugation equation therefore gives
+\begin{equation*}
+    T(a)R(b)T(a)^{-1}=R(b).
+\end{equation*}
+Here matrices at cover elements are evaluated at their images in $J$. By absolute simplicity $T(a)$ is scalar. These data on $D_S/K$ satisfy Definition~\ref{def:basics-linear-extension}, with the image of $\widehat B$ as the ordinary normal subgroup.
+
+Apply Lemma~\ref{lem:basics-linear-span} to this actual alphabet image. In the fine case use its relative bound. In the medium case $\widehat B=D$ and hence $D_S=D$. The mixed width of Definition~\ref{def:basics-primitive-mixed} on the alphabet of size $t$ is $O(\log(t+2))$, since every simple section has permutation degree at most $t$ by Proposition~\ref{thm:basics-groups-operations}. Thus the log-order bound here is $O(\log^2(t+2))=O_A(k^2)$.
+
+\textup{(4)}\enspace \emph{Choosing the slots.} Pull the resulting subgroup back to $D'$. Extend the coefficient field of this component if required by Lemma~\ref{lem:basics-linear-span}, using the resulting field throughout this orbit of tags. The degree of this extra extension is polynomial in $t$. Extend $S,W$ and the ambient dual grade by scalars. For the nonzero span $S'$ of the orbit of the resulting line in $S$ use
+\begin{equation*}
+    Y=S'\otimes W.
+\end{equation*}
+For $a\in D'$ the first matrix $T(a)$ preserves $S'$ by construction and the second preserves $W$, so $Y$ is stable. To bound the number of tags, write
+\begin{equation*}
+        [J:J']\Le [D:D']=[D:D_S][D_S:D'].
+\end{equation*}
+The first index is at most the dimension of the original grade and the second at most a fixed power of the witnessing alphabet size. The number of initial choices of a type is at most the grade dimension, counting all the absolute types. The genuine linear order bounds, including scalars, apply to $\widehat B\cap D'$. Its image in $J$ is exactly $B\cap J'$. The action on $W$ for this subgroup is the identity. The stated bounds follow.
+
+The translates under $B$ span the chosen absolute component, since they span $S$ on the first factor by irreducibility and keep the whole $W$ on the second. All translates by $J$ therefore span the sum of the components in the orbit. Suppose a rational vector vanishes on every slot. For each absolute orbit it vanishes on the corresponding sum over the original commuting field, since this field embeds in the extension used for the slots of that orbit. Sum over the absolute orbits in the commuting field of the chosen rational type. We get vanishing on its whole extended isotypic summand, hence on the rational summand itself. This proves separation without computing a common extension. A commuting element acts on the isotypic component by $1\otimes M$ since it commutes with the full first matrix algebra. It preserves $Y$ and every translate, as its conjugates again commute with $B$. This proves the assertion about commuting groups on the underlying spaces, independently of the coset tags. All indices, dimensions and extension degrees in one grade have retained bounds.
+\end{proof}
+\fi
+
+\section{Keeping the primitive actions}\label{sec:weights-companion}
+\ifoutline\else
+
+The order estimate for a slot does not yet give a short faithful permutation representation of its linear image. We have more information from the choice of the line. We know the primitive groups encountered on a particular path, with maps into them. We use the images of the slot stabilizer in these groups.
+
+% PP Pseudo-Proofs/7_coefficients/5_slots.md#7_coefficients/5_slots::lem::companion
+\begin{lemma}\label{lem:coefficients-slots-companion}
+In the fine case of Lemma~\ref{lem:coefficients-slots-prepare} write $C_0$ for the compact order coefficient of Definition~\ref{def:interfaces-contracts-sizes} and suppose $B$ is the kernel of a specified compact projection $J\to C$. Use the trivial projection when $B=J$. For the medium case $B=J$ also use the trivial projection. At each specified slot there is an actual joint image
+\begin{equation*}
+    D'\longrightarrow \Gamma\Le C_*\times F_*,
+\end{equation*}
+on retained domains, with $F_*$ fine. The compact coordinate $C_*$ includes the old projection $C_1$ of $J'$ to $C$ and has log order at most $(C_0+O_A(1))k^2$. Its kernel over $C_1$ is fine in the relative fine case. In the whole medium case $C_*$ is medium. These maps are computed in polynomial time in the data and the retained degrees, including $p$ by value. The linear slot action factors through $\Gamma$. We call $\Gamma$ with these projections the companion of the slot.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The recorded path.} Follow the supporting alphabet in the line construction of Lemma~\ref{lem:basics-linear-span}. At an intransitive step stabilize the chosen supporting orbit. At a transitive step write $P$ for the whole primitive action on $s$ blocks and $K$ for its kernel before the further restrictions of that step. The current ordinary normal group is transitive here.
+On its block kernel the chosen simple type restricts semisimply, and we pass to one isotypic component $U_0\otimes W_0$. The supporting block is fixed at this step and the recursive call follows $U_0$ on that block. Record the map to $P$, restricted to the final $D'$, including every block. This is a homomorphism because the final subgroup preserves all choices made above that step.
+Passing to the supporting block divides the size of the current alphabet by $s$. Thus over the transitive steps the product of all $s$ is at most the original supporting degree, and the sum of their logs is $O_A(k)$.
+
+\textup{(2)}\enspace \emph{Separating the two kinds of primitive actions.} Use Lemma~\ref{lem:basics-primitive-dichotomy} on the primitive action $P$ with width $O(\log(s+2))$. Run its polynomial search for the specified Cartesian action. If this fails, $\log|P|=O(\log^2(s+2))$. Record this map together with $C_1$ in $C_*$. The sum of the log orders of these primitive actions is bounded by a constant times the square of the sum of their log degrees since $s\Ge2$ at each step.
+
+For every successful search put this action in the second list. In the notation of the lemma, writing $b$ for the number of letters at one coordinate, we have
+\begin{equation*}
+           \Alt(b)^j\Le P\Le\Sym(b)\wr\Sym(j),\qquad
+           j\log b\Le\log s.
+\end{equation*}
+The inequality follows from $s=\binom{b}{r}^j$ with $1\Le r<b/2$. The transitive normal image of the ordinary group contains the socle $\Alt(b)^j$. Indeed its intersection with the socle is normal in $P$, the simple factors are permuted transitively and the centralizer of the socle in the displayed wreath product is trivial. If the intersection were trivial the two normal groups would commute. Thus $b\Le 2^{\eta k}$ by the alternating bound on $\widehat B$, inherited at each step by subgroups and images. Also $j\Le\log s=O_A(k)\Le 2^{\eta k}$ at the stated floor.
+
+Every nonabelian simple section of $P$ is therefore a section of $\Sym(d)$ with $d=b$ or $d=j$. To see this, intersect a section source with the base kernel and then with the coordinate kernels. At each intersection its image in the simple group is either trivial or the entire group. An alternating section $\Alt(m)$ satisfies $m!/2\Le d!$, hence $m\Le d$. For each nonalternating section $T$ we obtain by Proposition~\ref{thm:basics-groups-operations} and Lemma~\ref{lem:basics-classical-minimum}
+\begin{equation*}
+           \log|T|\Le 128(\log d)^2
+           \Le 128(\eta k)^2\Le D_{\mathrm{cut}}\gamma^2 k^2 .
+\end{equation*}
+This proves fineness for the entire second list and for its joint image $F_*$, by the same section argument. The algorithm uses the original permutations of the $s$ blocks. It never lists a large socle. In both lists the sum of the degrees is at most the original degree times the number of steps, so the actions are retained.
+
+In the relative case the kernel of $C_*\to C_1$ is an image of a subgroup of $\widehat B$, so is fine. In the medium case $C_*$ itself is an image of a subgroup of the medium group $D$.
+
+\textup{(3)}\enspace \emph{Exact linear factorization.} Use the last assertion about the path in Lemma~\ref{lem:basics-linear-span}. Let $g$ lie in the kernel of all the recorded maps, including $C_1$. Then $g\in\widehat B$. At every intransitive step the ordinary representation is obtained on the supporting orbit. At a transitive step the recorded identity on the blocks places the element in the ordinary block kernel. On the selected isotype it therefore acts exactly by
+\begin{equation*}
+    R_{U_0}(g)\otimes 1.
+\end{equation*}
+Here $g$ acts through its current block image. There is no multiplicity scalar in this identity. Continue on the chosen block. The ordinary action at a one-letter alphabet is trivial. Reading back up the path gives linear identity on $S'$, including on the scalar part of the action. In the original component the multiplicity space $W$ was already fixed by $\widehat B$. Thus the element acts trivially on the slot. Hence the genuine linear action, including scalars, factors through $\Gamma$. For the affine action we still keep the original cover and its offsets.
+\end{proof}
+
+There is one immediate use of the stronger order estimate for the whole fine group. It applies after the tag has been aligned, even if a subsequent restriction destroys the simplicity of the module.
+
+% PP Pseudo-Proofs/7_coefficients/5_slots.md#7_coefficients/5_slots::lem::whole_fine
+\begin{lemma}\label{lem:coefficients-slots-whole-fine}
+Suppose the full acting permutation cover is fine and a tagged slot from Lemma~\ref{lem:coefficients-slots-prepare} for the whole group has been aligned with its destination. With genuine affine offsets and any allowed subcoset of this alignment, one can compare its value in the time of Definition~\ref{def:interfaces-contracts-sizes}.
+\end{lemma}
+
+\begin{proof}
+Pull the target back to the same slot. On the attained subgroup remove the translations of the linear kernel by Lemma~\ref{lem:interfaces-cover-translations}. The remaining affine problem factors through the old linear image on this tagged slot. Its order is $2^{O_A(k^2/x)}$, also on the dual and in prime coordinates. Traverse the image once by its matrices, keeping lifts.
+Check every quotient value and reconstruct the full solutions by Proposition~\ref{thm:basics-model-answer} and the translation correction. No further assumption on the subgroup is needed.
+\end{proof}
+\fi
+
+\section{Two cutoffs on a compact group}\label{sec:coefficients-residual}
+\ifoutline\else
+
+We transfer the support test of \citet[Appendix~L.1]{HJSub26} before discarding the original coordinates. The quotient used for the linear action still records a compact permutation image, even when that image is not faithful on the vector space.
+
+The two cutoffs serve distinct purposes. At the fine cutoff we isolate the part of the group that has to be treated on its natural matrix models. At the higher, medium cutoff we identify the factors requiring support information about the input direction. The two compact images that enter this argument are the one supplied at entry and the one augmented with the retained primitive actions of Lemma~\ref{lem:coefficients-slots-companion}.
+
+% PP Pseudo-Proofs/7_coefficients/6_residual.md#7_coefficients/6_residual::def::parts
+\begin{definition}\label{def:coefficients-residual-parts}
+Use the polynomial floor of Definitions~\ref{def:basics-residual-cut} and~\ref{def:interfaces-contracts-sizes} for all current compact groups and both cuts. For a compact group $C$ use Proposition~\ref{thm:basics-residual-residual} at the fine and the medium cutoffs, taking as high precisely the nonalternating nonabelian composition factors strictly above the chosen log-order threshold. The first residual is $R$ and the second is $R^{\mathrm{h}}$. At the fine cutoff write
+\begin{equation*}
+    R=R_p R_o,\qquad
+    P_p=O_p(R_p),\qquad T_p=R_p/P_p,\qquad
+    N=\prod_{\ell\ne p} O_\ell(R_\ell),\qquad T_o=R_o/N.
+\end{equation*}
+Here $p$ is the coefficient prime, $R_p$ is the part in defining characteristic $p$ and $R_o$ the product of all other parts. These parts commute. Write $\pi_p:R_p\to T_p$ and $\pi_o:R_o\to T_o$ for the two quotient maps. The central product $T_p$ is generated by commuting perfect subproducts $T_{\mathrm{h}},T_{\mathrm{m}}$ above and at or below the medium cutoff, respectively.
+More explicitly, the simple factors in the central products are sorted as follows.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+Group & Defining prime & Range of log orders of the simple factors\\
+\midrule
+$T_{\mathrm{h}}$ & $p$ & Above the medium cutoff\\
+$T_{\mathrm{m}}$ & $p$ & Above the fine cutoff and at most the medium cutoff\\
+$T_o$ & Different from $p$ & Above the fine cutoff\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+Trivial products are allowed. The notation permits central overlaps. The term \emph{heavy} refers to factors above the medium cutoff.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/6_residual.md#7_coefficients/6_residual::lem::projection
+\begin{lemma}\label{lem:coefficients-residual-projection}
+At the retained large-rank floor the following assertions hold.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item In $R$, the defining-$p$ part of $R^{\mathrm{h}}$ is the terminal derived subgroup of $\pi_p^{-1}(T_{\mathrm{h}})$. Its quotient by its own $p$-core identifies with $T_{\mathrm{h}}$.
+\item For a surjection $f:\widehat C\to C$ of compact groups with fine kernel, the residuals at each of the two cutoffs map onto their counterparts. Their parts for each defining characteristic map onto the corresponding parts. After dividing those parts by their respective prime cores, these maps are central quotients giving isomorphisms on the products of simple factors.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Changing the cutoff.} For each defining characteristic $a$ take the terminal derived subgroup of the preimage in $R_a$ of the product of its heavy components in $R_a/O_a(R_a)$. This subgroup covers that perfect product since taking a terminal derived group commutes with surjections. Its kernel there is an $a$-group. In particular its nonabelian composition factors are all heavy.
+Any quotient of this subgroup without a heavy composition factor would be solvable and perfect, hence trivial. In particular it lies in $R^{\mathrm{h}}$, since it is normal in $C$ and its image modulo $R^{\mathrm{h}}$ has no heavy factor. Here normality follows from the invariance of the sets of components. Their product has quotient in $C$ without a heavy composition factor, by the description of $R$ and $C/R$. It equals $R^{\mathrm{h}}$ by the two containments.
+To identify the defining-$p$ part, pass to the product of the heavy simple quotients. The full preimage in $R^{\mathrm{h}}$ of its defining-$p$ subproduct contains the specified perfect subgroup and has solvable quotient by it. Indeed all other commuting parts then contribute only their kernels over the simple product, extensions of groups of prime-power order by central factors.
+Its terminal derived subgroup is exactly the specified subgroup. The heavy central product has center of order prime to $p$ and no nontrivial normal $p$-subgroup. Hence the kernel is the whole $p$-core of this part.
+
+\textup{(2)}\enspace \emph{Changing the compact group.} For either cutoff the residual maps onto the residual by Lemma~\ref{lem:basics-residual-least}. A fine kernel has no high factor at either cutoff. The high simple factors above and below therefore correspond with multiplicities.
+In the central product description these are genuine projections of the respective quotients by the solvable radicals. The radical above maps into the radical below. The resulting surjection between the two simple products is an isomorphism by the factor counts.
+
+The defining prime is intrinsic at these ranks by the valuation argument of Lemma~\ref{lem:basics-residual-large}. Thus the isomorphism preserves the defining parts. The full preimages of the corresponding simple subproducts in the two residuals map onto one another. Taking terminal derived groups gives the assertion for these parts.
+
+A normal prime core maps into the corresponding core. On dividing by the cores the induced epimorphism has kernel contained in the center, since it induces the isomorphism on simple products. This proves the assertion for every defining prime.
+\end{proof}
+\fi
+
+\section{An aligned position and its two projections}\label{sec:weights-aligned}
+\ifoutline\else
+
+A choice of a tag restricts the group acting on the original data. The choice of a simple affine quotient may require another restriction. We have to preserve the old compact projection as these choices are made. Otherwise we might lose the link between a cycle acting on the simple quotient and the test performed on the entire input direction.
+
+% PP Pseudo-Proofs/7_coefficients/6_residual.md#7_coefficients/6_residual::def::aligned
+\begin{definition}\label{def:coefficients-residual-aligned}
+Start with either affine problem of Definition~\ref{def:interfaces-contracts-comparison} under $G\Le C\times L$. Prepare a slot using $B=\ker(G\to C)$ and the genuine cover $D\to G$. In both problems the preimage of $B$ is fine since the kernel of the witness cover is fine, and so is $B$. At its representative write $D'$ for the subgroup used by Lemma~\ref{lem:coefficients-slots-companion} and $G'$ for its image in $G$.
+A transport to another tag is first aligned by an actual permitted map. In the following discussion use the source subgroup of that alignment.
+
+For an attained subgroup $H\Le G'$ take the entire preimage $\widehat H$ in $D'$. It maps to the actual companion subgroup
+\begin{equation*}
+    \Gamma_H\Le \widehat C\times F,\qquad F\text{ fine},
+\end{equation*}
+with $\widehat C$ its current compact projection. The old projection of $H$ is $C_H$. There is a specified map $\widehat C\to C_H$ with fine kernel. On the current affine direction of this slot take a simple quotient for $H$ as in Lemma~\ref{lem:interfaces-cover-successive}. Denote the simple direction by $V$ and its dual by $\cA$.
+In taking $V$ we use prime coordinates for the space of values on the given slot. The groups $\widehat H$ and $\Gamma_H$ induce the specified linear actions on these spaces by the factorization in Lemma~\ref{lem:coefficients-slots-companion}. Affine offsets are retained on $\widehat H$ from $H$.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/6_residual.md#7_coefficients/6_residual::lem::effective
+\begin{lemma}\label{lem:coefficients-residual-effective}
+Let $J$ be the image of $\widehat H$ on $\widehat C$ and the linear action on $V$ together. Use the parts of $\widehat C$. Then
+\begin{equation*}
+    \log |J|\Le(C_0+O_A(1))\,k^2.
+\end{equation*}
+In this estimate the subscript $A$ denotes the fixed retained degree convention. The image of $R\times1\Le\Gamma_H$ is a normal copy of $R$ in $J$, and $J/R$ is fine. The matrix coordinate of this copy need not be trivial. Each subgroup of $J$ obtained in solving this simple quotient can be stored on the original retained preimage. The affine comparison either has a transitive translation kernel over $J$ or descends exactly to $J$.
+\end{lemma}
+
+\begin{proof}
+The kernel over $C_H$ acts on the original slot through a group of log order $O_A(k^2/x)$ by Lemma~\ref{lem:coefficients-slots-prepare}. Duality, field or prime-coordinate identification and subquotients give the new module without increasing the order. Now use the smaller kernel over $\widehat C$ and the compact bound of Lemma~\ref{lem:coefficients-slots-companion}.
+
+The quotient of $\widehat C$ by the image of $\ker(\Gamma_H\to F)$ is a section of $F$. Indeed map $\Gamma_H$ to this quotient through its first projection. Therefore $R\times 1\Le\Gamma_H$. The joint map to $J$ factors through $\Gamma_H$, since both its components do. On $R\times1$ it remains injective because $\widehat C$ is retained, and conjugation on this image is precisely conjugation on $R$ by the compact coordinate.
+Moreover $\Gamma_H/(R\times1)$ embeds in $(\widehat C/R)\times F$. At the fine cutoff $\widehat C/R$ is fine. In fact we need a bound on sections here, whereas the residual was defined by testing composition factors. To see the alternating condition, a simple alternating composition factor has degree at most $2+\log|\widehat C|$. At the polynomial floor this is below $2^{\eta k}$.
+A nonalternating section of such a factor has log order $O((\log(2+\log|\widehat C|))^2)$ by Lemma~\ref{lem:basics-classical-minimum} on its small permutation presentation. Any section of a nonalternating permitted composition factor has at most its order. Alternating sections of such a factor are bounded in degree by the factor log order plus two, hence by $2^{\eta k}$. The section rule for extensions now gives the fine bounds. It follows that $J/R$ is fine.
+
+Explicitly, write $\lambda$ for the linear action on $V$ and $\kappa$ for the projection to $\widehat C$. The presentation of $J$ uses
+\begin{equation*}
+    J=\widehat H/(\ker\kappa\cap\ker\lambda),
+\end{equation*}
+where both kernels are computed by Proposition~\ref{thm:basics-groups-operations}. To lift the pure residual, lift its compact generators through the projection of $\ker(\Gamma_H\to F)$ and then through $\widehat H$.
+The affine assertion follows from Lemma~\ref{lem:interfaces-cover-translations} and simplicity of $V$. A nonzero image gives the whole translation group. Otherwise the joint denominator acts affinely as the identity, so all further computations can be performed on $J$ with actual preimages. In the transitive case Lemma~\ref{lem:interfaces-cover-translations} corrects every quotient label on the cover.
+\end{proof}
+
+A linear weight on the slot can be compared with the original weights only after the corresponding pure movements have been identified. In particular, having the same first coordinate on the two presentations does not imply trivial second coordinate on either of them.
+
+% PP Pseudo-Proofs/7_coefficients/6_residual.md#7_coefficients/6_residual::lem::weights
+\begin{lemma}\label{lem:coefficients-residual-weights}
+Use the true support hypothesis on the original aligned action. On $\cA$ the action of $R_p$ factors through $T_p$. Each factor of $T_{\mathrm{h}}$ has the same support bound on a family of disjoint prime permutation cycles in its own natural coordinates. No support statement for $T_{\mathrm{m}}$ is needed.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The normal prime core.} The group $P_p$ is normal in $J$. Indeed it is characteristic in $R_p$, and conjugation on this normal copy of $R$ is through the compact action. Its fixed space in $\cA$ is nonzero since the action on the finite vector set has orbits of $p$-power sizes. The number of fixed vectors is therefore divisible by $p$, and zero is fixed. Normality makes the fixed space $J$-invariant. Simplicity forces it to be all of $\cA$.
+
+\textup{(2)}\enspace \emph{Lifting a pure action.} Let $f:\widehat C\to C_H$ be the compact projection. Recall the maps
+\begin{equation*}
+    \widehat H\xrightarrow{\ \xi\ }\Gamma_H\Le\widehat C\times F,
+    \qquad
+    \widehat H\xrightarrow{\ \zeta\ }H\Le C_H\times L.
+\end{equation*}
+The first coordinates are related by $f$. The two second coordinates need not agree. We need no map from $\Gamma_H$ to $H$. Put $K=\ker(\operatorname{pr}_L\circ\zeta)$. The group $\widehat H/K$ embeds in $L$. Its quotient $\Gamma_H/\xi(K)$ is therefore medium. The pure heavy residual is already a subgroup of $\Gamma_H$, since $R^{\mathrm{h}}\Le R$. It has no nontrivial medium quotient by Lemma~\ref{lem:basics-residual-least}. Consequently
+\begin{equation*}
+    R^{\mathrm{h}}\times1\Le\xi(K).
+\end{equation*}
+In particular, for each $c\in R^{\mathrm{h}}$ the pair $(c,1)$ has a real lift acting by $(f(c),1)$ in the old coordinates. This is the lift $\widehat h\in K$ in Figure~\ref{fig:slot-lift}. This is where the medium hypothesis on $L$ is used. It would not give this conclusion for the whole fine-cutoff residual.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/companion}
+    \caption{The same lift $\widehat h\in K$ has images $\xi(\widehat h)=(c,1)$ and $\zeta(\widehat h)=(f(c),1)$.}
+    \label{fig:slot-lift}
+\end{figure}
+
+\textup{(3)}\enspace \emph{Matching the cycle groups.} Apply Lemma~\ref{lem:coefficients-residual-projection} at the medium cutoff. For the matched simple factor use the same natural chart, composed with the central quotient on the lower side. The supported field and prime special linear blocks have a spare fixed axis, or a spare fixed pair of axes. They meet the scalar kernel trivially.
+In these compatible charts we can use the very same cycle matrices above and below. This is important since an abstract isomorphism between the simple quotients alone would not specify a tested subgroup of matrices. One may in any case retain just $b_*+1$ tested cycles, using at most $5(b_*+1)$ axes and their partners, leaving spare axes at the polynomial rank floor. The supported test is made on $C_H$ with its retained reference data before forgetting the projection to $H$.
+
+In the defining part of the upper heavy residual, take a Sylow $\ell$-subgroup of the preimage of the cycle group through the $p$-core. It and its lower image are elementary families over the same matrices.
+Any two such families over the same prime matrices are conjugate over the kernel. Indeed Sylow conjugacy in the inverse image of the entire family gives a conjugator. Multiplying it on the left by an element of the destination Sylow subgroup makes its image the identity. The generator over each specified matrix is then unique.
+
+For a paired cover as in Definition~\ref{def:interfaces-contracts-support}, let $E_c$ be the cycle group in the lower central product. Write $\pi$ for the lower heavy defining-$p$ quotient by its $p$-core and $\rho$ for the old linear action. The common elements required in that definition put the supplied pairs in
+\begin{equation*}
+            \{(\pi(r),\rho(r,1)):r\in\pi^{-1}(E_c)\}.
+\end{equation*}
+This group's kernel over $E_c$ is a $p$-group. Since the cycle length $\ell\in\{3,5\}$ differs from $p$, both the supplied simultaneous lifts in the paired image and those coming from the upper family give Sylow $\ell$-subgroups here. Thus the same conjugacy argument compares the two linear actions with the whole scalar family retained.
+
+\textup{(4)}\enspace \emph{The current module.} For the upper elementary abelian family $E_*$ use the subgroup
+\begin{equation*}
+    K\cap \xi^{-1}(E_*\times1)\ \Le\widehat H.
+\end{equation*}
+Its two images are exactly $E_*\times1$ and $f(E_*)\times1$. On the old direction the action thus factors through the lower family and on the current module through the upper one. These two elementary groups are identified by $f$ on all generators. There is no need for a splitting of this subgroup onto $E_*$.
+By Lemma~\ref{lem:interfaces-cover-inherit} the new module is a subquotient of the old coefficient actions with the indicated duals and scalar changes. More explicitly, forming a slot takes a subspace of the extended dual, and taking its values dualizes this subspace over the extension. Upon restriction of scalars one may identify that dual with the prime-field dual by composing each functional with the field trace. This map is injective by the trace pairing and the prime dimensions agree. Scalar extension followed by restriction of scalars on a prime-field action gives copies of the same action. The remaining operations on the direction take invariant subquotients and the last dual. The weight bound passes to each of these operations.
+Indeed the disjoint-cycle group has order prime to $p$, its weight decomposition is exact after scalar extension, and dualizing or applying a field embedding does not alter the number of nontrivial entries. This proves the bound on $\cA$ separately for each heavy component.
+\end{proof}
+
+The two parts of the argument can now be used on the same slot. On a factor in a different characteristic we can compute a maximal weight on a short list. On a heavy defining-characteristic factor we already have a support bound, on the actual directions selected by the comparison. We next use both to construct tests in a tensor power of the simple dual.
+\fi

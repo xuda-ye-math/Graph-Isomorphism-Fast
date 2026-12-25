@@ -1,0 +1,419 @@
+\chapter{First homology and homogeneous equations}\label{ch:homology}
+\ifoutline\else
+In the example at the beginning of Chapter~\ref{ch:support}, set $t_2=x_2+1$ and leave the other two bits unchanged. The equations become
+\begin{equation*}
+           t_1+t_2=0,\qquad t_2+t_3=0,\qquad t_1+t_3=1.
+\end{equation*}
+Each pair of local solution sets gives the same possible readings at the position they share. Nevertheless the three rows sum to zero over $\F_2$ whereas their right sides sum to one. In the character notation of Chapter~\ref{ch:support} the value of this relation in $\mathbb Q/\Z$ is $1/2$.
+
+In our problem local witnesses also give characters. To extend them to a common prescription we must check \emph{all} relations on the rows, including ones using arbitrarily many frames. We follow \citet[Appendix~S.3]{HJSub26} in turning such a relation into a cycle of degree one. We will identify the ordinary zero-homology of the ambient coefficients already at two ranks above the completion bound for a single position.
+
+The second half of the chapter develops a way to fill cycles by passing to simple quotients. It applies when a certain degree is bounded independently of the frame. We will also need the case in which that hypothesis can be obtained only after further operations on the coefficient system.
+\fi
+
+\section{The positions used by a row}\label{sec:horizontal-obstruction}
+\ifoutline\else
+
+For an edge $x<z$ in a decorated source we take coefficients at $x$. Its boundary with coefficient $u$ on the edge has entries $-u$ at $x$ and the image of $u$ at $z$. We use this convention for all covariant systems as in Chapter~\ref{ch:moments}. We use ordinary homology, in particular no augmentation in degree zero.
+
+Write $E=\F_q$ for the scalar field, of characteristic $p$. Throughout the reduction to rows let $P=\cY(G,0)$ be the source of Definition~\ref{def:flags-lifts-source}, with the operating group $G$ of a single abelian exposure. The witness group may be different. Let $n_*$ be the dimension bound in Section~\ref{sec:flags-names}.
+
+% PP Pseudo-Proofs/10_horizontal/1_obstruction.md#10_horizontal/1_obstruction::def::active
+\begin{definition}\label{def:horizontal-obstruction-active}
+Use the positions and operating cover of Definition~\ref{def:flags-rows-exposure}. Assume the scalar coverage of the point stabilizers and the thin grade bounds of that definition at every completion used below, with any inherited dimension requirement. In particular $r$ bounds the completion rank of each mark $\mu_y$, and $L_y(X)$ denotes the perfect point terminal at a completion $X$. Let $R_y$ be transported abelian $p$-groups, thin through the scalar for $L_y(X)$ at every such completion, and use $D_X\Le\bigoplus_{y\in Y_X} R_y$ for the current row groups. They are transported, extend by zero for comparable frames, and satisfy the row condition of Definition~\ref{def:flags-rows-row-condition} at parameters $a,D_0$ on the range used. In particular one may use the residual groups of Lemma~\ref{lem:flags-rows-residual} in place of the raw rows. We take $D_0\Ge n_*+a+4$ by enlargement.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Use $K=G$ and $m$ rounds of universal starts, where $m$ bounds the moving counts of all the positions. For $x=(X,A_x)$ call $y$ \emph{active} at $x$ when $y\in Y_X$ and $A_x\Le L_y(X)$.
+\item Write $R=\bigoplus_{y\in Y}R_y$. Use the subgroups of $R$ and their quotient
+\begin{equation}\label{eq:active-rows}
+    M(x)=\bigoplus_{\substack{y\in Y_X\\ A_x\Le L_y(X)}} R_y^{A_x},
+    \qquad D(x)=D_X\cap M(x),\qquad F(x)=M(x)/D(x).
+\end{equation}
+The support of a tuple is the set of positions with nonzero entries. In particular a row in $D(x)$ must vanish at all inactive positions of $Y_X$. Projecting arbitrary rows of $D_X$ to the active positions could give a larger group.
+\end{enumerate}
+\end{definition}
+
+For example, if a row group on two positions is the diagonal of $\F_p^2$ and just the first position is active with trivial action there, the intersection in the definition is zero. Projecting the diagonal to that position would give all of $\F_p$.
+
+% PP Pseudo-Proofs/10_horizontal/1_obstruction.md#10_horizontal/1_obstruction::lem::pointing
+\begin{lemma}\label{lem:horizontal-obstruction-pointing}
+For each $y\in Y_X$, the terminal $L_y(X)$ is an occurrence of rank at most $m$ in $G[X]$. It contains an allowed terminal at $X$. At an active position $R_y^{A_x}=R_y^{L_y(X)}$. Incidence gives actual inclusions on $M,D$ and induced maps on $F$, all equivariant under the operating group.
+\end{lemma}
+
+\begin{proof}
+The point stabilizer covers $S_X$ in $G[X]$ by Lemma~\ref{lem:flags-rows-point-terminal}. The relative grades for the kernel of $G[X]$ inherit thinness and the multiplicity bound by Lemma~\ref{lem:chart-orbits-inheritance}. Thus Lemma~\ref{lem:flags-names-cut} gives the occurrence and its rank. Take a minimal subgroup of this terminal over $S_X$. Retaining it in the original universal construction puts the resulting allowed terminal inside $L_y(X)$ by Proposition~\ref{thm:flags-lifts-retention}.
+
+When $A_x\Le L_y(X)$, both cover the same scalar and this terminal acts on $R_y$ through that scalar. They therefore have identical fixed groups. In particular every $A_x$ acts trivially on each of $M(x),D(x),F(x)$. For $x\Le z$ over $X\Le Z$ the group $A_z$ is perfect, contained in $A_x$ and over $S_Z$. If $y$ is active at $x$, then
+\begin{equation*}
+    A_z\Le (L_y(X)\cap\pi^{-1}S_Z)^\infty=L_y(Z),
+\end{equation*}
+by Lemma~\ref{lem:flags-rows-point-terminal}. Thus $y$ stays active and its new fixed group contains the earlier one. The zero extensions of rows are genuine by hypothesis. These inclusions give the indicated maps on all three systems by taking intersections and quotients. Transport preserves all defining conditions.
+\end{proof}
+
+We use the activation argument of \citet[Appendix~S.3]{HJSub26} in two forms. First we need to put a given row into the system $D$, allowing a splitting of the row. Later we will already have a subgroup fixing a simultaneous assignment. We will then need to keep a given lower vertex.
+
+% PP Pseudo-Proofs/10_horizontal/1_obstruction.md#10_horizontal/1_obstruction::lem::activation
+\begin{lemma}\label{lem:horizontal-obstruction-activation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Let $X$ have at least $D_0$ exterior axes. Every row in $D_X$ is a sum of rows in $D_X$ each of which extends by zero to a member of $D(x')$ for some vertex $x'$ over a frame $X'\Ge X$ with $\rank X'\Le\rank X+a$.
+\item Now take $x=(X,A_x)$ and a finite tuple at positions of $Y_X$. Suppose a perfect subgroup of $A_x$ fixes all its positions and values individually, and maps onto the scalar off $X$ with at most $g$ extra paired axes protected inside the complement of $X$. At one upper vertex $x'\Ge x$ with $\rank X'-\rank X=g$ all these positions are active and their entries are fixed by $A_{x'}$, provided the rank is admissible. This includes simultaneous entries on fixed copies of thin coefficients and their transported pointwise subquotients.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Raw terms.} Apply the row condition with the entire complementary block and $G[X]$, using the identity local maps and no additional constraints. For one term take the enlarged frame $X'$ given by its common fixing subgroup $B$. For each occupied $y$, perfection puts $B$ inside $L_y(X')$ by Lemma~\ref{lem:flags-rows-point-terminal}.
+
+Since the latter acts through the scalar, the term's values are fixed by that whole terminal. Retain one minimal subgroup of $B$ in the universal construction at $X'$. By Lemma~\ref{lem:horizontal-obstruction-pointing} and simultaneous retention in Proposition~\ref{thm:flags-lifts-retention}, the resulting terminal lies in every occupied $L_y(X')$. The term is in $M(x')$. Its zero extension is a row at $X'$, proving membership in $D(x')$.
+
+\textup{(2)}\enspace \emph{Pointed terms.} Pad the protected axes to a frame $X'$ at the desired gap. Inside the given fixing group take a minimal subgroup $M'$ over $S_{X'}$. For the set $S$ of indicated positions, the same point-terminal argument gives
+\begin{equation*}
+    M'\ \Le\ A_x\cap\bigcap_{y\in S} L_y(X').
+\end{equation*}
+By part 2 of Proposition~\ref{thm:flags-lifts-retention}, the allowed terminal $A_{x'}$ retaining $M'$ lies in this entire intersection. In particular $x\Le x'$. On each occupied coefficient $M'$ and $A_{x'}$ have the same action image, since both cover $S_{X'}$ inside $L_y(X')$. This also holds on the stated copies and subquotients. Thus the values are fixed there.
+\end{proof}
+\fi
+
+\section{Summing the ambient entries}\label{sec:homology-summation}
+\ifoutline\else
+
+We first work with the larger groups $M(x)$, where the positions are independent. Fix $y$. There need not be a distinguished full frame completing its mark. Sending all the entries to frames containing one fixed completion could cost a number of ranks proportional to the size of the mark. Instead we use all the minimum completions and compare them one pair at a time.
+
+% PP Pseudo-Proofs/10_horizontal/1_obstruction.md#10_horizontal/1_obstruction::lem::zero_chains
+\begin{lemma}\label{lem:horizontal-obstruction-zero-chains}
+If $w_0\Ge r+2$ and $n_*+4$ axes lie beyond the cutoff, summation in $R$ induces an isomorphism
+\begin{equation*}
+    H_0(P_{\Le w_0},M)\ \longrightarrow\ R.
+\end{equation*}
+In particular every zero-chain through $w_0$ with zero sum bounds through that same rank.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Over one completion.} Summation kills edge boundaries because the maps of $M$ are actual inclusions. The chain complex splits as a direct sum by positions, with zero group at any vertex where the position in question is inactive. Fix a position $y$ and a minimum full completion $C$ of $\mu_y$, of rank $c\Le r$.
+
+At frames $X\Ge C$ the vertices where $y$ is active form exactly the relative source with host $L_y(C)$ at $C$. Indeed this is an allowed host by Lemma~\ref{lem:horizontal-obstruction-pointing}, and $L_y(C)[X]=L_y(X)$ by Lemma~\ref{lem:flags-rows-point-terminal}. An allowed terminal over $X$ contained in $L_y(C)$ is perfect, so it lies in $L_y(C)[X]$. Conversely $L_y(X)\Le L_y(C)$.
+
+Under $L_y(C)$ split $R_y$ into a fixed group and elementary signed summands on the complementary space. At an active vertex over $X\Ge C$, the available entries at $y$ are exactly the fixed group and the entries of the respective signs on $X\ominus C$. Indeed the terminal covers $S_X$ and the remaining scalar has no nonzero fixed vector of either sign.
+
+\textup{(2)}\enspace \emph{An additive class.} A fixed entry gives a single class on this relative cap by connectivity. For a nonzero vector in one signed summand impose its $E$-line on the corresponding list off $C$. The resulting suborder is nonempty and connected. Along each edge of it the vector is available at both ends, and the edge with this coefficient identifies the two classes. Both connectivity assertions follow from Theorem~\ref{thm:flags-lifts-interval} in degree zero, since the relative cap has height $w_0-c\Ge2$ and a single line has completion rank one.
+
+Send zero to zero. For additivity in a signed summand take a paired frame off $C$ of rank at most two containing the span of the two vectors in that sign by Lemma~\ref{lem:chart-frames-completion}. Evaluate both vectors and their sum at one vertex over that extension by Proposition~\ref{thm:flags-lifts-retention}. Additivity on the fixed group holds already at the base. Adding the maps on the direct summands now gives
+\begin{equation*}
+    f_C:R_y\longrightarrow H_0(P_{\Le w_0},M).
+\end{equation*}
+At any active vertex over $X\Ge C$ it gives the class of each available entry. Indeed each component of that entry is available separately by part 1, and the vertex lies in the suborder used for that component.
+
+\textup{(3)}\enspace \emph{Changing the completion.} Suppose $C,C'$ are minimum completions contained in a common full $U$ of rank at most $c+1$. For each full $X\Ge U$ through $w_0$, choose an active vertex over $X$. Then $f_C$ and $f_{C'}$ agree on $R_y^{L_y(X)}$ by part 2. These subgroups generate $R_y$. Indeed split at $U$ itself and add just one paired axis to $U$ to obtain each vector of a signed summand. This costs rank at most $c+2$.
+
+All minimum completions are linked by such steps. The splittings chosen for different completions need not agree. Use Theorem~\ref{thm:flags-lifts-interval} in degree zero on the unrestricted source with mark $\mu_y$ through rank $c+1$. Here $b(\mu_y)=c$ and $g_0=1$ by \eqref{eq:interval-completion} and \eqref{eq:interval-spare}. Every minimum completion occurs and the marked order is connected. Project a path to its frames. The ranks alternate between $c$ and $c+1$ on strict steps, giving the required pairs. We use only the ordinary frames of this path. The active vertices used to compare the maps are chosen separately.
+
+Finally every full frame containing $\mu_y$ contains a minimum completion by Lemma~\ref{lem:chart-frames-completion}. Thus the common map gives the class of each entry at any active vertex. This proves that summation followed by the direct sum of the common maps gives the identity on the classes of all zero-chains. The other composite is the identity on $R$ already by the construction on the separate summands.
+\end{proof}
+
+The two extra ranks can be necessary for this assertion about ambient coefficients. For example take $G=\SL_E(V)$ with one fixed position of mark zero and with $R_y=V$ the natural module. There are no decorations to choose, and $M(X)=X^+$ is the primal list. Thus $r=0$. Through rank one the base contributes zero, including on every edge, so
+\begin{equation*}
+         H_0(P_{\Le1},M)=
+            \bigoplus_{\rank X=1}X^+.
+\end{equation*}
+Two rank-one frames can have the same primal line and different dual mates. A nonzero vector on this line and its negative in the two copies give a nonzero class with zero sum in $V$. Already at rank two the lemma rules this out.
+
+Return to the rows of \eqref{eq:active-rows}. Exactness at the first vertex of each flag gives the short exact sequence
+\begin{equation*}
+    0\longrightarrow C_\bullet(P_{\Le w},D)
+     \longrightarrow C_\bullet(P_{\Le w},M)
+     \longrightarrow C_\bullet(P_{\Le w},F)
+     \longrightarrow 0.
+\end{equation*}
+A relation among the rows that vanishes in zero-homology with coefficients in $M$ therefore comes from first homology with coefficients in $F$. We give the chain calculation to keep track of the two ranks at which we use this sequence.
+
+% PP Pseudo-Proofs/10_horizontal/1_obstruction.md#10_horizontal/1_obstruction::thm::compatibility
+\begin{proposition}\label{thm:horizontal-obstruction-compatibility}
+Let $b\Ge0$ and put
+\begin{equation*}
+    b'=\max(b+a,r+2).
+\end{equation*}
+For $w\Ge b'$ suppose that the inclusion induces the zero map
+\begin{equation*}
+     H_1(P_{\Le b'},F)\longrightarrow H_1(P_{\Le w},F).
+\end{equation*}
+Require $\dim V\Ge\max(b+D_0,w+n_*+4)$. Suppose for all frames through $w$ there are characters on $D_X$ compatible under extension by zero between comparable frames. Then the characters at frames through $b$ annihilate every relation on their zero extensions in $R$.
+\end{proposition}
+
+\begin{proof}
+Let the sum of finitely many rows at ranks at most $b$ be zero in $R$. By Lemma~\ref{lem:horizontal-obstruction-activation} split the rows into a zero-chain $d$ in $D$ at ranks at most $b+a$. Each term in a split is still in its original $D_X$, and its value under the character agrees with the value after activation. The sum of the entries of $d$ in $R$ is zero. By Lemma~\ref{lem:horizontal-obstruction-zero-chains} take a one-chain $c$ in $M$ at ranks through $b'$ with $\partial c=d$.
+
+The projection $\bar c$ to $F$ is a cycle. By the hypothesis fill it through $w$. Lift the filling to a two-chain $e$ of $M$ there. Each chain entry uses its first vertex, so these lifts exist separately by surjectivity at the vertices. Then
+\begin{equation*}
+    c-\partial e\in C_1(P_{\Le w},D),\qquad
+    \partial(c-\partial e)=d,
+\end{equation*}
+where $P$ is the decorated source. Indeed the image of $c-\partial e$ in $F$ is zero, so its entry at every edge belongs to $D$ at the first vertex of that edge. The equality for its boundary follows from $\partial^2=0$.
+
+At a decorated vertex restrict the character on its ordinary $D_X$ to $D(x)$. These restrictions annihilate all one-chain boundaries by agreement on comparable frames. Thus their sum on $d$ is zero. By the agreement at activation, this sum is precisely the sum of the original character values on the proposed relation.
+\end{proof}
+
+This calculation does not require injective maps in $F$. The next argument gives a way to prove the zero transition when a degree bound is available. We use it later on auxiliary systems associated with the rows.
+\fi
+
+\section{Cosets as placements of coefficients}\label{sec:horizontal-letters}
+\ifoutline\else
+
+In the argument of \citet[Appendix~S.8]{HJSub26}, an entry first given at a large frame may have small support. Suppose $v\in F(x)$ has support $z\Le x$ in the sense of Definition~\ref{def:flags-normalizer-stability}. We want to use this coefficient at a new vertex $y$ that can accommodate a copy of the support.
+
+We record a move $h$ taking $z$ below $y$, up to right multiplication by the terminal $A_z$. In this coset we can still move the rest of the anchor $x$. We first show that this gives an unambiguous value at $y$.
+
+From now on the symbol $F$ denotes a general system, with no presentation as a quotient of row groups assumed. All the ranks are relative to one fixed base.
+
+% PP Pseudo-Proofs/10_horizontal/2_letters.md#10_horizontal/2_letters::def::pure_interval
+\begin{definition}\label{def:horizontal-letters-pure-interval}
+Use a relative source $P=\cY(H,B_0)$ over $E=\F_q$ with scalar map $\pi$ on $H$, and write $k=\F_p$. A frame denoted by $X$ at $x$ is its variable part in the paired complement of $B_0$.
+
+Thus ranks are relative and $S_X$ here means the complementary scalar off $B_0+X$. Write $\SL(X)$ for the scalar \emph{on} $X$, acting trivially elsewhere. In restrictions such as $H[X]$ we include the fixed $B_0$ in the frame. Work through a finite upper cutoff with at least $n_*+4$ exterior axes.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item A system $F$ consists of finite abelian $p$-groups with covariant incidences and an $H$-action by transport commuting with all incidences. At $x$ let $\Gamma_x=N_H(A_x)$, the stabilizer of the vertex by Proposition~\ref{thm:flags-lifts-retention}. Require $A_x$ to act trivially on $F(x)$. From a given rank $b_0$ on, require pure degree at most $d$ on the preimage of $\SL(X)$ inside $\Gamma_x$. This preimage covers $\SL(X)$ by the same proposition.
+\item For $z\Le x$ we say that $v\in F(x)$ is \emph{stable at $z$}, always in the strong sense, if for every $y\Ge x$ in the range, including $x$ itself, its image is fixed by $A_z\cap\Gamma_y$. A value transported from $F(z)$ has this property since $A_z$ acts trivially at $z$. Stability is useful also when $v$ has no specified preimage in $F(z)$.
+\end{enumerate}
+\end{definition}
+
+% PP Pseudo-Proofs/10_horizontal/2_letters.md#10_horizontal/2_letters::def::letter
+\begin{definition}\label{def:horizontal-letters-letter}
+Fix an \emph{anchor rank} $B\Ge b_0$. Use a finite index family $\alpha=(x,z,v)$ with $z\Le x$, $\rank x=B$, $\rank z\Le s_0\Le B$, and $v\in F(x)$ stable at $z$. Treat the indices as fixed, including when two have identical values. For each index choose dual ordered bases of the paired frame $Z$ of $z$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item An \emph{actual letter} at a vertex $y$ of rank at least $B$ is an index $\alpha$ and a left coset $hA_z$ with $h\in H$ and $hz\Le y$. Its lower vertex is $hz$. The representative need not initially send $x$ below $y$. Its ordinary endpoints are the two ordered basis lists mapped by $\pi(h)$, equivalently a paired embedding of $Z$ into $Y$.
+\item For a paired frame $U$, let $L_{\mathrm{free}}(U)$ be the free $k$-space on the indices and all their paired embeddings of the corresponding $Z$ into $U$. The basis elements are called \emph{ordinary letters} at $U$. Paired embeddings preserve all primal-dual pairings. In particular the images of the basis lists remain dual to one another.
+\end{enumerate}
+\end{definition}
+
+Since $\pi(A_z)$ fixes both lists of $Z$ pointwise, the ordered endpoints depend only on the coset. All the placed letters of a given index are kept separate at this stage. Even after evaluation we allow integral combinations, since the coefficients can have exponent greater than $p$.
+
+% PP Pseudo-Proofs/10_horizontal/2_letters.md#10_horizontal/2_letters::lem::evaluation
+\begin{lemma}\label{lem:horizontal-letters-evaluation}
+For an actual letter at $y$ choose a representative $h$ with $hx\Le y$. Its value in $F(y)$ is
+\begin{equation*}
+    \operatorname{ev}_y(\alpha,hA_z)=F(hx\Le y)(hv).
+\end{equation*}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Such a representative exists and the value is independent of the choice. The values commute with all further incidences and with left transport of cosets by $H$.
+\item Every ordinary letter at $Y$ has an actual letter at $y$ giving those ordered endpoints.
+\item For any sum of actual letters at $x'$ of rank at least $B$, if all their lower vertices are below $z'\Le x'$, the evaluated sum is stable at $z'$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Choice and independence.} Put $u=hz$. Since $A_u h=hA_z$, we can adjust $h$ on the left by $A_u$. Between $u$ and $y$ choose a vertex of rank $B$. The terminal $A_u=hA_z h^{-1}$ acts transitively on all vertices of rank $B$ above $u$ by Proposition~\ref{thm:flags-lifts-retention}. Thus some element of $A_u$ takes $hx$ to our intermediate vertex.
+
+For two such representatives put $b=h_2h_1^{-1}\in A_u$. By intermediate-vertex transitivity in part 4 of Proposition~\ref{thm:flags-lifts-retention}, choose $c\in A_u\cap\Gamma_y$ matching $h_1x$ to $h_2x$. Then $c^{-1}b\in A_u\cap\Gamma_{h_1x}$ fixes $h_1v$ by stability, so $h_2v=ch_1v$. Apply stability once more at $y$ to get
+\begin{equation*}
+    F(h_2x\Le y)(h_2v)
+       =c\,F(h_1x\Le y)(h_1v)=F(h_1x\Le y)(h_1v).
+\end{equation*}
+Incidence uses the same representative at a larger vertex. Transport uses the left-translated representative, with the original index unchanged.
+
+\textup{(2)}\enspace \emph{Realizing prescribed lists.} Extend the paired embedding to a scalar in the complement of $B_0$ by extending paired bases and correcting the determinant on a spare axis. Lift it in $H$. At the resulting endpoint frame choose a lower vertex of $y$ by Proposition~\ref{thm:flags-lifts-retention}. The kernel of the host restricted at that frame conjugates the transported lower terminal to the chosen one. This does not change either ordered list. Multiplying the lift on the left by this kernel element gives the desired coset.
+
+\textup{(3)}\enspace \emph{Stability of a sum.} At every $y\Ge x'$, an element of $A_{z'}\cap\Gamma_y$ belongs to the terminal at each of the lower vertices. It therefore fixes each coset by left multiplication. The assertion follows by part 1.
+\end{proof}
+\fi
+
+\section{What a simple quotient detects}\label{sec:homology-simple-test}
+\ifoutline\else
+
+At one high vertex we shall test the letter values by a simple quotient for the whole stabilizer. By a simple quotient of an abelian group with operators we mean a nonzero quotient with no proper nonzero invariant subgroup. Only its kernel will need to be transported. We will see that the test forgets both the choice of terminal over a frame and the choice of lift of the lists.
+
+% PP Pseudo-Proofs/10_horizontal/2_letters.md#10_horizontal/2_letters::def::simple_test
+\begin{definition}\label{def:horizontal-letters-simple-test}
+Let $P_F(y)\Le F(y)$ be generated by all actual letter values at $y$ of rank at least $B$, and set $P_F(y)=0$ at smaller ranks. It is a transported subsystem by Lemma~\ref{lem:horizontal-letters-evaluation}. Choose a rank $r>B$ in range and a vertex $y_*$ of that rank where $P_F(y_*)\ne0$.
+
+Take a simple $\Gamma_{y_*}$-quotient $q_*:P_F(y_*)\to Q_*$. At every vertex $y$ of rank $r$ use the transported kernel and write $q_y:P_F(y)\to Q_y$ for the quotient. For $w$ of rank between $B$ and $r$ choose a vertex $y\Ge w$ of rank $r$. The test at $w$ using $y$ is
+\begin{equation*}
+    P_F(w)\xrightarrow{\,P_F(w\Le y)\,}P_F(y)
+                    \xrightarrow{\,q_y\,}Q_y.
+\end{equation*}
+We compare the kernels of these tests without choosing identifications between all their targets.
+\end{definition}
+
+The kernel of the scalar map on $\Gamma_y$ may move a letter, but will act trivially on a simple quotient. We have to show that it can realize any change of a placed letter preserving the ordered endpoints and index. Merely finding an element of $\ker\pi$ that achieves the change could move the vertex $y$ at which the test is made.
+
+% PP Pseudo-Proofs/10_horizontal/2_letters.md#10_horizontal/2_letters::lem::tested
+\begin{lemma}\label{lem:horizontal-letters-tested}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The kernel $K(w)$ of the test at $w$ is independent of the upper choice. The kernels form a transported subsystem on $[B,r]$, and the quotient system $P_F(w)/K(w)$ has injective incidences there.
+\item The simple $Q_y$ is elementary and the scalar kernel of $\Gamma_y$ acts trivially. The resulting $\SL(Y)$-module is semisimple of pure degree at most $d$. The test on letter values at $y$ induces an $\SL(Y)$-equivariant map
+\begin{equation*}
+    e_y:L_{\mathrm{free}}(Y)\longrightarrow Q_y.
+\end{equation*}
+\item Fix $a_0$ with $B\Le a_0<r$. For any paired $U$ of rank at most $a_0$ put
+\begin{equation*}
+    K_{\mathrm{free}}(U)=\ker\bigl(
+      L_{\mathrm{free}}(U)\xrightarrow{\iota_*}L_{\mathrm{free}}(Y_*)
+                            \xrightarrow{e_{y_*}}Q_*
+    \bigr),
+\end{equation*}
+using any paired embedding $\iota:U\to Y_*$. The kernel is independent of $\iota$. On $[B,a_0]$ the system $P_F/K$ is naturally the pullback, by forgetting the decoration, of $L_{\mathrm{free}}/K_{\mathrm{free}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Genuine test kernels.} At a fixed rank the host is transitive by scalar motion of the ordinary frames followed by the kernel orbit on terminals at a fixed frame (see Proposition~\ref{thm:flags-lifts-retention}). Thus transporting the invariant kernel of $q_*$ is well defined. Above $w$ the possible test vertices are transitive under $A_w$ by part~4 of Proposition~\ref{thm:flags-lifts-retention}, and this group fixes $P_F(w)$ pointwise. Hence all choices give the same kernel. For comparable $w\Le w'$ choose one test vertex above $w'$ for both. Then $K(w)$ is exactly the inverse image of $K(w')$. Transport gives the same statement on the entire orbit.
+
+\textup{(2)}\enspace \emph{Forgetting the decorations in the test.} A simple nonzero quotient of a finite abelian $p$-group with operator action is killed by $p$, since its subgroup killed by $p$ is nonzero and invariant. The normal $p$-kernel acts trivially by Lemma~\ref{lem:flags-type-type-rules}. The supported scalar $\SL(Y)$ is normal in the scalar image, the setwise frame stabilizer. Translating any simple submodule for this normal subgroup gives a sum of simple submodules spanning $Q_y$ by simplicity for the whole group. The pure degree bound follows because $Q_y$ is a subquotient of $F(y)$.
+
+Take two actual letters of the same index at $y$ with cosets $h_1A_z,h_2A_z$ and the same ordered endpoints. Then $\pi(h_2^{-1}h_1)$ fixes both lists of $Z$ pointwise, so choose $a\in A_z$ with this scalar. Now
+\begin{equation*}
+    g_0=h_2 a h_1^{-1}\in\ker\pi,\qquad
+    g_0 h_1 A_z=h_2 A_z,\qquad g_0 h_1 z=h_2z=:u.
+\end{equation*}
+The element $g_0$ need not fix the receiving vertex $y$.
+
+Both $g_0y$ and $y$ have frame $Y$ and lie above $u$. Correct $g_0y$ to $y$ by a kernel element of $A_u[Y]$ using Proposition~\ref{thm:flags-lifts-retention} in the lower host. This correction fixes the second coset since $A_u=h_2A_zh_2^{-1}$. Thus an element of $\Gamma_y\cap\ker\pi$ takes the first letter to the second. It is invisible in $Q_y$. All ordinary letters occur by Lemma~\ref{lem:horizontal-letters-evaluation}, so the descended linear map exists, and the full normalizer lifts of $\SL(Y)$ give its equivariance.
+
+\textup{(3)}\enspace \emph{The same diagram.} Any two embeddings of $U$ into $Y_*$ differ by an element of $\SL(Y_*)$, since $\rank U\Le a_0<r$ leaves at least one axis to correct the determinant. Part 2 gives independence of the kernel. In particular the kernels form an ordinary system, since an embedding into $Y_*$ can be composed with any preceding placement. For $w$ of frame $W$ choose a test vertex $y\Ge w$ then transport that vertex to $y_*$. This induces a paired embedding of $W$ into $Y_*$.
+
+A sum of actual letters at $w$ maps to zero precisely when its ordinary endpoint sum, with coefficients reduced modulo $p$, belongs to $K_{\mathrm{free}}(W)$. Thus the map sending an actual letter to its ordinary letter induces
+\begin{equation*}
+    P_F(w)/K(w)\ \simeq\ L_{\mathrm{free}}(W)/K_{\mathrm{free}}(W).
+\end{equation*}
+Well-definedness and injectivity both follow from the zero-test criterion for sums, and surjectivity follows by Lemma~\ref{lem:horizontal-letters-evaluation}. The map commutes with incidences by unchanged ordinary endpoints and part 1. More generally, transport by $h$ takes each ordered list to the list moved by $\pi(h)$, so these identifications also respect transport.
+\end{proof}
+\fi
+
+\section{Lifting the ordinary relations}\label{sec:homology-regeneration}
+\ifoutline\else
+
+It remains to understand the kernel on actual letters. We shall know that the ordinary relations are generated on small frames. A collection of ordered lists on one such frame need not come to us on a single decorated vertex there. To move among different decorations we use the paths of \citet[Appendix~S.1]{HJSub26}. With the support bound for one-cells in Chapter~\ref{ch:placements}, one extra rank suffices. In this step we must be able to stay below a given decorated vertex. Recall the affine example in Figure~\ref{fig:affine-choices}.
+
+% PP Pseudo-Proofs/10_horizontal/1_obstruction.md#10_horizontal/1_obstruction::lem::base_path
+\begin{lemma}\label{lem:horizontal-obstruction-base-path}
+In a relative source $\cY(H,W)$ any two vertices at the base frame $W$ are joined by a path of base vertices with each consecutive pair below a common vertex of relative rank at most one. If a vertex $v$ is prescribed above both endpoints, one can require $u\Le v$ at every vertex $u$ on the path, including all these common upper vertices. Require $n_*+4$ axes outside $W$ and in the latter case $n_*+2$ outside the frame of $v$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Tagged paths.} Lift the endpoints to tagged base starts, in the prescribed case taking starts fixed by $A_v$. Such lifts exist by Proposition~\ref{thm:flags-lifts-retention}, since the stabilizer of a tag is the terminal. Their difference is the boundary of an integral chain of one-cells by Lemma~\ref{lem:flags-lifts-cells}.
+Each cell has a common witness at a mark of size at most one, so one axis in total suffices for its whole support. The endpoints are in the same component of the graph linking any two starts of one such support. Indeed on each component of the graph the sum of coefficients in this boundary is zero, since each individual cell boundary is confined to one component and has augmentation zero.
+
+\textup{(2)}\enspace \emph{A joint upper vertex for a cell.} Take the intersection $J$ of the stabilizers of all starts in its support. The least mark of this joint subgroup has size at most one by Lemma~\ref{lem:flags-witness-least}. In the prescribed case $A_v\Le J$ and this mark lies in the frame of $v$ relative to $W$. By Lemma~\ref{lem:chart-frames-completion} complete the mark to a full frame $F$ over $W$ of relative rank at most one, inside that upper frame if prescribed.
+
+The scalar image of $J$ contains the full complementary scalar off $F$, since the latter fixes the least mark pointwise. Each start stabilizer is an allowed terminal, so the common upper source at $F$ is $\cY(J[F],F)$ by part 3 of Proposition~\ref{thm:flags-lifts-retention}. It has a base vertex.
+In the prescribed case it contains $v$ because $A_v\Le J$ and $A_v$ is perfect. Retain at $F$ a subgroup of $A_v$ minimal over the scalar of $v$. By part 2 of the same proposition the resulting base vertex lies below or at $v$. This vertex is above every contributing start after forgetting the tags. Replacing the steps of the graph path by these incidences proves the claim.
+\end{proof}
+
+Return to the simple test on a family of letters. Write $b_*$ for a bound on the ranks generating the kernel on ordinary letters. We will be able to take the rank in \eqref{eq:test-constants}. We first make the passage to the actual kernel assuming just this generation property.
+
+% PP Pseudo-Proofs/10_horizontal/2_letters.md#10_horizontal/2_letters::lem::regeneration
+\begin{lemma}\label{lem:horizontal-letters-regeneration}
+Suppose
+\begin{equation*}
+    s_0\Le b_*,\qquad b_*+1\Le B\Le a_0<r.
+\end{equation*}
+Assume $K_{\mathrm{free}}(U)$ for each rank through $a_0$ is generated by the images of these same ordinary kernels on subframes of $U$ of ranks at most $b_*$. Then on $[B,a_0]$ the actual $K$ of Lemma~\ref{lem:horizontal-letters-tested} is generated by incidence from actual elements $v\in K(x)$ at rank $B$ stable at some $z\Le x$ of rank at most $b_*+1$. This stability holds in the entire original range of $F$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Lifting the ordinary relations.} Fix $w$ in the working interval. Express an element of $K(w)$ as an integral sum of actual letters. Its ordinary sum reduced modulo $p$ lies in $K_{\mathrm{free}}(W)$ by Lemma~\ref{lem:horizontal-letters-tested}. Split that relation over paired subframes $U\Le W$ of rank at most $b_*$. Lift each ordinary letter in those relations to an actual letter at $w$ using Lemma~\ref{lem:horizontal-letters-evaluation}, and lift the coefficients to integers.
+
+After subtracting the lifted sums in the free integral group on actual letters, the error is generated by $p$ multiples and by differences of letters having identical index and ordered endpoints. Indeed one can first gather all coefficients over each ordinary letter at a single chosen lift and then use its zero residue. Each error generator has zero test and is supported in the ordinary endpoint frame of rank at most $s_0$. We have thus reduced to evaluated sums of test zero whose ordinary lower frames all lie in a common $U$ of rank at most $b_*$.
+
+\textup{(2)}\enspace \emph{A common decorated support.} For each term extend its actual lower vertex to a vertex $u_i$ over $U$ below $w$. By Proposition~\ref{thm:flags-lifts-retention} these $u_i$ belong to the relative source with host $H[U]$ over $U$, and $w$ is an upper vertex in it. We may omit an empty sum. Choose one of the $u_i$ as a common base vertex. From each $u_i$ take a path to this base by Lemma~\ref{lem:horizontal-obstruction-base-path}, keeping the whole path below $w$. Consecutive base vertices have a common upper vertex at or below $w$ of rank at most $b_*+1$.
+
+For the $i$-th term and \emph{each} base vertex of its path, choose a lower vertex in the original source at its exact old endpoint frame, below that base vertex. Reverse retention gives these vertices. Use the original lower vertex at the first step. Transport the original coset by a kernel element at the endpoint frame matching that lower vertex to the new one. This preserves the ordered endpoints. Start with the original coset.
+
+For the resulting path of letters $\lambda_{i,0},\dots,\lambda_{i,l_i}$ use the identity
+\begin{equation*}
+    \lambda_{i,0}
+       =\sum_{j=0}^{l_i-1}(\lambda_{i,j}-\lambda_{i,j+1})
+          +\lambda_{i,l_i}.
+\end{equation*}
+Each consecutive difference has zero test by equality of endpoints. Its two lower vertices have a common decorated upper of rank at most $b_*+1$ below $w$. The final letters together with the original integer coefficients give one sum with zero test, and all their lower vertices lie below or at the chosen common base. Keeping the differences is essential since equal endpoints only identify the test values.
+
+\textup{(3)}\enspace \emph{Anchoring.} For each of these new sums take a common decorated upper $z$ of the lower vertices as just obtained and an intermediate $x$ of rank $B$ between $z$ and $w$. Evaluate the same actual letters at $x$. Their sum is stable at $z$ throughout the original range by Lemma~\ref{lem:horizontal-letters-evaluation}. It belongs to $K(x)$ because its image at $w$ has zero test and the quotient incidences are injective. These incidences give the original kernel element on summing. The opposite inclusion follows from the subsystem property on the working interval.
+\end{proof}
+\fi
+
+\section{Descent at one vertex}\label{sec:horizontal-pure}
+\ifoutline\else
+
+Consider a system in which every nonzero group has a long composition series. Applying a homology bound to one successive quotient at a time, increasing the cutoff at each step, could cost as many ranks as there are factors. The key point of the fixed interval argument of \citet[Appendix~S.8]{HJSub26} is that the cycle can be changed repeatedly \emph{on one interval}. All the successive fillings in the quotients take place there.
+
+We will use just one higher vertex $y_*$ for every test. The order of the generated group at that vertex will measure the remaining steps. We use the exterior allowance $e_j$ and the rank gap $g_j$ of \eqref{eq:interval-spare}. Recall the zero transitions of Definition~\ref{def:flags-chains-transition} and the pure degree of Definition~\ref{def:flags-type-field-type}.
+
+% PP Pseudo-Proofs/10_horizontal/3_pure.md#10_horizontal/3_pure::thm::pure_transfer
+\begin{proposition}\label{thm:horizontal-pure-pure-transfer}
+For an equivariant system $F$ on a relative source as in Definition~\ref{def:horizontal-letters-pure-interval}, assume terminal fixation everywhere and pure degree at most $d$ from rank $b_0$ onward. For every $b\Ge0$ and $j\Ge1$ there are zero transitions from $b$ in positive horizontal degrees through $j$, at cutoff
+\begin{equation*}
+    w=\max(b,b_0)+C(j+1)(1+d),
+\end{equation*}
+with $C$ absolute. It suffices that the hypotheses hold through $w$ and that the relative ambient dimension be at least $w+e_j$. All ranks are relative to the fixed base.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Uniform constants.} Take $d$ integral and use $t=100000(16d+2)$ from \eqref{eq:anchor-constants}. Put $s_0=2t$ and $c_0=2t+2$. At a vertex $x$ of rank $B\Ge b_0$, Lemma~\ref{lem:flags-normalizer-fixed-vertex} expresses any element stable at $z\Le x$ as a sum of elements stable at vertices of rank at most $s_0$ when $B-\rank z\Ge c_0$. Each summand stays in the orbit span under the supported scalar preimage at the same $x$. Thus an invariant subgroup at $x$ containing the element contains all summands.
+
+Use the ordinary moment bounds of Proposition~\ref{thm:flags-moments-test} and Corollary~\ref{cor:flags-moments-ordinary} with source rank bound $s_0$ and pure degree $d$. Use the parameters $D=2d+2$, $u,M,b_*$ of \eqref{eq:test-constants} with $s=s_0$. The free ordinary test kernel is generated through rank $b_*$. Here $b_*\Ge u\Ge s_0$ and $M\Ge1$ is the extra testing rank. Both $b_*$ and $M$ are $O(1+d+s_0)$. The cutoff in the ordinary homology calculation is $T=T_j(D,u)=O((j+1)(1+d+s_0))$. All bounds are uniform in the number of indices and the chosen simple.
+
+Choose the anchor rank, working interval and one testing rank by
+\begin{equation}\label{eq:one-test-ranks}
+    B=\max(b,b_0,b_*+1)+c_0,\qquad a_0=\max(B,T)+g_j,\qquad \cW=[B,a_0],\qquad r=a_0+M.
+\end{equation}
+By the linear bounds we can require $r+j\Le w$. Fix one vertex $y_*$ of rank $r$ throughout, as in Figure~\ref{fig:one-test}.
+\begin{figure}[htbp]
+   \centering
+   \input{figures/one-test}
+   \caption{Both shifts and the testing rank for the descent. Between the shifts the cycle stays on ranks $B$ through $a_0$. The testing vertex remains fixed while its quotient changes.}
+   \label{fig:one-test}
+\end{figure}
+The exterior spare $e_j$ includes at least $n_*+4$ axes since $j\Ge1$. In particular the extra room for the second application of Lemma~\ref{lem:flags-normalizer-fixed-vertex} at support rank $b_*+1$ was included in $B$.
+
+\textup{(2)}\enspace \emph{Starting in the working interval.} Take a cycle of degree $1\Le i\Le j$ entering at ranks through $b$. Apply Corollary~\ref{cor:flags-lifts-transport} with lower bound $B$ to get a homologous cycle on $[B,a_0]$. Its entries are sums of images from input vertices $x_0$. For each of these contributions to a vertex $y$, choose an intermediate $x$ of rank $B$ between $x_0$ and $y$, by Proposition~\ref{thm:flags-lifts-retention}.
+
+The entry mapped to $x$ is stable at $x_0$. Part 1 gives a sum of elements at $x$ stable at lower vertices of rank at most $s_0$. Use as indices all triples $(x,z,v)$ of Definition~\ref{def:horizontal-letters-letter} with these ranks and stability in the original system. They form a finite set. The new cycle has coefficients in the system $P_F$ of Definition~\ref{def:horizontal-letters-simple-test}, since each of the values is available by the identity coset. This is a subsystem, so the cycle is already closed in it.
+
+\textup{(3)}\enspace \emph{One comparison.} Continue with the current family of actual letters, writing $P_F$ for its generated system. If $P_F(y_*)=0$, proceed to the transitivity argument in part~5. Otherwise a nonzero simple quotient of $P_F(y_*)$ under the full stabilizer exists by finiteness. Use it for a simple test with actual kernel $K$. By Lemma~\ref{lem:horizontal-letters-tested} the test at $y_*$ is an equivariant map on ordinary ordered endpoints, with semisimple elementary target of pure degree at most $d$ for the supported scalar.
+
+Since $r=a_0+M$, Proposition~\ref{thm:flags-moments-test} applies on every ordinary subframe $U$ through rank $a_0$, including ranks below $B$. Its free kernels are generated through rank $b_*$. In the notation of that proposition $\cF=L_{\mathrm{free}}$, the space $L$ consists of moments through degree $2d+2$ and $\overline K$ is generated by the small kernels on moments. The kernel denoted by $K$ in this proof is the kernel in the actual system. We have
+\begin{equation*}
+    L_{\mathrm{free}}(U)/K_{\mathrm{free}}(U)
+                  \ \simeq\ L(U)/\overline K(U).
+\end{equation*}
+By Lemma~\ref{lem:horizontal-letters-tested} the left quotient is independent of the paired embedding into the testing frame. The source indices remain fixed. In particular the family of simple tests never requires identifying the original abelian groups with vector spaces.
+
+By Corollary~\ref{cor:flags-moments-ordinary} the pullback of that quotient to the actual interval $[B,a_0]$ has zero positive homology through degree $j$. It is the quotient $P_F/K$ there. Project the current cycle to this quotient, fill on the same interval and lift the filling entry by entry to $P_F$. Subtracting the boundary leaves a cycle in $K$ on that interval, homologous to the previous cycle in $F$. The ordinary moment description was required only through rank $a_0$.
+
+\textup{(4)}\enspace \emph{Regeneration at the same anchors.} The free kernel conclusion gives the hypothesis of Lemma~\ref{lem:horizontal-letters-regeneration}. It expresses $K$ on $[B,a_0]$ by actual kernel elements at anchors of rank $B$, stable at vertices of rank at most $b_*+1$. Stability holds throughout the original range. Each $K(x)$ is invariant under $\Gamma_x$ by the transport assertion of Lemma~\ref{lem:horizontal-letters-tested}. Apply Lemma~\ref{lem:flags-normalizer-fixed-vertex} again at the same anchors. The gap $B-(b_*+1)\Ge c_0$ in \eqref{eq:one-test-ranks} allows this step, and all the resulting elements remain in $K(x)$ by the orbit span assertion.
+
+Take the next family of letters to consist of all triples with $x$ of rank $B$, $v\in K(x)$ and $v$ stable at $z\Le x$ of rank at most $s_0$. Their actual values form a subsystem of the preceding $P_F$ at every rank by Lemma~\ref{lem:horizontal-letters-evaluation}, since all their anchors belong to that system and it is equivariant. At every rank from $B$ through $r$ they lie in the actual test kernel by incidence and equivariance. On $[B,a_0]$ their values generate exactly $K$ by the preceding compression and the identity placements. Thus the residual cycle uses this new family.
+
+\textup{(5)}\enspace \emph{Finite descent at one vertex.} After each comparison the new group at $y_*$ lies in the kernel of a nonzero quotient, so $|P_F(y_*)|$ strictly decreases. Repeat parts 3 and 4 until this group is zero. Each modification of the cycle used only $\cW$.
+
+By transitivity all groups of this subsystem at rank $r$ are now zero. Every actual letter evaluated at any higher vertex factors through rank $r$. Indeed choose a representative taking its anchor below the receiving vertex and insert an intermediate vertex of rank $r$ by Proposition~\ref{thm:flags-lifts-retention}. Thus the whole subsystem vanishes at and above $r$.
+
+Finally shift from $a_0$ into $[r,r+j]$ by Corollary~\ref{cor:flags-lifts-transport}. This is a zero chain map on the residual cycle because its subsystem vanishes there. The shift is homologous to inclusion in $F$ by the same integral carriers. Together with the starting shift and the successive boundaries this fills the input within $w$.
+\end{proof}
+
+The descent here proves existence of a filling. The algorithm will not enumerate the elements of the anchor groups, their orbits or the successive simple quotients. Neither the order used to prove termination nor the sizes of the letter sets enter the running time.
+
+There is a useful version with a partial mark. Write $c=b(D)$ as in \eqref{eq:interval-completion}. A minimum full completion of $D$ adds a total of $\delta=2c-|D|$ dimensions to its two lists. If the pairing on $D$ has rank $l$, then
+\begin{equation*}
+                  \delta=|D|-2l,\qquad 0\Le\delta\Le c .
+\end{equation*}
+Thus $\delta$ counts just the missing mates. It vanishes when $D$ is already a full frame.
+
+% PP Pseudo-Proofs/10_horizontal/3_pure.md#10_horizontal/3_pure::cor::partial_transfer
+\begin{corollary}\label{cor:horizontal-pure-partial-transfer}
+In a relative source $\cY(H,B_0)$ impose a signed mark $D$ on the complement of the base. Use a covariant system $F$ on the vertices containing $D$, with transport for the full preimage in $H$ of its pointwise stabilizer and trivial terminal actions. At $x$ of relative frame $X\Ge D$, write $T_D^X$ for the pointwise stabilizer of $D$ in $\SL(X)$.
+
+Use $c,\delta$ as above and fix an entering rank $b$. Suppose the subsystem generated through $b$ has pure degree at most $d$ at every rank from $b_0$ onward for the full preimage of $T_D^X$ in $\Gamma_x$. Then transitions from $b$ vanish in positive degrees through $j$ at cutoff
+\begin{equation*}
+    \max(b+\delta,b_0)+C_1(j+1)(1+d),
+\end{equation*}
+for $j\Ge1$ and an absolute constant $C_1$. Require the same exterior spare $e_j$ there. The degree hypothesis is needed only through this cutoff.
+\end{corollary}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Completion.} Work in the subsystem generated through $b$, which contains the entering chains and is equivariant because the generation rank is invariant. Extend it by zero off the upper order defined by $D$. This gives a covariant system whose nonzero chains already have all their vertices in that upper order. Choose a minimum paired completion $C$ of $D$ of rank $c$ by Lemma~\ref{lem:chart-frames-completion}.
+If $b<c$, the entering complex is zero. Otherwise choose complements of $D^\pm$ in $C^\pm$ as a new partial mark of size $\delta\Le c$. Through degree $\min(j,b)$ use Corollary~\ref{cor:flags-lifts-transport} with lower bound zero to impose this mark. The top rank is $b+\delta$. No entering flags have degree greater than $b$. The homotopy preserves $D$, and the image contains both lists of $C$. There is no requirement that the initial choice of $C$ be invariant under the group fixing $D$.
+
+\textup{(2)}\enspace \emph{Restriction and return.} The resulting source over $C$ has host $H[C]$ by Proposition~\ref{thm:flags-lifts-retention}. It acts on the system since its scalar fixes $D$ pointwise. At each such $x$ the new supported scalar is on $X\ominus C$ and its preimage in the new normalizer covers that scalar. The block realizes the middle scalar of $T_D^X$ by Lemma~\ref{lem:flags-type-Levi}. Its full preimage in the new normalizer is contained in the old preimage and tests the same degree by Lemma~\ref{lem:flags-type-type-rules}. Terminal fixation is inherited.
+
+Apply Proposition~\ref{thm:horizontal-pure-pure-transfer} to the restriction of the generated subsystem in the new relative ranks with entering rank $b+\delta-c$ and lower threshold $\max(0,b_0-c)$. Restoring $c$ gives the claimed bound since $b+\delta\Ge c$. The number of exterior axes at a given frame is unchanged by this change of base. The filling in the generated subsystem is also a filling in $F$.
+\end{proof}
+
+In the next chapter the prescribed mark will be the first member of a flag. Requiring the other members as well would change the group under which the degree must be estimated. We shall keep track of the first member while taking cohomology in the rest of the flag.
+\fi

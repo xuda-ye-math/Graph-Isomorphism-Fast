@@ -1,0 +1,465 @@
+\chapter{Small neighborhoods and sparse comparisons}\label{ch:neighbors}
+\ifoutline\else
+Let $\chi$ be one of the nonconstant selected tables of Chapter~\ref{ch:tests}. Its arguments are ordered lists of $t$ distinct letters in an alphabet of size $q$. After prescribing images of some letters, we have pair colors on the remaining set $V$ of $v$ letters. We continue the comparison in the two scalar cases of Definition~\ref{def:alternating-palette-regimes}. In each case the pair coloring is primitive.
+
+Suppose a letter has few neighbors in some color. Once we give the image of the letter, we can try to extend to these neighbors, to their neighbors in turn and so on. Trying all the possible maps at each step could be very costly. We will keep them together as a coset. This leads to comparisons on up to $q^2$ points, but with cap at most $q/B$. We can also use the procedure when there are many neighbors, provided we have suitable graphs on the neighbors themselves.
+
+When the colors all have large valencies, we use a different way to recognize the letters. We form a matrix of zeros and ones in which each letter has its own row. The matrix is defined by the colors and has constant row and column densities. We subtract this density, obtaining rows $Z_i$. Consider
+\begin{equation*}
+                  \mathbb E\,Z_i Z_j Z_k Z_l,
+\end{equation*}
+where we average over the columns. Fixing three indices, we will have few choices for the fourth if we want the absolute value of this moment to be large. When few quartets have large moments, the bound on the other quartets will allow us to identify \emph{all} the rows from a short list of columns. In the remaining case we get many short lists of completions. We will use these lists to extend a partial map in Chapter~\ref{ch:dense}.
+
+These are the neighborhood and fourth moment arguments of \citet[Appendix~D]{HJSub26}. For the case with equivalences at the individual letters we will use just one equivalence class at a time. This gives a uniform lower bound on the absolute values of the centered entries. We can use products of whole blocks of columns and choose the columns one by one on the source by conditional expectation.
+\fi
+
+\section{Extending a map to the neighbors}\label{sec:alternating-neighborhoods}
+\ifoutline\else
+
+Recall from Definition~\ref{def:alternating-palette-local} that a fresh request is an outer question on a new active set of at most $q^2$ points, with group of cap at most $q/B$. All its data must fit in $q^{O(t+1)}$ bits. We take the colors of the local data by their ranks on the objects being compared. Throughout this chapter, polynomial counts of requests are in $q$. We account separately for pin trials already made.
+
+% PP Pseudo-Proofs/2_alternating/8_neighborhoods.md#2_alternating/8_neighborhoods::def::data
+\begin{definition}\label{def:alternating-neighborhoods-data}
+On either side let $V$ consist of at most $q$ vertices. For each $z\in V$ there is a subset $Y_z\subseteq V\setminus\{z\}$ carrying a vertex-colored graph, possibly with just one color and no edges. Call this colored graph on $Y_z$ the \emph{neighbor structure} at $z$. The arcs $z\to y$ for $y\in Y_z$ give a strongly connected directed graph on $V$. The desired maps must transport the neighbor structures and a specified final table on $V$, possibly with additional pins up to a total alphabet of size $q$.
+We use ordinary graph and color data or a selected table for this last test.
+
+A \emph{rooted comparison} prescribes the image of one source vertex, the root. For an unrooted comparison on nonempty vertex sets choose one source vertex and try every possible image. Pins prescribed before that choice are always respected. We may represent them by separate fixed points outside $V$. In particular we may use neighbor structures defined by the final table and the previous pins.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/8_neighborhoods.md#2_alternating/8_neighborhoods::lem::propagation
+\begin{lemma}\label{lem:alternating-neighborhoods-propagation}
+Suppose we have the complete comparisons of the neighbor structures for all pairs of centers on both sides. Suppose also their automorphism groups have cap at most $c\Le q/B$. Complete comparison of the data in Definition~\ref{def:alternating-neighborhoods-data} reduces to polynomially many fresh requests, with $q^{O(t+1)}$ further work. In a rooted comparison both homogeneous groups of the answer have cap at most $c$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One reached set.} Do the directed computations separately, including the self-comparisons. If the vertex sets have different sizes there are no maps between them. For two empty sets, test the prescribed pins and final table directly. In the remaining directed comparisons let $S$ consist first of the root, with its unique correspondence. We keep a literal presentation on $S$, starting with the marked root. At every step we have the full group for this presentation and a representative carrying it to the corresponding presentation on the second side. Inductively the group has cap at most $c$. To grow, compare on $S$ the vertex colors specifying the isomorphism types of the neighbor structures, obtained from their supplied cosets. This is a fresh request. Keep the colors.
+In a directed run an empty cross finishes that run.
+
+\textup{(2)}\enspace \emph{The extension before testing equality.} For every $z\in S$ attach one occurrence $(z,y)$ for each $y\in Y_z$, with its link to $z$, the vertex color and all edges of the prescribed graph on this one fiber. For now only the first coordinate links the occurrence to a point of $S$, even if $y$ also lies in $S$. In each type choose a reference object and maps $d_z$ from it to the fibers. For every allowed generator and representative $g$ on $S$, lift to the fiber at $z$ by $d_{g z}d_z^{-1}$.
+This respects the center links and all local data. Over the identity on $S$ take the independent full automorphism groups of the neighbor structures. Every allowed extension differs from a chosen lift by such independent maps. Thus the described generators give the full literal group, of the stated cap by Lemma~\ref{lem:alternating-encodings-cap}. The domain has size at most
+\begin{equation*}
+    |S|+\sum_{z\in S}|Y_z|\Le |V|^2.
+\end{equation*}
+
+\textup{(3)}\enspace \emph{Equality and the actual vertices.} Test in a fresh request the binary equality of second coordinates and their equality with members of $S$. Both can be read as a single equivalence on the disjoint union of $S$ and the occurrences. The same argument as for Lemma~\ref{lem:alternating-encodings-occurrences} gives an exact induced group and coset on
+\begin{equation*}
+    S'=S\cup\bigcup_{z\in S}Y_z.
+\end{equation*}
+The direct presentation there is the old one on $S$, with $S$ distinguished, and the actual memberships, vertex colors and adjacency predicates on $(z,y)$ and $(z,y,y')$ for $z\in S$. Indeed a bijection preserving these data extends to occurrences by the indicated two coordinates, with a valid graph isomorphism on every fiber. Conversely the equality test makes each successful map into such a bijection.
+Every new predicate has arity at most three. Keep this direct presentation for the next step. The occurrence points have served only to compute the full group and the maps between the two presentations on $S'$. They do not become centers in another expansion.
+
+\textup{(4)}\enspace \emph{Completion.} Strong connectivity ensures strict enlargement until all vertices have been reached. The vertex group inherits the cap bound $c$ at every step by Lemma~\ref{lem:alternating-encodings-cap}. Test any remaining neighbor data and the whole final table on the actual vertices, including earlier fixed pins with their prescribed images. This is a fresh request. The pins may now be reinserted as distinctly named points since the occurrence points are gone and the full original alphabet has at most $q$ points.
+All genuine maps with the root correspondence preserve every reached set with its induced data by induction. Thus we obtain exactly the part of the answer carrying the root to its prescribed image. There are at most $q$ steps per root trial and at most $q$ trials. For an unrooted problem combine the finished fibers by Lemma~\ref{lem:alternating-encodings-union}, including independent self-comparisons.
+Compress all returned lists by Proposition~\ref{thm:basics-groups-operations}. All the intermediate queries have at most two operands per address. The final test uses at most $\max\{t,3\}\Le L$ operands. We store only polynomially many predicates of bounded arity on the reached sets and at most $q^{O(t+1)}$ entries for the final test. Thus the requests meet the active set, presentation and query bounds.
+\end{proof}
+
+Following \citet[Appendices~C and~D]{HJSub26}, when the neighbor structure at a vertex is itself a graph of small degree, we can compute its maps by another application of the lemma, now using arbitrary permutations of the immediate neighbors. There is a point to check. To use the resulting group as input to the original comparison, we need a cap bound for the full group after forgetting the temporary root.
+
+% PP Pseudo-Proofs/2_alternating/8_neighborhoods.md#2_alternating/8_neighborhoods::lem::component
+\begin{lemma}\label{lem:alternating-neighborhoods-component}
+For vertex-colored graphs on at most $q$ points of maximum degree $\Delta\Le q/(32B)$ and at most $q/B$ connected components, the unrooted isomorphism cosets and full groups can be found by polynomially many fresh requests and $q^{O(t+1)}$ additional work. The full groups have cap at most $q/B$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One component.} For a connected component use its ordinary neighbor sets with arbitrary permutations and impose its actual graph and vertex colors as the final test. The input groups on the neighbors are full symmetric groups of cap at most $\Delta$, and all maps there are immediate. Use Lemma~\ref{lem:alternating-neighborhoods-propagation}, including every image of a temporary root, to compute all component maps.
+The point stabilizer on any component has cap at most $\Delta$ by the rooted assertion.
+
+Put $s=\lfloor q/(4B)\rfloor$. By Lemma~\ref{lem:alternating-ports-sizes} we have $s\Ge5$, $s>\Delta$ and $s^2>q$. The point stabilizer has index at most $q$ in the full component group. By Lemma~\ref{lem:alternating-encodings-cap} the latter has cap less than
+\begin{equation*}
+                       s(1+\log_s q)<3s<q/B.
+\end{equation*}
+
+\textup{(2)}\enspace \emph{All components.} Compute a catalogue of component types by all pair comparisons. The counts per type decide if an isomorphism exists. Pair equal types using their actual isomorphisms. Within one type the direct product of the component groups and swaps lifted via reference maps give all maps by Proposition~\ref{thm:basics-model-answer}, since any two lifts of a fixed component permutation differ by the product.
+Components of different types cannot be permuted. The cap is at most $q/B$ by the component bound and the bound on the number of components. The number of pairs, trials and operations besides the fresh requests satisfies the assertion.
+\end{proof}
+\fi
+
+\section{Graphs defined by the colors}\label{sec:neighbors-degrees}
+\ifoutline\else
+
+We can now recognize two situations in which we can finish the local comparison using fresh requests. A small pair color will give the sets of neighbors directly. A relation on triples will give graphs on such sets. We use the latter reduction for two relations defined by the sizes of completion lists at the end of this chapter.
+
+Fix equally colored prefixes in the common stable palette, in either scalar case of Definition~\ref{def:alternating-palette-regimes}. The endpoint cells at $z$ are the color classes of $y\mapsto\chi_2(z,y)$ for $y\ne z$, where $\chi_2$ is the stable pair color at the given prefix.
+
+% PP Pseudo-Proofs/2_alternating/8_neighborhoods.md#2_alternating/8_neighborhoods::def::degrees
+\begin{definition}\label{def:alternating-neighborhoods-degrees}
+Put $b=8B$ and $b'=4b^2$. For a symmetric relation in the last two entries of $(z,i,j)$ on distinct points of $V$, specified by a union of palette colors after the fixed prefix, a \emph{directed cell degree} is the number of neighbors $j$ in a prescribed endpoint cell at $z$ for one $i$ in another prescribed cell. We allow the two cells to be the same.
+This number is constant for $i$ in its cell and for all centers $z$, by extension counts.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/8_neighborhoods.md#2_alternating/8_neighborhoods::prop::anchor
+\begin{proposition}\label{prop:alternating-neighborhoods-anchor}
+The full selected comparison with its current pins can be done with $q^{O(t+1)}$ additional work and polynomially many fresh requests in either of these circumstances.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Some nonempty off-diagonal color has valency at most $q/B$.
+\item All nonempty off-diagonal colors have valency greater than $v/b$, and an indicated symmetric relation as above has a directed cell degree in $[b',v/b']$.
+\end{enumerate}
+We call either reduction a \emph{graph exit}. When the first circumstance fails the valency hypothesis in the second holds. All tests use the same palette choices on both sides, choosing the first admissible color or ordered pair of cells in the common order.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Small sets.} For the chosen color take the out-neighbors at each vertex, with their full symmetric groups. The arcs are strongly connected by Lemma~\ref{lem:alternating-palette-components}, since the pair coloring in each scalar case is primitive. The groups have cap at most $q/B$. The final test is the actual selected table with its earlier pins.
+It forces all these neighbor relations by Lemma~\ref{lem:alternating-palette-pointed}. Thus Lemma~\ref{lem:alternating-neighborhoods-propagation} suffices. If no such color exists, $q/B\Ge v/b$ proves the last valency claim.
+
+\textup{(2)}\enspace \emph{A graph at each center.} For a chosen relation and pair of cells retain their union at every $z$. Include exactly the indicated edges between them, preserving the roles of the cells. These are simple colored graphs. The directed degree $d$ between the two cells is constant by Lemma~\ref{lem:alternating-palette-pointed}.
+For cells $C_1,C_2$, let $d'$ denote the reverse degree. Counting ordered edges in both directions gives
+\begin{equation*}
+    |C_1|d=|C_2|d',\qquad d/b\Le d'\Le bd,
+\end{equation*}
+since each cell has size between $v/b$ and $v$. This also holds when the cells coincide. Thus the minimum degree is at least $b'/b$ and the maximum degree is at most
+\begin{equation*}
+    bv/b'=v/(4b)\Le q/(32B).
+\end{equation*}
+Each component contains at least $1+b'/b=1+4b$ vertices, so there are at most $q/B$ components. Use Lemma~\ref{lem:alternating-neighborhoods-component} to compute their full combined comparison and groups, over all pairs of centers.
+
+The arcs from $z$ to this union of endpoint cells form a nonempty union of off-diagonal pair colors, so they are strongly connected. Apply Lemma~\ref{lem:alternating-neighborhoods-propagation} with the obtained neighbor structures. Their data are forced by the selected table and pins. Every solution transports the chosen colors and the two cells with their roles. Thus the final comparison is exact.
+\end{proof}
+\fi
+
+\section{A matrix of membership bits}\label{sec:alternating-scalar}
+\ifoutline\else
+
+In either scalar case suppose from now on that the first graph exit is unavailable. Every nonempty off-diagonal color therefore has valency greater than $q/B\Ge v/b$. In particular there are fewer than $b$ such colors. We will use this both to separate the rows of our matrix and to show that a certain averaging operation on the letters is close to uniform.
+
+% PP Pseudo-Proofs/2_alternating/9_scalar.md#2_alternating/9_scalar::def::columns
+\begin{definition}\label{def:alternating-scalar-columns}
+With the given prefix and $v=|V|$, define a finite domain $\cC$ with its uniform probability and a matrix of bits $A_i(c)$, $i\in V$, $c\in\cC$.
+\begin{itemize}[leftmargin=1.8em]
+\item In the primitive case with at least two off-diagonal colors choose the first nonempty off-diagonal color of valency $d\Le v/2$. Such a color exists since the sum of their valencies is $v-1$. Set $\cC=V$ and $A_i(c)=1$ just when $(i,c)$ has this color. Put $\theta=d/v$.
+\item In the case with equivalences $E_z$ having classes of size $u>q/B$ take $\cC=\{(z,y)\in V^2:z\ne y\}$ and $A_i(z,y)=1$ just when $i\ne z$ and $iE_z y$. Put $\theta=u/v$.
+\end{itemize}
+In both cases set $Z_i(c)=A_i(c)-\theta$, with normalized inner product of rows given by uniform expectation over $\cC$. In the class case all $u$ representatives of a given class yield equal bit columns. We keep their separate addresses, so that an image of the two operands always determines the image column.
+\end{definition}
+
+For instance, at a fixed $z$ suppose $V\setminus\{z\}$ consists of three classes of size $u$. All $u$ columns corresponding to the first class take the value $1-u/v$ after centering on that class. They take the value $-u/v$ on the other two classes and also at $z$. Thus even on the row of the center the absolute value is at least $1/b$. Using a representative $y$ lets us read the image of the class as soon as we know the images of $z,y$. We will never need to order the classes.
+
+% PP Pseudo-Proofs/2_alternating/9_scalar.md#2_alternating/9_scalar::lem::moments
+\begin{lemma}\label{lem:alternating-scalar-moments}
+The bits and columns are transported by every isomorphism carrying the selected table and the prefix. The domain has at most $v^2$ elements, and each operand of a uniform column is uniform on $V$. The proportion of ones in each row and each column equals $\theta$, with $1/b<\theta\Le1/2$. Hence
+\begin{equation*}
+    \frac1b\Le |Z_i(c)|\Le1,\qquad
+    \sum_{i\in V} Z_i(c)=0,\qquad
+    \mathbb E Z_i^2=\theta(1-\theta)\Ge 1/(2b).
+\end{equation*}
+For $j=2,4$ the moment $\mathbb E\prod_{a=1}^j Z_{i_a}$, with repetitions allowed, is a function of the palette color of the indicated ordered tuple after the prefix. Its exact computation uses $O(\log q)$-bit numerators and denominators.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Densities.} In the first case the row and column sums agree by Lemma~\ref{lem:alternating-palette-pointed}. In the second case each class has $u$ representatives. A row indexed by $i$ can take $v-1$ centers $z\ne i$, with $u$ successful second operands per center. Its density is $u/v$, the same as in each column. The bounds on $\theta$ follow from the degrees or $q/B<u\Le(v-1)/2$.
+Each operand of a uniform ordered pair of distinct letters is uniform. Both kinds of bit are determined from the common palette by Lemma~\ref{lem:alternating-palette-pointed}. The formulas for the centered rows now follow by subtraction.
+
+\textup{(2)}\enspace \emph{Moments.} In the first case one extension by $c$ gives all the bits on the specified rows, hence the sum of products by extension counts. In the second case extend just by $z$. This extension determines the entries equal to $z$ and the partition of the other entries according to their $E_z$-classes.
+Each class meeting the tuple produces one bit pattern with multiplicity $u$, and each remaining class gives only zeros, also with multiplicity $u$. Thus the sum over $y$ is determined without a further extension. At most five positions after the prefix are used, since the second operand $y$ has already been summed out. The prefix has length at most $t-2$. Multiplying the factors by $v$ makes them integers of magnitude at most $v$. There are at most $v^2$ summands, giving the bit bound.
+\end{proof}
+
+Define the Gram matrix $M_{ij}=\mathbb E Z_i Z_j$ of the rows. It lies in the pair algebra by the lemma, since the colors on pairs determine these expectations. We know its diagonal entries, and we want a strong bound on all other entries. We use the dimension of the eigenspaces to bound the spectral norm of $M$ by a small fraction of its trace. The argument will also apply to a second matrix in the dense case.
+
+% PP Pseudo-Proofs/2_alternating/9_scalar.md#2_alternating/9_scalar::lem::rank
+\begin{lemma}\label{lem:alternating-scalar-rank}
+Let $D$ be a real matrix in the pair algebra on $V$, with zero row and column sums. Every spectral projection of $D D^{\mathsf T}$ for a positive eigenvalue has rank at least $v^{1/b}/2$. If $D$ itself is symmetric positive semidefinite, the conclusion holds also for the positive eigenvalues of $D$.
+\end{lemma}
+
+\begin{proof}
+A spectral projection $P$ in question is a polynomial in the relevant matrix by interpolation on its distinct eigenvalues, including the zero eigenvalue. Hence it belongs to the pair algebra by Lemma~\ref{lem:alternating-palette-pointed}. It annihilates $\mathbf 1$ and has positive constant diagonal. The rows have common squared norm $P_{ii}$ and pairwise inner products $P_{ij}$ since $P^2=P=P^{\mathsf T}$.
+
+Row equality is a union of pair colors, by the squared norm of a difference. If two distinct rows agree, the graph of their off-diagonal color and its transpose would force equality along every path. Both cases in Definition~\ref{def:alternating-palette-regimes} are primitive, including the one with a single off-diagonal color. Hence all rows would agree. This is impossible since $\mathbf 1^{\mathsf T}P=0$ and $P\ne0$. Thus the rows are distinct.
+Their possible inner products on distinct rows form a set $\Theta$ of fewer than $b$ values, by the lower bound on each valency. No such inner product is the squared norm.
+
+Identify the row space isometrically with $\R^d$, $d=\rank P$. For each row $w$ form the polynomial
+\begin{equation*}
+    p_w(X)=\prod_{\xi\in\Theta}(\langle w,X\rangle-\xi).
+\end{equation*}
+It vanishes on the other rows and is nonzero on $w$. The evaluation matrix of these polynomials on the $v$ rows is diagonal and nonsingular. Counting monomials of degree at most $b$ in $d$ variables therefore gives
+\begin{equation*}
+    v\Le\binom{d+b}{b}\Le(d+b+1)^b.
+\end{equation*}
+Since $v=q-O(t)$, $b\Le W_*$ and $W_*^2=o(k_q)$ by Lemma~\ref{lem:alternating-ports-sizes}, we have $b+1\Le v^{1/b}/2$. This gives the rank bound.
+\end{proof}
+\fi
+
+\section{Quartets with large fourth moment}\label{sec:neighbors-thresholds}
+\ifoutline\else
+
+To illustrate the use of the fourth moment, consider just the functions $Z_i(c)=(-1)^{i\cdot c}/2$ on $\F_2^a$ with $i\in\F_2^a\setminus\{0\}$. These bits are centered in each row. The column at $c=0$ is constant, so here we are illustrating only the fourth moment. The rows are pairwise orthogonal, yet there are many nonzero fourth moments. Indeed,
+\begin{equation*}
+      \mathbb E_c Z_i(c) Z_j(c) Z_k(c) Z_l(c)
+           =\tfrac1{16}\,\mathbf 1_{i+j+k+l=0}.
+\end{equation*}
+For fixed $i,j,k$ the fourth moment is nonzero only for $l=i+j+k$. This row exists exactly when the sum is nonzero. We will have a list instead. We seek a threshold small enough to be useful when we multiply the entries across many columns, yet large enough that the completion lists can still be used in fresh requests.
+
+% PP Pseudo-Proofs/2_alternating/9_scalar.md#2_alternating/9_scalar::def::thresholds
+\begin{definition}\label{def:alternating-scalar-thresholds}
+Use the following rational numbers and integers.
+\begin{equation}\label{eq:neighbors-thresholds}
+    \begin{gathered}
+        h_0=6 k_q,\quad n_0=2^{h_0},\quad \beta=1/(4b),\quad r_0=\beta/x,\quad a_0=r_0/8,\\
+        \zeta=\frac{r_0}{128 x\log b},\quad \ell=\lceil\zeta h_0\rceil,\quad \tau=2^{-\lceil 4/\zeta\rceil},\quad J=2/\tau^2.
+    \end{gathered}
+\end{equation}
+Here $b$ is a power of two. A \emph{heavy quartet} is an ordered $(i,j,k,l)$ with $i\ne j$, $k\ne l$ and
+\begin{equation*}
+    |\mathbb E Z_i Z_j Z_k Z_l|>\tau.
+\end{equation*}
+The \emph{sparse case} has at most $v^2 n_0^{a_0}$ heavy quartets, counting the permitted repetitions as well. Otherwise we are in the \emph{dense case}. The \emph{dense relation} $\cH$ consists of the heavy quartets with all four entries distinct. We will use the unrestricted count when expanding a square. The two ordered pairs of different indices in that square can overlap. We will use $\cH$ for extending a partial bijection.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/9_scalar.md#2_alternating/9_scalar::lem::quartets
+\begin{lemma}\label{lem:alternating-scalar-quartets}
+Any two distinct rows differ in their bits on a fraction at least $\beta$ of the columns. For fixed entries in three roles there are at most $J$ heavy completions in the fourth. In the dense case $\cH$ is symmetric, specified by palette colors, and
+\begin{equation*}
+    |\cH|>v^2 n_0^{a_0}/2.
+\end{equation*}
+All tests on the given columns, moments and thresholds can be performed in $q^{O(t+1)}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Separation.} Recall $M_{ij}=\mathbb E Z_i Z_j$. This positive semidefinite matrix lies in the pair algebra and has zero row sums by Lemma~\ref{lem:alternating-scalar-moments}. Its trace is at most $v$. By Lemma~\ref{lem:alternating-scalar-rank} its largest eigenvalue is at most $2v^{1-1/b}$. Since $M^2\Le\|M\|M$ in the positive semidefinite order, each row has sum of squares at most $2v^{1-1/b}$.
+Each off-diagonal entry occurs more than $v/b$ times in its row by the valency of its pair color. Thus, for $i\ne j$,
+\begin{equation*}
+    \frac vb M_{ij}^2\Le\sum_l M_{il}^2
+              =(M^2)_{ii}\Le\|M\|M_{ii}\Le 2v^{1-1/b}.
+\end{equation*}
+Hence
+\begin{equation*}
+    |M_{ij}|\Le (2b)^{1/2} v^{-1/(2b)}\Le\tau^2/4
+            \qquad(i\ne j).
+\end{equation*}
+For the last inequality, by \eqref{eq:neighbors-thresholds} both $\zeta^{-1}$ and $b$ are $2^{O(x^4)}$. For all sufficiently large $x$, Lemma~\ref{lem:alternating-ports-sizes} gives $\log v/(2b)>2\log(1/\tau)+2+\frac12\log(2b)$. In particular $\tau^2/4\Le1/(4b)$. The bit disagreement fraction is $M_{ii}+M_{jj}-2M_{ij}\Ge1/(2b)\Ge\beta$.
+
+\textup{(2)}\enspace \emph{List sizes.} A product $f$ of three specified rows has norm at most one. Suppose $a>0$ rows have $|\langle f,Z_i\rangle|>\tau$. Choose their signs to make these correlations positive. The signed sum has squared norm greater than $a^2\tau^2$ by Cauchy--Schwarz and at most $a+a^2\tau^2/4$ by the preceding estimate, since the off-diagonal terms have total absolute value at most $a(a-1)\tau^2/4$. Thus $a<2/\tau^2$. This calculation is independent of the order of the roles and allows coincidences in $f$.
+
+\textup{(3)}\enspace \emph{Distinct entries and exact arithmetic.} For each equality between two positions, the number of heavy quartets is at most $v^2J$. Fix the repeated value and one other value and use the completion bound. Thus the dense case loses at most $6v^2J$ on requiring distinctness. We have $\log(J+2)=O(\zeta^{-1})$ and both $1/a_0$ and $\log(J+2)$ are at most $W_*$. Hence $a_0 h_0/\log(J+2)\to\infty$ by $W_*^2=o(k_q)$ in Lemma~\ref{lem:alternating-ports-sizes}. This proves the stated strict lower bound.
+The remaining condition is symmetric in the four entries by the product and is determined by Lemma~\ref{lem:alternating-scalar-moments}.
+
+All moments have the bit bounds there. The powers $n_0^{a_0}$ and other powers with rational exponent can be compared by raising both sides to the denominator. For instance if $a_0=a_1/a_2$ we compare the $a_2$-th power of the quartet count with $v^{2a_2}2^{h_0 a_1}$. The denominators in the parameters except for $\tau$ have size $2^{O(x^4)}$ or smaller, and $\tau$ has $2^{O(x^4)}$ bits. These and a polynomial number of operations per tuple are within the stated bound.
+\end{proof}
+\fi
+
+\section{Choosing columns in the sparse case}\label{sec:alternating-decoding}
+\ifoutline\else
+
+A short list of columns can fail to distinguish all the rows by their bits. Instead we will use the list to ask a question about \emph{columns}. Is there a pair of columns differing in many entries which we still cannot distinguish? We first give a test using the cells of rows cut out by an initial list. On each such cell we sum the bits of the column under consideration, with weights obtained from a further block of columns. We will then estimate the probability of a collision in all these sums.
+
+Only the images of the chosen columns will be tried. For each trial we will recognize nearly all the letters, and knowing their images will in turn determine the images of many more columns.
+
+% PP Pseudo-Proofs/2_alternating/10_decoding.md#2_alternating/10_decoding::def::profile
+\begin{definition}\label{def:alternating-decoding-profile}
+An initial ordered list of columns partitions the rows by their bit vectors, which serve as cell names. For an ordered block $R$ of $\ell$ further columns, with repetitions allowed, define
+\begin{equation*}
+    w_R(i)=\prod_{a=1}^\ell Z_i(R_a),\qquad
+    P_R(T,c)=\sum_{i\in T} A_i(c) w_R(i),
+\end{equation*}
+for each row cell $T$ and column $c$. A column's \emph{profile} is the vector of these rational numbers indexed by block number and cell name, using all chosen blocks. Thus the profile of a single column uses sums over whole cells, which can be read before knowing the individual row images. Columns $c,d$ are \emph{far} if their Hamming distance across rows is at least $v n_0^{-r_0/16}$.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/10_decoding.md#2_alternating/10_decoding::lem::sample
+\begin{lemma}\label{lem:alternating-decoding-sample}
+In the sparse case one can choose an initial list of $\lceil h_0/x\rceil$ columns and $\lceil8/r_0\rceil$ further blocks such that no two far columns have the same profile. The total list length is $O(k_q/x)$, and all the choices on the source can be made deterministically in polynomial time in $q$ once the bit matrix is given. There are $2^{O(k_q^2/x)}$ trials of the ordered images of this list.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Initial refinement.} Start with all heavy quartets. Keep a quartet $(i,j,k,l)$ if $i,j$ still share a cell and $k,l$ still share a cell. A uniform new column separates $i,j$ with probability at least $\beta$ by Lemma~\ref{lem:alternating-scalar-quartets}. Inspect all actual columns and choose one minimizing the number still kept. By averaging, the remaining count is at most $1-\beta$ times the previous one.
+Starting with at most $v^2 n_0^{a_0}$ quartets, after $\lceil h_0/x\rceil$ steps we have at most
+\begin{equation*}
+    v^2 n_0^{a_0}(1-\beta)^{\lceil h_0/x\rceil}
+           \Le v^2 n_0^{-7r_0/8},
+\end{equation*}
+since $1-\beta\Le2^{-\beta}$. Freeze the resulting cells.
+
+\textup{(2)}\enspace \emph{Testing two far columns.} For the estimate choose the $\ell$ entries of a block $R$ independently and uniformly. Fix far columns $c,d$ and set $f_i=A_i(c)-A_i(d)$. Equal profiles on this block would give
+\begin{equation*}
+    0=\sum_T\Big(\sum_{i\in T}f_iw_R(i)\Big)^2=D_R+V_R,\qquad D_R=\sum_i f_i^2 w_R(i)^2,
+    \qquad V_R=\sum_T\sum_{\substack{i,j\in T\\i\ne j}} f_i f_j w_R(i)w_R(j).
+\end{equation*}
+The deterministic entry bound of Lemma~\ref{lem:alternating-scalar-moments} gives
+\begin{equation*}
+    D_R\Ge v n_0^{-r_0/16} b^{-2\ell}\Ge v n_0^{-3r_0/32}.
+\end{equation*}
+Indeed \eqref{eq:neighbors-thresholds} and Lemma~\ref{lem:alternating-ports-sizes} give
+\begin{equation*}
+       2\ell\log b\Le r_0 h_0/(64x)+2\log b\Le r_0 h_0/32.
+\end{equation*}
+
+In $\mathbb E V_R^2$ the two ordered pairs may share an index, but the positions within each ordered pair differ. For the resulting quartet the column choices are independent over the block, so
+\begin{equation*}
+    \mathbb E\,[w_R(i)w_R(j)w_R(k)w_R(l)]
+        =\bigl(\mathbb E_{\omega\in\cC}
+                 [Z_i(\omega)Z_j(\omega)Z_k(\omega)Z_l(\omega)]\bigr)^\ell.
+\end{equation*}
+This term is multiplied by $f_i f_j f_k f_l$, of absolute value at most one. Heavy quartets that occur in this sum were kept by the first step. All other terms have absolute expectation at most $\tau^\ell\Le n_0^{-4}$. Consequently
+\begin{equation*}
+    \mathbb E V_R^2\Le v^2 n_0^{-7r_0/8}+v^4 n_0^{-4}.
+\end{equation*}
+Equality of profiles forces $V_R=-D_R$. We thus have the following upper bound on its indicator, valid for every block, with no condition on the individual products.
+\begin{equation*}
+    \mathbf 1_{\text{equal on }R}
+         \Le \frac{V_R^2}{v^2 n_0^{-3r_0/16}}.
+\end{equation*}
+The expectation on the right is at most
+\begin{equation*}
+      n_0^{-11r_0/16}+v^2 n_0^{-4+3r_0/16}\Le n_0^{-r_0/2},
+\end{equation*}
+since $v^2\Le n_0$ and $r_0 h_0$ tends to infinity.
+
+\textup{(3)}\enspace \emph{Choosing the next block.} Let $F$ be the set of far pairs of columns with equal profiles for the blocks chosen so far. To make this set small we minimize successively the conditional expectations of
+\begin{equation*}
+             U(R)=\sum_{(c,d)\in F} V_R(c,d)^2,
+\end{equation*}
+where we have indicated the dependence of $V_R$ on $c,d$. The denominator in the indicator bound is the same for all pairs. Given the first $s$ columns of the block, the factor from a quartet in the expansion of each squared term has conditional expectation
+\begin{equation*}
+    \prod_{a=1}^s \bigl[Z_i(R_a) Z_j(R_a) Z_k(R_a) Z_l(R_a)\bigr]
+        \cdot (\mathbb E Z_i Z_j Z_k Z_l)^{\ell-s}.
+\end{equation*}
+The factor after the product is one at $s=\ell$. The coefficients $f_i f_j f_k f_l$ are known. Thus for the next column we can scan all choices in $\cC$, compute the conditional expectation with this column fixed and keep a minimum. Its value is at most the previous conditional expectation by averaging. After $\ell$ choices $U(R)$ itself is at most its original expectation.
+The new number of collisions in $F$ is therefore at most $|F|n_0^{-r_0/2}$. Recompute $F$ by the actual profiles before choosing another block. Initially $|F|\Le n_0^2$, so after $\lceil8/r_0\rceil$ blocks fewer than one pair remains.
+
+\textup{(4)}\enspace \emph{Length and cost.} The number of columns used is at most
+\begin{equation*}
+    h_0/x+1+(8/r_0+1)(\zeta h_0+1)=O(h_0/x).
+\end{equation*}
+Here $1/r_0=2^{O(x^4)}=o(h_0/x)$ and $\zeta/r_0\Le1/x$. Each conditional expectation sums over at most $v^4$ pairs of columns and at most $v^4$ quartets for each pair. A common denominator after $s$ choices is
+\begin{equation*}
+                       v^{4\ell}|\cC|^{\ell-s}.
+\end{equation*}
+This and all intermediate numerators use $O((\ell+1)\log v)$ bits. The profile entries satisfy the same bit bound. Testing whether a pair is far uses the integer denominator of $r_0/16$, of size $2^{O(x^4)}$, and integer powers of the Hamming distance and $v$. Thus all choices on the source take polynomial time in $q$. Trying the ordered images costs at most $|\cC|^{O(h_0/x)}=2^{O(k_q^2/x)}$ trials.
+\end{proof}
+\fi
+
+\section{Recovering all the row images}\label{sec:neighbors-decode}
+\ifoutline\else
+
+We now have a partition of the columns into classes of small diameter. In a trial for the images of the chosen columns, every class has a prescribed image since all its profile entries can be read without knowing the map on rows. On each class we use the more frequent bit as a prediction for each row. Both this prediction and its error are preserved by any table isomorphism in the trial. We can therefore restrict the first matching to rows of small error.
+
+% PP Pseudo-Proofs/2_alternating/10_decoding.md#2_alternating/10_decoding::prop::decode
+\begin{proposition}\label{prop:alternating-decoding-decode}
+In the sparse case the full comparison of the selected table with its current pins has the following bound in bit operations.
+\begin{equation*}
+    2^{O(k_q^2/x)} q^{O(t+1)}.
+\end{equation*}
+Each trial for the images of the chosen column list leaves at most one possible map.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Rows of small error.} Use Lemma~\ref{lem:alternating-decoding-sample}. Partition the actual column domain by profiles, keeping multiplicities of columns as indexed. For each row use as its name the vector of more frequent bits on these classes, with ties resolved to zero. Define its error as the fraction of columns where its bit differs from this modal prediction.
+
+Within any profile class the distance from a fixed member to every member is less than $v n_0^{-r_0/16}$. Using the fixed member as the prediction for that whole class gives this bound on the mean number of wrong rows. The modal choice can only improve it. Thus the sum of row errors is less than $v n_0^{-r_0/16}$. Let $S$ be the set of rows of error strictly less than $\beta/2$. Then
+\begin{equation*}
+    |V\setminus S|<2v n_0^{-r_0/16}/\beta <\beta v/4.
+\end{equation*}
+The last inequality follows from $r_0h_0/\log(1/\beta)\to\infty$ by Lemma~\ref{lem:alternating-ports-sizes}. If two distinct rows of $S$ had the same name, the fraction of their disagreements would be at most the sum of their errors, strictly less than $\beta$. This contradicts Lemma~\ref{lem:alternating-scalar-quartets}.
+
+\textup{(2)}\enspace \emph{Reading all rows.} In a trial use the ordered images of the genuine column operands. Check all coincidences and earlier prescriptions. Compute target cells using the tried initial columns and the profiles using the tried blocks. These data have common names from bit strings and exact rational values, so a true map must transport them and the modal names with their multiplicities. Furthermore the error of each row is transported, since a bijection of the columns preserves their uniform distribution. Reject any mismatch in these data.
+
+Compute the rows of error below $\beta/2$ on the target as well, and match them to $S$ by their names. If this does not give a bijection between the two sets, reject. Otherwise we have the images of $S$.
+
+A uniform column has probability less than $\beta/2$ of having any operand outside $S$, by Lemma~\ref{lem:alternating-scalar-moments} and a union bound on at most two operands. Therefore the columns using only $S$ still distinguish every two rows by Lemma~\ref{lem:alternating-scalar-quartets}. Those columns have known images, and can be read directly on the target.
+On the source, list the columns supported on $S$ in any order. On the target use their prescribed images in that order. Now match rows with identical bit strings. The source strings are distinct, so a target mismatch rejects the trial and a match gives exactly one candidate bijection.
+
+\textup{(3)}\enspace \emph{Exact return.} Check the entire original table, pins and column prescriptions on that bijection. All the tests used to find it are preserved by any isomorphism carrying the chosen columns to their prescribed images. Conversely a successful bijection has passed the original comparison. Every solution supplies one of the tried target lists. We never ask the target to repeat a minimizing choice made on the source. The cost per trial is $q^{O(t+1)}$.
+Merge the singleton successes by Lemma~\ref{lem:alternating-encodings-union}, doing separate self-comparisons as needed. This proves the bound and recovers all the groups.
+\end{proof}
+\fi
+
+\section{Triples at a marked letter}\label{sec:alternating-anchor}
+\ifoutline\else
+
+We turn to the dense case. We first hold one letter $z$ in a heavy quartet fixed and use the triples which complete it. We will put a probability measure on a large subcollection of these triples. The two coordinates of a pair in this measure need not be independent. We want a bound on how much more likely a pair is than under independent sampling from the marginal.
+
+As in \citet[Appendix~D]{HJSub26}, we will delete triples containing a pair which is too frequent, then delete vertices which have become too infrequent. The completion bound $J$ controls each individual deletion of a pair. To bound the total loss we use the graphs of Section~\ref{sec:neighbors-degrees}.
+
+% PP Pseudo-Proofs/2_alternating/11_anchor.md#2_alternating/11_anchor::def::raw
+\begin{definition}\label{def:alternating-anchor-raw}
+In the dense scalar case let $z\in V$ be the letter to be held fixed, called the \emph{anchor}. For $i,j\in V$ write
+\begin{equation*}
+    d_z(i,j)=|\{k:\cH(z,i,j,k)\}|,\qquad
+    M_0=\sum_{i,j} d_z(i,j),\qquad G_0=576bb'.
+\end{equation*}
+The value $M_0$ and the number of ordered pairs with $d_z(i,j)>0$ are independent of $z$. Indeed $\cH$ is a union of common palette colors by Lemma~\ref{lem:alternating-scalar-quartets}, all letters have the same prefix color, and $d_z(i,j)$ is a function of the color of $(z,i,j)$ after the prefix by Lemma~\ref{lem:alternating-palette-pointed}.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/11_anchor.md#2_alternating/11_anchor::lem::prune
+\begin{lemma}\label{lem:alternating-anchor-prune}
+We can either apply a graph exit of Proposition~\ref{prop:alternating-neighborhoods-anchor} or obtain the following conclusions. For every $z$ we have
+\begin{equation*}
+    |\{(i,j):d_z(i,j)>0\}|\Ge v^2/(bb').
+\end{equation*}
+Prescribe a source anchor and try its possible images. At that anchor one can extract a nonempty symmetric relation $\cR$ of ordered triples on some $V_0\subseteq V\setminus\{z\}$. It has at most $J$ completions per pair. Its uniform law $R$ has marginal $\pi$ on $V_0$ with
+\begin{equation*}
+        \frac1{12v}\Le\pi(i)\Le\frac{2b}{v},
+    \qquad R(i,j,V_0)\Le G_0 \pi(i)\pi(j).
+\end{equation*}
+Here and below a set in a mass argument denotes a sum over its entries. All the choices after fixing the anchor are preserved by isomorphisms respecting this choice. Construction costs $q^{O(t+1)}$ work apart from the graph exits.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The positive pairs.} There are $M_0=|\cH|/v>v n_0^{a_0}/2$ triples at each anchor. Thus the relation $d_z>0$ has more than $v n_0^{a_0}/(2J)>vbb'$ ordered pairs, using Lemma~\ref{lem:alternating-ports-sizes} and the bounds in Lemma~\ref{lem:alternating-scalar-quartets}. This is a symmetric relation after the center, on distinct entries. There are fewer than $b$ endpoint cells. We use one graph on $V\setminus\{z\}$ for each $z$, putting an edge between $i,j$ when $d_z(i,j)>0$.
+If any directed cell degree lies in $[b',v/b']$, apply Proposition~\ref{prop:alternating-neighborhoods-anchor}. Otherwise some degree exceeds $v/b'$, since degrees below $b'$ throughout would give total size less than $vbb'$. Its source cell has size greater than $v/b$. This proves the positive pair bound and $M_0\Ge v^2/(bb')$.
+
+\textup{(2)}\enspace \emph{Deleting excessive pair counts.} Now consider a second threshold on the same counts. Both thresholds are common across centers since $M_0$ is independent of $z$. The degree $\sum_j d_z(i,j)$ is constant on each endpoint cell by extension counts and at most $b M_0/v$ since the cell has size greater than $v/b$. Consider the relation
+\begin{equation*}
+    d_z(i,j)>2bb'M_0/v^2.
+\end{equation*}
+Its row degrees are therefore less than $v/(2b')$. Apply the same graph exit if some directed cell degree is at least $b'$. Otherwise every row of this relation has fewer than $bb'$ entries. Delete all ordered triples having any of their three pairs in this relation. By symmetry the loss is at most $3vbb'J\Le M_0/4$.
+For the last inequality use $v\Ge12b^2(b')^2J$ from Lemma~\ref{lem:alternating-ports-sizes} and $\log(J+2)=2^{O(x^4)}$.
+
+\textup{(3)}\enspace \emph{Deleting small vertex degrees.} On the remaining vertices simultaneously delete all vertices of current degree below $M_0/(12v)$ and all their incident triples. Iterate to stability. Each deleted vertex accounts for fewer than $3M_0/(12v)$ triples at its deletion step, so the additional loss is at most $M_0/4$. Let $V_0$ be the surviving vertices and $\cR$ the remaining triples. At least $M_0/2$ triples survive.
+Dividing the lower and upper vertex degree bounds by $M_0$ and $M_0/2$ respectively gives the marginal inequalities. Each pair now has mass at most $4bb'/v^2$, which is at most $G_0\pi(i)\pi(j)$ by the lower marginal bounds. All support lists are sublists of the original ones. Both threshold relations are prescribed color unions at every center, and the deletions use only the transported counts.
+Each operation can be performed by direct scans.
+\end{proof}
+\fi
+
+\section{Returning to all the letters}\label{sec:neighbors-cover}
+\ifoutline\else
+
+In deleting pairs and vertices we can lose some of the letters altogether. Even the anchor $z$ belongs to no surviving triple. Suppose we have acquired the images of a positive fraction of the original letters, where the fraction may depend on $x$. This correspondence may have been built using just the surviving triples. To extend the map we use the \emph{full} relation $\cH$ at all centers, as in \citet[Appendix~D]{HJSub26}.
+
+By a read at a triple of letters we mean forming the list of all letters completing it to a member of $\cH$. For example, if $(y,a,c)$ is sent to $(y',a',c')$, we know that the list at the first triple must go to the whole list at the second. Choosing the individual images consistently is another question. The following lemma tells us when two rounds of such reads reach the entire alphabet.
+
+% PP Pseudo-Proofs/2_alternating/11_anchor.md#2_alternating/11_anchor::lem::cover
+\begin{lemma}\label{lem:alternating-anchor-cover}
+Assume the positive pair bound in Lemma~\ref{lem:alternating-anchor-prune} at every center. Suppose a set of actual letters $S_0\subseteq V$ has size at least $v/W_0$, with $1\Le W_0\Le2^{O(x^4)}$. One can choose at most $2^{O(x^4)}$ ordered pairs of letters on the source so the following two reads cover $V$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Start with $S_0$ and the letters of the chosen pairs. Add every completion $i$ in $\cH(y,a,c,i)$ for $y\in S_0$ and $(a,c)$ a chosen pair. Call the resulting set $S_1$.
+\item Add every completion of every ordered triple in $S_1^3$ under $\cH$.
+\end{enumerate}
+The source search is polynomial in $q$, and each address in either read has at most $J$ completions. This is a statement about coverage. Computing the maps on these sets also requires the occurrence tests.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Mixing and the first read.} Define a nonnegative substochastic matrix
+\begin{equation*}
+    P_{iy}=v^{-2}\sum_{a,c\in V}
+        \frac{\mathbf 1_{\cH(i,a,c,y)}}{d_i(a,c)},
+\end{equation*}
+with zero summand at zero denominator. In a row one samples $a,c$ uniformly and then a uniform completion if it exists. Thus the common row sum $p$ is the fraction of positive ordered pairs at a center, at least $1/(bb')$. Each entry is a weighted sum of extension counts of the pair $(i,y)$, since both the full relation and the denominator are determined by the color on the four entries.
+Hence $P$ lies in the pair algebra and has column sums $p$ as well. It has zero diagonal and every off-diagonal color occurs more than $v/b$ times in each row, so every entry is at most $b/v$.
+
+The matrix $D=P-p\mathbf 1\mathbf 1^{\mathsf T}/v$ has zero row and column sums and squared Hilbert--Schmidt norm at most $\sum_{i,y}P_{iy}^2\Le b$. By Lemma~\ref{lem:alternating-scalar-rank}, $D D^{\mathsf T}$ has largest eigenvalue at most $2b v^{-1/b}$, also if $D=0$. Thus
+\begin{equation*}
+    \sum_i\Bigl(\sum_{y\in S_0}P_{iy}-p|S_0|/v\Bigr)^2
+        \Le 2b v^{-1/b}|S_0|.
+\end{equation*}
+Let $E$ consist of the rows with $\sum_{y\in S_0}P_{iy}<p/(2W_0)$. Each has deviation at least $p/(2W_0)$ from $p|S_0|/v$. Therefore
+\begin{equation*}
+    |E|\Le 8bW_0^2p^{-2}v^{1-1/b}
+            <\epsilon,\qquad \epsilon=\frac{pv}{8(b+2)}.
+\end{equation*}
+The strict inequality follows from Lemma~\ref{lem:alternating-ports-sizes}, because $(\log v)/b$ dominates $\log(bW_0/p)$.
+
+\textup{(2)}\enspace \emph{Choosing pairs.} For each $i\notin E$, a fraction at least $p/(2W_0)$ of all pairs $(a,c)$ have some completion $y\in S_0$ in row $i$. Indeed each pair contributes at most $v^{-2}$ to $\sum_{y\in S_0}P_{iy}$. By symmetry we can read $i$ at $(y,a,c)$ for any such pair.
+
+Keep a list of the letters still missing from the first read, initially $V\setminus S_0$. While more than $2\epsilon$ are missing, at least half of them lie outside $E$. By averaging, one pair will cover at least a fraction $p/(4W_0)$ of the missing letters. Choose a pair covering the greatest number and update the list. By $(1-s)^r\Le 2^{-sr}$ for $0\Le s\Le1$, the number of pairs used is
+\begin{equation*}
+                      O\bigl(W_0 p^{-1}\log((b+2)/p)\bigr).
+\end{equation*}
+This number is $2^{O(x^4)}$ since $p\Ge1/(bb')$. The rule only counts actual completions and uses the rational stopping threshold $2\epsilon$. It requires neither $E$ nor a spectral computation.
+
+\textup{(3)}\enspace \emph{The last read.} For fixed missing $i$ the summands defining its row, with the factor $v^{-2}$ included, give a mass $p$ on triples $(a,c,y)$. Its first and second marginals are bounded by $1/v$ at each letter, and its last by $b/v$ by the entry bound. The mass outside $S_1^3$ is at most
+\begin{equation*}
+    (b+2)\,2\epsilon/v=p/4.
+\end{equation*}
+Thus some triple inside $S_1^3$ gives $i$ as a genuine completion by symmetry. The completion bound in both steps follows from Lemma~\ref{lem:alternating-scalar-quartets}.
+\end{proof}
+
+We have finished the comparison in the two graph exits and in the sparse case. In the dense case we still have to reach a set $S_0$ of the size required by Lemma~\ref{lem:alternating-anchor-cover}, keeping all the possible maps on it. For this purpose we have the triples at one anchor. We will also have to deal with the weight $w$ in Proposition~\ref{prop:alternating-palette-stable}, arising before either scalar case. Its pair sums are exactly one. In the next chapter we will first modify the probability measure on the triples at the anchor so that it has a similar property, with a small loss of mass.
+\fi

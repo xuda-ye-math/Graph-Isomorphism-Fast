@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+  term/.style={draw=Ink!55,fill=white,rounded corners=2pt,
+     minimum width=1.65cm,minimum height=.58cm,inner sep=2pt},
+  sum/.style={term,fill=Accent!7,draw=Accent}]
+  \node[term] (z) at (0,0) {$z$};
+  \node[term] (x) at (4.45,0) {$x$};
+  \node[term] (y) at (8.90,0) {$y$};
+  \node[sum] (zx) at (0,1.62) {$z+x$};
+  \node[sum] (zy) at (4.45,1.62) {$z+y$};
+  \node[sum] (xy) at (8.90,1.62) {$x+y$};
+  \node[term] (zxy) at (4.45,3.22) {$z+x+y$};
+  \foreach \v/\u in {z/zx,x/zx,z/zy,y/zy,x/xy,y/xy}
+    \draw[gi edge] (\v)--(\u);
+  \draw[gi arrow] (zx)--node[above,sloped] {$+y$} (zxy);
+  \draw[gi arrow] (zy)--node[right] {$+x$} (zxy);
+  \draw[gi arrow] (xy)--node[above,sloped] {$+z$} (zxy);
+\end{tikzpicture}
+

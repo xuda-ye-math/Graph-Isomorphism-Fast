@@ -1,0 +1,547 @@
+\chapter{Primitive actions and string transport}\label{ch:width}
+\ifoutline\else
+Let $G$ act on $n$ positions of a string. If $G$ is small we can try all its elements. A large group may nevertheless have small enough images at successive levels of a system of blocks. The difficulty lies in a large primitive image, where no intermediate blocks are available. We shall see how to recognize the exceptional action that remains and how to continue the comparison on it.
+
+Here we give the argument of \citet[Appendix~A]{HJSub26} for a mixture of three bounds on the nonabelian composition factors. We start with the primitive groups, then bound the number of times a simple quotient can be detected on one orbit along a chain of subgroups. The second estimate does not impose any condition on the composition factors. It will apply also to a permutation of the rows of a table, while a bound on the factors will be available only on the group acting on the columns.
+
+For each comparison on a large alternating action we shall make one binary string comparison. We give the encoding and the parameters of this application of \citet[Proposition~4.15]{YeChuLin} in Section~\ref{sec:width-test}.
+\fi
+
+\section{Three bounds on simple factors}\label{sec:basics-primitive}
+\ifoutline\else
+
+A permutation group is \emph{primitive} if it is transitive and its only invariant partitions are the one-part and the singleton partitions. A part of an invariant partition is a \emph{block}. In a transitive group the action on the parts of a maximal proper invariant partition is primitive.
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::def::mixed
+\begin{definition}\label{def:basics-primitive-mixed}
+A group $G$ has \emph{mixed parameters} $D\Ge6$, $M\Ge2$, $R\Ge1$ if each nonabelian composition factor satisfies at least one of the following conditions.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item It embeds in $\Sym(D)$.
+\item Its order is at most $M$.
+\item It is a section of a finite matrix group over some field in dimension at most $R$.
+\end{enumerate}
+The corresponding bound on the \emph{mixed width} is
+\begin{equation}\label{eq:mixed-width}
+                 h=\log(D+2)+\sqrt{\log(M+2)}+R .
+\end{equation}
+For any finite group $G$ let $a(G)$ be the largest $d\Ge5$ for which $\Alt(d)$ is a section of $G$, or zero if no such $d$ exists.
+\end{definition}
+
+The choice among the three conditions can vary from factor to factor. Even the fields in the third condition can differ. An assertion about width in an action concerns the image in that action.
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::heredity
+\begin{lemma}\label{lem:basics-primitive-heredity}
+Mixed parameters are preserved under taking sections and under extensions with the same parameters. There is an integer
+\begin{equation*}
+    L=O(D+\log(M+2)+R),\qquad L\Ge6,
+\end{equation*}
+such that $a(G)\Le L$ for every group with these parameters. Consequently $\log L=O(h)$, and a permutation group of degree $s\Ge1$ with these parameters has order at most $L^{s-1}$.
+\end{lemma}
+
+\begin{proof}
+Intersect any composition series with a subgroup and take images in the desired quotient. Refining shows that each simple factor occurs as a section of a single original factor. The permutation bound passes to such factors by Proposition~\ref{thm:basics-groups-operations} on the degree-$D$ group. The order and matrix bounds pass by monotonicity of order and transitivity of taking sections. Concatenating series gives the extension assertion.
+
+Apply heredity to an alternating section of degree $u$. Its order is $u!/2$. The first alternative gives $u\Le D$ by order and the second gives $u=O(\log(M+2))$. In the matrix alternative choose $\ell=3$ outside characteristic three and $\ell=2$ in characteristic three. Disjoint triples or disjoint double transpositions give an elementary abelian $\ell$-subgroup of rank at least $\lfloor u/4\rfloor$. A Sylow $\ell$-subgroup of its preimage in a subgroup of the matrix group maps onto it.
+
+A finite $\ell$-group acting linearly in characteristic different from $\ell$ admits a basis over an algebraic closure in which every element permutes the basis vectors up to scalars. Indeed decompose into irreducibles and use induction on the group order for the faithful image on each one. The abelian case is diagonal. Otherwise adjoin to the center a noncentral element central modulo the center.
+The resulting normal abelian subgroup has more than one weight because the action is faithful. Its weight spaces are permuted transitively and the stabilizer of one acts irreducibly on it. A proper invariant subspace there would translate to a proper invariant direct sum. The stabilizer has smaller order. Choose a monomial basis by induction and translate it to the other weight spaces. The resulting basis is monomial for the whole group.
+
+In dimension $r\Le R$ the diagonal kernel needs at most $r$ generators as a subgroup of a product of $r$ cyclic $\ell$-groups. The permutation image has order dividing $r!$ and is an $\ell$-group. Lifting generators and adjoining the diagonal kernel shows that its original group has a generating set of size at most
+\begin{equation*}
+           r+\sum_{j\Ge1}\lfloor r/\ell^j\rfloor\Le r+r/(\ell-1).
+\end{equation*}
+This bounds the rank of the elementary abelian quotient, proving $u=O(r)$.
+
+These bounds give $L$, with $\log L=O(h)$ by \eqref{eq:mixed-width}. Since all alternating composition factors are sections and $L\Ge6$, the order estimate follows from \citet[version~3, Lemma~2.2]{GNS23}.
+\end{proof}
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::classical_size
+\begin{lemma}\label{lem:basics-primitive-classical-size}
+A large classical simple section of natural dimension $d$ in a group of width $h$ satisfies $d=O(h)$. Every nonalternating nonabelian simple section $S$ of that group with a faithful action of degree $v$ satisfies
+\begin{equation*}
+    \log |S|=O(h\log v).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:basics-primitive-heredity} the simple section satisfies one of the three bounds. Use the order and degree estimates of Lemma~\ref{lem:basics-classical-minimum}. For the first alternative in the width definition $d=O(\log D)$, and for the second $d=O(\sqrt{\log M})$. For the third, the simple group contains an alternating group on $\lfloor d/3\rfloor$ letters, once $d$ exceeds an absolute constant. Use even permutations on that many coordinates or hyperbolic pairs, fixing the remaining ones. They have trivial scalar intersection. Apply the matrix part of the alternating bound to this section. It gives $d=O(R)$.
+
+For the order assertion, apply Lemma~\ref{lem:basics-classical-replacement} at degree $v$. In the list case the log order is at most $128\log v$. In a large model $|S|\Le Q^{d^2}$ and $d\log Q\Le 2\log v$ give the result.
+\end{proof}
+\fi
+
+\section{Primitive actions and subset coordinates}\label{sec:width-structure}
+\ifoutline\else
+
+Let $P$ be a primitive permutation group. A nonidentity normal subgroup is transitive, since its orbits form an invariant partition. A minimal such subgroup is characteristically simple, hence either elementary abelian or a product of isomorphic nonabelian simple groups. Indeed, the automorphic images of a minimal normal subgroup of a characteristically simple group generate it. Distinct ones commute and we may successively choose those having trivial intersection with the product so far. Each chosen factor must be simple, since its normal subgroups are then normal in the whole product.
+
+The \emph{socle} $\soc(P)$ is generated by all the minimal nonidentity normal subgroups. We call a group \emph{almost simple} if it lies between a nonabelian simple group $T$, acting by inner automorphisms, and $\Aut(T)$. We first describe the coordinates supplied by a nonabelian minimal normal subgroup.
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::structure
+\begin{lemma}\label{lem:basics-primitive-structure}
+Suppose $P$ is primitive of degree $b$ and $N=T^j$ is a nonabelian minimal normal subgroup with $T$ simple. Either $b\Ge |T|^{j/2}$ or the domain can be identified with a product of $j$ coset spaces of $T$ of equal size. In the product case, the $j$ factors act independently on their own coordinates and $P$ permutes the coordinates with the stabilizer of each coordinate inducing an almost simple primitive group on it.
+\end{lemma}
+
+\begin{proof}
+The $N$-orbits are a $P$-invariant partition. Hence $N$ is transitive. For a point $z$, the stabilizer $P_z$ permutes the factors transitively because $N$ is minimal normal and $P=NP_z$. Therefore the projections of $N_z$ to the factors are either all full or all proper. A regular $N$ gives $b=|T|^j$.
+
+Suppose all projections are full. A subdirect product of nonabelian simple groups is a product of diagonal groups on disjoint sets of factors. Indeed on adding a last factor its pure kernel is normal in that factor, hence full or trivial. In the trivial case we have the graph of a surjection from the previous product. Its factor images commute and are normal in the target, so exactly one simple direct factor supplies an isomorphism. This proves the description by induction. No singleton part can occur since a full direct factor in $N_z$ would fix every point by transitivity and normality in $N$. Thus $|N_z|\Le |T|^{j/2}$.
+
+In the remaining case we may assume that $N$ is nonregular. For proper projections $H_i$ the product $H=\prod H_i$ contains $N_z$ and is normalized by $P_z$. If $N_z<H$ then $P_z<HP_z<P$, since $(HP_z)\cap N=H<N$. This contradicts maximality of a point stabilizer in a primitive action. Hence the points identify with $\prod_i T/H_i$. Each coordinate is intrinsically the orbit set of the product of the other factors, so $P$ acts on these coordinates by compatible bijections.
+
+Transitivity on the factors and $N_z\ne1$ show that the $H_i$ are nontrivial. Their normalizers cannot be larger, since their product would give the same forbidden intermediate subgroup and $T$ is simple. The centralizer of $T$ in one coordinate is therefore trivial. Indeed an equivariant map is determined by the image of $H_i$, which must be fixed by $H_i$. Thus the coordinate group embeds by conjugation in $\Aut(T)$ and contains $T$. An invariant partition for this induced group transports unambiguously to the other coordinates, since any two choices of transport differ by a member of the coordinate stabilizer. The product of these partitions would be $P$-invariant, which rules out an intermediate partition. This proves the assertion.
+\end{proof}
+
+An action with a \emph{base} of size $c$, a list of $c$ points whose pointwise stabilizer is trivial, has order at most $b^c$ in degree $b$. In the affine case we use a theorem bounding this size. In the nonabelian case the large images left to handle arise from actions on subsets. We need to find the letter sets for these actions efficiently.
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::dichotomy
+\begin{lemma}\label{lem:basics-primitive-dichotomy}
+For a primitive group $P$ of degree $b\Ge2$ with mixed width $h$, either $|P|\Le b^{C_0 h}$, or there are integers $q,j,r$ with
+\begin{equation*}
+    q_0<q\Le L,\qquad j\Ge1,\qquad
+    1\Le r<q/2,\qquad q>4\log\binom qr,
+\end{equation*}
+and an identification of the domain with the Cartesian product of $j$ sets of $r$-subsets of $q$ letters. The group acts by permuting the coordinates and applying bijections of their letter sets. In this identification
+\begin{equation*}
+    \soc(P)=\Alt(q)^j,\qquad
+                 [P:\soc(P)]\Le 2^j L^{j-1}.
+\end{equation*}
+Here $L$ is as in Lemma~\ref{lem:basics-primitive-heredity} and $q_0$ can be any sufficiently large fixed integer by adjusting $C_0$. One can search for and verify the second alternative in deterministic polynomial time. If the search fails one can enumerate the group in time $b^{O(h)}$ times a polynomial in its description length. The search need not know $h$.
+\end{lemma}
+
+\begin{proof}
+If an abelian minimal normal subgroup exists, it is regular, since it is transitive and abelian. It is elementary abelian. A point stabilizer acts on it by automorphisms, faithfully since an automorphism of this permutation action fixing one point and commuting with all translations is trivial. This linear action is irreducible because a proper invariant subspace would give a block system.
+
+If the point stabilizer is primitive as a linear group, use the affine alternatives of \citet[version~3, Theorem~3.2]{GNS23}. Here linear primitivity excludes a decomposition into several nonzero summands permuted by the group. The base size of the affine action is bounded by a constant, or bounded linearly in the dimension of a classical quasisimple subgroup, or logarithmically in the degree of an alternating subgroup. These bounds are all $O(h)$ by Lemma~\ref{lem:basics-primitive-classical-size} and Lemma~\ref{lem:basics-primitive-heredity}, since the corresponding simple quotients are sections. The possible ordered images of a base bound the order by $b^{O(h)}$.
+
+If the linear action is imprimitive, choose a transitive system of direct summands of smallest possible dimension. Its group on a summand is irreducible and primitive linear, by translating an invariant subspace or a finer system over all the summands. Adjoin the translations on each summand to its induced group. Each resulting affine group is primitive and satisfies the original mixed bounds by heredity and extension. The kernel on the names of the summands embeds in the product of the induced linear groups. The product of the degree contributions is $b$. The permutation image on the $i$ summands contributes at most $L^{i-1}$, and $i\Le\log b$. This proves the same order bound.
+
+Otherwise choose a nonabelian minimal normal subgroup $T^j$. Its centralizer has order at most $b$ by transitivity. The action by automorphisms on $T^j$ has order at most $|\Aut(T)|^j L^{j-1}$, using the degree-$j$ order bound on the permutation of the factors. If $b\Ge |T|^{j/2}$ this gives $b^{O(h)}$ by Lemma~\ref{lem:basics-classical-outer}, since $|\Aut(T)|\Le |T|^{O(1)}$ and $j\Le2\log b$. In the remaining case Lemma~\ref{lem:basics-primitive-structure} supplies primitive coordinate actions of equal degree $v$ with $v^j=b$. For nonalternating $T$ each has order at most $v^{O(h)}$ by Lemma~\ref{lem:basics-primitive-classical-size} and the same outer bound. Multiplying these estimates and $L^{j-1}$ works as before.
+
+For $T=\Alt(q)$, bounded $q$ is harmless. Take $q>\max(q_0,6)$. The primitive coordinate group has socle $T$ and embeds in $\Aut(T)=\Sym(q)$ by Lemma~\ref{lem:basics-primitive-structure} and Lemma~\ref{lem:basics-classical-outer}. In particular each composition factor embeds in $\Sym(q)$. Thus we can apply the type II alternative of \citet[version~3, Lemma~3.7]{GNS23} with parameter $q$. It gives order at most $v^{O(\log q)}$, or the action of the socle on $r$-subsets of a set of size $q$ for $1\Le r\Le q/2$. In the second case the letter count is forced by the order of $T$. In the first case we can again multiply the coordinate bounds and $L^{j-1}$, since $q\Le L$ and $\log L=O(h)$.
+
+In the subset case $r=q/2$ would give two cosets fixed by a point stabilizer of $T$, contradicting its self-normalization in Lemma~\ref{lem:basics-primitive-structure}. When $q\Le4\log v$ use $\log(q!)\Le4\log v\log q=O(h\log v)$. Otherwise we have the claimed product action. Its socle is $T^j$, since any other minimal normal subgroup would centralize it and the coordinate centralizers are trivial. The natural action of each coordinate group on the letters induces its action on the subsets. Indeed both actions on subsets give the prescribed conjugations on $T$, and the centralizer of $T$ in this action is trivial. The bound on the coordinate permutation group and the index at most two on the letters in each coordinate give the claimed index.
+
+For the search use Proposition~\ref{thm:basics-groups-operations} to compute the radical and minimal normal subgroups in the radical-free case. If the radical is nontrivial there is an abelian minimal normal subgroup, already treated. In the product case the orbits of all other factors give each coordinate. Obtain the natural actions by Lemma~\ref{lem:basics-classical-alternating}.
+The stabilizer in $T$ of a coordinate point in the subset action has a unique shorter orbit on the $q$ letters, namely that subset. Thus we can recover a subset at each point. We call the resulting identification, with the letter maps, a \emph{chart}. Check the bijections and all generator actions, using the induced isomorphisms between simple factors to transport the letters. The index and alternating cap estimates are consequences for every verified chart of the indicated shape. If the search does not give such a chart the order bound applies.
+\end{proof}
+\fi
+
+\section{Quotients visible on an orbit}\label{sec:width-budget}
+\ifoutline\else
+
+Consider a descending chain of subgroups. The orbit of a point shrinks at most $\log b$ times by a factor of two if it starts with $b$ points. This observation misses a restriction to a normal subgroup which is still transitive. For example, take $G=V\rtimes\SL_3(2)$ on $V=\F_2^3$ and restrict to the translations. No point orbit has changed, but the faithful action has lost a nonabelian simple quotient. We now bound the total loss of this kind on a given orbit.
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::def::budget
+\begin{definition}\label{def:basics-primitive-budget}
+Fix an integer $\kappa\Ge12$. In a descending subgroup chain starting at $J$ we call a step $U\triangleright V$ with nonabelian simple quotient $S$ \emph{visible at $z$} if $V$ is transitive on $Uz$ and contains the pointwise kernel of $U$ on $Uz$. Other steps can be arbitrary restrictions. For a weight $\omega$ let $\sigma_\omega(J,z)$ be the maximum sum of the weights of all visible steps, over all such chains. Use
+\begin{equation*}
+    \omega_1(S)=
+     \begin{cases}
+       d& S\simeq \Alt(d),\ d\Ge\kappa,\\
+       0&\text{otherwise},
+     \end{cases}
+       \qquad \omega_2(S)=\log |S|.
+\end{equation*}
+Write $\sigma=\sigma_{\omega_1}$. Independently, $a_\kappa(J)$ is the maximum number of normal steps with quotient $\Alt(\kappa)$ along any descending subgroup chain, with no point or transitivity condition. It is nonincreasing on sections by lifting chains, and decreases by at least one at such a normal step.
+\end{definition}
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::localization
+\begin{lemma}\label{lem:basics-primitive-localization}
+For either weight, $\sigma_\omega(J,z)$ is unchanged by passing to the faithful image of $J$ on $Jz$. It is nonincreasing on restriction to a subgroup and drops by at least $\omega(U/V)$ at a step $U\triangleright V$ visible at $z$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+\item If $Jz$ has an invariant block system, let $D$ be the block containing $z$. The sum of the two maxima, for the action on blocks at $D$ and for the action of the set stabilizer $J_D$ on $D$ at $z$, bounds $\sigma_\omega(J,z)$.
+\item Suppose $J$ acts on a Cartesian product by permuting $s$ coordinates and mapping entries by bijections. Sum the maxima at the entries of $z$ for the induced actions of the respective coordinate stabilizers. This sum bounds $\sigma_\omega(J,z)$ after adding $3(s-1)$ for $\omega_1$ or $\log(s!)$ for $\omega_2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The pointwise kernel of $J$ on $Jz$ fixes every later orbit pointwise. At a visible step $U\triangleright V$ its intersection with $U$ lies in $V$. Projection therefore preserves the step, its quotient and the two conditions for visibility. Conversely a chain in the image lifts to the chain of full preimages. Prepending a restriction to a chain proves monotonicity, and prepending a visible step gives the weight decrease.
+
+Fix a visible step, put $\Delta=Uz$ and let $\phi:U\to S=U/V$ be the projection. We use the following observation in both parts. If $K\triangleleft U$ maps onto $S$, then for each $K$-orbit in $\Delta$ its pointwise kernel in $K$ is killed by $\phi$. These kernels are normal in $K$ and conjugate under $U$. Thus their images are either all trivial or all equal to $S$. In the latter case their intersection also maps onto $S$. Indeed for two normal subgroups mapping onto $S$, their commutator lies in the intersection and maps onto $[S,S]=S$. Repeat over the list. But the intersection fixes $\Delta$ pointwise, a contradiction.
+
+For the block system take $K$ to be the kernel in $U$ on the blocks meeting $\Delta$. If $\phi(K)=1$, the step is visible on the blocks, since $V$ is transitive on $\Delta$. Otherwise $K$ maps onto $S$ and lies in $U_D$. Let $B$ be the pointwise kernel of $U_D$ on $\Delta\cap D=U_Dz$. Then $[B,K]\Le K$ fixes $Kz$ pointwise. By the observation, $\phi(B)$ centralizes $S$ and so is trivial. Also $V\cap U_D$ is transitive on $\Delta\cap D$, since an element of $V$ carrying $z$ into $D$ preserves $D$. Thus the step is visible in the chain of intersections with $J_D$ acting on $D$. Summing over the two chains proves the first assertion.
+
+For a product let $K$ be the kernel in $U$ on the coordinate names. Since $V$ is transitive on $\Delta$ we have $U=VU_z$ and $\phi(U_z)=S$. If $\phi(K\cap U_z)=1$, then $S$ occurs as a quotient at this step in the induced chain of point stabilizers on the coordinate names. These steps contribute at most $\log(s!)$ for the second weight. Write $v_\ell(m)$ for the exponent of a prime $\ell$ in $m$. For the first weight use
+\begin{equation*}
+       d\Le5v_3(d!/2)\quad(d\Ge\kappa),\qquad
+       v_3(s!)=\sum_{i\Ge1}\lfloor s/3^i\rfloor\Le(s-1)/2 .
+\end{equation*}
+This gives a total of at most $3(s-1)$.
+
+Otherwise $\phi(K\cap U_z)=S$, so in particular $\phi(K)=S$. For each $i$ let $M_i$ be the kernel in $K$ on the $i$th projection of $Kz$. Their intersection fixes $Kz$ pointwise, hence is killed by $\phi$. By the commutator argument one $M_i$ is killed. Fix such an $i$ and let $U_i$ stabilize the name $i$. If $B$ is its pointwise kernel on $U_i z_i$, then $[B,K]\Le M_i$. Again $\phi(B)$ centralizes $S$ and is trivial.
+
+Finally $V\cap U_i$ is transitive on $U_i z_i$. Given $u\in U_i$, choose $w\in K\cap U_z$ with $\phi(w)=\phi(u)$. Then $uw^{-1}\in V\cap U_i$ has the same effect on $z_i$ as $u$. This step is therefore visible in the chain of coordinate stabilizers at $i$. Each allocation used the corresponding chain of intersections followed by projection, so the maxima for these chains bound the sum over all the allocated steps.
+\end{proof}
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::budget
+\begin{lemma}\label{lem:basics-primitive-budget}
+For $b=|Jz|$ one has
+\begin{equation*}
+    \sigma(J,z)=O(\log b),\qquad
+    \sigma_{\omega_2}(J,z)=O((\log b)^2).
+\end{equation*}
+The constants are absolute.
+\end{lemma}
+
+\begin{proof}
+Work with the faithful transitive image by Lemma~\ref{lem:basics-primitive-localization}. For $b=1$ both quantities are zero. Otherwise prove bounds $C\log b-4$ and $C\log^2 b$ by induction first on $b$ and then on the order. Use one sufficiently large absolute $C$. For a block system the two relevant degrees multiply to $b$, and the localization sums fit. We may thus take the group primitive.
+
+At every degree the second sum is at most $\log |J|$ by multiplication of indices. For $\ell=3$ or $5$ the first is at most $10 v_\ell(|J|)$, since $d\Le10\lfloor d/\ell\rfloor\Le10 v_\ell(d!/2)$ for $d\Ge\kappa$.
+
+In the affine case with degree $p^r$ the group is contained in $\operatorname{AGL}_r(p)$ as in Lemma~\ref{lem:basics-primitive-dichotomy}, giving the second estimate directly. Take $\ell\ne p$ among the two choices and let $d\Le4$ be the order of $p$ modulo $\ell$. The only terms in the linear group order contributing to the valuation are $p^{id}-1$ for $id\Le r$. Expanding powers of $1+(p^d-1)$, first to an exponent prime to $\ell$ and then to consecutive powers of $\ell$, gives
+\begin{equation*}
+   v_\ell(p^{id}-1)=v_\ell(p^d-1)+v_\ell(i).
+\end{equation*}
+The first term is at most $d\log p$ and the second sums to at most $r/(\ell-1)$, giving $O(r\log p)$ in total.
+
+For a nonabelian minimal normal subgroup $T^s$ with $b\Ge |T|^{s/2}$, use the centralizer of size at most $b$ and the action in $\Aut(T)\wr\Sym(s)$. By Lemma~\ref{lem:basics-classical-outer}, their log orders total $O(\log b+s\log(s+1))=O(\log^2 b)$ and their $3$-valuations total $O(\log b+s)=O(\log b)$.
+
+For a Cartesian action in Lemma~\ref{lem:basics-primitive-structure} with $s>1$ and $b=v^s$ use Lemma~\ref{lem:basics-primitive-localization}. For the first bound $s(C\log v-4)+3(s-1)\Le C\log b-4$. Also $Cs\log^2 v+\log(s!)\Le C\log^2 b$ as $\log(s!)\Le s(s-1)$. This leaves the almost simple case. Every nonidentity normal subgroup contains the simple socle because its centralizer is trivial.
+The outer group is solvable by Lemma~\ref{lem:basics-classical-outer}. Hence a transitive normal subgroup cannot give a nonabelian simple quotient here. There is no counted first step at this group. Induct from the first proper restriction. It either decreases the orbit size or decreases the order without changing that size. For a singleton orbit the remaining sums are zero.
+\end{proof}
+\fi
+
+\section{Large alternating supports}\label{sec:width-large-alt}
+\ifoutline\else
+
+We shall often know only that a group of permutations has a large alternating section. When the degree of the section is close enough to the number of letters, the group itself contains all the even permutations of a large set, fixing its complement pointwise. We say that such an alternating group is \emph{supported} on that set.
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::large_alt
+\begin{lemma}\label{lem:basics-primitive-large-alt}
+For all sufficiently large $q$, a group $D\Le\Sym(q)$ with an alternating section of degree $u>3q/4$ contains the alternating group of one of its orbits of size at least $u$, fixing all other letters.
+\end{lemma}
+
+\begin{proof}
+In any extension a simple section occurs as a section of the kernel or of the quotient. Indeed the intersection of its numerator with the kernel maps onto the simple section or trivially. Apply this to the successive orbit projections and their kernels. On an orbit carrying the section the degree is at least $u$ by order. A proper nontrivial system of blocks would put it on the blocks or in the action within some block. Both degrees are at most $q/2$.
+
+Apply Lemma~\ref{lem:basics-primitive-dichotomy} in width $O(\log q)$ to this primitive orbit. The orbit image has mixed parameters $(q,2,1)$ by heredity, since it is a quotient of a subgroup of $\Sym(q)$. The first order bound has logarithm $O(\log^2 q)$, smaller than $\log(u!/2)$ at sufficiently large $q$. In the second alternative the coordinate permutation degree is at most $\log q$. Thus a coordinate carries the section and must have label size at least $u$.
+Two such coordinates give degree at least $u^2$, and subset size at least two gives degree at least $\binom u2$. Both exceed $q$. The orbit action therefore contains the full alternating group. The kernel fixing the other letters pointwise has normal image on this orbit. If the image failed to contain the alternating group it would be trivial, since its intersection with the alternating group would be trivial and it would then centralize that group. This would force the original alternating section to occur on the other $q-u$ or fewer letters, which is impossible.
+\end{proof}
+
+We bound the complement of the maximal alternating support specified below in terms of the group index. The estimate is used in choosing a weight of largest support in \citet[Appendix~B]{HJSub26}.
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::index
+\begin{lemma}\label{lem:basics-primitive-index}
+Let $G\Le\Sym(b)$, $b\Ge24$. Let $C$ be a set of size $>b/2$ on which the full alternating group is contained in $G$ with all other letters fixed, maximal under inclusion. Set $C=\varnothing$ if no such set exists. This prescription is unique and invariant under normalizing permutations. Then
+\begin{equation*}
+    b-|C|=O(1+\log[\Sym(b):G]).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Two alternating supports of size $>b/2$ which meet in at least two letters generate the alternating group of their union. This follows from the generating triples through a common pair. For intersection of size one, conjugate one of the supports by a triple in the other moving the common letter. Its conjugate meets it in at least two letters and the resulting union meets the other in at least two. Thus a nonempty $C$ is unique and is a whole orbit. Preserving the orbit gives index at least $\binom{b}{b-|C|}\Ge2^{b-|C|}$, using $\binom{b}{t}\Ge (b/t)^t$ for $1\Le t\Le b/2$.
+
+If all orbits have size at most $b/2$, a union has size between $b/4$ and $3b/4$, by accumulating orbits. Its binomial index is exponential in $b$. Otherwise let $U$ be the largest orbit. If the induced group contains $\Alt(U)$, this alternating group is pure, because the complementary domain has too few letters to have it as a section. The same kernel argument as in Lemma~\ref{lem:basics-primitive-large-alt} applies.
+
+We need only treat a transitive action of degree $v=|U|$ without $\Alt(U)$. If primitive, use Lemma~\ref{lem:basics-primitive-dichotomy} with width $O(\log v)$. The small case has log order $O(\log^2 v)$. In the product case there are at most $\log v$ coordinates. For at least two coordinates we have $v\Ge q^2$. With one coordinate the singleton action is excluded, so $v\Ge\binom q2\Ge q^2/4$. In either case the number $q$ of letters per coordinate is at most $2\sqrt v$. The order has logarithm $O(\sqrt v\log^2 v)$ by the coordinate and permutation bounds. Since $\log(v!)$ has order $v\log v$, both bounds give at least exponential index for large $v$. The index of the induced group in $\Sym(U)$ is a lower bound for $[\Sym(b):G]$, by restricting permutations that preserve $U$.
+
+If imprimitive take $r$ blocks of size $t$, where $r,t\Ge2$. The orbit of a union of $\lfloor r/2\rfloor$ blocks under this group has size at most $2^r$. Its full symmetric orbit has size $\binom{v}{t\lfloor r/2\rfloor}$. With $a=\lfloor r/2\rfloor/r\in[1/3,1/2]$, this is at least
+\begin{equation*}
+    (v+1)^{-1}2^{v(-a\log a-(1-a)\log(1-a))},
+\end{equation*}
+since the term at $av$ is maximal in the binomial probabilities with parameter $a$. The binary entropy $-a\log a-(1-a)\log(1-a)$ increases from $\log 3-2/3>0.9$ to one on this interval, and $r\Le v/2$. The ratio of orbit sizes is a lower bound on the group index, hence gives the desired bound also here. Bounded degrees are covered by the additive constant.
+\end{proof}
+\fi
+
+\section{String comparisons with a common row permutation}\label{sec:basics-mixed}
+\ifoutline\else
+
+We are ready to describe the comparison algorithm. It is useful to admit a row permutation in addition to the permutation of the positions of a string. Think of the positions as slots for the columns of a rectangular table. If the row permutation were arbitrary and independent, a given permutation of the columns would work exactly when the multisets of complete rows agreed after applying it.
+
+For instance, corresponding columns have the same histogram in the two tables
+\begin{equation*}
+    \begin{pmatrix}0&0\\1&1\end{pmatrix},
+    \qquad\qquad
+    \begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\end{equation*}
+The rows of the first are constant and those of the second are not. No pair of row and column permutations carries one table to the other. Even if the choice of the column permutation is given, we have to find one row permutation for both columns.
+
+In general we have two actions of a single group, one on the structure of the columns and one on the rows. We allow a table inside each cell, since we will need to compare values after an additional permutation of the indices at a slot.
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::def::rectangle
+\begin{definition}\label{def:basics-mixed-rectangle}
+Let $A_0$ be a supplied cover with a projection $p_0$ called the \emph{structural projection}. Its image has mixed width at most $h$. Let $A_0$ act through $p_0$ on $n$ slots and by a map $b_0$ on $m$ rows. For a partition $\cB_0$ of the rows require
+\begin{equation}\label{eq:row-kernel}
+               b_0(\ker p_0)=\prod_{B\in\cB_0}\Sym(B).
+\end{equation}
+An \emph{active rectangle} $C\times R'$ consists of a set of slots and a set of rows invariant under the current source group $A\Le A_0$. An allowed map is used to pull the target back to the source. All actions on the original cover, even outside this rectangle, are retained.
+
+In cell $(S,x)$ we have a table on a finite set of indices at $S$, common to all rows there. The maps on indices and the action on table values factor through $p_0$ and are common to all rows. This includes transport from slot to slot. Assume that for each slot the subgroup fixing the slot and all its indices pointwise has solvable image on the table values there. We require polynomial image and kernel calculations on the explicit actions, including the action on values.
+
+Fix $\kappa\Ge12$ as before. Let $J_S(A)$ be the permutation image on the indices of $S$ of the stabilizer $A_S$. Let $a_0$ bound all $a_\kappa(J_S(A_0))$. The expanded input includes all indices and table entries.
+\end{definition}
+
+An ordinary rectangle has just one fixed-color entry at each cell. For a string we take a single row. In both cases $a_0=0$. In particular \eqref{eq:row-kernel} need not bound the mixed width of the permutation group on the rows. A block of the partition could even contain all $m$ rows.
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::lem::rows
+\begin{lemma}\label{lem:basics-mixed-rows}
+Suppose that \eqref{eq:row-kernel} holds at the start of a comparison. After structural restrictions and complete table comparisons on invariant subrectangles, there is a partition $\cB$ with
+\begin{equation*}
+    b_0(A\cap\ker p_0)=\prod_{B\in\cB}\Sym(B).
+\end{equation*}
+The parts are permuted under $A$, including the inactive parts. The active rows are a union of parts. Here a structural restriction is an inverse image under $p_0$ inside the current group.
+\end{lemma}
+
+\begin{proof}
+The stated kernel is normal, so the parts, which are its orbits, are permuted. An invariant row set is a union of its orbits. Structural restrictions leave this kernel unchanged. After a successful comparison the new source group is the stabilizer of the full table on that subrectangle. Within the old kernel only rows can move there.
+Refine each part according to the whole row of entries on the subrectangle, giving an absent row a separate mark. A permutation within the refined parts lifts within the old kernel, and any lift already preserves the imposed data. Conversely kernel elements in the new stabilizer preserve those profiles. This proves equality. On merging exact branch cosets the permanent group is again described by the permanent restrictions.
+\end{proof}
+\fi
+
+\section{Tests on a fixed number of letters}\label{sec:width-test}
+\ifoutline\else
+
+Suppose that on the active slots we have one of the alternating actions of Lemma~\ref{lem:basics-primitive-dichotomy}. We use $\kappa$ letters at a time. Each test collects the part of the rectangle where the action on these letters can already be detected. If this part leaves all even permutations available, the undetected part admits them too. The test then supplies actual automorphisms. If the available permutations become fewer, the record of the test distinguishes two orderings of the letters.
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::def::test
+\begin{definition}\label{def:basics-mixed-test}
+Suppose the current group $A$ satisfies the conclusion of Lemma~\ref{lem:basics-mixed-rows} and is transitive on the active slots $C$. Suppose we have a surjection $\pi:A\to\Alt(\Gamma)$ through the structural projection, with $q=|\Gamma|$, and an equivariant map
+\begin{equation*}
+      C\longrightarrow\binom{\Gamma}{r},
+    \qquad 1\Le r<q/2.
+\end{equation*}
+Take $q$ above a fixed threshold so that $q\Ge2\kappa+2$ and Lemma~\ref{lem:basics-primitive-large-alt} applies.
+
+We define a measure for every active rectangle and current group, including the intransitive case and the case without an alternating quotient. For a slot or row $z$ put
+\begin{equation*}
+    u(J,z)=\log(|Jz|+2)+\sigma(J,z).
+\end{equation*}
+For a cell $(S,x)$ use the sum
+\begin{equation*}
+    u(p(A),S)+u(b(A),x)+a_\kappa(J_S(A)),
+\end{equation*}
+where $p,b$ are the active slot and row actions and $J_S(A)$ is the actual permutation action of $A_S$ on the indices of $S$. Let $\psi$ be the maximum over active cells. Take $\psi=0$ on an empty rectangle.
+\end{definition}
+
+Each cell value is nonincreasing under restrictions, by Lemma~\ref{lem:basics-primitive-localization} and the lifting of chains for $a_\kappa$. If we keep only an invariant subrectangle, the orbits of its points are unchanged under the same group. Thus $\psi$ never increases. We may use it for the analysis without computing it.
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::lem::certificates
+\begin{lemma}\label{lem:basics-mixed-certificates}
+For a source $X$ and a target $Y$ on this rectangle, we can color their ordered $\kappa$-tuples of distinct letters of $\Gamma$ from a common palette. We also construct subgroups $F_X,F_Y$ of the respective stabilizers in $A$ with the following properties.
+\begin{itemize}[leftmargin=1.8em]
+\item Every solution carries the coloring of $X$ to that of $Y$ and conjugates $F_X$ to $F_Y$.
+\item If one ordering of a $\kappa$-set $T$ and all its even reorderings have the same color on one side, the test is full. A subgroup of the corresponding $F$ then preserves $T$ and induces its full alternating group.
+\item Apart from polynomial work in the expanded input and $q$, this needs at most $q^{O(1)}$ families of calls. In one family the cell sets are disjoint. Every child satisfies the row kernel condition and loses at least an absolute constant in $\psi$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Fix one side and a $\kappa$-set $T$. Let $P_T$ be the preimage under $\pi$ of the permutations preserving $T$ and even on $T$. Restriction to $T$ gives a surjection $\phi:P_T\to\Alt(T)$. We form a sequence of records. Each consists of a new set of cells, its \emph{mask}, and the full table on that set. At stage $i$ let $A_i$ be the stabilizer of all preceding records in $P_T$. Start with $A_1=P_T$ and no records.
+
+If $\phi(A_i)<\Alt(T)$ stop. We call the test \emph{nonfull} in this case. Otherwise put $N_i=\ker(\phi|_{A_i})$. The cells recorded so far form a union of products $\Delta\times\Lambda$ of a slot orbit and a row orbit of $A_i$. This is true initially, and each later orbit partition refines the previous one. For every unchecked product consider two normal subgroups of $A_i$.
+\begin{itemize}[leftmargin=1.8em]
+\item The first, $E^+(\Delta)$, fixes the slots of $\Delta$ and their indices pointwise and induces the identity on every full value set there, ignoring row permutations.
+\item The second fixes $\Lambda$ pointwise.
+\end{itemize}
+Call the product \emph{eligible} if at least one of these two subgroups has trivial image under $\phi$. Their images are normal, hence trivial or full. If no product is eligible, intersect the two kernels over all remaining products, using $A_i$ for the empty intersection. All kernels in this intersection have full image. The intersection does too, since it contains their iterated commutator and the image is perfect. The subgroup preserves the rectangle. On the checked cells this follows from membership in $A_i$, and on the other cells both kernels have been imposed. Retain it as the \emph{certificate} and end the test. We call such a test \emph{full}.
+
+Otherwise record the union of all eligible products and its table. To compute its stabilizer try the $|\Alt(T)|$ cosets of $N_i$ in $A_i$. Their number is constant. In each, impose the products successively by calls on the current subcoset, pulling back the target by its current witness. All products are invariant under $A_i$, hence under the subgroups used.
+Merge the exact answers by Proposition~\ref{thm:basics-model-answer}, getting the full $A_{i+1}$. The new mask records the entire union without ordering its products. Thus the record and the resulting group are equivariant. Each new record uses at least one new cell. For a fixed test and a fixed image in $\Alt(T)$ the calls over all stages have disjoint cell sets.
+
+We now compare records using both inputs together. Give all orderings of full tests one reserved color. For a nonfull test order the letters in $T$ in each possible way. Two ordered nonfull tests have the same color exactly when there is a member of $A$ carrying their ordered tuples and all their records, including every mask, to each other. This is an equivalence relation by composition and inversion.
+
+To test it start by prescribing the ordered labels. Their transporter is a point prescription through $p_0$. After matching a prefix the source group is precisely $A_i\cap\ker\phi$. Every witness for a prefix of the records conjugates $P_T$ and the prefix stabilizer to the corresponding groups of the second test. It therefore transports the eligibility test and the next mask.
+Compare the products of the next increment in succession as before, or check the same halt status. For each ordered comparison this is one more disjoint family. An ordering of a nonfull test cannot be equivalent to all its even reorderings, as that would force surjectivity of its final $\phi$. Let $F_X$ and $F_Y$ be generated by the respective full certificates. The certificates and hence the generated groups transport by conjugation. Comparing all pairs of ordered tests requires only $q^{O(1)}$ such families for fixed $\kappa$.
+
+It remains to prove the decrease. The restrictions on letters are structural, and imposing products preserves the row condition by Lemma~\ref{lem:basics-mixed-rows}. At an eligible product suppose first the pointwise kernel on the slot orbit $\Delta$ or the row orbit $\Lambda$ maps trivially to $\Alt(T)$.
+On this orbit the image of $N_i$ is either transitive, giving a visible step of weight $\kappa$, or has at least $\kappa$ equal-size orbits. In the latter case the simple quotient acts faithfully on those orbits and has least degree $\kappa$. If the old orbit has length $l$, then $l\Ge\kappa$ and the ratio $(l+2)/(l/\kappa+2)$ is at least $(\kappa+2)/3$. Thus the logarithmic term drops by at least a constant at every point. This applies to every subgroup used inside the chosen coset.
+
+Suppose instead the pointwise kernel $D$ on $\Delta$ maps onto $\Alt(T)$ but $E^+(\Delta)$ maps trivially. The subgroup $E'\Le D$ fixing all indices there also maps trivially. Indeed $E'/E^+(\Delta)$ embeds in a product of solvable groups by the slot hypothesis, and its image is normal in the full simple quotient.
+For each $S\in\Delta$ let $L_S$ be the kernel in $D$ on the indices at $S$. These groups are normal in $D$, conjugate under $A_i$ and have intersection $E'$. None can have full $\phi$-image by the same iterated commutator argument.
+
+If $Q_S$ is the kernel on those indices in $(A_i)_S$, then $[Q_S,D]\Le L_S$. Since $\phi(D)=\Alt(T)$ is centerless, $\phi(Q_S)=1$. Hence $J_S(A_i)$ over the image of $(N_i)_S$ has a normal step with quotient $\Alt(T)$, losing one unit of $a_\kappa$. This applies at each $S\in\Delta$. Taking the maximum over the cells of the child preserves a uniform drop, since every cell lost this much relative to its own former value.
+\end{proof}
+
+For a large orbit of letters it will suffice to realize the even permutations of each $\kappa$-set within that orbit. We give the elementary implication from tests to six-transitivity along with the closure theorem that we need.
+
+% PP Pseudo-Proofs/1_basics/6_primitive.md#1_basics/6_primitive::lem::closure
+\begin{lemma}\label{lem:basics-primitive-closure}
+If $P$ is primitive on a finite set $\Omega$ and $P\Le H\Le\Sym(\Omega)$ where $H$ preserves every $P$-orbit on $\Omega^6$, then $P$ and $H$ have the same socle. In particular on at least six points a six-transitive group contains the alternating group.
+
+Consequently, if $12\Le\kappa\Le|\Omega|$ and $G\Le\Sym(\Omega)$ has the property that for every $\kappa$-set $T$ its set stabilizer in $G$ induces a group containing $\Alt(T)$, then $\Alt(\Omega)\Le G$. 
+\end{lemma}
+
+\begin{proof}
+The first assertion is the main theorem of \citet{PS92} applied to the six-closure, the largest group preserving every orbit of $P$ on ordered six-tuples. The overgroup $H$ is primitive and has the same six-closure as $P$, since their tuple orbits coincide. Applying the theorem to both gives equality of their socles. A six-transitive action is primitive. It has the same orbits as the symmetric group on six-tuples because only the equality pattern matters. The symmetric group's socle in this degree is the alternating group, proving the second assertion.
+
+For the last assertion take two ordered six-tuples of distinct entries. Their union fits in a $\kappa$-set $T$. The prescribed bijection on the six entries extends to an even permutation of $T$, since after any extension we can adjust parity on two of the $\kappa-6$ unused images. The set stabilizer realizes this permutation, so $G$ is six-transitive. This argument leaves its action off $T$ free.
+\end{proof}
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::lem::giant
+\begin{lemma}\label{lem:basics-mixed-giant}
+After the calls of Lemma~\ref{lem:basics-mixed-certificates}, one fixed-arity comparison and polynomial work suffice to reject the cross-comparison, or to continue in one of the following ways while recovering its whole coset.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Impose a structural restriction whose image on $\Gamma$ has no alternating section of degree greater than $\lfloor3q/4\rfloor$.
+\item Use at most two cosets of a structural restriction with every slot orbit of size at most $|C|/2$.
+\end{enumerate}
+The fixed-arity comparison takes $2^{O(\log^2 q)}$ times a polynomial in the expanded input length.
+\end{lemma}
+
+\begin{proof}
+Write $F=F_X$ and $\bar F=\pi(F)$. Under $\Alt(\Gamma)$ compare the colorings of the ordered $\kappa$-tuples given by Lemma~\ref{lem:basics-mixed-certificates}. Every solution transports these colors. We simplify the comparison of \citet[Appendix~A]{HJSub26} here by using only this one tuple domain. The reason is that Lemma~\ref{lem:basics-primitive-large-alt} supplies an entire orbit of the group that preserves the coloring.
+
+Let $\Omega$ be the set of these tuples. There are at most $2|\Omega|$ colors occurring on the two sides together. Enumerate them once and use distinct binary codes of length $\ell=\lceil\log(2|\Omega|)\rceil$. For the coloring $c_X$ let
+\begin{equation*}
+    b_X(u,i)=\text{bit $i$ of the code of $c_X(u)$},
+       \qquad u\in\Omega,\quad 1\Le i\Le\ell ,
+\end{equation*}
+and similarly for $Y$. The action on the new domain takes $(u,i)$ to $(gu,i)$. Thus $g$ carries $b_X$ to $b_Y$ precisely when $c_X(u)=c_Y(gu)$ for all $u$. Both the codes and their bit positions are fixed.
+
+The new action is faithful, since every letter occurs as the first entry of a tuple. From the image of one such tuple for each letter we can read off the original permutation. Apply \citet[Proposition~4.15]{YeChuLin} with $\nu=2$ to obtain the whole transporter, including generators of the source stabilizer on success. As $|\Omega|\Le q^\kappa$ and $\kappa$ is fixed, the new degree is $O(q^\kappa\log q)$ and the square of its logarithm is $O(\log^2 q)$.
+
+An empty answer precludes a match. Otherwise take the full inverse image under $\pi$ and use its representative to identify the target with the source. The remaining source image $D_0$ on $\Gamma$ is the stabilizer of the source coloring in $\Alt(\Gamma)$. It contains $\bar F$ since $F$ preserves the source rectangle.
+
+Look for a $D_0$-orbit $\Delta$ of size greater than $3q/4$ on which every $\kappa$-set has a full test. There is at most one orbit of this size and we can read fullness from the reserved color. Suppose that $D_0$ has an alternating section of degree $u>3q/4$. By Lemma~\ref{lem:basics-primitive-large-alt} it contains the pure alternating group on a $D_0$-orbit of size at least $u$. On every $\kappa$-set in that orbit an ordering and all its even reorderings have the same color. Hence every such test is full by Lemma~\ref{lem:basics-mixed-certificates}.
+
+It follows that if the search fails we have the smaller alternating bound on $D_0$. In this case continue with its whole preimage.
+
+If the search succeeds, $\bar F$ preserves $\Delta$ since $\bar F\Le D_0$. For each $\kappa$-set $T\subseteq\Delta$ the corresponding certificate acts through $\bar F$ and induces $\Alt(T)$ on $T$. Since $|\Delta|>3q/4\Ge\kappa$, the last assertion of Lemma~\ref{lem:basics-primitive-closure} gives
+\begin{equation*}
+                 \Alt(\Delta)\Le \bar F|_{\Delta}.
+\end{equation*}
+We need only this restriction of the image. There is no requirement that a lift in $F$ fix the letters outside $\Delta$.
+
+Split the allowed maps into the attained parities on $\Delta$. In each parity class choose a representative $w$ in the cover after identifying the two sides, and prescribe its exact restriction to $\Delta$. If $g$ is a solution of this parity, put
+\begin{equation*}
+    e=(\pi(g)|_\Delta)^{-1}(\pi(w)|_\Delta).
+\end{equation*}
+Since $e$ is even, it lifts in the subgroup $F_+$ of $F$ acting evenly on $\Delta$. For such a lift $f$ we have $fX=X$. Thus $gf$ still sends $X$ to $Y$ and $\pi(gf)$ has the prescribed restriction to $\Delta$. Conversely all solutions of the normalized problem times $F_+$ are solutions of the parity part. The homogeneous group of the normalized answer is the intersection of the source stabilizer with the kernel on $\Delta$. It is normalized by $F_+$, so adjoining generators of $F_+$ gives exactly this product. All inactive actions are retained. Merge the successful parity parts by Proposition~\ref{thm:basics-model-answer}.
+
+In the group fixing $\Delta$ pointwise the intersection of the image $r$-subset with $\Delta$ is fixed. For empty intersection its fraction among all subsets is at most $(q-|\Delta|)/q$. Otherwise a prescribed letter must occur, giving a fraction at most $r/q$. All subset fibers have equal size by transitivity. This bounds every new slot orbit by $|C|/2$.
+\end{proof}
+\fi
+
+\section{The comparison tree and its cost}\label{sec:width-hierarchy}
+\ifoutline\else
+
+We give one recursion for tables, ordinary rectangles and strings. In a transitive action we shall work on the first nontrivial level of a chain of partitions. The test just given can end by lowering the degree of an alternating section without splitting any orbit of slots. We retain this decrease by recording the bound at the particular level where it was obtained.
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::def::hierarchy
+\begin{definition}\label{def:basics-mixed-hierarchy}
+Store an invariant chain of partitions from one part down to the singleton partition. On a transitive slot domain write $b_i$ for the number of finer parts in one coarser part at interval $i$, and $c_i$ for a cap on the degrees of alternating sections of the action there of the coarser part stabilizer. Drop intervals of ratio one. Initially start on each orbit with the single interval capped by $\min\{L,|C|\}$, using $L$ from Lemma~\ref{lem:basics-primitive-heredity}.
+
+When taking a transitive suborbit after restriction, intersect the old partitions with it and replace each cap by the minimum of that cap and its new ratio. The ratio does not increase and the action in each interval is a section of the previous action there. Indeed preserving the part restricted to an orbit forces preservation of the original part meeting it. Intermediate invariant partitions may be inserted, retaining the old cap in every new interval and reducing it to the interval degree if it exceeds that degree. Again the new actions are sections and the new ratios multiply to the old ratio.
+
+On a transitive domain put
+\begin{equation*}
+    u_0=\sum_i(2\lfloor\log b_i\rfloor-1),\qquad
+    v_0=\sum_i\log b_i\log\max\{2,c_i\}.
+\end{equation*}
+Both are nonincreasing under the operations above. A refinement into $j$ nontrivial intervals decreases $u_0$ by at least $j-1$ since the sum of the floors is at most the floor of the sum. Keep the bounds of the last transitive state until the chain is restricted to a transitive suborbit. No cap needs to be computed by a section search.
+\end{definition}
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::thm::ordered
+\begin{proposition}\label{thm:basics-mixed-ordered}
+Suppose complete comparisons on a single slot are available in time at most $K_0$ for every inherited subgroup and active rectangle satisfying the row kernel condition. Then complete transport on the original rectangle takes deterministic bit time
+\begin{equation*}
+    (1+K_0)\poly(\text{expanded input length})
+          \,2^{O(h(\log(n+m+2)+a_0))}.
+\end{equation*}
+Only the structural image needs the width bound. The exponent constant may depend on the fixed $\kappa$.
+\end{proposition}
+
+\begin{proof}
+An empty rectangle imposes no conditions. In the recursion we seek the whole coset when it is nonempty, and report failure when it is empty. For one slot invoke the supplied comparison. On an intransitive slot set process its orbits in succession on all current rows. Earlier successful comparisons can further split later orbits. Carry the partitions of Definition~\ref{def:basics-mixed-hierarchy} on these sets through the restrictions, using the transitive group at which an orbit was selected to obtain its ratios. Each question uses the coset remaining from the previous questions, with the target pulled back by its representative. Failure ends the branch.
+
+On a transitive slot set refine the first interval so its top action is primitive of degree $s$. For this purpose take a maximal proper invariant partition in the action on the parts at the first finer level. The singleton partition at this level leaves that interval unchanged. Apply Lemma~\ref{lem:basics-primitive-dichotomy} with the threshold of Definition~\ref{def:basics-mixed-test}.
+\begin{itemize}[leftmargin=1.8em]
+\item In the small-order case try the $s^{O(h)}$ cosets of the kernel on these $s$ parts. Continue in each coset with the inherited rectangle.
+\item In a chart with $j\Ge2$ subset coordinates try all cosets of the preimage of the socle. Their number is at most $2^jL^{j-1}$. The socle preserves each coordinate. Insert $j$ intervals by fixing the first coordinates in succession, with caps at most the old cap and the label degree. The socle is transitive on the $s$ top parts, even if its preimage is intransitive on slots. The inserted intervals already have uniform nontrivial ratios with product $s$ on this unchanged slot set. Keep their new bounds and the old bounds below those parts until passing to a transitive suborbit.
+\item For a single subset coordinate pass to the preimage of the alternating group on the letters, trying at most two cosets. If this subgroup is intransitive, all its slot orbits have equal size by normality. Otherwise invoke Lemma~\ref{lem:basics-mixed-giant} immediately. The map through the top parts lands on all the $r$-subsets in that chart. In the smaller-cap continuation decrease the cap of this interval from at least $q$ to at most $\lfloor3q/4\rfloor$. The action on the parts factors through the restricted label group. In the other continuation prescribe the chosen restriction in each attained parity class and recurse under the pointwise stabilizer of the large orbit.
+\end{itemize}
+All these restrictions are inverse images through the structural projection inside the group currently available. The additional groups used by the local comparisons satisfy Lemma~\ref{lem:basics-mixed-rows} and Lemma~\ref{lem:basics-mixed-certificates}. At a child in an eligible product take the induced hierarchy on its slot orbit in the stabilizer of the preceding records before taking any further conditional restrictions. The per-cell estimate of Definition~\ref{def:basics-mixed-test} still applies when row orbits split.
+
+Each question returns either failure or the whole successful coset. This follows by induction from exactness at the leaves, successive restrictions, the coverage of the enumerated cosets and the recovery rule of Lemma~\ref{lem:basics-mixed-giant}. Merge the answers in the cover by Proposition~\ref{thm:basics-model-answer}. The full self-comparisons on both sides need only two additional root computations when the cross fails. Negative branches need no new pair of self-comparisons. The single-input tests used to compute local certificates have already been included.
+
+We now bound the entire tree. For a nonempty active rectangle with $t=|C||R'|$ use the weight
+\begin{equation}\label{eq:width-tree}
+    W=(t+2)^3\,2^{\Psi},\qquad
+    \Psi=A_*\bigl(h(\psi+u_0)+v_0\bigr),
+\end{equation}
+with $A_*$ a sufficiently large absolute constant, for the fixed $\kappa$. Group an immediate alternating comparison into its normalization step, so that a chart with one coordinate includes both local tests and continuations in its list of children. Inside all recursions compress subgroup generators and keep each witness in the original permutation representation. The algorithm needs no numerical value of this weight.
+
+For \eqref{eq:width-tree} we claim the following bounds on the immediate children.
+\begin{itemize}[leftmargin=1.8em]
+\item In an intransitive split they use disjoint sets of cells, with no exponent increase. For a split into at least two nonempty pieces the sum of their cubic factors is at most $(t+1)^3+27<(t+2)^3$ by combining two pieces at a time. Indeed for two pieces of fixed sum convexity gives the maximum at sizes one and the rest, and replacing two by their union increases the sum of cubic factors. A single proper subset also saves at least one unit. Even if only an initial segment is visited, the weight left for the node is at least one.
+\item At each other internal node the total weight of the children is at most half that of the node, taking $A_*$ large enough.
+\end{itemize}
+For the second assertion consider first enumeration modulo the kernel on $s$ parts. Each slot orbit now has size at most $l/s$ on an initially transitive domain of size $l$. Thus $\psi$ drops by at least $(\log s)/3$, since
+\begin{equation*}
+           \frac{l+2}{l/s+2}\Ge\frac{s+2}{3}\Ge s^{1/3}
+                   \qquad(l\Ge s).
+\end{equation*}
+This pays for $s^{O(h)}$ copies. At product refinement $u_0$ drops by at least $j-1$, paying for the index since $\log L=O(h)$.
+
+At a single-coordinate normalization with intransitive outcome the same orbit estimate applies with $s=2$. For a transitive outcome there are $q^{O(1)}$ families of local children by Lemma~\ref{lem:basics-mixed-certificates}. Within each family the sums of the cubic factors are at most the original one. At every child $\psi$ loses at least an absolute constant, paying for these families since $\log q=O(h)$.
+The continuation fixing the large orbit has at most two children and loses the constant for a halving. In the other continuation $v_0$ loses at least $\log q\log(4/3)$ as $s=\binom qr\Ge q$. Choose $A_*$ large enough to allow the at most two normalization cosets as well. These decreases precede all further restrictions, which cannot increase any term. This proves the second assertion and termination.
+
+At each internal node the local cost apart from the children is bounded by
+\begin{equation*}
+    (n+m+2)^{O(h)}\poly(\text{expanded input length}).
+\end{equation*}
+For enumerations this follows from $s\Le n$, $j\Le\log n$ and $\log L=O(h)$. For the fixed-arity comparison use $\log^2 q=O(h\log(n+2))$. The records have polynomial length. All subgroup maps are on inherited explicit domains, with temporary operations on individual groups or values included in the polynomial. In particular the cost of a leaf oracle can be counted as an additive cost per leaf.
+
+At each visited vertex the weight exceeds the sum of the weights of the visited children by at least one, including at a leaf. Hence the number of visits is at most the initial weight, summed over the initial orbits if necessary. The self-comparisons add at most two trees with the same bound. At the root we have
+\begin{equation*}
+    \psi=O(\log(n+m+2)+a_0),\qquad
+    u_0\Le2\log(n+2),\qquad v_0\Le\log(n+2)\log L,
+\end{equation*}
+by Lemma~\ref{lem:basics-primitive-budget}. These estimates prove the stated cost.
+\end{proof}
+\fi
+
+\section{Strings and two consequences}\label{sec:width-strings}
+\ifoutline\else
+
+The case of a single row has no row choices. We solve it first. It will then give the comparison needed at one slot when there are many rows.
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::thm::strings
+\begin{theorem}\label{thm:basics-mixed-strings}
+Ordinary string transport on $n$ positions with active permutation image of mixed width $h$ takes deterministic time
+\begin{equation*}
+    (n+2)^{O(h)}\poly(\text{input length}),
+\end{equation*}
+and returns a complete answer in the supplied cover.
+\end{theorem}
+
+\begin{proof}
+Use the active image as structural projection in Proposition~\ref{thm:basics-mixed-ordered}, with one fixed row and one fixed-color value per slot. The row kernel is trivial and the leaf checks a single color. Take full preimages, retaining the inactive kernel.
+\end{proof}
+
+For one slot the rows admit permutations within the current parts. There may also be structural elements permuting whole parts. We can forget the order within each part for the comparison, but must recover the lifts afterwards.
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::thm::rectangle
+\begin{proposition}\label{thm:basics-mixed-rectangle}
+In Definition~\ref{def:basics-mixed-rectangle}, complete transport of an ordinary fixed-color rectangle costs
+\begin{equation*}
+    (n+m+2)^{O(h)}\poly(\text{input length}).
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Consider the one-slot problem of Proposition~\ref{thm:basics-mixed-ordered}. Give an active row the type of its one entry and give all other rows a new inactive type. By Lemma~\ref{lem:basics-mixed-rows} the current parts $\cB$ are permuted and the group $A\cap\ker p_0$ acts as the full product within them. Color a part by its histogram of types. The number of parts is at most $m$, and the action on them factors through $p_0(A)$. Thus it has the mixed parameters of the structural image. Apply Theorem~\ref{thm:basics-mixed-strings} to the histograms, with $A$ as the supplied cover. In particular this retains the entire kernel on parts, even when it is strictly larger than $A\cap\ker p_0$.
+
+Suppose the histograms match. For each matched pair of parts choose bijections of equal types. We can impose these choices on the successful representative by multiplying by an element of $A\cap\ker p_0$, using Proposition~\ref{thm:basics-groups-operations}. Correct each generator of the homogeneous answer in the same way, using the source types on both sides. These corrected generators give the whole required structural image. Indeed the corrections preserve that image, and any solution on individual rows is also a solution on histograms.
+
+The remaining differences belong to $A\cap\ker p_0$ and preserve the types. For their row action lift the transpositions within each part and type. Adjoin also the pointwise kernel on all the rows inside $A\cap\ker p_0$. This gives the complete one-slot coset within the claimed time. Now use Proposition~\ref{thm:basics-mixed-ordered} with $a_0=0$.
+\end{proof}
+
+The next observation lets us stop at a prescribed partition. Its importance is that the group within a block need not have small mixed width.
+
+% PP Pseudo-Proofs/1_basics/7_mixed.md#1_basics/7_mixed::cor::boundary
+\begin{corollary}\label{cor:basics-mixed-boundary}
+Let a supplied group preserve a partition of its $n$ positions into blocks. Suppose only its image on the blocks has mixed width $h$. If complete string transport inside any one block in every subgroup of its supplied stabilizer costs $F(n)\poly(\text{input length})$, full string transport costs
+\begin{equation*}
+    (1+F(n))(n+2)^{O(h)}\poly(\text{input length}).
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Use the string algorithm with the physical letters as slots. End the partition hierarchy at the given blocks, intersected with the current orbit. On an initial orbit meeting $s$ blocks take just the interval from the one-part partition to these intersections, with cap $\min\{L,s\}$, omitting the interval for $s=1$. All primitive choices above that boundary use sections of the group on blocks, so the initial cap, degree and chart arguments in Proposition~\ref{thm:basics-mixed-ordered} still apply. There is no row or internal index action. The tests of Lemma~\ref{lem:basics-mixed-certificates} now refer to actual letters. Their decreases use Lemma~\ref{lem:basics-primitive-budget} without any width hypothesis on the point action. Each alternating map in Lemma~\ref{lem:basics-mixed-giant} is constant on the bottom parts and its subset fibers still have equal size.
+
+At a transitive orbit contained in one block the current group stabilizes that block. Pull back the target using the witness and pad unused positions in this block with a common new color, then use the assumed algorithm and take the full preimage of its answer. Padding works because the current orbit is invariant. All other branches use the same estimates with the product of the ratios at most $n$. This proves the bound without an independence hypothesis on different blocks.
+\end{proof}
+
+Thus we may use all the structural restrictions above a block even when choices within distinct blocks are coupled. We next study the analogous issue for a quotient. Its abstract factors may satisfy the desired bounds while the group in which the computation is supplied has other, much larger factors.
+\fi

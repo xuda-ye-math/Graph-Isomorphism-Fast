@@ -1,0 +1,389 @@
+\chapter{Short orbits in a matrix group}\label{ch:matrices}
+\ifoutline\else
+Consider a transitive action of a matrix group $Q$ on a set of colored points. Suppose $Q$ contains $\SL_r(p)$, and some element of this special linear group changes a color. If the points are the one-dimensional subspaces of $\F_p^r$, we can read their colors on the nonzero vectors. This gives us a function on the vector space which is changed by the special linear group. Inspecting all the entries costs only $p^r$ evaluations. Listing the possible changes of basis would cost $p^{\Theta(r^2)}$.
+
+In this chapter the points can be given by quite different actions. What matters is that the orbit is short, in the sense that its log size is small compared with $r^2\log p$. We will obtain the analogous function of a short tuple of vectors for several classical groups acting together. The issue is to retain a color change even when the same tuple could be used for several points.
+
+This begins the matrix comparison used at the large nonalternating factors. Its hypotheses and running time will be local to Chapters~\ref{ch:matrices}--\ref{ch:phases}. The application to the comparisons of Chapter~\ref{ch:private} starts in Chapter~\ref{ch:core}.
+\fi
+
+\section{A comparison with several primes}\label{sec:matrix-parameters}
+\ifoutline\else
+
+We use the separation by characteristic in \citet[Section~5 and Appendix~F]{HJSub26} and the matrix method of \citet[Theorem~5.1 and Appendix~E]{CL26}. In the latter theorem the set of primes is fixed and the joint matrix representation is faithful. Here the characteristics may grow with the dimension. Also an element acting trivially on all the matrix spaces can still permute the colored points.
+
+Our goal in Theorem~\ref{thm:matrix-matrix-strings} will be to compare two strings on a set $\Omega$ in bit time
+\begin{equation*}
+                  2^{O(M^{2-1/256})}(I+2)^{O(1)},
+\end{equation*}
+where $M$ bounds the total dimension and $I$ is the input length. We specify the parameters now so that the losses due to the characteristics will be visible throughout.
+
+The search keeps the original matrices even as the group decreases. On a small simple layer of their algebra we can try all possible actions and pass to the kernel. On large layers we test whether the group realizes a product of elementary classical groups. If some part of that product is missing, we shall find a short table on vectors witnessing its absence. Even if the product is present, a comparison through the remaining nilpotent kernel may give such a table. The table may rule out a match or force one correspondence of quadratic refinements. Otherwise we choose a target object and list possible preimages covering all matches. The drop in a dimension sum pays for trying this list.
+
+% PP Pseudo-Proofs/4_matrix/1_parameters.md#4_matrix/1_parameters::def::scale
+\begin{definition}\label{def:matrix-parameters-scale}
+Take an integer $M$ tending to infinity and a finite nonempty set $\cP$ of primes. Let
+\begin{equation*}
+    L=\max(2,\max_{p\in\cP}\log p),\qquad
+    |\cP|,\ L\Le M^{1/8192}.
+\end{equation*}
+We call dimension over the prime field the prime dimension. The parameter $M$ bounds the sum of these dimensions in the representation being used, including a dual and a trivial line for each prime. The same upper bound may be used if the representation is much smaller. Define
+\begin{equation*}
+    \begin{gathered}
+        D=\lfloor M^{1/128}\rfloor,\quad C=\lfloor M^{3/128}\rfloor,\quad w=\lfloor M^{119/128}\rfloor,\quad j=\lfloor M/(100C)\rfloor,\\
+        J=\lfloor j/1000\rfloor,\quad u=\lfloor M^{1/6}\rfloor,\quad t_0=\lfloor w/(100DC)\rfloor,\quad t_*=t_0+4DC.
+    \end{gathered}
+\end{equation*}
+These letters are local to the matrix calculation. Their roles are as follows.
+\begin{itemize}[leftmargin=1.8em]
+\item $M/D$ separates small and large dimensions over endomorphism fields. The number of large directions is at most $D$.
+\item $w$ is the maximum tuple length for color refinement. The short tables supplied to refinement have arity at most $t_0/10$. The larger $t_*$ leaves room to extend the tuples.
+\item $p^j$ is the cutoff for small classes of one-vector extensions in characteristic $p$. The factor $C$ bounds how fast their span is allowed to grow. $J$ controls the later density estimates, and a shrinkage by a factor greater than $p^u$ makes it economical to adjoin another vector to the tuple.
+\end{itemize}
+All logs are binary except those marked by a base. The cutoffs involving rational powers can be implemented by integer comparisons. The condition on $L$ bounds bit lengths. We shall be able to enumerate the field elements, but the losses in our density estimates will have to be polynomial in $L$.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/1_parameters.md#4_matrix/1_parameters::lem::slack
+\begin{lemma}\label{lem:matrix-parameters-slack}
+Uniformly in the primes, the following bounds hold for sufficiently large $M$.
+\begin{equation*}
+    \begin{gathered}
+        LD^2 Cw=o(j),\quad D^2C=o(w),\quad j=o(M/D),\quad (2DC+1)t_*\Le w/8,\quad DC(t_*+1)\Le w/50,\\
+        M/u=o(t_0),\quad (1+u)^4(1+L)^6=o(J),\quad M^{7/4}=o(Mw),\quad L M w=o(M^{2-1/256}).
+    \end{gathered}
+\end{equation*}
+Moreover $LM^2/D$ and $LM^2D^2/C$ are $O(M^{2-1/256})$.
+\end{lemma}
+
+\begin{proof}
+The exponents of $j,w,t_0$ are $125/128,119/128,115/128$. In the first estimate $D^2 Cw$ has exponent $124/128$, leaving more than $1/8192$. In the two estimates with fixed fractions of $w$, the ratios tend to $2/100$ and $1/100$.
+
+The exponents $5/6$ and $2/3+6/8192$ are smaller than those of $t_0$ and $J$, respectively. The local cost uses $LMw$, of exponent at most $1+119/128+1/8192$. For the two cumulative branching costs use $D^{-1},D^2/C=O(M^{-1/128})$. The loss from two in each is at least $1/128-1/8192>1/256$.
+\end{proof}
+
+% PP Pseudo-Proofs/4_matrix/1_parameters.md#4_matrix/1_parameters::def::inputs
+\begin{definition}\label{def:matrix-parameters-inputs}
+A group $\Gamma$ is given by generators on a faithful permutation domain, with matrices on $V_p$ over $\F_p$ for each $p\in\cP$. The matrices form homomorphisms and the spaces satisfy
+\begin{equation*}
+    \sum_p(2\dim V_p+1)\Le M.
+\end{equation*}
+Another given action is on a set $\Omega$ with $\log(2+|\Omega|)\Le M^{3/2}$. An \emph{invisible} normal subgroup $K$ fixes $\Omega$ and is killed by all the matrix maps. The effective group $\Gamma/K$ embeds in a product $\prod_p\Gamma_p$ so that each matrix map is induced by $\Gamma_p\to\GL(V_p)$ with a $p$-group kernel. Assume $\log|\Gamma/K|\Le M^3$.
+
+The actions on $\Omega$ and on the $V_p$ are given on the same generators. The action on $\Omega$ need not factor through the matrices. The embedding and the individual $\Gamma_p$ serve only as promises. In fact one may use as $K$ the actual joint kernel on $\Omega$ and the matrices whenever there is a possibly smaller invisible kernel with the stated embedding property. We explain this replacement below.
+
+All computations use actual generators on the cover, or the paired faithful action of the resulting image on $\Omega$ and the vector domains. The bit length $I$ counts the supplied actions, the matrices and the explicit input colors. If a domain is empty its action condition is void.
+\end{definition}
+
+We will repeatedly change the representation by factoring out a normal $p$-subgroup in one characteristic. Nilpotence of the joint matrix kernel alone does not suffice. Take $\cP=\{2,3\}$ and let $\Sym(3)$ act regularly on $\Omega$. Over $\F_2$ send the odd permutations to a fixed nonidentity two-dimensional unipotent matrix of order two and the even permutations to the identity. Use a trivial representation over $\F_3$. The joint matrix kernel has order three and is nilpotent. Killing the image in characteristic two is a change with $2$-group kernel on that image. The resulting joint kernel is all of $\Sym(3)$ and is no longer nilpotent. The embedding in Definition~\ref{def:matrix-parameters-inputs} fails here. The projection at two would have $2$-group image, and that at three would be trivial since $\Sym(3)$ has no nontrivial $3$-group quotient.
+
+% PP Pseudo-Proofs/4_matrix/1_parameters.md#4_matrix/1_parameters::lem::kernels
+\begin{lemma}\label{lem:matrix-parameters-kernels}
+Restrict to any subgroup of the input group. In each characteristic compose the matrix projection with an arbitrary homomorphism of its current image having a $p$-group kernel. On the joint faithful image on $\Omega$ and the original matrices the resulting kernel is nilpotent, has all prime divisors in $\cP$, and has log order at most $M^3$.
+\end{lemma}
+
+\begin{proof}
+Work first with the image of the current subgroup $G$ in $\Gamma/K$. For a prime $p$ let $G_p$ be its projection to $\Gamma_p$ and write the coordinate maps as
+\begin{equation*}
+    G_p\xrightarrow{\;\pi_p\;}\pi_p(G_p)\Le\GL(V_p),
+    \qquad \tau_p:\pi_p(G_p)\longrightarrow Q_p,
+\end{equation*}
+where $\tau_p$ is the further homomorphism. Both $\ker\pi_p$ and $\ker\tau_p$ are $p$-groups, so $\pi_p^{-1}(\ker\tau_p)$ is a $p$-group. The simultaneous kernel embeds into the product of these groups.
+
+Its individual primary components are recovered by powers, using the Chinese remainder theorem, so it is a direct product of its Sylow groups. This proves nilpotence. A quotient retains this property. Passing to the joint faithful image only divides by elements already killed by the resulting matrix projection. The size bound follows by restriction and quotient.
+
+For the promised replacement of $K$, take the image in $\Gamma/K$ of the kernel on $\Omega$ and all the original matrices. This normal subgroup lies inside the joint matrix kernel and splits as the product of its primary components by the same powering. Each component is supported in only its own factor and is normal in that factor's attained projection. Quotient the attained factors by these components. The original matrix maps still factor, each with a kernel of prime power order in its own characteristic. Inside the effective group the kernel of the resulting product action is precisely the product removed.
+\end{proof}
+\fi
+
+\section{Extending a match of vectors}\label{sec:matrix-geometry}
+\ifoutline\else
+
+The large layers will be taken over extensions of the prime fields. We use the geometry of \citet[Appendix~E.2]{CL26}. The linear maps below are over the specified field $F$ of order $p^f$, even when we count dimensions over $\F_p$. We allow a polynomial in the size of the vector domain in our cost. In particular we can find elements of specified norm, or construct an involution by field powering, by direct computation.
+
+% PP Pseudo-Proofs/4_matrix/2_geometry.md#4_matrix/2_geometry::def::factors
+\begin{definition}\label{def:matrix-geometry-factors}
+Use the following full groups $P$ on a space $X$ of dimension $r$ over $F$.
+\begin{itemize}[leftmargin=1.8em]
+\item For $\GL(X)$ take two named directions $X,X^*$, acted on by a matrix and its inverse transpose. Use the evaluation pairing.
+\item For a nondegenerate alternating or Hermitian form $B$ take the full isometry group. There is one direction. In the Hermitian case the field has a specified nonidentity involution $a\mapsto\bar a$. In the other cases the bar means the identity.
+\item For a quadratic form $Q$ with nondegenerate polar form $B$ take the full group preserving $Q$, again on one direction. Its polar form is $Q(x+y)-Q(x)-Q(y)$.
+\end{itemize}
+In a space with a form, $B$ is linear in the second slot and $B(y,x)=\epsilon\overline{B(x,y)}$, with $\epsilon=-1$ for alternating forms and $1$ otherwise. A singular vector means any vector in the alternating case, a vector with $B(x,x)=0$ in the Hermitian case, and one with $Q(x)=0$ in the quadratic case. A hyperbolic pair $e,h$ consists of singular vectors with $B(e,h)=1$. A \emph{hyperbolic frame} is an ordered list of hyperbolic pairs, distinct pairs orthogonal. A hyperbolic basis is such a frame spanning the space. The two halves are the spans of the first and second members of the pairs.
+\end{definition}
+
+We record the cancellation argument, including the case of a quadratic form in characteristic two. All dimensions and determinants in the classification are over $F$.
+
+% PP Pseudo-Proofs/4_matrix/2_geometry.md#4_matrix/2_geometry::lem::split
+\begin{lemma}\label{lem:matrix-geometry-split}
+A nondegenerate space with form splits as a sum of hyperbolic planes and a remainder of dimension at most two. The isometry class of any nondegenerate orthogonal complement is determined by the full space and the summand removed. Existence tests and constructions cost $p^{O(f(r+1))}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+A singular nonzero vector can be supplied with a partner. First arrange pairing one and then add a multiple of the singular vector to the partner. For example, in the Hermitian case replacing a tentative partner $h$ by $h+ce$ adds $c+\bar c$ to its norm. In the quadratic case it adds $c$ to its quadratic value. Split off the resulting plane and continue on the perpendicular space. This finishes the alternating case. A Hermitian form has a vector of nonzero norm whenever the form is nonzero, since otherwise evaluating on $x+ay$ for every scalar and using the trace pairing forces every pairing to vanish.
+
+For the Hermitian case diagonalize and use the surjectivity of the norm to change each nonzero entry to one. Two such entries have a nonzero isotropic vector. Here trace is surjective because $t+\bar t$ is a nonzero linear map to a one-dimensional space over the fixed field, and the norm is onto by cyclicity of the finite-field multiplicative group. These descriptions classify alternating and Hermitian spaces by dimension.
+
+In the quadratic case $r\Ge3$, sum $1-Q(x)^{|F|-1}$ over $x\in F^r$, computing the sum in the coefficient field. Each expanded monomial has a variable of degree less than $|F|-1$. Summing over it gives zero, including for degree zero. Thus the number of zeros is divisible by the characteristic and is greater than one. Continuing splits off hyperbolic pairs.
+
+In odd characteristic diagonalization classifies these nondegenerate quadratic forms by dimension and determinant square class. Indeed two identical nonsquare entries can be replaced by two ones. Every scalar is a sum of two squares since the set of squares and a translated reflection of it each have size $(|F|+1)/2$. Find a vector of value one on that plane and diagonalize its complement, which has square coefficient. Determinant square classes multiply under orthogonal sums.
+
+In characteristic two any anisotropic residual plane has a basis $e,h$ with $Q(e)=1$ and $B(e,h)=1$. Changing $h$ by $ce$ changes its value by $c^2+c$. Anisotropy forces the value outside the image of that additive map, which has index two, proving uniqueness. Put $q=|F|$ and let $Z(U)$ be the number of zeros in $U$.
+
+Adjoining a hyperbolic plane changes $Z(U)$ to $qZ(U)+(q-1)|U|$, by counting products of two coordinates. Thus adjoining a hyperbolic plane multiplies $Z(U)-|U|/q$ by $q$. This difference starts positive for the zero space and negative for an anisotropic plane. It distinguishes the two possible types in each positive even dimension. All nonzero values have equal multiplicity by scaling, so
+\begin{equation*}
+    Z(U\perp W)=Z(U)Z(W)
+      +\frac{(|U|-Z(U))(|W|-Z(W))}{q-1}.
+\end{equation*}
+The coefficient of $Z(W)$ is $(qZ(U)-|U|)/(q-1)\ne0$. This proves cancellation in the last case as well. Vector scans, field arithmetic, and elimination suffice in the stated time.
+\end{proof}
+
+The subspace spanned by a short tuple can be degenerate. We give the construction for a short tuple because the resulting enlargement of its span will be useful as well.
+
+% PP Pseudo-Proofs/4_matrix/2_geometry.md#4_matrix/2_geometry::lem::extension
+\begin{lemma}\label{lem:matrix-geometry-extension}
+For a tuple of total length $t$ in the named directions, assume $r>20(t+1)$. A match of its linear relations within each direction, all its pairings and, where present, its quadratic values extends to an element of the full group. The extension can be found in $p^{O(f(r+1))}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+For two dual directions take bases of the two specified spans. Put their pairing matrix into a rectangular identity block with zeros elsewhere, doing identical basis changes for the two tuples. For the remaining vectors on the first side choose new dual partners by solving the pairing equations. The chosen partners are independent modulo the old dual span, since the old span annihilates those remaining vectors. Supply primal partners of the remaining old dual vectors, requiring zero evaluation by the dual vectors paired so far. Finish with dual bases.
+
+For a form, let $U$ be the subspace spanned by a tuple. Its restricted polar or sesquilinear pairing has a radical $D$. Choose a complement $U_0$ of $D$ in $U$, so $U_0$ is nondegenerate. In $U_0^\perp$ choose partners of the radical basis with the required identity matrix of cross pairings. Together they give a nondegenerate enclosure of dimension at most $2t$, by the nonsingular cross pairing. In characteristic two the quadratic form need not vanish on the radical. Its values there are fixed by the data, since the pairings and quadratic values on a spanning list determine the form on its span.
+
+In the complement of that enclosure take fresh hyperbolic pairs by Lemma~\ref{lem:matrix-geometry-split}. Add vectors from these pairs to the chosen partners to make the partners singular and mutually orthogonal. To realize prescribed correction values on $d=\dim D$ vectors take $v_i=e_i+\sum_j c_{ji}h_j$ on $d$ pairs. There are this many pairs since $r-2t>2d+2$. Then
+\begin{equation*}
+    B(v_i,v_j)=c_{ij}+\epsilon\overline{c_{ji}}.
+\end{equation*}
+Fill the off-diagonal entries triangularly to obtain the required pairings. The diagonal entries control quadratic values directly or Hermitian norms by trace. Use zero for unused entries. This preserves the original cross pairings and gives matching enclosures on both sides. Their complements match by cancellation. These choices prove the assertion with the stated cost.
+\end{proof}
+\fi
+
+\section{Short roots and the last hyperbolic plane}\label{sec:matrices-roots}
+\ifoutline\else
+
+When we lift an action to the natural spaces, we will usually know the group only up to an abelian quotient. We need to extend a short match in the smaller group. We also need a generating family which the full group permutes, with each generator described by just two vectors.
+
+% PP Pseudo-Proofs/4_matrix/2_geometry.md#4_matrix/2_geometry::def::roots
+\begin{definition}\label{def:matrix-geometry-roots}
+For a general linear factor call the following maps \emph{short roots}. Take all nonidentity maps $1+x\varphi$ with $\varphi(x)=0$, acting also on the dual. With a form the \emph{short roots} are the maps
+\begin{equation*}
+    w\longmapsto w+B(e,w)z-\epsilon B(z,w)e,
+\end{equation*}
+for independent perpendicular singular $e,z$. Denote by $E$ the subgroup generated by the short roots. These descriptions use every permissible pair of arguments. For $g\in P$, conjugating a form root replaces $(e,z)$ by $(ge,gz)$. Conjugating a linear root replaces $(x,\varphi)$ by $(gx,\varphi g^{-1})$. Thus $P$ normalizes $E$.
+\end{definition}
+
+In characteristic two, restricting to coordinate pairs can give a proper subgroup of the symplectic group.
+
+% PP Pseudo-Proofs/4_matrix/2_geometry.md#4_matrix/2_geometry::lem::natural
+\begin{lemma}\label{lem:matrix-geometry-natural}
+For all sufficiently large $r$, $E$ is the natural perfect group $C_X$ of Definition~\ref{def:basics-classical-models} on $X$. In particular for an alternating form in characteristic two we have $E=P$.
+\end{lemma}
+
+\begin{proof}
+The linear roots have determinant one. For a form, extend the two perpendicular vectors of a root to distinct hyperbolic pairs, using the construction of Lemma~\ref{lem:matrix-geometry-extension}. Keep $e$ first in pair one. If $z'$ is the partner supplied with $B(z,z')=1$, take $(\epsilon z',z)$ as pair two. Then $B(\epsilon z',z)=1$, including for an alternating form in odd characteristic. In coordinates $(x,y)$ on the two halves the root makes the changes
+\begin{equation*}
+                         x_1\longmapsto x_1-x_2,\qquad
+                         y_2\longmapsto y_2+y_1 .
+\end{equation*}
+It acts trivially on the perpendicular summand. It therefore lies in the copy of $\SL_2(F)$ on one half with its inverse adjoint on the partners. Adjoin a third hyperbolic pair. The resulting copy of $\SL_3(F)$ is perfect and therefore lies in the derived group of the isometry group. Thus $E\Le C_X$ in each case.
+
+The subgroup $E$ is normal and contains a nonscalar element. Simplicity modulo the center gives $E Z(C_X)=C_X$, and taking derived groups gives $E=C_X$.
+\end{proof}
+
+We next give a version of transitivity that keeps the supporting space small even near the end of an ordered frame.
+
+% PP Pseudo-Proofs/4_matrix/2_geometry.md#4_matrix/2_geometry::lem::partners
+\begin{lemma}\label{lem:matrix-geometry-partners}
+In a space with form of sufficiently large dimension, fix an orthogonal splitting into $s$ hyperbolic pairs and an anisotropic remainder. Any ordered hyperbolic frame of $s-1$ pairs can be mapped to the first $s-1$ by an element of $E$, likewise for shorter frames. This takes $p^{O(f(r+1))}$ bit operations.
+\end{lemma}
+
+\begin{proof}
+Fix a pair $e,h$. For $z$ perpendicular to this pair put
+\begin{equation*}
+    U_e(z,a)w=w+B(e,w)z+
+             \bigl(aB(e,w)-\epsilon B(z,w)\bigr)e.
+\end{equation*}
+Take $a$ arbitrary for an alternating form, $a+\bar a=-B(z,z)$ for a Hermitian form and $a=-Q(z)$ for a quadratic form. The map fixes $e$ and takes $h$ to $h+z+ae$. These are exactly the singular partners of $e$. On a vector $w$ perpendicular to the pair it adds $-\epsilon B(z,w)e$, restoring orthogonality to the new partner. It preserves all pairings and any quadratic values on the complement. Hence it is an isometry.
+
+For alternating and Hermitian forms it belongs to $E$ by Lemma~\ref{lem:matrix-geometry-natural}, since it is unipotent and has determinant one. For a quadratic form direct composition gives
+\begin{equation*}
+    U_e(z,-Q(z))U_e(z',-Q(z'))
+                 =U_e(z+z',-Q(z+z')) .
+\end{equation*}
+For nonzero singular $z$ the map is a short root. Singular vectors span the perpendicular space. Indeed, its hyperbolic pairs consist of singular vectors, and we can cancel the quadratic value of any vector of the anisotropic remainder by adding a vector on a hyperbolic pair. This proves membership in $E$ also in this case.
+
+Now work in the orthogonal complement of the pairs already matched. It still contains at least two hyperbolic pairs. All partner changes with parameters in this complement fix the earlier pairs and belong to the group $E$ of the \emph{whole} space by the preceding argument. This avoids any minimum dimension requirement for an isometry group on the complement.
+
+Let $x,y$ be independent singular vectors in the complement. We claim they have a common singular partner $v$ with
+\begin{equation*}
+                         B(v,x)=B(v,y)=1.
+\end{equation*}
+If $B(x,y)=0$, solve the two equations and add a multiple of $x$ to $v$ to make it singular. This keeps both equations, and the correction uses the trace in the Hermitian case. If $B(x,y)\ne0$, their span is a hyperbolic plane. Solve the equations in that plane and correct the value on a perpendicular hyperbolic plane, available by Lemma~\ref{lem:matrix-geometry-split}. Such a plane represents every required value, by a product of coordinates or a trace. An alternating form needs no correction.
+
+A partner change at $v$ now takes $x$ to $y$. For dependent nonzero vectors go through a third singular vector independent of them. This matches first members. A partner change fixing the matched first member matches the second. Repeating proves the lemma. The operations use linear systems, the splittings and field scans, with at most $r$ pairs to match.
+\end{proof}
+
+% PP Pseudo-Proofs/4_matrix/2_geometry.md#4_matrix/2_geometry::lem::elementary
+\begin{lemma}\label{lem:matrix-geometry-elementary}
+For all sufficiently large $r$, with an absolute threshold, $E$ is perfect and irreducible on each named direction over the prime field, and $P/E$ is abelian of order $p^{O(f)}$. The extension in Lemma~\ref{lem:matrix-geometry-extension} can be made in $E$ when $t=o(r)$. Such extensions and generating sets of both groups can be found in time $p^{O(f(r+1))}$.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:matrix-geometry-natural}. For $\GL(X)$ the special linear group is transitive on nonzero vectors. The determinant gives the quotient and can be adjusted on one spare coordinate of the completed dual bases. Enumerate the roots and scalings of that coordinate to generate the two groups. The dual action is irreducible as well, either by transitivity or by taking annihilators for the trace of evaluation.
+
+For a form the singular vectors span $X$, by cancellation on a hyperbolic pair as above. For $v\ne0$ take a singular $e$ with $B(e,v)\ne0$. Take a nonzero singular $z$ perpendicular to $e,v$ and independent of $e$, using a pair perpendicular to a nondegenerate enclosure of their span. For the root $u$ on $e,z$,
+\begin{equation*}
+                             (u-1)v=B(e,v)z .
+\end{equation*}
+Thus every nonzero invariant prime-field subspace contains a nonzero singular vector. By Lemma~\ref{lem:matrix-geometry-partners} it contains all nonzero singular vectors, including every nonzero multiple of any one of them. This proves the prime-field assertion.
+
+The quotient is abelian by the determinant in unitary type, equality in symplectic type and the definition of $\Omega(X)$ in orthogonal type. Fix a splitting as in Lemma~\ref{lem:matrix-geometry-partners}. For $g\in P$ apply that lemma to the images under $g$ of all but the last pair. After left multiplication by an element of $E$, the resulting map is supported on the last plane and the anisotropic remainder, of total dimension at most four. Enumerating the isometries there gives the order bound and, together with all roots, generators for $P$.
+
+Finally let $g\in P$ match the two tuples. Enclose the first tuple in a nondegenerate space $W$ of dimension at most $2t$ as in Lemma~\ref{lem:matrix-geometry-extension}. Enlarge $W$ to a hyperbolic space of dimension $2\dim W$. Indeed on $\dim W$ fresh perpendicular pairs the triangular construction in that lemma realizes a copy of the negative of the form on $W$, by prescribing its matrix and any quadratic values on a basis. The diagonal in the sum of the two copies is totally singular of half the dimension. Supplying hyperbolic partners successively, clearing the remaining diagonal basis vectors against each new partner, gives the desired splitting. There is room for these choices since $t=o(r)$.
+
+Put the pairs of the enlargement first in a splitting and call their ordered frame $\cF$. Since at least one pair is left over, Lemma~\ref{lem:matrix-geometry-partners} supplies $a\in E$ with $a(g\cF)=\cF$. Thus $a^{-1}$ agrees with $g$ on $W$. All enumerations and constructions are within the stated bound.
+\end{proof}
+
+% PP Pseudo-Proofs/4_matrix/2_geometry.md#4_matrix/2_geometry::lem::coordinate_roots
+\begin{lemma}\label{lem:matrix-geometry-coordinate-roots}
+In a fully hyperbolic space of sufficiently large dimension, take just the short roots whose two vectors are multiples of members of different coordinate pairs. These generate $E$, except for the even-characteristic symplectic space, where they generate the elementary group for the quadratic refinement declaring the given basis singular.
+\end{lemma}
+
+\begin{proof}
+Opposite halves give the Levi maps for elementary shears as in Lemma~\ref{lem:matrix-geometry-natural}, with arbitrary coefficient by scaling one of the vectors. Two vectors from the same half give an off-diagonal pair of entries of an upper or lower shear in Definition~\ref{def:basics-classical-packets}. The free entry runs over $F$. Products therefore give both linked rectangles of Lemma~\ref{lem:basics-classical-linked}. That lemma and Lemma~\ref{lem:matrix-geometry-natural} prove the assertion. In the exceptional case the coordinate generators all preserve the refinement and give exactly the orthogonal choice of rectangles.
+\end{proof}
+\fi
+
+\section{A small frame with a large stabilizer}\label{sec:matrix-windows}
+\ifoutline\else
+
+Here the goal differs slightly from the one in Chapter~\ref{ch:classical}. We will encode a frame on the original directions, allowing a quadratic form as an additional argument. We can drop the orientation imposed by the additional vector of Lemma~\ref{lem:basics-classical-orientation}, provided we account for the remaining choices. They form an abelian group. This is the use of frames in \citet[Appendix~E.2.4]{CL26}.
+
+% PP Pseudo-Proofs/4_matrix/3_windows.md#4_matrix/3_windows::def::supports
+\begin{definition}\label{def:matrix-windows-supports}
+Write $E\Le P$ for the elementary and full groups. In the linear case split the space as a direct sum of two spaces and use the dual splitting on its dual. With a form, take a nondegenerate orthogonal decomposition with the retained part fully hyperbolic. A frame specifies ordered bases of the deleted space, and in the linear case also of its dual summand.
+
+In the even-characteristic alternating case specify in addition a quadratic refinement with the given polar pairing, hyperbolic on the retained space. Such refinements differ by squares of linear forms, because their difference is additive and homogeneous of degree two and squaring is an automorphism of $F$. Conversely adding the square of any linear form gives a refinement of the same pairing, possibly of a different type.
+
+The supported group is the elementary group on the retained space, fixing the deleted space pointwise. For the even-characteristic alternating space take the elementary orthogonal group of the retained refinement. We call the dimension of the deleted space $h$.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/3_windows.md#4_matrix/3_windows::thm::support
+\begin{proposition}\label{thm:matrix-windows-support}
+Let $H\Le E$ and $a=\log_p[E:H]$. If $r=\dim_F X$ is large and $a=o(fr^2)$, then $H$ contains a supported group with
+\begin{equation*}
+    h=O(1+a/(fr)).
+\end{equation*}
+All constants are absolute, including for varying fields. Here we assert existence. Below we will find such a frame by searching in order of increasing $h$.
+\end{proposition}
+
+\begin{proof}
+If $H=E$, keep the entire space in the linear case. For a form keep all hyperbolic pairs of a splitting, taking a split refinement on them in the symplectic case in characteristic two. This costs at most two dimensions by Lemma~\ref{lem:matrix-geometry-split}.
+
+Otherwise apply Lemma~\ref{lem:basics-classical-single-frame} using $E=C_X$ from Lemma~\ref{lem:matrix-geometry-natural}. Its bound on the deleted dimension is
+\begin{equation*}
+                  O\bigl((\log_{p^f}[E:H])/r\bigr)
+                         =O(a/(fr))=o(r).
+\end{equation*}
+Thus the frame cannot be a full basis. It cannot be empty since its stabilizer lies in $H$. The supported group of Definition~\ref{def:matrix-windows-supports} fixes that earlier frame. Indeed it fixes the specified vectors and covectors, and in the exceptional symplectic case the derived orthogonal group fixes also the vector for the split refinement. Hence it lies in $H$. We keep the refinement in that case, with no orientation entry.
+\end{proof}
+
+% PP Pseudo-Proofs/4_matrix/3_windows.md#4_matrix/3_windows::lem::frame
+\begin{lemma}\label{lem:matrix-windows-frame}
+For a frame with $h=o(r)$, let $R$ be its supported group and let $H$ be the stabilizer of the frame data in any intermediate group $E\Le Q\Le P$. Then
+\begin{equation*}
+    R\triangleleft H,\qquad H/R\text{ is abelian},\qquad
+    |H/R|\Le p^{O(f)},\qquad [Q:R]\Le p^{O(fr(1+h))}.
+\end{equation*}
+One may use a product of such frames and the simultaneous stabilizer in an intermediate subgroup between the products of the elementary and full groups, multiplying the indicated upper bounds.
+\end{lemma}
+
+\begin{proof}
+Fixing the two bases in linear type preserves the dual decomposition. In a space with form, fixing the deleted space pointwise preserves its perpendicular. Hence the frame stabilizer acts faithfully on the retained part in its full group, respecting any specified refinement. It contains the corresponding elementary group. This last inclusion also holds for a quadratic refinement inside a symplectic factor because its short roots are symplectic short roots. The restriction of $H/R$ to the quotient of the retained full group by that elementary group is injective. Apply Lemma~\ref{lem:matrix-geometry-elementary} on the retained part. Counting the ordered vectors and dual vectors costs at most $p^{2frh}$ choices, and any refinement argument costs at most $p^{fr}$ more. Multiplying this bound on $[Q:H]$ by $[H:R]$ gives the index estimate. The simultaneous quotient embeds in the product of the individual abelian quotients.
+\end{proof}
+\fi
+
+\section{Reading a color on vectors}\label{sec:matrix-cosets}
+\ifoutline\else
+
+A frame nearly specifies a point of the orbit. It leaves an abelian group of choices which must be made compatibly at different frames. We use the paired arrays of \citet[Lemma~E.2.6]{CL26}. The root descriptions above let us use two additional vectors to form an array, even when a form is present.
+
+% PP Pseudo-Proofs/4_matrix/4_cosets.md#4_matrix/4_cosets::def::tuples
+\begin{definition}\label{def:matrix-cosets-tuples}
+Take a product $P=\prod_iP_i$ of full groups, with named directions and pairings as in Definition~\ref{def:matrix-geometry-factors}. Write $E=\prod_i E_i$ for the product of their elementary subgroups. A named table assigns a color to every ordered tuple of vectors of designated direction types. Its arity is the tuple length.
+
+A list of tables includes their names as part of the input. An element acts simultaneously on all arguments in its respective directions, fixing table names and colors. A restricted domain can be recorded by a separate membership bit and an arbitrary common entry outside that domain.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/4_cosets.md#4_matrix/4_cosets::lem::vector_reading
+\begin{lemma}\label{lem:matrix-cosets-vector-reading}
+Suppose $E\Le Q\Le P$ is given by generators, and an explicit $Q$-orbit $Qx$ has two colorings with the target not invariant under $E$. Write $r_i$ for the natural dimensions, $p_i^{f_i}$ for the field sizes and
+\begin{equation*}
+    a_i=\log_{p_i}|Qx|=o(f_i r_i^2),
+\end{equation*}
+uniformly as $\min_i r_i\to\infty$. Put $h_i=O(1+a_i/(f_i r_i))$ for the deletion allowances in Proposition~\ref{thm:matrix-windows-support}.
+
+One can construct two tables of the same name and argument types, one for each coloring. Every original match in $Q$ matches the tables, and $E$ still changes the target table. Their arity is at most $2\sum_i h_i$ plus one argument for each required refinement and two additional arguments. The construction has bit cost at most
+\begin{equation*}
+    2^{O(\sum_i f_i r_i(1+h_i)\log p_i)}
+              (I+2)^{O(1)},
+\end{equation*}
+where $I$ bounds the explicit input size.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A lifted action.} Since $[E_i:E_i\cap Q_x]=|E_i x|\Le |Qx|$, applying Proposition~\ref{thm:matrix-windows-support} on each factor gives a product $R$ of supported groups fixing $x$. Find the frames by increasing the number of deleted coordinates on each factor. Enumerate the indicated vectors and possible refinements, and test the actual root generators of each candidate complement at $x$. The complementary spaces come from linear equations. Test the type by Lemma~\ref{lem:matrix-geometry-split}. This finds a suitable choice without making any assumption about compatibility of independently chosen coset representatives.
+
+Use the same point and frames for both colorings. Let $H$ stabilize the full frame data in $Q$. Then $A=H/R$ is abelian by Lemma~\ref{lem:matrix-windows-frame}. Give the coset sets $D=Q/H$ and $D'=Q/R$ the left $Q$-action.
+
+We have two $Q$-maps out of $D'$,
+\begin{equation*}
+    D\longleftarrow D'\longrightarrow Qx,\qquad
+    gH\longleftarrow gR\longmapsto gx.
+\end{equation*}
+Pull a coloring back to $\widetilde c$ on $D'$ along the second map. The fibers of the first are right $A$-torsors by $(gR)(hR)=ghR$, since $R$ is normal in $H$. This action commutes with the left $Q$-action. Only $R$ is required to fix $x$, so the coloring need not descend to $D$.
+
+\textup{(2)}\enspace \emph{Removing the abelian choices.} For $b\in D$, a short root $u$ on one factor, and a lift $d$ of $b$ to $D'$, record the following array up to a single common translation on its indices,
+\begin{equation*}
+    \bigl(\widetilde c(da),\widetilde c(uda)\bigr)_{a\in A}.
+\end{equation*}
+The orbit of the array under translation is independent of $d$. The two entries use the same shift. For example, if $A$ has order two and each fiber has one dark and one light point, a single fiber up to translation always has the same record. The paired array also detects whether the root carries dark to dark, as in Figure~\ref{fig:shifts}. Transport of the original colors implies transport of these records, with conjugation on the roots.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/shifts}
+\caption{The fibers $dA$ and $udA$ for $|A|=2$. Each row joins $da$ to $uda$ for a common index $a$. Filled and open circles denote the two colors.}
+\label{fig:shifts}
+\end{figure}
+
+Suppose the records of the target were invariant under $E$. Compare the records at $(b,u)$ and $(gb,gug^{-1})$ using $d$ and $gd$ as lifts. Let $A_b$ be the period subgroup of $a\mapsto\widetilde c(da)$. The first entries give, in additive notation for the shift and for each $g\in E$,
+\begin{equation*}
+    A_{gb}=A_b,\qquad
+    \widetilde c(gda)=\widetilde c\bigl(d(a+\delta_g(b))\bigr),
+             \qquad \delta_g(b)\in A/A_b.
+\end{equation*}
+The shift is unique modulo periods and, since $A$ is abelian, independent of $d$. In particular the shift found from the first entries is independent of $u$. The second entries compare the lifts $ud$ and $(gug^{-1})gd=gud$ with this same shift. Thus $\delta_g(ub)=\delta_g(b)$ since $A_{ub}=A_b$. Roots generate $E$. On each $E$-orbit of $b$ the shifts are therefore constant in $b$.
+
+For $g,k\in E$, applying the two shift rules gives
+\begin{equation*}
+    \delta_{gk}(b)=\delta_k(b)+\delta_g(kb)
+                   =\delta_k(b)+\delta_g(b)\quad\text{in }A/A_b.
+\end{equation*}
+Hence $g\mapsto\delta_g(b)$ is a homomorphism to an abelian group. It is zero by perfection of every factor in Lemma~\ref{lem:matrix-geometry-elementary}. This would make $\widetilde c$ invariant under $E$, contradicting the target condition by surjectivity of $D'\to Qx$.
+
+\textup{(3)}\enspace \emph{Ordinary vectors only.} Use a bit indicating one record color whose target class is moved by $E$, with the same name on the source. Enumerate $D$ as the orbit of the frame data. For a general linear root use the vector and functional of Definition~\ref{def:matrix-geometry-roots}, and for a form use the two root arguments there.
+
+Use every valid description, including different descriptions of a single root. Restrict to one factor name witnessing failure and set the indicator to zero on invalid descriptions and outside the orbit of the chosen frame. The enlarged domain still witnesses failure since every element of $Q$ transports descriptions.
+
+On a symplectic factor $i$ over a field $F_i$ of characteristic two, a refinement variable can be converted to a vector variable by the matrix
+\begin{equation*}
+    \bigl((-1)^{\Tr_{F_i/\F_2}(Q_0(v))}\bigr)_{Q_0,v}.
+\end{equation*}
+Include every refinement as a row. There are as many rows as columns. The entrywise product of distinct rows is the sign of the absolute trace of the square of a nonzero linear functional. Since trace is invariant under squaring, its entries sum to zero by additive character orthogonality. This is an invertible matrix over the rationals and it intertwines the natural actions on refinements and vectors. Indeed replacing $(Q_0,v)$ by $(Q_0\circ g^{-1},gv)$ fixes the displayed entry. Apply this matrix in each such coordinate, summing over the refinement index. The resulting integer values serve as ordinary colors and preserve both the necessary matches and the noninvariance.
+
+\textup{(4)}\enspace \emph{Cost.} The bounds in Lemma~\ref{lem:matrix-windows-frame} permit explicit orbit traversal, lifting the generators of the frame stabilizer and traversing its quotient by $R$. Membership in $R$ uses its generators on the natural spaces. To test a root at $x$, first express it in the given generators on the vector domains. Then evaluate the same program on $Qx$, by Proposition~\ref{thm:basics-groups-operations}. All factor choices are tested before their product is taken.
+
+One can find a moved record class by checking the root generators. Sorting over the common translations, traversing the indicated root arguments and carrying out the integer transforms all cost a fixed power of the sizes of these arrays. Transform entries need only the sum of the logarithms of the numbers of refinement choices plus a constant number of bits. These bounds give the stated time.
+\end{proof}
+
+A match of the tables need not match the original colors. We will use the tables to restrict a search in which each remaining case is still tested on the original strings. Our next task is to keep track of the dimension lost in such restrictions, even when the fields and the simple layers change.
+\fi

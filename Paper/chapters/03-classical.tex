@@ -1,0 +1,528 @@
+\chapter{Classical groups and their natural actions}\label{ch:classical}
+\ifoutline\else
+Consider the action of $\SL_d(Q)$ on one-dimensional subspaces of $\F_Q^d$. A nonzero vector determines a point in this action. Its stabilizer fixes the point. Conversely, if $d\Ge2$, an element fixing the point may multiply the vector by any nonzero scalar, using the inverse scalar on a second basis vector. Over $\F_2$ the two stabilizers coincide. There are $(Q^d-1)/(Q-1)$ points. Thus for $d\Ge2$ the number of bits needed to write down the vector is at most a constant times the logarithm of the number of points.
+
+We shall need this conclusion for a transitive action of degree $b$ given only on generators, possibly for a product of groups. Our substitute for a vector will be an ordered list, called a \emph{frame}. Its joint stabilizer must fix the given point. We shall ask also that this stabilizer be perfect. The list will take $O(\log b)$ bits, so we can afford to work on its whole orbit.
+
+The construction follows \citet[Appendix~B]{HJSub26}. We give the matrix arguments for finding a large supporting space, including the extra coordinate required for a symplectic group in characteristic two. Finally we use disjoint cycles in a natural action to study representations of small dimension. A central extension may act here, so the choice of lifts matters.
+\fi
+
+\section{The natural representations}\label{sec:basics-classical}
+\ifoutline\else
+
+We distinguish the field of matrix entries from the field parameter in the order of a classical group. In the unitary case the two degrees over the prime field differ by a factor of two.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::def::models
+\begin{definition}\label{def:basics-classical-models}
+Write $Q=p^f$ for the size of the matrix field and $V$ for the natural space of dimension $d$. Our \emph{natural groups} $C$ in large dimension are the following perfect groups.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Type & Group and space\\
+\midrule
+Linear & $\SL(V)$\\
+Unitary & $\SU(V)$ for a nonsingular Hermitian form, with $Q$ a square\\
+Symplectic & $\Sp(V)$ for a nonsingular alternating form\\
+Orthogonal & $\Omega(V)=O(V)'$ for a quadratic form with nonsingular polar form\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+The image modulo scalars is the nonabelian simple group $T$ of this model. For odd orthogonal dimension in characteristic two we use the symplectic model of the same simple group. The unitary field parameter in an order formula is $\sqrt Q$. Elsewhere it is $Q$.
+
+For a direct sum $V=U\oplus W$ in linear type a group on $W$ is \emph{supported} on $W$ if extended by the identity on $U$. We specify the complement when using this term. For a form take a nonsingular $W$ and use $U=W^\perp$. In linear type we call $V$ and its dual $V^\vee$ the two signed spaces. The dual action is inverse transpose.
+\end{definition}
+
+We use the usual structure of the natural groups in dimension at least $16$, as in \citet[Definition~5.5 and Lemma~5.6]{YeChuLin}. In particular the center of $C$ consists of its scalar matrices. A lower bound on the dimension which is described as sufficiently large will always be absolute. We can increase it when passing from a space to large subspaces of it.
+
+For a group $T$ let $\Inn(T)$ be its group of inner automorphisms and $\Out(T)=\Aut(T)/\Inn(T)$. We use the following bounds, including the one used in Chapter~\ref{ch:actions} for the orbit of a subgroup.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::outer
+\begin{lemma}\label{lem:basics-classical-outer}
+For a nonabelian simple group $T$, its outer automorphism group is solvable of derived length at most four, and
+\begin{equation*}
+    |\Out(T)|\Le3\log\mu(T).
+\end{equation*}
+For $\Alt(j)$ with $j\Ge7$ the automorphisms are precisely those coming from $\Sym(j)$.
+\end{lemma}
+
+\begin{proof}
+These are \citet[Lemmas~4.7 and~4.20]{YeChuLin}. The order bound refers to the abstract group. It requires no enumeration of automorphisms.
+\end{proof}
+
+A large order compared with a given permutation degree permits a change to a natural representation. The simple group itself can have much larger order than any of the sets we construct.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::replacement
+\begin{lemma}\label{lem:basics-classical-replacement}
+Given a nonabelian simple section $T$ on a permutation cover of degree $m$, we can carry out one of the following tasks in deterministic polynomial time.
+\begin{itemize}[leftmargin=1.8em]
+\item List $T$ when $|T|\Le m^{128}$.
+\item Identify the natural action of an alternating group of degree greater than $24$.
+\item Identify a classical model with $d\Ge64$ and $Q^d<m^2$, its forms, perfect matrix group, projective map and actual generator lifts.
+\end{itemize}
+In the last two cases the algorithm transports the given generators and permits conversion in both directions, modulo the specified kernels.
+\end{lemma}
+
+\begin{proof}
+Obtain a faithful permutation representation on at most $m$ points by Proposition~\ref{thm:basics-groups-operations}. Keep the map to this faithful action and a lift in the original cover for each generator. Test the first bound by computing the order. If it holds, traverse the Cayley graph by the supplied generators.
+
+Otherwise apply the replacement algorithms of \citet[Theorems~9.1--9.3 and Convention~9.4]{Kantor85} to this faithful action. Its degree is at most $m$ and the order exceeds its eighth power. Order and parity in the replacement action detect the natural alternating case. Its degree exceeds $24$ since $24!/2<2^{128}$. In the remaining case those algorithms supply the standard basis, form, lifts of the generating permutations and a perfect linear group inducing the projective action, with $|V|<m^2$. If $d<64$, then
+\begin{equation*}
+    |T|\Le Q^{d^2}<m^{2d}\Le m^{126},
+\end{equation*}
+a contradiction. If $D$ is the full scalar preimage of that projective group and $P$ is a perfect group inducing it, then $D=P Z$ with $Z$ scalar, whence $D'=P$. This characterizes the perfect matrix group uniquely.
+
+In particular any ambiguity in the scalar of a projective lift is harmless. Adjoin all scalar matrices to the arbitrary generator lifts, representing the result faithfully on $V$. This constructs $D$ on fewer than $m^2$ points. Take its derived group and lift the given projective generators \emph{inside} that derived group by Proposition~\ref{thm:basics-groups-operations}. Thus the available lifts lie in the perfect matrix group itself.
+
+For the reverse operation evaluate a matrix on the projective points and express its image as a straight-line program in the projective generators. Evaluate the program on the original permutations. The same argument works in the alternating action.
+\end{proof}
+
+The model produced by replacement need not be the one initially supplied. We give the degree and order estimates also for a prescribed model. We retain the intermediate degree estimate since we will use it when deciding whether we can list the vectors of a space.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::minimum
+\begin{lemma}\label{lem:basics-classical-minimum}
+For every nonalternating nonabelian simple group $T$,
+\begin{equation*}
+    \log|T|\Le128(\log\mu(T))^2.
+\end{equation*}
+For any specified natural model of dimension $d\Ge16$ we also have
+\begin{equation*}
+    d^2\log Q\Le64\log |T|,\quad
+    \log|T|\Le d^2\log Q,\quad
+    d\log Q=O(\log\mu(T)).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:basics-classical-replacement} to a faithful action of degree $\mu(T)$. In the list case we have $\log|T|\Le128\log\mu(T)$. Otherwise, since $T$ is nonalternating, the resulting model satisfies $d\log Q\Le2\log\mu(T)$. Since $\log Q\Ge1$, counting matrices gives
+\begin{equation*}
+             \log|T|\Le d^2\log Q\Le4(\log\mu(T))^2.
+\end{equation*}
+This proves the bound promised in \eqref{eq:cut-degree}.
+
+Now take the prescribed model. Put $q_0=\sqrt Q$ in unitary type and $q_0=Q$ otherwise. For the linear group take $j=d$. For a form write the space as $j$ hyperbolic pairs and an anisotropic remainder of dimension at most two. The two vectors of a hyperbolic pair are singular, or isotropic for a bilinear or Hermitian form, and pair to one. Distinct pairs are orthogonal. In particular $j\Ge(d-2)/2$.
+
+As in \citet[Lemma~5.6]{YeChuLin}, use $\SL_j(q_0)$ on the first vectors, acting on their partners by inverse transpose and fixing any remainder. In unitary type the entries lie in the fixed field. In orthogonal type the subgroup lies in the derived group by perfection. In all types its upper unitriangular subgroup injects into $T$, since no nonidentity element of that subgroup acts by a scalar. Thus
+\begin{equation*}
+          \log|T|\Ge \frac{j(j-1)}{2}\log q_0
+                     \Ge \frac{d^2}{64}\log Q.
+\end{equation*}
+The upper bound follows by counting all matrices as before.
+
+In the complex permutation representation of degree $\mu(T)$ restrict to the additive group of the first row above the diagonal in $\SL_j(q_0)$. Some nontrivial character must occur, by faithfulness. Under the trace pairing its parameter is a nonzero column in $\F_{q_0}^{j-1}$. The special linear group on the remaining coordinates is transitive on such columns, since we can correct the determinant on a complementary vector. All these characters therefore occur and each needs at least one dimension. We have proved
+\begin{equation}\label{eq:row-degree}
+                  q_0^{j-1}-1\Le\mu(T),\qquad 2j\Ge d-2 .
+\end{equation}
+As $Q\Le q_0^2$, this gives the last estimate.
+\end{proof}
+
+For alternating groups we can also handle the list case constructively.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::alternating
+\begin{lemma}\label{lem:basics-classical-alternating}
+For an identified simple alternating section of degree $j\Ge7$, given on a cover of degree $m$, we can compute the natural action in polynomial time in $m$ and the input length. We can convert an isomorphism between two such natural groups to a bijection of their letters at the same cost.
+\end{lemma}
+
+\begin{proof}
+If needed in the list alternative of Lemma~\ref{lem:basics-classical-replacement}, list the standard group as well. For odd $j$ take $(1\,2\,\ldots\,j)$ and $(1\,2\,3)$. For even $j$ take $(1\,2\,\ldots\,j{-}1)$ and $(1\,2\,j)$. Conjugating the three-cycle by powers of the longer cycle gives consecutive triples in the first case and triples containing $j$ and two cyclic neighbors in the second.
+
+Starting with three letters, we adjoin each new letter on a triple with two old ones. Conjugating that triple and its inverse by the old alternating group gives every triple using the new letter and two old letters, since that group acts transitively on unordered pairs. Thus these two permutations generate in each case.
+
+Try the two images in the given list. For each choice, propagate the map on the standard group by generator traversal. Check well-definedness, bijectivity and products, so one valid candidate gives the action. By Lemma~\ref{lem:basics-classical-outer} an isomorphism of the natural groups comes from a bijection of letters. To find it, try the image of one letter and propagate along the generators, checking equivariance and bijectivity. Here $j\Le m$ by the order bound $|\Alt(j)|>(j-1)!$.
+\end{proof}
+\fi
+
+\section{A large subspace for the special linear group}\label{sec:classical-compression}
+\ifoutline\else
+
+Let $J\Le\SL_m(Q)$ have index $B$. The intersection of $J$ with a group of rectangular shears is an additive subgroup of index at most $B$. We work first with the annihilator of this subgroup. The ranks of its matrices will be small. The following argument of \citet[Appendix~B]{HJSub26} converts these separate rank bounds to a common restriction of the domain and range.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::compression
+% Taking the annihilator of W_0 gives the common zero rectangle.
+% PP Pseudo-Proofs/4_matrix/3_windows.md#4_matrix/3_windows::lem::rectangle
+\begin{lemma}\label{lem:basics-classical-compression}
+Let $U,W$ be vector spaces over $\F_Q$ and $\cM\Le\Hom_{\F_Q}(U,W)$ an additive subgroup. If all its members have rank at most $r$, there exist $U_0\Le U$ and $W_0\Le W$ with
+\begin{equation*}
+    \codim U_0\Le2r,\qquad \dim W_0\Le2r,\qquad
+         \cM U_0\subseteq W_0.
+\end{equation*}
+In particular, $\cM$ need only be a vector space over the prime field.
+\end{lemma}
+
+\begin{proof}
+Start with $U$ and the zero subspace of $W$. While possible, choose a member $Z_i$ whose map on the remaining domain modulo the current target subspace has positive rank $b_i$. Replace the remaining domain by the kernel of that map and adjoin its image to the target, using representatives in $W$. This removes $b_i$ domain dimensions and adds $b_i$ target dimensions.
+
+In the domain choose a basis of a complement to each new kernel in the previous domain. In the target choose representatives of a basis of each new image. Complete the two bases at the end. On deleting the first $i-1$ row and column blocks of $Z_i$, only the invertible $b_i\times b_i$ block at $(i,i)$ remains nonzero.
+
+Work backwards, choosing at step $i$ whether to add $Z_i$ to the sum. Let $D$ be the invertible submatrix already obtained on the later blocks. Include the $i$th row and column blocks. We have the two choices
+\begin{equation*}
+   \begin{pmatrix} A&B\\ C&D\end{pmatrix},\qquad
+   \begin{pmatrix} A+R&B\\ C&D\end{pmatrix},
+\end{equation*}
+where $R$ is the invertible block of $Z_i$. The two Schur complements of $D$ differ by $R$. For the initial step the submatrix $D$ is empty. The ranks of the complements sum to at least $b_i$ by subadditivity. Choose one of rank at least $b_i/2$ and enlarge the invertible minor using an invertible minor of this complement. At the end we have a sum in $\cM$ of rank at least $\frac12\sum_i b_i$. This proves both dimension inequalities. Termination gives the inclusion.
+\end{proof}
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::support
+\begin{lemma}\label{lem:basics-classical-support}
+For $J\Le\SL_m(Q)$ of index $B$, with $m\Ge6$, there is a decomposition $V=U\oplus W$ such that the full supported $\SL(W)$ lies in $J$ and
+\begin{equation*}
+    \dim U=O\bigl((\log_Q B)/m\bigr).
+\end{equation*}
+Here $\SL(0)$ is trivial. Equivalently the simultaneous pointwise stabilizer in $\SL_m(Q)$ of $U$ and the covectors annihilating $W$ lies in $J$.
+\end{lemma}
+
+\begin{proof}
+Write $V=V_1\oplus V_2\oplus V_3$ with summand dimensions differing by at most one. For $i\ne j$ extend a map $Y:V_j\to V_i$ by zero on the other blocks. Let $A_{ij}$ consist of the maps $Y:V_j\to V_i$ for which the shear $I+Y$ is in $J$. This is an additive space of codimension at most $L=\log_p B$ over $\F_p$, since the cosets in the shear group inject into the ambient cosets. For distinct indices $i,a,j$ the block multiplication rule gives
+\begin{equation*}
+     [I+X,I+Y]=I+XY\qquad (X\in A_{ia},\ Y\in A_{aj}).
+\end{equation*}
+In particular $A_{ia}A_{aj}\subseteq A_{ij}$.
+
+Use the perfect scalar pairing
+\begin{equation*}
+    \langle Z,Y\rangle=
+      \Tr_{\F_Q/\F_p}
+                     \tr_{V_j}(ZY),
+    \qquad Z:V_i\to V_j,\quad Y:V_j\to V_i.
+\end{equation*}
+For $Z\in A_{ij}^\perp$ the map $X\mapsto ZX$ sends $A_{ia}$ into $A_{aj}^\perp$. The image on $A_{ia}$ has prime dimension at most $L$, and extending the domain to all $X$ adds at most $L$. Counting the columns of $X$ independently gives
+\begin{equation*}
+             f(\dim V_a)\rank_Q Z\Le2L,\qquad
+             \rank_Q Z=O\bigl(L/(fm)\bigr).
+\end{equation*}
+
+By Lemma~\ref{lem:basics-classical-compression} all these $Z$ take a common large space $W_{ij}\Le V_i$ into a small space $U_{ji}\Le V_j$. Both the codimension and dimension losses are $O(L/(fm))$. Every $Y$ mapping into $W_{ij}$ and annihilating $U_{ji}$ satisfies $(ZY)^2=0$. Consequently $Y$ pairs to zero with the entire annihilator and lies in $A_{ij}$.
+
+In each $V_i$ intersect its two large spaces and sum its two small spaces. Inside the intersection take a complement $W_i$ to its intersection with that sum. Extend the sum to a complement $U_i$ of $W_i$. We have $\dim U_i=O(L/(fm))$. When $L$ is below a sufficiently small fixed multiple of $fm^2$ all three $W_i$ are nonzero. All cross-block elementary matrices between the $W_i$ now belong to $J$ and fix the $U_i$.
+
+Commuting two cross-block matrices through a third coordinate outside the block gives each within-block elementary matrix. The elementary matrices generate the special linear group by row elimination. Indeed two scaled exchanges of determinant one give each required diagonal pair, and a scaled exchange is a product of three shears. Take $W=\bigoplus W_i$, $U=\bigoplus U_i$. For larger $L$ take $U=V$ and $W=0$, since then $m=O(L/(fm))$. Finally an element fixing both specified signs fixes $U$, preserves $W$ and has determinant one on $W$, proving the equivalence.
+\end{proof}
+\fi
+
+\section{Forms and their elementary transformations}\label{sec:classical-parity}
+\ifoutline\else
+
+With a form present, a shear on one subspace has to be accompanied by a shear on its partner. The group these transformations generate depends on the form and sometimes on the characteristic. First we give two tests which detect the difference between the full and the derived orthogonal groups. The polar form of a quadratic form $P$ is
+\begin{equation*}
+                 B(u,v)=P(u+v)-P(u)-P(v).
+\end{equation*}
+All the quadratic spaces used below have nonsingular polar form. A split space of dimension $2n$ is the orthogonal sum of $n$ hyperbolic planes.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::parity
+\begin{lemma}\label{lem:basics-classical-parity}
+Let $P$ be such a quadratic form. On a split nonsingular summand write $s_i$ for the exchange of partners in one hyperbolic pair $e_i,f_i$, and $d_i(a)$ for scaling $e_i$ by $a\ne0$ and $f_i$ by $a^{-1}$. Both maps fix all the other pairs.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item In any characteristic $g\mapsto \rank(g-I)\bmod 2$ is a homomorphism on $O(P)$. It is unchanged by extending by the identity on an orthogonal summand. An exchange has value one.
+\item In odd characteristic there is a homomorphism $O(P)\to\F_Q^\times/(\F_Q^\times)^2$ taking $d_i(a)$ to the square class of $a$, also after such an extension.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In a split quadratic space of dimension $2n$, define the distance of two totally singular $n$-spaces by
+\begin{equation*}
+    \delta(X,Y)=n-\dim(X\cap Y).
+\end{equation*}
+If $X,Y$ meet in a hyperplane $D$, then for each such $Z$ the distances to $Z$ differ in parity. Indeed $Z=Z^\perp$ and
+\begin{equation*}
+    \dim(Z\cap D^\perp)=1+\dim(Z\cap D).
+\end{equation*}
+This follows by computing the rank of the pairing between $Z$ and $D$. The image of $Z\cap D^\perp$ in the hyperbolic plane $D^\perp/D$ is a singular line. The two possible lines are exactly $X/D,Y/D$. Hence one intersection dimension is $\dim(Z\cap D)+1$ and the other is $\dim(Z\cap D)$.
+
+For arbitrary $X,Y$ pass to $(X\cap Y)^\perp/(X\cap Y)$. There the images of $X,Y$ are paired complementary spaces. Exchanging partners one by one gives a chain of length $\delta(X,Y)$ with successive intersections of codimension one. Lifting and applying the preceding parity test yields
+\begin{equation*}
+    \delta(X,Z)\equiv\delta(X,Y)+\delta(Y,Z)\pmod 2.
+\end{equation*}
+Apply this to the graphs of $1,g,gh$ in the orthogonal sum of $P$ with $-P$. This sum is split, since even the first graph is totally singular of half its dimension. The three distances are $\rank(g-I)$, $\rank(h-I)$ and $\rank(gh-I)$. This proves additivity. The assertions about extensions and exchanges follow by taking ranks.
+
+For the second assertion assume the characteristic is odd. A reflection in a vector $u$ of nonzero quadratic value takes $v$ to $v-B(v,u)u/P(u)$. Reflections generate the full orthogonal group. Given a nonsingular vector $v$ and its image $w$, either $v-w$ has nonzero value or $v+w$ does since the two values sum to $4P(v)$. A reflection takes $w$ to $v$ in the first case and to $-v$ in the second. In the second case reflect again in $v$. Continue on $v^\perp$.
+
+In the Clifford algebra defined by $u^2=P(u)$ one has $uv+vu=B(u,v)$. An orthogonal basis $e_i$ gives a basis of increasing square-free monomials in the algebra. Indeed the relations give spanning. For independence let $e_i$ act on the exterior algebra by exterior multiplication plus $P(e_i)$ times contraction by the dual basis vector. These satisfy the relations, and increasing monomials applied to $1$ give distinct exterior basis elements.
+
+A reflection acts on vectors by $v\mapsto-uvu^{-1}$. If a product of reflections is the identity, the number of factors is even by the determinant. The product of their vectors is then an even unit commuting with every vector. Such a unit is scalar. In fact conjugation by $e_i$ negates each even monomial containing $e_i$ and fixes the other even monomials.
+
+Multiply the element represented by this word by the product in reverse order. Reversal preserves the defining relations and fixes scalars. Thus the result is both a scalar square and the product of the quadratic values. Thus multiplying their square classes gives a well-defined homomorphism. On a hyperbolic plane with $P(xe+yf)=xy$, the product of reflections in $e+f$ and $e+af$, applying the latter first, gives $d_i(a)$. Both vectors still have the same values in the ambient form.
+\end{proof}
+
+We next work on a split space, with column coordinates $(x,y)$ in its two paired halves. Write $E_{ij}$ for the matrix with its only nonzero entry a one at $(i,j)$.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::def::packets
+\begin{definition}\label{def:basics-classical-packets}
+Use two halves of dimension $m$, with $m\Ge 5$. In orthogonal type use $P(x,y)=x^{\mathsf T}y$. In symplectic type use the alternating pairing $x^{\mathsf T}y'-y^{\mathsf T}x'$. In unitary type use the Hermitian pairing $x^*y'+y^*x'$. Write $*$ for transpose, with conjugation in unitary type. The Levi maps and two sets of shears are
+\begin{equation*}
+    L(A)=\begin{pmatrix}A&0\\0&A^{-*}\end{pmatrix},\quad
+    X(M)=\begin{pmatrix}I&M\\0&I\end{pmatrix},\quad
+    Y(M)=\begin{pmatrix}I&0\\M&I\end{pmatrix}.
+\end{equation*}
+Here $A^{-*}=(A^*)^{-1}$. Substitution into the forms shows that we must take $M$ alternating in orthogonal type, symmetric in symplectic type and skew-Hermitian in unitary type. An alternating matrix has zero diagonal, including in characteristic two. We use the orthogonal choice in characteristic two inside a symplectic space when a quadratic refinement has been specified. For a partition of the indices into two nonempty parts $I,J$, a \emph{linked rectangle} allows $M_{I,J}$ to vary freely. The form determines $M_{J,I}$. Both diagonal blocks are zero.
+\end{definition}
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::linked
+\begin{lemma}\label{lem:basics-classical-linked}
+Let $J$ be generated by all $L(A)$ for $A\in\SL_m(Q)$ and by the upper and lower shears for one linked rectangle. It is the full special unitary group in unitary type, the full symplectic group in odd characteristic for symplectic type, and the derived orthogonal group for the orthogonal choice. The last case includes a split quadratic refinement of an alternating form in characteristic two.
+
+For the orthogonal choice, suppose this split space is a nonsingular summand of a larger quadratic space. Its derived orthogonal group is precisely the subgroup of the ambient derived orthogonal group fixing the perpendicular summand pointwise.
+\end{lemma}
+
+\begin{proof}
+Permutation matrices with one sign adjusted to determinant one transport any ordered pair of distinct indices to any other. They give every allowed off-diagonal pair of entries, since the free entry runs over the full field. The upper shears add their parameters, and
+\begin{equation*}
+    L(A) X(M)L(A)^{-1}=X(AMA^*).
+\end{equation*}
+In symplectic type in odd characteristic, for a pair with entries $1,1$ at $(i,j),(j,i)$, take $A=I+tE_{ij}$. Subtracting the original parameter isolates diagonal entry $2t$. For the skew-Hermitian pair $1,-1$ the entry is $\bar t-t$, ranging over the trace-zero space. The lower calculation uses $A^{-*}$ in place of $A$, which ranges over the same special linear group. Thus $J$ contains every allowed shear in both directions.
+
+The group is perfect. Every $L(A)$ with $A\in\SL_m(Q)$ lies in $J^\prime$ by perfection of $\SL_m(Q)$. For a parameter supported on $(i,j),(j,i)$ and $k$ distinct from $i,j$, the commutator of $L(I+tE_{ki})$ with $X(M)$ has parameter supported on $(k,j),(j,k)$ with free entry $tM_{ij}$. This gives every off-diagonal pair in $J^\prime$. The diagonal calculation puts every allowed diagonal generator in $J^\prime$. The lower shears obey the same relations.
+
+For symplectic groups in odd characteristic and for unitary groups take a nonzero allowed diagonal entry $a$. On pair $i$ we obtain
+\begin{equation*}
+    X(aE_{ii})Y(-a^{-1}E_{ii})X(aE_{ii})
+       =\begin{pmatrix}0&a\\-a^{-1}&0\end{pmatrix}.
+\end{equation*}
+Taking the product of one such exchange with the inverse of another supplies the missing Levi determinants. In the unitary group a Levi element has determinant one on the full space exactly when $\det A$ lies in the fixed field, and that field's nonzero scalars are ratios of nonzero trace-zero elements. In the symplectic case all determinants on the first half are available. A block upper triangular isometry factors into this Levi and a shear by direct substitution in the form. We have obtained the stabilizer of the first half.
+
+Let $U$ be the image of the first half under an arbitrary isometry of the group being considered. Use $L(A)$ to make the second projection of $U$ a coordinate space. We can choose $\det A=1$ since a diagonal matrix preserves a coordinate space. Its annihilator in the first half is exactly the intersection with the first half, by the dimension formula and isotropy. Modulo that intersection $U$ is the graph of a map from the projected coordinates to their first partners. Isotropy gives exactly the allowed shear condition there. Extend by zero and clear this map by a shear. The exchanges just obtained send the result to the first half. This proves the two full-group assertions.
+
+For a split quadratic space the graph condition includes zero diagonal, by singularity on the coordinate vectors. The same graph reduction still applies. Adjoining single-pair exchanges $s_i$ and scalings $d_i(a)$ as in Lemma~\ref{lem:basics-classical-parity} therefore generates the full orthogonal group. The subgroup $J$ is normal there. Indeed its elementary generators are all linked additions of one basis vector to another from a different pair, with the opposite addition of the partners forced by the form. Exchanges permute these types and scalings change their parameters.
+
+The quotient is abelian. Two scalings of the same parameter on different pairs have the same class by the Levi. The exchanges have the same class by conjugation with even permutations of the pairs. Maps supported on distinct pairs commute, so the scaling and exchange classes commute as well. By perfection $J=O(P)'$.
+
+For the assertion about the ambient group, a class on the summand is represented by at most one exchange and one scaling. Conjugating a scaling by the exchange inverts it, so every square scaling lies in $J$. A scaling has rank parity zero. In even characteristic every field element is a square. In either characteristic the first invariant in Lemma~\ref{lem:basics-classical-parity} excludes an odd exchange from the ambient derived group. In odd characteristic the second excludes a nonsquare scaling. Conversely all commutators on this summand extend by the identity to commutators on the ambient space. This proves the assertion.
+\end{proof}
+\fi
+
+\section{A vector for the orthogonal subgroup}\label{sec:classical-orientation}
+\ifoutline\else
+
+Let $P$ be split in characteristic two. Preserving its polar form $B$ does not force preservation of $P$, and fixing $P$ still allows a single exchange of partners. We encode both the form and a choice between the two cosets of $O(P)'$ by one vector. This will allow us to use only linear actions in constructing the frame.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::orientation
+\begin{lemma}\label{lem:basics-classical-orientation}
+Let the characteristic be two and $\dim V=2m$ with $m\Ge5$. For a split quadratic form $P$ on $V$ with polar form $B$, the symplectic group of $B$ has a linear action on a space of dimension $\dim V+2$ with a vector whose stabilizer is $O(P)'$. Matrices for this action are computable in polynomial time in the dimension and field size.
+\end{lemma}
+
+\begin{proof}
+Define $c_g\in V$ by
+\begin{equation*}
+    B(ga,c_g)^2=P(ga)+P(a)
+    \quad\text{for all }a\in V.
+\end{equation*}
+The right side has zero polar form and its square root is linear over this perfect field. Nonsingularity gives a unique $c_g$. Comparing the values at $gha$, $ha$ and $a$ gives
+\begin{equation}\label{eq:quadratic-cocycle}
+                         c_{gh}=g c_h+c_g .
+\end{equation}
+
+We need a solution of $t^2+t=P(c_g)$. Use $\chi(x)=(-1)^{\Tr(x)}$ with absolute trace and put $S=\sum_{a\in V}\chi(P(a))$. Summing first over the second half gives $S=Q^m$, since the inner sum vanishes unless the first coordinate vector is zero. By $\chi(z^2)=\chi(z)$,
+\begin{equation*}
+   S=\sum_{a\in V}\chi\bigl(P(ga)+B(ga,c_g)\bigr)
+    =\chi(P(c_g))\sum_{a\in V}\chi\bigl(P(ga+c_g)\bigr)=\chi(P(c_g))S.
+\end{equation*}
+Thus $P(c_g)$ has trace zero. The additive map $t\mapsto t^2+t$ has kernel of order two and image the trace kernel.
+
+For each of the two solutions put
+\begin{equation*}
+    T_{g,t}(a,u,w)=
+    \bigl(ga+c_g w,\ u+B(ga,c_g)+tw,\ w\bigr).
+\end{equation*}
+Substitution in $P(a)+u^2+uw$ cancels the two occurrences each of $B(ga,c_g)^2$ and $B(ga,c_g)w$, leaving the coefficient $P(c_g)+t^2+t=0$ of $w^2$. By \eqref{eq:quadratic-cocycle} and bilinearity,
+\begin{equation*}
+         T_{g,t}T_{h,s}=T_{gh,t+s+B(gc_h,c_g)} .
+\end{equation*}
+The new parameter solves the equation for $gh$ since the product preserves the form.
+
+The two choices over $g$ differ by the shear $(u,w)\mapsto(u+w,w)$ of odd rank parity relative to the identity. The polar form on the enlarged space is nonsingular. By Lemma~\ref{lem:basics-classical-parity} exactly one choice is even, and the product law makes the even lift a homomorphism. Fixing $(0,0,1)$ forces $c_g=0$ and $t=0$. This means precisely that $g$ preserves $P$ and has even rank parity. In the split space the even group is $O(P)^\prime$, by the calculation of the quotient in Lemma~\ref{lem:basics-classical-linked}. The displayed computations use linear equations, a field search and a rank calculation.
+\end{proof}
+\fi
+
+\section{Frames for one group and for a product}\label{sec:classical-frame}
+\ifoutline\else
+
+We now return to a subgroup of index $b$. A list of vectors with stabilizer in this subgroup gives an equivariant map onto the coset space. We bound the length of the list in prime-field coordinates. This allows us to sum costs even if the fields of definition differ.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::def::frame
+\begin{definition}\label{def:basics-classical-frame}
+Let $C$ be a natural group of sufficiently large dimension. An empty frame leaves the full group. We also allow a full basis, leaving the trivial group. For other frames use a decomposition with a large supported summand $W$ and a complement $U$. A linear frame names an ordered basis of $U$ and the corresponding ordered dual basis on $U$ vanishing on $W$. For a form we take $W$ split and $U=W^\perp$, and name an ordered basis of $U$.
+
+In symplectic type in characteristic two choose a split quadratic refinement, split also on the two summands, and include the vector of Lemma~\ref{lem:basics-classical-orientation} for this refinement. This additional vector is required only for the frames other than the empty frame and the full basis. The \emph{cost} is the sum of the prime dimensions of the named vector spaces, once per named vector or covector. Thus a single vector over the full matrix field in dimension $d$ costs $fd$. A product frame is the concatenation of the frames on its factors.
+\end{definition}
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::single_frame
+\begin{lemma}\label{lem:basics-classical-single-frame}
+If $H\Le C$ has index $b$, then there is a frame of cost $O(\log_p b)$ whose pointwise stabilizer is perfect and lies in $H$. It can be chosen with
+\begin{equation*}
+    \dim U=O\Bigl(\frac{\log_Q b}{d}\Bigr).
+\end{equation*}
+Here the empty frame has $U=0$ and the full basis has $U=V$. If $H$ is proper then $d\log Q=O(\log b)$.
+\end{lemma}
+
+\begin{proof}
+For $H=C$ take the empty frame. A proper $H$ has proper image in $T$. Indeed if $C=H Z(C)$ then $C=C'\Le H$. Use Lemma~\ref{lem:basics-classical-minimum} to deduce $d\log Q=O(\log b)$. Write $\lambda=(\log_Q b)/d$. Thus $1=O(\lambda)$ for $H<C$. If $\lambda$ is at least a fixed small positive multiple of $d$, a full basis costs $fd^2=O(\log_p b)$ and suffices. For smaller $\lambda$ in linear type use Lemma~\ref{lem:basics-classical-support} and list the two bases at cost $2fd\dim U=O(\log_p b)$. We may assume the remaining ranks exceed every fixed minimum in Lemma~\ref{lem:basics-classical-linked} by taking the multiple sufficiently small and the original dimension sufficiently large.
+
+For a form choose hyperbolic halves $E,F$ with their natural pairing and an anisotropic remainder of dimension at most two. For a symplectic group in even characteristic choose the split quadratic form on these pairs for the calculation. Divide the pairs into two parts of nearly equal size, writing $E=E_1\oplus E_2$ and $F=F_1\oplus F_2$.
+
+Use one special linear group on $E$ and one on $E_1\oplus F_2$, acting on the opposite spaces by the paired rule. For the second group use partners $F_1\oplus E_2$ with a minus on the exchanged partners for the alternating pairing. These maps preserve the respective forms and belong to the required group by perfection. The two choices let us obtain the linked rectangle of Definition~\ref{def:basics-classical-packets} from ordinary shears, as in Figure~\ref{fig:halves}.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/halves}
+\caption{The first half is shaded. Vertical lines pair summands. Each elementary addition forces one on the partners. On the right the arrows go from $F_2$ to $E_1$ and from $F_1$ to $E_2$.}
+\label{fig:halves}
+\end{figure}
+
+Each intersection with $H$ has index at most $b$. Apply Lemma~\ref{lem:basics-classical-support} on both of these half spaces. In each of the four quarters there are two restrictions to impose, one from each application. If the quarter is in the first half of that application intersect it with the retained space. On the partner side intersect with the annihilator of the omitted part. Each restriction costs codimension $O(\lambda)$ because the half dimensions are $\Theta(d)$.
+
+Within each original pair of quarters the restricted pairing has rank at least the quarter dimension minus the sum of the two codimension losses. Choose complements to its two radicals. The resulting spaces $E_i^\circ,F_i^\circ$ are perfectly paired. Let $W$ be their total direct sum. We have $\dim W^\perp=O(1+\lambda)=O(\lambda)$. Both full special linear groups on the two smaller mixed choices of halves now lie in $H$ with support $W$. To see this for either choice of halves, let $A$ be the omitted part in the first half in the corresponding application of Lemma~\ref{lem:basics-classical-support}. The new first half is contained in the old retained part, and its chosen partners annihilate $A$. Inside the original first half, the annihilator of the chosen partners contains $A$ and is a complement to the new first half. Extending determinant-one maps by the identity on this complement gives elements of the earlier supported special linear group. Their action on the opposite half is the paired action, trivial on the annihilator of the new first half.
+
+The second of these groups gives the linked off-diagonal additions across the two parts, in both directions. For instance a shear from $F_2^\circ$ to $E_1^\circ$ has its other entry from $F_1^\circ$ to $E_2^\circ$, with the partner sign and conjugation forced by the form. The reverse shear gives the lower rectangle. Thus Lemma~\ref{lem:basics-classical-linked} supplies the full supported perfect group, using the split quadratic form in the symplectic case in characteristic two.
+
+For the latter case the refinement on $W$ extends by the original split refinement on $W^\perp$. By Lemma~\ref{lem:basics-classical-orientation} the additional vector and the complement basis impose exactly the supported derived orthogonal group. In orthogonal type use the summand assertion of Lemma~\ref{lem:basics-classical-linked}. In unitary type the determinant condition restricts to the same condition on $W$, and in symplectic type in odd characteristic there is no determinant restriction to add.
+
+The complement entries cost $O(fd\lambda)=O(\log_p b)$. An extra orientation entry costs $f(d+2)$, absorbed by the bound for a proper $H$. This proves the claim.
+\end{proof}
+
+There is a difficulty in passing to a product. A diagonal group in $C\times C$ projects onto both factors, although a nonidentity transformation supported on one factor alone never belongs to it. We isolate the two projection chains used in the product argument of \citet[Appendix~B]{HJSub26}. They will also apply to groups for which we have no natural representation.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::projections
+\begin{lemma}\label{lem:two-projections}
+Let $H$ have index $b$ in a product $\prod_{i=1}^s C_i$ of finite groups. Let $A_i$ be the projection to $C_i$ of the elements of $H$ trivial on all earlier factors, and $B_i$ the corresponding projection with the later factors trivial. With $D_i=A_i\cap B_i$,
+\begin{equation}\label{eq:projections}
+    \prod_i[C_i:A_i]=\prod_i[C_i:B_i]=b,\qquad
+    \prod_i[C_i:D_i]\Le b^2,\qquad D_i'\Le H\cap C_i .
+\end{equation}
+Here we identify $C_i$ with the subgroup supported at $i$. In particular any perfect subgroup of $D_i$ occurs in $H$ on that factor alone.
+\end{lemma}
+
+\begin{proof}
+Take the kernel in $H$ on the first coordinate, then on the first two, and continue. The orders of the consecutive quotients are $|A_i|$, so $\prod_i|A_i|=|H|$. The reverse order gives the same equality with $B_i$. The map taking a coset of $D_i$ to the two cosets of $A_i,B_i$ is injective, proving the index inequality. For $a,a'\in D_i$, lift $a$ with all earlier components trivial and $a'$ with all later components trivial. At any other coordinate at least one lift is trivial. Their commutator therefore gives $[a,a']$ supported at $i$ in $H$. This proves the last inclusion, and every perfect subgroup of $D_i$ lies in its derived group.
+\end{proof}
+
+For the diagonal in $C\times C$ we have $A_1=B_2=C$, $A_2=B_1=1$, so equality can hold in the index bound of \eqref{eq:projections}. We will use $D_i$ in an existence argument only. Computing the intersection of the projections would be an additional algorithmic problem.
+
+% PP Pseudo-Proofs/1_basics/4_classical.md#1_basics/4_classical::lem::frames
+\begin{lemma}\label{lem:basics-classical-frames}
+Let $C_i$ be natural perfect groups of sufficiently large dimensions $d_i$ over fields of sizes $Q_i=p^{f_i}$, all of the same characteristic. For any subgroup $H\Le G=\prod_i C_i$ of index $b$ there is a product frame of cost $O(\log_p b)$ with perfect stabilizer inside $H$. Moreover
+\begin{equation*}
+    \sum_{C_i\not\Le H} f_i d_i=O(\log_p b).
+\end{equation*}
+Given generators of $G$ acting on the natural spaces and transitively on $b$ points with a point of stabilizer $H$ specified, we can construct such a frame $F$ and the equivariant map $gF\mapsto gH$ in time polynomial in $b$ and the input size. These assertions also apply after pulling back the action from any central quotient.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:two-projections} to $H$. In $D_i$ use Lemma~\ref{lem:basics-classical-single-frame} to find a perfect stabilizer of cost $O(\log_p[C_i:D_i])$. Each acts on its own factor in $H$, so their product lies in $H$. Their costs sum to $O(\log_p b)$ by \eqref{eq:projections}. Moreover if $C_i\not\Le H$ then $D_i<C_i$, so $f_i d_i=O(\log_p[C_i:D_i])$. This proves the two bounds.
+
+For the construction one need never form the $D_i$. First obtain the pure actions on the $b$ points. If $b<5$ every factor acts trivially by perfection. Otherwise a factor acting nontrivially has a proper point stabilizer, which projects properly modulo its center. Thus $\mu(T_i)\Le b$, where $T_i=C_i/Z(C_i)$. By \eqref{eq:row-degree}, $q_0^{j-1}-1\Le b$, $j\Ge(d_i-2)/2$ and $Q_i\Le q_0^2$. Hence
+\begin{equation*}
+    Q_i^{d_i}\Le (b+1)^{2d_i/(j-1)}\Le b^8,
+\end{equation*}
+for $d_i\Ge16$ and $b\Ge5$, since $2d_i/(j-1)\Le16/3$ and $b+1\Le b^{3/2}$. Omit all larger vector domains. Each omitted pure factor acts trivially on the $b$ points.
+
+If only mixed generators were given, represent the group on these points and the disjoint union of the remaining vector domains. For each retained factor take the pointwise kernel on the other vector domains by Proposition~\ref{thm:basics-groups-operations}. Its action on that factor and the $b$ points is exactly the required pure action. All these domains have polynomial size. Now check which pure factors fix the base point. On the others search the frames in order of cost, separately by factor. Enumerate vectors or covectors and test the direct sum or nonsingular complement conditions.
+
+In symplectic type in characteristic two the required refinements are among the $Q_i^{d_i}$ quadratic forms with the specified polar form, since their differences are squares of linear forms. The split condition can be tested by successively finding singular pairs and taking perpendicular complements. A search through all vectors in the current natural space suffices. One can also fix the original split refinement in Lemma~\ref{lem:basics-classical-single-frame} throughout.
+
+For any one prescribed shape of prime cost $c_i$ the array of tuples has at most $p^{c_i}$ entries. There are $d_i+1$ possible values of $\dim U$ and a bounded number of frame types. The length is at most $2d_i$, including both lists in a linear frame. For each candidate compute its orbit and stabilizer by generator traversal and Schreier generators, acting in parallel on the given $b$ points. Test whether the stabilizer fixes the base point. For a full basis this test is automatic. For a form require a split remaining part of the stated large dimension, or use the full basis. In linear type require the same dimension lower bound on the complement for a partial frame. These tests ensure perfection by Lemma~\ref{lem:basics-classical-linked}, Lemma~\ref{lem:basics-classical-orientation} and the natural group conditions.
+
+For each factor the search stops no later than its existence bound for $D_i$. The sum of those bounds is $O(\log_p b)$, and every used nonempty factor already satisfies $Q_i^{d_i}\Le b^{O(1)}$. Unused factors require no field search. The final orbit has size at most the product of the $p^{c_i}$, hence is polynomial in $b$. Propagating the base point together with the frame computes the stated map, well-defined by containment of stabilizers. For a quotient use precisely its original permutation action pulled back to the product, retaining the lifts of the generators.
+\end{proof}
+\fi
+
+\section{Central covers and disjoint cycles}\label{sec:basics-cycles}
+\ifoutline\else
+
+Let a family of disjoint cycles act on a module in characteristic prime to their orders. Over a splitting field the cycles act simultaneously by characters. If one of these characters is nontrivial on many cycles, permuting the cycles and reversing their orientations produces many different characters. This forces the dimension to be large. We give the argument for the tests in \citet[Appendix~B]{HJSub26}.
+
+Before applying it we must place the cycles in the group which acts on the module. In particular an orthogonal action can come from a group with an additional central involution.
+
+% PP Pseudo-Proofs/1_basics/5_cycles.md#1_basics/5_cycles::def::lifts
+\begin{definition}\label{def:basics-cycles-lifts}
+Let $S_i$ be the simple quotients of the natural groups $C_i$ of sufficiently large dimensions $n_i$ over fields of sizes $Q_i$. Write $\widetilde S_i$ for the universal perfect central cover of $S_i$. A perfect central cover of a perfect group $S$ is a surjection from a perfect group onto $S$ with central kernel. The universal one admits a homomorphism over $S$ onto every such cover. The map is unique by perfection. A perfect subgroup on a supported subspace in a natural group has a \emph{lifted subgroup} in the universal group, namely the derived group of its full preimage.
+\end{definition}
+
+% PP Pseudo-Proofs/1_basics/5_cycles.md#1_basics/5_cycles::lem::covers
+\begin{lemma}\label{lem:basics-cycles-covers}
+Every perfect central cover of $\prod_i S_i$ is an image of $\prod_i\widetilde S_i$ over that product. If $p_i$ is the defining characteristic of $S_i$, then $Z(\widetilde S_i)$ has order prime to $p_i$ and at most $4(Q_i+1)$.
+
+The map $\widetilde S_i\to C_i$ is an isomorphism except possibly for orthogonal type in odd characteristic, where its kernel is generated by a central involution. This involution belongs to the lift of the full supported $\Omega(W)$ for each nondegenerate subspace $W$ of dimension at least ten. Every homomorphism from a special linear group of sufficiently large dimension to the simple product lifts uniquely to its central cover. The lifts agree on common perfect subgroups where the original maps agree.
+\end{lemma}
+
+\begin{proof}
+In a central cover of a perfect group, the first derived group still maps onto the perfect group and is itself perfect. In fact the cover is the product of this derived group and the central kernel, so taking commutators gives the assertion. Maps on a perfect group agreeing after projection differ by a central-valued homomorphism and hence agree. This also shows that lifts of commuting perfect subgroups commute, by fixing one lift and considering its commutators with the other lifted group. In a perfect central cover the preimage of a central subgroup is central. Indeed commutators with one of its elements are central and give a homomorphism from a perfect group.
+
+In a perfect central cover of $\prod_i S_i$ take the derived groups of the preimages of the individual factors. They commute, map onto those factors and generate the cover when the cover is perfect, by the same argument. Apply universality to each separately.
+
+For the universal groups and the orders of their centers use \citet[Lemma~6.3(1)--(6)]{GKKL07}, in dimensions greater than eight. In linear and unitary types the scalar orders divide $Q_i-1$ or $\sqrt{Q_i}+1$. In symplectic type the order divides two and is one in characteristic two. In orthogonal type in even characteristic the universal center is trivial. In odd characteristic its order is two in odd dimension, and $\gcd(4,Q_i^n\mp1)$ in dimension $2n$ of type $+$ or $-$ respectively. These formulas give the stated bounds.
+
+We check the restriction of the spin involution directly to make clear which kernel is involved. Compare \citet[Lemma~6.3(7)]{GKKL07}. Work over $\F_Q$ in odd characteristic. The two reflection classes are indexed by square classes of the values, since scaling the vector leaves the reflection unchanged and equal values are conjugate by the construction in Lemma~\ref{lem:basics-classical-parity}. Each class is represented in a hyperbolic plane. The abelianization is thus generated by two involutions. The determinant and the square-class homomorphism together have image of order four, as is seen on these two classes. Their common kernel is therefore $O^\prime=\Omega$.
+
+In the Clifford algebra of the same proof take the even products of nonsingular vectors for which the product of the quadratic values is one. They give a central cover of $\Omega$ by conjugation. In fact the square class being trivial lets us scale one vector to make the product one. The kernel of conjugation is $\{\pm 1\}$, since an even element commuting with every vector is scalar, and its product with its reverse is one. In any nondegenerate summand of dimension at least ten, choose mutually orthogonal $e_1,e_2,e_3$ of value one in three different hyperbolic planes. Then
+\begin{equation*}
+    [e_1 e_2,e_2 e_3]=-1.
+\end{equation*}
+Both lifts act on the summand and are the identity on its orthogonal complement. This places the entire kernel in the derived lift of that summand. In particular the cover of the full perfect $\Omega$ is perfect. Consequently its map to $\Omega/Z(\Omega)$ also has central kernel.
+
+To identify this double cover with the universal one, it remains to compute the scalar center of $\Omega$. In odd dimension $-I$ has determinant $-1$. In dimension $2n$ the square class of the product of the values of an orthogonal basis is that of $(-1)^n$ in split type, and differs from it by a nonsquare in nonsplit type. Indeed an anisotropic plane with diagonal values $a,b$ has $-ab$ nonsquare.
+The product of the basis reflections is $-I$. Its square class is therefore trivial exactly when $Q^n\equiv\pm1\pmod 4$ for the corresponding sign. This decides when $-I\in\Omega^\pm$. The scalar center of the natural group therefore has order one or two, and twice its order equals the universal center order given above. Universality identifies the covers and proves the restriction assertion.
+
+Finally, given a map from a large special linear group, pull back the central extension and take the derived group of the pullback. By the observation at the beginning of this proof the derived preimage over the special linear group gives a perfect central cover of the projective group. Its universal group is already the special linear group, forcing the derived preimage to map isomorphically onto it. Uniqueness gives compatibility on common perfect subgroups.
+\end{proof}
+
+We take the cycle length to be an odd prime different from the characteristic, and keep two coordinates free in each group for adjusting determinants. The parameters $P,k$ in the estimates below are numerical bounds. In particular $P$ no longer denotes a quadratic form.
+
+% PP Pseudo-Proofs/1_basics/5_cycles.md#1_basics/5_cycles::def::cycles
+\begin{definition}\label{def:basics-cycles-cycles}
+Now all $S_i$ have the same defining characteristic $p$. In linear type take $m_i=n_i$ coordinate axes. For a form take the first axes of a maximal list of hyperbolic pairs, so $2m_i\Ge n_i-2$. Use $\SL_{m_i}(Q_i)$ on these axes, acting on their partners by the paired rule and trivially on the remaining space. The homomorphism to the simple factor may have a scalar kernel. Write
+\begin{equation*}
+    \ell=\begin{cases}3&\text{if }p\ne3,\\ 5&\text{if }p=3,\end{cases}
+          \qquad a_i=\lfloor(m_i-2)/\ell\rfloor.
+\end{equation*}
+Choose $a_i$ disjoint cyclic permutations of length $\ell$ and reserve two of the unused axes. Use their images also in central covers by the lift in Lemma~\ref{lem:basics-cycles-covers}. A weight of this elementary abelian $\ell$-group is a character on a nonzero common eigenspace over a splitting field. Its support consists of the cycles on which it is nontrivial.
+\end{definition}
+
+% PP Pseudo-Proofs/1_basics/5_cycles.md#1_basics/5_cycles::lem::count
+\begin{lemma}\label{lem:basics-cycles-count}
+The product of the cycle groups injects into the simple product. In every perfect central cover their normalizer realizes all independent inversions and all permutations of the cycles within each factor. Suppose $P\Ge2$, $\min_i a_i\Ge k/P$ and $k$ exceeds an absolute polynomial in $P$.
+
+On a module of dimension $d$ over any field of characteristic $p$, for a group with these cycle symmetries, each weight has support at most two if $d\Le P k^{5/2}$, and at most one if $d\Le Pk$. In the first range the codimension of the fixed space of a cycle in factor $i$ is at most $2d/a_i$.
+\end{lemma}
+
+\begin{proof}
+A nonidentity product acts by a nontrivial permutation of the axes of some component and is nonscalar there. Permuting the cycles and reversing any chosen cycles are permutation matrices on the axes. Correct an odd permutation by a transposition on the spare axes. These matrices are now special linear and their homomorphic lifts still realize exactly the specified operations.
+
+Since $\ell\ne p$, all these commuting cycle matrices diagonalize over a splitting field. Consider a weight with $j_i$ nontrivial entries in factor $i$ and $j=\sum_i j_i$. All its conjugates occur and distinct characters need separate dimensions. Counting the possible supports and independently inverting the nontrivial entries gives
+\begin{equation*}
+    d\Ge 2^j\prod_i\binom{a_i}{j_i}.
+\end{equation*}
+Here inversion changes every nontrivial character of odd prime order. In particular $j\Le\log d$ for a nonzero module. Under either dimension bound, for $k$ above the polynomial lower bound this gives $j\Le\min_i a_i/2$. If $j\Ge3$, choose nonnegative integers $h_i\Le j_i$ summing to three. Monotonicity up to half and $\binom at\Ge(a/t)^t$ for $1\Le t\Le a$ give
+\begin{equation*}
+      \prod_i\binom{a_i}{j_i}\Ge\prod_i\binom{a_i}{h_i}
+         \Ge\bigl(k/(3P)\bigr)^3>P k^{5/2}.
+\end{equation*}
+Thus $j\Le2$. In the smaller dimension range, using two instead of three gives $(k/(2P))^2>Pk$ and hence $j\Le1$. These comparisons hold, for example, for $k\Ge(20P)^{10}$.
+
+The sum of the codimensions of the fixed spaces of the cycles in a single family counts the dimension of each weight space at most twice. The terms for that family are all equal by conjugation. Extension of scalars preserves matrix rank, proving the codimension assertion over the original field.
+\end{proof}
+
+% PP Pseudo-Proofs/1_basics/5_cycles.md#1_basics/5_cycles::lem::spin
+\Needspace{14\baselineskip}
+\begin{lemma}\label{lem:basics-cycles-spin}
+Suppose $\min_i a_i\Ge k/P$ with $k$ as in Lemma~\ref{lem:basics-cycles-count}, and $P\Ge2$. On every nonzero representation of $\prod_i\widetilde S_i$ of dimension at most $Pk^{5/2}$ in characteristic $p$ the following statements hold.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item We can omit the axes of at most two cycles in total, together with their partners where present, so that the product of the lifts of the full natural groups on the remaining summands fixes a nonzero vector.
+\item All the spin involutions in the kernels over the natural groups act trivially. Hence a perfect central cover of the simple product with a faithful representation of the stated dimension is covered by the natural product.
+\item Given the natural models and a permutation realization of the perfect central cover in \textup{(2)}, with the maps to the simple product, the covering map from $\prod_i C_i$ and lifts of generators are computable in time polynomial in the input and $\sum_i Q_i^{n_i}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Over a splitting field take a weight of maximum support. By Lemma~\ref{lem:basics-cycles-count} we can omit the cycles in its support, at most two. The indicated perfect groups commute with the selected cycles, first in their matrix images and then in the cover. Indeed a central commutator with a fixed element vanishes on a perfect group. Consequently they preserve the simultaneous eigenspace $E$ on which we prescribe only the selected eigenvalues. On this nonzero space all remaining cycles act as the identity by maximality, since they are simultaneously diagonalizable there.
+
+Each remaining summand is still of large dimension. Its lifted perfect group contains at least one unselected cycle from the original family. To see this inside the universal group, lift the special linear group on the remaining axes into that perfect group and use uniqueness in Lemma~\ref{lem:basics-cycles-covers} on this special linear group.
+The cycle has noncentral image on the remaining summand. The kernel of the action of the lifted group on $E$ contains this cycle. Writing $W$ for the remaining summand, the lifted group maps onto $C(W)/Z(C(W))$ with central kernel. The image of the action kernel in this simple group is normal and contains the nonidentity image of the cycle. Hence it is the full quotient. Consequently the kernel together with the center generates the lifted group. By perfection the kernel is the whole group. Existence of a nonzero common fixed vector descends from the splitting field by linear equations.
+
+An involution of the specified kind can occur only in odd characteristic. Its negative eigenspace is a submodule. If nonzero, apply the fixed-space argument on that submodule, with the very same degree bound. The lifted perfect group on the remaining orthogonal space contains the involution by Lemma~\ref{lem:basics-cycles-covers}. On this submodule the involution negates every vector, so a nonzero fixed vector is impossible. Applying this argument to the universal product acting through a faithful central cover kills every extra kernel. This proves the asserted factorization.
+
+Let $C$ be the natural product and let $D$ be the given central cover. Generate their fiber product over the simple product by pairing lifts of a common generating list and adjoining the two kernels on their respective sides. This uses Proposition~\ref{thm:basics-groups-operations} with $C$ realized on the disjoint union of the vector spaces.
+For the epimorphism just proved to exist, the fiber product is its graph times the central kernel on the second side. The graph is perfect. Hence the derived group is the graph, which gives the required images and preimages by constructive membership. This construction also works whenever the existence of the natural covering map has been proved by another argument.
+\end{proof}
+
+The construction in the last paragraph uses no search for a section of the central extension. It recovers the map from a group already known to cover it. Together with the frame calculation this gives two ways to work with a natural group while retaining the original permutation action.
+\fi

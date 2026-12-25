@@ -1,0 +1,320 @@
+\chapter{The groups at a field comparison}\label{ch:entrance}
+\ifoutline\else
+Suppose the possible corrections to a displacement in $\F_p^2$ are all multiples of $(1,1)$. Projecting to either coordinate separately allows every correction on that coordinate. Testing both together gives the row $(1,-1)$. In a comparison with many positions we shall have to determine which sublists to test together and how much of the space of rows is detected by those tests.
+
+We now work with the literal input. In a pure translation the shared kernel $B$ of the envelope acts by translations on the indicated coefficient space $\cM$. The row space $D^\prime=d(B)^\perp$ contains all the linear tests on the displacement that are unchanged under these translations. We shall use sublists of the coefficient slots to detect part of $D^\prime$. We call the datum choosing such a sublist a \emph{selector}. For each selector one witness must work on the whole sublist. Different selectors may use different witnesses above the same shared movement.
+
+The choice of selectors depends on the defining characteristic and on the action of certain classical groups on the positions. We describe the procedure of \citet[Appendices~I.1, J.2, N, O.1 and~O.3]{HJSub26} and the bounds we will need for the fourth root in Theorem~\ref{thm:main}. We specify the actual groups and calculations now. The assertions about the rows detected by this procedure and the representations left on the other rows will be proved in Chapters~\ref{ch:groups}--\ref{ch:recovery}.
+\fi
+
+\section{Which classical groups move the positions?}\label{sec:literal-field}
+\ifoutline\else
+
+All groups for the next choice of selectors must be taken before imposing any of the new point conditions. A later subgroup could have smaller orbits or a different defining-characteristic part. We use the notation of Chapter~\ref{ch:state} and the heavy residual of Definition~\ref{def:interfaces-contracts-support}.
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::def::entrance
+\begin{definition}\label{def:literal-field-entrance}
+At an entrance to a pure translation comparison use the literal case of Definition~\ref{def:interfaces-model-entry} with $\log k\Ge c_* x^4$ for a sufficiently large constant $c_*$. Take $x$ sufficiently large for the cutoff conditions of Definition~\ref{def:interfaces-contracts-sizes}. Use the effective order comparisons of Definition~\ref{def:basics-residual-cut}. The affine comparison on the active unreplicated list $I$ has characteristic $p$, summands $\cM_y$, and actual action $(m,d)$ on $\cM=\bigoplus_{y\in I}\cM_y$. We write $\sigma$ for the whole shared reading $h$ when a matrix rank is also being specified. Take the original true group and its narrowed envelope, separately on the two homogeneous sides, with
+\begin{equation*}
+    G\Le C_{\mathrm{in}}\times L_{\mathrm{top}},\qquad
+    \nu:\Gamma^\circ\to G,\qquad
+    T=\ker\nu,\quad V=\ker(\nu|_\Gamma),\quad
+    B=\ker\sigma,\quad A_0=B\cap V.
+\end{equation*}
+Here $C_{\mathrm{in}}$ is the original compact coordinate, and $G$ is the current attained joint top. By \emph{unreplicated} we mean that each slot is counted at its original occurrence in this comparison, before copying the family for different selectors. The positions here are the slots, each with its original qualifications. They are fixed at shared identity. At a pure translation $m(B)=1$. Set
+\begin{equation*}
+    D=d(A_0)^\perp,\qquad D'=d(B)^\perp.
+\end{equation*}
+In particular $D'\Le D$, since $A_0\Le B$. A \emph{row} is a linear functional on the full sum. For a sublist $Y\subseteq I$ use
+\begin{equation*}
+    D'[Y]=\{\varphi\in D':\varphi|_{\cM_y}=0
+                              \text{ for every } y\notin Y\}.
+\end{equation*}
+By Lemma~\ref{lem:interfaces-products-eliminate}, these are exactly the dual tests from projecting a zero requirement on $Y$ through the common shared movement. A related entrance used only for the ordered return allows $m(A_0)=1$ and a nilpotent linear image $m(B)$ of order prime to $p$, taking $D'=d(B\cap\ker m)^\perp$ as in Proposition~\ref{prop:literal-packets-coprime}.
+
+Write $C$ for the current image of $G$ on $C_{\mathrm{in}}$. Use the heavy cutoff
+\begin{equation*}
+    \tau=C_{\mathrm{test}}\alpha^2 k^2.
+\end{equation*}
+Let $R$ be the characteristic perfect defining-$p$ part of the heavy residual in $C$, $Z=O_p(R)$ and $Q=R/Z$, using Definition~\ref{def:basics-residual-cut} at $\theta=C_{\mathrm{test}}\alpha^2$. Put
+\begin{equation*}
+    \cR=\nu^{-1}(R\times1),\qquad
+    T^+=\nu^{-1}(Z\times1),
+\end{equation*}
+in the envelope. Thus $B=\ker(\sigma|_{\Gamma^\circ})$ as well. Intersect with $\Gamma$ when taking these preimages on the true group. All positions, groups, designated maps and the two row spaces here are those \emph{before} merging any new selected zero conditions. The field choices below are for a pure translation.
+\end{definition}
+
+Even if $Q$ is large it need not move the positions modulo $T^+$. This test is on the original positions with their stated qualifications. We do not take classes under the smaller kernel $T$ or introduce the copies used for the selected lists.
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::lem::detector
+\begin{lemma}\label{lem:literal-field-detector}
+One has $R\times1\Le G$ and the actual map $\cR\to Q$ is onto with kernel $T^+$. These preimages are normal and their true versions are onto the same top groups. One can determine, equivariantly, which of the following holds.
+\begin{itemize}[leftmargin=1.8em]
+\item $R=1$.
+\item $R\ne1$ and $Q$ moves the set $I/T^+$ of orbits.
+\item $R\ne1$ and $Q$ fixes that set pointwise.
+\end{itemize}
+The third case is called stationary \emph{on these classes}. There can still be motion within an individual class. This use of stationary is separate from the section bound on an alphabet in Definition~\ref{def:interfaces-model-cut}. Computation of these data costs $2^{\poly_a(x)k}$ times a polynomial in the explicit input.
+\end{lemma}
+
+\begin{proof}
+The actual compact coordinate has log order at most a fixed polynomial in $x$ times $k^2$. Apply Proposition~\ref{thm:basics-residual-residual} to that projection. The hypotheses there hold since the inverse cutoff and the log-order coefficient are polynomial in $x$, whereas $\log k\Ge c_*x^4$.
+
+The inclusion of $R\times1$ follows as in Definition~\ref{def:interfaces-contracts-support}. Indeed put
+\begin{equation*}
+               C_0=\{c\in C:(c,1)\in G\}.
+\end{equation*}
+This group is normal in $C$. The second projection of $G$ maps onto $C/C_0$ by the first component of a lift modulo $C_0$. Lemma~\ref{lem:literal-state-vertical} thus shows that this quotient has no nonalternating nonabelian simple factor above the heavy cutoff. By minimality $C_0$ contains the entire heavy residual, in particular $R$. The characteristic constructions give normal preimages. Both groups have the same attained top by Proposition~\ref{prop:literal-state-boundary}, giving the two surjections.
+
+Find $T^+$-orbits on the list and check the induced generators of $\cR$. For $g\in\cR$ its class $\bar g\in Q$ acts by
+\begin{equation*}
+    \bar g(T^+y)=T^+(g y).
+\end{equation*}
+The action of $Q$ need not be faithful. Normality makes the rule independent of the representative $y$, and the kernel $T^+$ of $\cR\to Q$ acts trivially on the class set. The construction commutes with true transports, and when no cross is available the two sides are handled separately. The group operations after the residual construction are polynomial by Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+\fi
+
+\section{Two ways to choose a sublist}\label{sec:entrance-marked}
+\ifoutline\else
+
+When $R=1$ we choose no sublists and put $D_+=0$. Otherwise our choice depends on the action in Lemma~\ref{lem:literal-field-detector}. If it moves the classes, a selector is a word in certain classical alphabets. A class will qualify if a perfect group associated to the word fixes the class. In particular there can be qualifying positions in classes fixed by all of $Q$.
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::def::marked
+\begin{definition}\label{def:literal-field-marked}
+Only in the moving case, split $C$ into cosets of the subgroup that fixes each simple factor of $Q/Z(Q)$ and acts on it by inner automorphisms. Transport the comparison in a branch by its actual representative. The candidate subgroup then acts on the natural charts by the corresponding inner action. In each branch solve the complete original zero comparison before undoing its representative and merging the answers.
+
+Take the perfect natural matrix factors mapping onto $Q$. In factor $i$ use projective points of its natural space and projective points of its dual. Use the actual matrix field, including in the unitary case. In even symplectic type include the alphabet of quadratic refinements of the alternating form. Let $e$ count the symplectic factors in even characteristic for which a refinement is required. Fix a bound $B_s$ at the present original shared height $s$. A word $F$ specifies $r_i\Ge0$ ordered point and dual-point pairs in each factor, and one refinement in each required factor, with
+\begin{equation*}
+    2\sum_i r_i+e\Le B_s.
+\end{equation*}
+Use every such choice including repetitions, with retained order, lengths and types. The coordinates of a pair can be chosen independently, with no incidence condition. In taking the empty sequences of pairs we still include the required refinements. The words are top selectors. They are carried by the actual action of the common compact coordinate in this branch. Write $Q_F$ for the full stabilizer of the word in $Q$. The selected occurrences and row sum are
+\begin{equation*}
+    J_F=\{y\in I:Q_F^\infty\text{ fixes }T^+y\},\qquad
+    D_+=\sum_F D'[J_F].
+\end{equation*}
+The group $Q_F^\infty$ is the stable derived term. For a given word and its destination use the literal comparison over that prescribed move, before testing the selected zeros. In particular the top kernel $T$ is still available there.
+\end{definition}
+
+Here is the cost of obtaining the branch actions. Write $\cS=Q/Z(Q)$, a direct product of simple groups $S_i$, and let $f$ be their number. Under conjugation by $C$, the index of the preimage of $\Inn(\cS)$ is at most
+\begin{equation*}
+              f!\prod_i |\Out(S_i)|.
+\end{equation*}
+Its logarithm is at most $\poly_a(x)\log(2+k)$ by Lemma~\ref{lem:basics-classical-outer} and Proposition~\ref{thm:basics-residual-residual}. Indeed $f$ is polynomial in $x$ and $\log\mu(S_i)=O_a(k)$. An automorphism inducing identity on $\cS$ is identity on $Q$, as its discrepancy is a homomorphism from the perfect group $Q$ to its center. Thus in the subgroup for a branch the conjugations on $Q$ are inner.
+
+We can implement the split using just the conjugacy lists in Proposition~\ref{thm:basics-residual-residual}. Project those for the factors at $p$ to $\cS$ and discard duplicates. Their elements generate $\cS$, so a permutation on them determines the whole induced automorphism. Generate the subgroup of inner permutations by the projected generators of $R$. Test membership there and traverse its cosets in the attained action of $C$, retaining actual representatives. A word in the inner generators recovers the acting element of $\cS$ and hence its chart actions. This gives the stated branches and their generators in $2^{\poly_a(x)k}$ times a polynomial in the input.
+
+The branch restriction uses only the original compact projection. It leaves $R\times1$ in the top subgroup, since $R$ acts by inners. Its preimage contains $T$ and $T^+$ and hence also $B$, $V$ and $A_0$. The row spaces in Definition~\ref{def:literal-field-entrance} are unchanged. In particular we keep the original $Q$ and its charts in this procedure.
+
+Suppose next that all the classes are fixed. We use an actual position as selector. The sublist at that position measures the effect of fixing some of the maps in its address.
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::def::augmented
+\begin{definition}\label{def:literal-field-augmented}
+For each bare active address $\xi\in I$, its pin $\xi^*$ retains that address with its indicated paths, every required stationary whole path map and the linear map at each affine step of characteristic different from $p$ before its child. The bare address supplies the actual children and its original qualifiers. In characteristic $p$ retain the child. There is no additional requirement fixing the linear matrix in that characteristic.
+
+A marking at an address can be represented by actual transports of the indicated maps from specified source copies. Motion at the destination composes on the left. Its stabilizer fixes the bare data and is identity on those marked maps. Use
+\begin{equation*}
+    L_\xi^+=(T^+)_{\xi^*},\quad e_k=\lfloor c^\star_a\alpha^2 k\rfloor,
+    \quad J_\xi^+=\{y\in I: |T^+y|\Ge 2^{e_k}|L_\xi^+ y|\},\quad D_+=\sum_{\xi\in I}D'[J_\xi^+].
+\end{equation*}
+Choose $c^\star_a>0$ to be a sufficiently small fixed rational. We compute $e_k$ exactly, using the dyadic $\alpha$ of our parameter choice. Thus the star $J_\xi^+$ consists of slots whose orbit size drops by a factor at least $2^{e_k}$ when the marked address is fixed. The calculation uses the whole $T^+$ and the original pin. A refinement used to prove a comparison of pair actions does not replace $L_\xi^+$ in this criterion.
+
+At a child with prescribed bare move $\xi\to\xi^\prime$ retain the indicated stationary whole maps as additional higher coordinates. Use the whole old $\sigma$, including the actual source and destination of the anchor, as common movement. Each linear reading in a characteristic different from $p$ is called an \emph{opposite} linear reading. These readings are determined by the prescribed bare move and the higher coordinates. A newly selected subset is a literal call on its entering maps. It does not retain any proof-only refinement of the pin.
+\end{definition}
+
+There are two different uses of a pin here. The stabilizer $L_\xi^+$ in the numerical test fixes all the stipulated readings at their initial values. In the comparison we prescribe the bare move. The transports of the stationary maps can vary and are retained as whole maps while we test the selected sublist. Their values are shared with the prescribed reference.
+
+For example, let $U=T^+$ and $L=L_\xi^+$. Orbit-stabilizer gives
+\begin{equation*}
+             \frac{|Uy|}{|Ly|}
+                 =\frac{[U:L]}{[U_y:U_y\cap L]}.
+\end{equation*}
+Even a very large index $[U:L]$ gives no decrease at $y$ when $U_y$ realizes all the pin images. Conversely, if $U_y\Le L$, the full index is gained. Both indices in the ratio refer to the original action, although we shall also use other actions to estimate it.
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::lem::pins
+\begin{lemma}\label{lem:literal-field-pins}
+The subset prescriptions are equivariant in the given domains. At each child the added pin transports are determined by the stipulated $\sigma$, and the kernel at $\sigma=1$ is still $B$ in the literal entering comparison. In an augmented child, with the bare move fixed, the extra stationary maps and the original top suffice as higher coordinates. Both kinds of subset tests can be formed on actual generators without enumerating whole alphabet maps.
+\end{lemma}
+
+\begin{proof}
+An inner action uses the identified element modulo the center of $Q$. Its action on the projective points and duals is independent of central scalar choices, and the even symplectic group has trivial center in the natural action. Conjugating a word stabilizer conjugates its stable derived group. The $T^+$-classes are transported because $T^+$ is normal. Thus the word and its selected slots are equivariant inside the branch. Its prescription belongs to the top, already included in $\sigma$.
+
+An augmented pin uses actual shared paths. At fixed source and destination, read them in ancestor order. At a stationary step the actual map is the stipulated projection on its original alphabet. At a synchronized affine step the linear part is given by the top and the preceding data. With one real child image the whole shift follows. Let $a,a'$ be the displayed source and target tags and $I_0$ the old orbit of parents. In the original interpretation the higher prescription of Lemma~\ref{lem:interfaces-paths-paths} gives
+\begin{equation*}
+    L=(a')^{-1}\ell_{g,I_0,j}a.
+\end{equation*}
+A second role of the current slot follows the same rule on its designated path. An immediate sibling is moved through the higher action. Use the coefficient and incidence conditions of Lemma~\ref{lem:literal-state-coefficients}.
+
+Consequently the opposite linear parts are functions of the retained higher coordinates and the prescribed bare move. At an actual fixed role they are homomorphisms after the preceding readings are fixed. We do not append free linear choices to the stationary domain.
+
+The stabilizer of the indicated whole maps at a fixed $\xi$ is independent of the initial chart bijections used for the marking. A genuine transport conjugates it to the corresponding subgroup at $\xi'$. This gives equivariance of the ratio criterion. Both kinds of pin are determined by $\sigma$ and $B$ fixes them. The entering child uses the literal envelope without any new ordered conditions, at the prescribed move. On a homogeneous side let $P$ be its group and $\zeta$ the indicated pin. Then
+\begin{equation*}
+    \ker(\sigma|_P)=B\cap P=B,
+\end{equation*}
+since every element of $B$ fixes $\zeta$ with all its indicated readings. Thus $B$ is its full kernel over the old $\sigma$. This assertion is made before its own zero test.
+
+Compute the stabilizers by orbit and kernel operations on the actual covered group. For a word take successive letter stabilizers in $\cR$. The result maps onto $Q_F$. Take commutator subgroups until the order no longer changes. Images commute with taking the derived subgroup, so the resulting group maps onto $Q_F^\infty$ and gives its action on the $T^+$-classes. The number of strict steps is bounded by the log order of the entered group. At an augmented anchor use the bare stabilizer and then the designated whole-map kernels at fixed positions, including linear kernels as in Proposition~\ref{thm:basics-groups-operations}. The two orbit sizes in the criterion are computed on the original positions. There is no loop over all affine matrices or all stationary permutations.
+\end{proof}
+
+For either kind of selector we can now compute the corresponding subspace of $D'$ by solving linear equations. Indeed $d|_B$ is additive. Take the displacements of its generators, restrict to the selected positions and compute their annihilator. Extend its rows by zero to the other positions. Taking the span over the selectors gives exactly $D_+$. In the moving case we can test whether $D_+=D'$ by comparing dimensions.
+\fi
+
+\section{Reading a condition from an earlier comparison}\label{sec:entrance-representation}
+\ifoutline\else
+
+A selector in a comparison completed long ago was chosen in the groups available then. Later we may have to measure the action of a subgroup on the resulting equations. The subgroup can move the copies carrying those equations. We specify which old actions we may still use. An exterior here is the \emph{joint} system of all readings through which a comparison participates in subsequent operations.
+
+From now on in the literal input, all field choices in an earlier history use the rule of this chapter. In the moving case we use Definition~\ref{def:literal-field-marked} at the length allowance for that original height. In the stationary case we use Definition~\ref{def:literal-field-augmented}. A general word transported by the top could use its second coordinate. Our marked words always use only the compact coordinate.
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::prop::representation
+\begin{proposition}\label{prop:literal-field-representation}
+At every entered comparison with the preceding operations completed, one can keep a joint representation of the public and earlier data with the following properties. It can be used on either homogeneous side and in the original system when a later comparison uses an earlier field calculation.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Its joint public image agrees with the literal envelope. For the true group the corresponding image agrees separately. Public data here include $\nu,\sigma$, all active occurrences with their true paths and indicated local maps, all exterior maps still used, and the actual pair $(m,d)$. The joint public images still agree on restricting to top or shared identity, to the preimages of $R\times1$ or $Z\times1$, and to the indicated pin stabilizers. The private kernels can differ.
+\item At an earlier completed family of marked choices one can use an entire pre-zero system with the affine displacements modulo its whole private images. An earlier completed augmented family keeps its actual literal children with their original selected zero equations. Ordered affine conditions omitted in the envelope stay on their original true reference for their separate computation.
+\item Each attached copy of an earlier comparison retains the common original compact value. An older marked letter is transported through that same value in the chart of the branch where it was used. A previous additional higher motion is retained as specified readings on its actual attachment. At compact identity the old marked letters are fixed, even when their physical attachments move. All necessary earlier projections use the actual earlier preimages, including each prescribed antecedent action.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Common restrictions.} Start on the original synchronized letters. Keep the actual top and all designated readings by Proposition~\ref{prop:literal-state-boundary}. At each new product make the exterior include every observation used subsequently. In particular, before the common motion has been attained, each immediate child has its own exterior value for the as yet separate readings. Give the designated old observations on the reference to their true projection, retaining their placeholders and successively attained domains even in the presentation where the ordered point tests are omitted.
+
+Substitution of a completed child with identical entire exterior image is valid by Lemma~\ref{lem:interfaces-products-independence}. It survives a later test on that exterior, and then another projection or product. Iterate in creation order. Include the current raw slot operands and original action, so that the projected pair $(m,d)$ is unchanged. Every inverse image or prescribed equality in the assertion is a restriction on this one joint image.
+
+For example let $H_1,H_2$ be the envelope and a replacement, and write $\Phi_i:H_i\to U$ for the joint projection, with the same attained image $U$. For any subgroup $U_0\Le U$ and an observation $\psi$ on $U$,
+\begin{equation*}
+    (\psi\Phi_1)(\Phi_1^{-1}U_0)=\psi(U_0)
+                     =(\psi\Phi_2)(\Phi_2^{-1}U_0).
+\end{equation*}
+To measure a second orbit with a pin at the first position, take $U_0$ to be the subgroup giving identity on the first decorated reading and use the second action for $\psi$. The same reasoning applies on the true system after its predecessor conditions, without equating the true and envelope joint images.
+
+\textup{(2)}\enspace \emph{Two kinds of completion.} Use Lemma~\ref{lem:interfaces-products-suffix} at a completed prefix. At a prescribed common exterior the successful family requires its actual earlier conditions and one lift per eligible choice, each lift satisfying the whole selected zero test. The marked comparisons in Definition~\ref{def:literal-field-marked} use the same pre-zero input with their label prescribed by the exterior. They have no other private pin.
+
+Fix the data specifying one such input and its attachment to the exterior. Lemma~\ref{lem:interfaces-products-eliminate} and Lemma~\ref{lem:interfaces-products-private} permit one arbitrary pre-zero lift with all the corresponding projected affine equations. Its private kernel is taken on all exterior data. If the attachment includes several systems tied at birth, keep the joint system. Distinct conditions before zero give distinct types. All copies in a transported family keep their actual attachment action.
+
+The explicit comparison of a selected subset may itself have used restricted subproblems. Only its original exact selected zero test and original preimages are returned. An uncompleted comparison carries no certificate from an unfinished subset test. For an earlier augmented family the children with their actual $J_\xi^+$ and the corresponding whole tests remain. The old anchors are transported across attachments. No new star is defined by applying a later subgroup to their old slots.
+
+Thus at a marked completion every map of the envelope already has the required earlier whole boundary, including the existence of compatible lifts. The existence follows from the retained product. It need not follow from any list of its separate single and pair projections. The ordered tests on the one true reference use Proposition~\ref{prop:literal-state-boundary} on their original observations. The extra pre-zero origins in this representation do not enter their ordered calculation.
+
+\textup{(3)}\enspace \emph{The transported coordinates.} At each prefix the attained higher action is common before the longer motions are identified. It includes the same value in $C_{\mathrm{in}}$ on all the references. A restriction, adding a projected pin, or taking an earlier preimage leaves this common coordinate unchanged.
+
+At an older marked comparison the controlling quotient and natural alphabet are those of the compact projection in the corresponding branch. They are read from the common compact value, including a transport of the original branch charts when needed. At identity that value gives the identity letter move. Older word choices are never fresh independent permutations on the copies.
+
+A temporary split on outer actions is closed only after the zero equations and true preimages on the entering comparison have been returned. It therefore introduces no new outer label on a later literal problem. Within an open split the actual branch designation is still present.
+
+Any projection used while the original problem is open retains its higher coordinates or the very observations giving them, as in Proposition~\ref{prop:literal-state-boundary}. For a later compatible computation take the preimage over these projections while all required readings are present. The system of the earlier comparison before its zeros, the selection there and its actual top are thereby available on their original domains.
+\end{proof}
+\fi
+
+\section{Rank, field size and the length of a word}\label{sec:entrance-rank}
+\ifoutline\else
+
+We next estimate the sizes of the sets just introduced. The height used here comes from the original literal input. In particular its bound is $O_a(\sqrt x)$, although the generated comparison of Corollary~\ref{cor:literal-state-medium} allowed $O_a(x)$. In the numerical estimates $d$ denotes a dimension.
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::lem::rank
+\begin{lemma}\label{lem:literal-field-rank}
+Let $H=O_a(\sqrt x)$ bound the height of the original frozen family. In the comparison of Definition~\ref{def:literal-field-entrance} the following are estimates on one family at a time. For a union of higher alphabets or a union of several families use the live-domain conditions of Lemma~\ref{lem:literal-state-retained}.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The number of active unreplicated positions is $2^{O_a(k)}$. In particular the log orbit of each such position under the entire entering group or a later permitted subgroup is $O_a(k)$. The log dimensions $\log(2+\dim\cM)$ and those of all original affine grade subquotients are $O_a(k)$.
+\item A heavy factor, at its actual entrance, has natural matrix dimension $d$ and matrix field of order $q$ with
+\begin{equation*}
+    d\log q=O_a(k),\qquad d^2\log q>C_{\mathrm{test}}\alpha^2 k^2.
+\end{equation*}
+Thus $z=\log(2q)=O_a(x)$, $d=\Omega_a(k/x)$, and at any rank $h\Ge d/4$
+\begin{equation*}
+    w=1+\frac{k}{h\log q}=O_a(\sqrt{x/z}),\qquad
+    (1+H)w=O_a(x/\sqrt z).
+\end{equation*}
+Every individual earlier marker alphabet, including its transported type, has log size $O_a(k)$.
+\item Conditional on the preceding actual bare attachments of a copied system, a fresh active role there has at most $2^{O_a(k)}$ destinations. This bound also applies to the bounded original operands at one local test, with all their indicated maps as readings. The count is of bare destinations, even when whole maps are recorded at them. The unselected pre-zero system at a completed marked attachment uses these bounds before any of its word values is fixed.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One active family.} By Lemma~\ref{lem:interfaces-paths-cost} the frozen paths and genuine direction covectors have retained degree. The active roles, their pairs, and all displayed coefficient lists have the required bound by Lemma~\ref{lem:literal-state-retained}. A grade from a chief factor has dimension at most the log order of the actual terminal tuple group at shared identity, at most a fixed power of the endpoint degrees.
+
+A shift evaluation has one scalar per indicated covector. Passing to subquotients and affine fibers in Proposition~\ref{prop:literal-affine-affine-return} cannot increase dimension. A direct sum over the active retained list gives the estimate. Part 1 of Lemma~\ref{lem:literal-state-retained} bounds one such list using the original family alone.
+
+Its argument involves no count of the live prescribed positions in all the higher alphabets or the number of older families still present. Thus the one-family estimates here hold already along an initial segment of subset calls before bounding that number. Orbit size is at most the original number of available positions, regardless of the number of projections of the maps at those positions.
+
+\textup{(2)}\enspace \emph{One factor.} Apply Lemma~\ref{lem:basics-residual-large} in the compact action to obtain the degree bound, using the actual matrix field for all types. The order of the full linear group is less than $q^{d^2}$. The two inequalities give
+\begin{equation*}
+    \log q=\frac{(d\log q)^2}{d^2\log q}=O_a(x),\qquad
+    d=\frac{d^2\log q}{d\log q}=\Omega_a(k/x).
+\end{equation*}
+Multiplying the lower bound on $d^2\log q$ by $\log q$ gives $h\log q=\Omega_a(k\sqrt{z/x})$. Since $z=O_a(x)$ this gives the two bounds as stated. Each individual projective or dual alphabet has size at most $q^d$. In even symplectic type two quadratic refinements differ by a form with polar form zero. In a fixed basis $v_j$ such a difference $P$ has the form $P(\sum_j a_jv_j)=\sum_j a_j^2P(v_j)$. There are at most $q^d$ choices. The factor count is polynomial in $x$ by Proposition~\ref{thm:basics-residual-residual}. This also proves the single-letter estimates for a stored older alphabet, using its own degree bound at birth.
+
+\textup{(3)}\enspace \emph{Actual bare data.} A position specifies a path endpoint with its ancestors and a bounded number of additional qualifiers or endpoints by Lemma~\ref{lem:literal-state-retained}. A stationary map uses its own alphabet. At a synchronized affine step needing a separate child the source and destination of one actual child suffice. Even if the intervening affine children on one path are listed, their direction log sizes sum to $O_a(k)$ by Lemma~\ref{lem:interfaces-paths-commutant}. The same estimate holds with the tag factors.
+
+An additional opposite linear reading at a prescribed parent adds no independently moving child. A required qualifier at a stationary action is determined after fixing its actual whole map. A qualifier through the higher action is fixed at top identity. The packet occurrences and incidence names follow Lemma~\ref{lem:literal-state-coefficients}. Thus no unrestricted point stabilizer in a new auxiliary permutation group becomes a decorated role.
+
+An original bounded clause is a bounded collection of such descriptors. For a long addressed input it is the actual tuple position with its individual links as in Definition~\ref{def:interfaces-model-entry}. New tests of a shared map compare its real displayed positions. A copy that still has a prescribed position has one destination for that position conditional on its attachment. An immediate released sibling has one retained label. An old whole-map reading is evaluated at its original address and is never indexed by its possible values.
+
+In the marked replacement of Proposition~\ref{prop:literal-field-representation} the pre-zero comparison is independent of which of its available words supplies the slot selector. After forgetting that word the bare action still exists on all the original positions of this comparison. The stipulated incidence merely selects uses of its records. Thus the preceding bounds on the bare actions hold before fixing a word. The same estimates hold on transported data or on restricting to a subgroup, by using the original lists.
+\end{proof}
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::lem::supply
+\begin{lemma}\label{lem:literal-field-supply}
+The initial normalized presentation bounds and tag choices admit a common allowance $E_0$ with $\log(2+E_0)=O_a(x^4)$. The same bound accommodates the following numerical populations and fixed powers and products thereof. At $z=\log(2q)$ use $M=(1+H)w$ of Lemma~\ref{lem:literal-field-rank}.
+\begin{itemize}[leftmargin=1.8em]
+\item Matrices on at most $O_a((1+M)^3)$ by $O_a(1+M)$ entries over the field of order $q$.
+\item A population $b_\circ^{O_a(1+H)}$ with $\log(2+b_\circ)=O_a(x^2)$.
+\end{itemize}
+This allowance counts initial numerical data. The positions of an orbit and long ordered lists from a previous calculation have their own bounds.
+\end{lemma}
+
+\begin{proof}
+Definition~\ref{def:interfaces-model-entry} and Lemma~\ref{lem:interfaces-model-low-cover} bound the initial log degree and log length coefficients and the lengths of supplied words by $O_a(2^{x^4})$. For the tag groups $M_i$ along any one path, Lemma~\ref{lem:interfaces-paths-commutant} gives $\sum_i\log|M_i|=O_a(u^{-2})$. In fixed charts their actions have the form $a\mapsto\ell a L^{-1}$, a conjugation and a translation in the tag group.
+
+A group of order $m$ can be generated by at most $\log m$ elements by successive strict extensions. Thus its automorphism group has log order at most $(\log m)^2$. Even counting all those possibilities gives a total logarithm $O_a(u^{-2}+u^{-4})$. This is $O_a(x^2)$ on the original literal path. The separate fine calculation has $u=1/x$ and a bound $O_a(x^4)$.
+
+The field matrix count has logarithm bounded by a constant multiple of
+\begin{equation*}
+              (1+M)^4 z=O_a\bigl((x/\sqrt z)^4 z\bigr)
+                        =O_a(x^4/z).
+\end{equation*}
+Here $z\Ge 1$. The coupled estimate for $M$ and $z$ avoids losing a factor $x$ by using $M=O_a(x)$ and $z=O_a(x)$ separately. This includes a measurement over a prime field when $q=p$. The last population has logarithm $O_a(x^{5/2})$. Taking fixed products and powers, sums of at most $2^{O_a(x^4)}$ such quantities and maxima preserves the required log bound.
+\end{proof}
+\fi
+
+\section{What remains to be proved about the equations}\label{sec:entrance-field-output}
+\ifoutline\else
+
+At a pure translation, Lemma~\ref{lem:interfaces-products-eliminate} gives the exact sequence
+\begin{equation*}
+      0\longrightarrow D'/D_+\longrightarrow D/D_+
+                     \longrightarrow D/D'\longrightarrow 0.
+\end{equation*}
+The first term measures the tests in the envelope that the chosen subsets have missed. The term $D/D'$ measures the difference between working over the envelope and working over the true reference. We will have to control both of them for the same action of the testing group. In particular an argument giving row generation $D_+=D'$ only removes the first term.
+
+% PP Pseudo-Proofs/6_literal/8_field.md#6_literal/8_field::def::field_output
+\begin{definition}\label{def:literal-field-field-output}
+The \emph{field output} consists of the following requirements on the actual histories of Definition~\ref{def:literal-state-history}, before the new zeros and for later uses of those histories. Use a fixed original height cap $H_*=O_a(\sqrt x)$ including the indicated padding. For positive integer constants $A_0^{\mathrm{len}},A_1^{\mathrm{len}}$ independent of $x,k$, use
+\begin{equation*}
+    Y_x=\lceil\sqrt{x^7}\rceil,\qquad
+    \ell_s=A_0^{\mathrm{len}} x^4
+                 + A_1^{\mathrm{len}}(H_*-s)Y_x,\qquad B_s=2^{\ell_s}.
+\end{equation*}
+Use both homogeneous sides and the actual transported restrictions for the cross. The assertions are required at the common floor $\log k\Ge c_*x^4$ with $c_*$ chosen after the constants. We index the length allowance $B_s$ by the original shared height. A decrease of the height by one increases its log allowance by $A_1^{\mathrm{len}}Y_x$. We require the following conclusions.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item \emph{Subsets.} Use Lemma~\ref{lem:literal-field-detector}. For $R=1$ take $D_+=0$, with no subset comparison. In the moving case the split of Definition~\ref{def:literal-field-marked} preserves the stated pre-zero kernels, and its full lists of length through $B_s$ give $D_+=D'$ in every branch.
+
+In the stationary case use the actual sets $J_\xi^+$ of Definition~\ref{def:literal-field-augmented} and the sum $D_+$ of the spaces $D'[J_\xi^+]$. The entire selected sublist of one selector uses one literal lift. It is enough to compute these subsets and their supported annihilators on the original groups. The analytic lifts used to prove the conclusions need not be enumerated.
+\item \emph{Continuations.} Each subset comparison is on the original literal system with the stipulated selector and its genuine pins, retaining the old shared movement and top. The same-height chain of nonempty successive selections before the new zeros has length $O_a(\alpha^{-2})$.
+
+The local index and prefix count has logarithm $O_a(k(1+B_s))$, with an additional outer log count $\poly_a(x)\log(2+k)$ in the moving case. Apart from the stated comparisons, the operations at one such entrance have cost at most $2^{\poly_a(2+x+B_0)k\log(2+k)}$ times a fixed polynomial in its explicit input.
+\item \emph{Ordered and stationary directions.} At a pure entrance the affine return uses the dual $D/D_+$ computed with the original $D,D'$ and the original selected sum. Its submodule $D'/D_+$ is zero in the moving case. In the stationary case require the support bound $B_s$ on this submodule at this entrance and in each compatible later test of part 4 on this same quotient.
+
+For $R=1$ no heavy defining-$p$ factor occurs in a further compact restriction at the same cut. In all cases require the ordered support bound $B_0$ for $D/D'$, also in the packet of Proposition~\ref{prop:literal-packets-coprime} using the original $D'$ of that packet. The required conclusion on the combined direction and all its tested restrictions and subquotients is Definition~\ref{def:interfaces-contracts-support} with bound $B_0$.
+\item \emph{Common lifts.} In the compact projection of the subgroup under test take each heavy defining-$p$ factor in turn. Choose a block $\SL_h(q)$ over the actual matrix field with $h\Ge d/4$ axes or pairs and the required spare, and take $\SL_h(p)$ on these same axes. In the actual preserving preimage choose a lift of the field group and inside it a lift of the prime group.
+
+Pair the linear action of the prime lift on the returned dual with its projection to $\SL_h(p)$. The kernel over $\SL_h(p)$ in that paired image must be a $p$-group. In a pure translation use one simultaneous lift of the cycle group of Definition~\ref{def:interfaces-contracts-support} on $D/D_+$, with its induced actions on $D'/D_+$ and $D/D'$ in Lemma~\ref{lem:interfaces-products-eliminate}. The coprime packet uses just its original $D/D'$. At an earlier true reference use the preimage through its own predecessors. At a completed product use the whole retained exterior. No hypothesis asserts that an arbitrary prechosen lift of a prime-only chart extends to the full field.
+\end{enumerate}
+All support statements concern directions at their original grades or on their actual restrictions. In particular the pure and coprime-packet occurrences of $D'$ cannot be interchanged. This contract is separate from the algorithm computing an affine answer using that support.
+\end{definition}
+
+The length convention explains one use of the fourth power. Each of $O_a(\sqrt x)$ decreases in height can add $O_a(x^{7/2})$ to $\log B_s$. With the initial allowance of Lemma~\ref{lem:literal-field-supply} this gives
+\begin{equation*}
+          \log B_0=O_a(x^4).
+\end{equation*}
+A sufficiently large $c_*$ in $\log k\Ge c_*x^4$ can therefore make any prescribed fixed power of $B_0$ smaller than $k$. The choice $x\asymp(\log k)^{1/4}$ will be possible if the remaining operations respect these bounds. We turn first to the information available from comparisons completed before the current one.
+\fi

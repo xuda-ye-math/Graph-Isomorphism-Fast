@@ -1,0 +1,567 @@
+\chapter{Addresses, occurrences and restrictions}\label{ch:schedule}
+\ifoutline\else
+We now prove the row condition of Definition~\ref{def:return-dispatch-charge}. We have a prescribed displacement at each of a set of output positions. When is the joint displacement attainable? The answer will use further positions at which we prescribe whole maps, and tests on short lists of those positions. We shall need the witnesses passing these tests on many different subsets of the positions.
+
+There are three tasks in setting up the tests. First we must bound the extra rank required by a reading once its address is known. Then we must specify which maps accompany it on a test. A map prescribed earlier can be needed again, even at a different address. Finally, when we compare two witnesses on a restricted set of positions, we must know that their target sets coincide. Only then can we take a difference of witnesses on this set.
+
+This chapter gives the order of the tests. We shall use the maps and component trees of Chapter~\ref{ch:boundary} and the interval bounds of Chapter~\ref{ch:chains}. In Chapter~\ref{ch:differences} we shall correct the maps at a fixed address. Chapter~\ref{ch:radii} will turn this construction into a locality estimate. In Chapter~\ref{ch:recovery} we shall show that these tests recover the displacements of the original problem.
+\fi
+
+\section{Two trees for the same action}\label{sec:paths-model}
+\ifoutline\else
+
+The input to the row argument is a joint action on all the positions in one comparison. A row is an additive equation satisfied by the possible displacements. We seek generators for the equations with the property that the terms of \emph{each generator} are fixed together by one subgroup projecting onto a large scalar. We bound the rank of the paired frame off which this group projects onto the full special linear group. A row can have many nonzero entries.
+
+We keep the field construction of \citet[Appendices~P.8--9, Q and~W]{HJSub26} on one cover and use two rooted trees for different tasks.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Tree & Data at a vertex & What an edge records\\
+\midrule
+Components & One group element in a passing tuple & The allowed ratio and the zero displacement at the child\\
+Physical blocks & An address and the readings required there & The next part of an actual path, with its additional labels\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+A component may be visited at several blocks. We use a single chart for its group elements, even after restricting to a subtree. The order of processing the readings will let us use a smaller point bound conditional on the address already reached. The trees and the chart are finite objects used to prove a bound. The comparison algorithm need never enumerate them.
+
+% PP Pseudo-Proofs/12_paths/1_model.md#12_paths/1_model::def::entrance
+\begin{definition}\label{def:paths-model-entrance}
+Use the parameters $p,q=p^f,z,k,x,h,H,w,M$ of Chapter~\ref{ch:groups} at a heavy field entrance, so that
+\begin{equation*}
+    z=\log(2q),\qquad w=1+\frac{k}{h\log q},\qquad M=(1+H)w.
+\end{equation*}
+Constants implicit in $O_A$ are uniform in the rank of the requested support, the list lengths and the numbers of occurrences. They may depend on the fixed presentation bounds. Use the following data.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item We begin with the high measured $p$-cover $\bar G$ over $\SL(\bar V)$, with $\dim\bar V=h-O_A(w)$, and $C\trianglelefteq\bar G$ contained in its scalar kernel. A paired block $W$ of $\bar V$ has dimension $h'\Ge D_{\mathrm{in}}$. As in Lemma~\ref{lem:return-measured-raw}, inside $\bar G$ let $H_1$ be a perfect subgroup with scalar the special linear group supported on $W$. Use the original cover
+\begin{equation*}
+    G_0=C H_1,\qquad \pi:G_0\longrightarrow \SL(W),\qquad P_0=\ker\pi.
+\end{equation*}
+The full chart of nodes, ancestors and whole maps is always formed in $G_0$, which need not be perfect.
+\item Take a tree of components as in Definition~\ref{def:chart-tuples-tree}, of height $j=O_A(1+H)$ in this cover, with passing tuples $\cT$, root group $K_0\Le C$ and normal ratio groups $L_e\Le C$. All these normalities are in $G_0$. Use a group $\cJ$ of operating transports as in Definition~\ref{def:chart-tuples-transports} with component maps in $G_0$, with root projection onto $H_1$ and $p$-group kernel.
+In particular $\cJ$ acts on $\cT$ and gives a $p$-cover over the same scalar. Write $\cA=\cT\rtimes\cJ$. For $a\in\cA$ use $a_v$ for its map at source component $v$. Thus $(t b)_v=t_{bv} b_v$ for $t\in\cT,b\in\cJ$. The root is $0$.
+\item We have an initial output homomorphism
+\begin{equation*}
+    d:K_0\longrightarrow\bigoplus_{i\in I} N_i,
+\end{equation*}
+to finite abelian $p$-groups, equivariant for $H_1$. Each $i$ is a point of a high $\bar G$-set, with log orbit $O_A(k)$ there. The action of $\cJ$ on positions and values is through the root, and $\cT$ fixes the positions, contributing the translations $d(t_0)$.
+At $i$ the action on $N_i$ of each supported perfect lift in the high point stabilizer off a specified intrinsic pair of signed spaces of total size $O_A(w)$ is thin through its scalar. These spaces are transported with $i$. The special case of a trivial action on these lifts suffices for our application. We need the assertion only for lifts occurring as root projections in $H_1$ in the stable range.
+\end{enumerate}
+For an element $t$ of $\cT$, the term \emph{whole map} at $(v,D)$ always denotes $t_v(C\cap D)$, with destination $t_vDt_v^{-1}$. We use the composition and transport convention of Definition~\ref{def:chart-maps-whole-map} throughout.
+\end{definition}
+
+The second tree orders the addresses at which we ask for the maps of a tuple. We call its vertices \emph{blocks}. A block has a last component indicating the map of the tuple to be used there. In the applications a change of component will be needed only when some earlier tests require a common private correction. Within this chapter we impose the exact conditions needed on such a tree.
+
+% PP Pseudo-Proofs/12_paths/1_model.md#12_paths/1_model::def::blocks
+\begin{definition}\label{def:paths-model-blocks}
+Take a second finite rooted tree $\cB$ with an action of $\cA$ by rooted tree automorphisms. Use a common upper bound $d_*\Le C_A(1+H)$ on its height. Physical depth is measured in this original tree, with depth zero at the root. It is preserved by all transports. A restriction to a branch keeps these same depths. A block $\beta$ has a last component $v_\beta$, equal to $0$ at the root.
+The map $\beta\mapsto v_\beta$ is equivariant. At a step down the path the last component stays the same or passes to an immediate child. In the latter case the ratio group $L_e$ of that edge fixes the entering bare address in the action of $G_0$, hence every earlier address by projection. Components can serve at many blocks.
+
+Use the following conventions.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item \emph{Bare path.} The block has an address $b_\beta$ in a high $\bar G$-set, with a fixed dummy point at the root. The address records the whole path of bare points, using equivariant projections. At the parent $\beta$ of $\delta$ the next address $b_\delta$ is a designated fresh record, possibly using just one repeated or dummy point. Child indices above a fixed parent are distinguished by this address and labels. The destination child is determined by the destination parent, the address image and the transported labels.
+\item \emph{Labels.} Keep types and ordered selectors separately from the bare address. The labels are fixed by $\cT$. They may move under $\cJ$. For each $1\Le d\Le d_*$ take a nonnegative integer $\Lambda_d$. Each child $\delta$ at depth $d$, with parent $\beta$, admits a pair of signed spaces in $W,W^\vee$ of total dimension at most $\Lambda_d$ for \emph{all additional labels at this entry}.
+
+Specifically, let $Z\Le W$ be a paired block and $X$ a full frame there containing the projections of these spaces in both signs. Every operating transport fixing $\beta$ and the bare address of $\delta$ with scalar supported on $Z$ off $X$ fixes the required labels of $\delta$, hence fixes $\delta$. Use the zero spaces when no additional condition is needed.
+
+The spaces may differ between children. The bound at one depth is a maximum of the costs for the individual children. It does not bound the dimension of their joint span. A label retained as part of the parent is already prescribed on that path.
+\item \emph{Fresh records.} Each block has a transported family of bare records $\xi$ in high $\bar G$-sets. Each fresh record has a $\bar G$-equivariant projection to its bare address $b_\beta$ on the uncut high domains. Its underlying point can be used at several physical occurrences, including occurrences with different selectors. For $a\in\cA$ the bare records at $\beta$ move by $a_{v_\beta}$ in $G_0$. In particular
+\begin{equation*}
+    b_{a\beta}=a_{v_\beta}b_\beta,\qquad
+    b_{a\delta}=a_{v_\beta}b_\delta=a_{v_\delta}b_\delta.
+\end{equation*}
+This condition includes agreement across changes of component on all the earlier bare points. When $a\beta=\beta$, evaluation at $v_\beta$ gives a homomorphism on the block stabilizer. We use records in this uncut ambient action even when some occurrences have been removed.
+\item \emph{Conditional orbit.} For every fresh $\xi$ at $\beta$, including each next address, require
+\begin{equation}\label{eq:schedule-conditional}
+    \log |(\bar G_{b_\beta})\xi|\Le C_A k.
+\end{equation}
+The group in this bound is taken before any selector is fixed. In particular the bound concerns the point naming the reading. A table of possible values at that point can be much larger.
+\end{enumerate}
+An address can be the tuple of the bare points already used. If a point comes from a simultaneous orbit under an auxiliary group, use the actual orbit and its projections. Taking separate projected addresses as a tuple also works when these alone are used to determine all the respective child indices.
+\end{definition}
+
+In Figure~\ref{fig:addresses} the two children of $\beta_1$ have the same bare address. To a passing tuple $t$ there belongs only one element $t_u$ for both children and for $\gamma$. At the entrance to either child we can use $t_0$ to read the image of $b$, since $t_u t_0^{-1}\in L_e$ and the normal subgroup $L_e$ fixes $b$ and hence its translates. The two labels stay fixed under $t$. In a larger tree, operating transports in $\cJ$ may also move the labels.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/addresses}
+  \caption{The component used at a block. Each step on the right either keeps the last component or traverses one edge on the left. The children $\delta,\delta'$ have different labels at the same address.}
+  \label{fig:addresses}
+\end{figure}
+\fi
+
+\section{The node which determines a reading}\label{sec:schedule-readout}
+\ifoutline\else
+
+We use separate names for the point $\xi$ at which a value is read and the subgroup which suffices to read it. For example, the same point may be used first as a bare address and later as a position carrying an actual coefficient. In the second use we can specify additional column spaces intrinsic to the point. We will show why these spaces already lie in the least mark at the point.
+
+% PP Pseudo-Proofs/12_paths/1_model.md#12_paths/1_model::def::readout
+\begin{definition}\label{def:paths-model-readout}
+For each fresh record allow a bare reading of its destination and any required whole readings at that same point. A point can occur with more than one reading. For a bare reading prescribe no columns. For a whole reading prescribe a pair of signed spaces in $\bar V,\bar V^\vee$, of ordinary size $O_A(M)$, intrinsic under high transport of the bare data. By intrinsic we mean equivariant as a function of the point, with fixed role types allowed. In particular every stabilizer of that point preserves the two spaces. They need not be paired.
+
+For a specified reading at $\xi$ take the least signed mark in the high scalar, containing those columns and with pointwise scalar contained in the image of $\bar G_\xi$. Use the common size limit $C_A' M$, large enough for all these choices. We use the term \emph{high mark} for this mark in $\bar V$. Write $\bar T_\xi$ for its pointwise scalar and put
+\begin{equation*}
+    \bar D_\xi=(\bar G_\xi\cap\pi^{-1}\bar T_\xi)^\infty ,
+\end{equation*}
+using $\pi$ here also for the high scalar map. We require the relevant readings of elements $c\in C$ to be unchanged under right multiplication by $C\cap\bar D_\xi$, at the stipulated source. This is automatic for bare destinations. On simultaneous data this requirement concerns the actual readings needed in a test, including all their incidence information. A whole reading can ask for more information than a bare reading at the same point. Both use the actual source point with all its required roles.
+
+For the initial output in Definition~\ref{def:paths-model-entrance}, the intrinsic spaces can always be enlarged by the least high mark with the point coverage just described. The point action on its coefficient has to be known on the specified complementary lifts.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/1_model.md#12_paths/1_model::lem::records
+\begin{lemma}\label{lem:paths-model-records}
+For each indicated reading, project the two spaces of its least high mark to $W,W^\vee$. In $G_0$ take the least signed mark containing those projections and with pointwise scalar $T_\xi$ contained in $\pi((G_0)_\xi)$. Define
+\begin{equation}\label{eq:schedule-terminal}
+    D_\xi=((G_0)_\xi\cap\pi^{-1}T_\xi)^\infty.
+\end{equation}
+This subgroup is a node of rank $O_A(M)$ in the chart of $G_0$. These choices exist and are equivariant on each kind of record. A whole map at $D_\xi$ suffices for the reading. Use the same convention with empty prescribed columns at the high level for every joint bare address. Along a physical path,
+\begin{equation*}
+    D_{b_\gamma}\Le D_{b_\delta}\quad
+      \text{if $\gamma$ descends from $\delta$}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Cost before a restriction.} Every address on a path is the image of the last one by projection. By the stabilizer index formula and \eqref{eq:schedule-conditional}, the log orbit of a record at depth $l$ is at most $C_A(1+l)k$. This also holds at a child address. The estimate in Lemma~\ref{lem:return-labels-broad} with $L=1+H$ and an increased constant gives a paired frame of rank $O_A(M)$ at high rank, with coverage and thin orbit grades of moving count $O_A(M)$. Complete its union with the prescribed columns by Lemma~\ref{lem:chart-frames-completion}. The complementary scalar only decreases. The high mark exists by Corollary~\ref{cor:chart-frames-minimal-mark}.
+
+\textup{(2)}\enspace \emph{Original group.} Apply the supported-subgroup part of the same orbit lemma to $G_0$ on $W$, adding the projections of the required high columns. This gives a completed frame of rank $O_A(M)$ with the required coverage. The actual orbit grades on its complement are thin of count $O_A(M)$. Restriction to a still smaller supported scalar, if needed to include the additional projections, preserves this assertion by Lemma~\ref{lem:chart-orbits-inheritance}.
+Take the least mark using a common sufficiently large bound $C_A'' M$. The frame just used is a completion of that mark leaving more than half the axes. Apply Lemma~\ref{lem:chart-nodes-record-terminal}. The rank margin in all these steps follows from Lemma~\ref{lem:return-sizes-margins}. Intrinsic choices and stable derived subgroups commute with conjugation.
+
+\textup{(3)}\enspace \emph{Readings and addresses.} A supported scalar fixing the projections of both high signed spaces fixes the original spaces pointwise. Hence $D_\xi\Le\bar D_\xi$ by perfection. This proves the reading claim by Definition~\ref{def:paths-model-readout}. For bare addresses, inclusion of point stabilizers under projection gives inclusion of their least pointwise scalars by Corollary~\ref{cor:chart-frames-minimal-mark}, first at high rank and then in $G_0$, since the projected required marks are nested as well. Taking the terminal of the two nested preimages gives the subgroup inclusion.
+\end{proof}
+
+% PP Pseudo-Proofs/12_paths/1_model.md#12_paths/1_model::rem::roles
+\begin{remark}\label{rem:paths-model-roles}
+The path order will be used to postpone a selector until its address has been processed. Filters on the positions of an entire current exposure never impose the new selector of a future child. Every physical reading needed in a parent test already has a record at that parent or an earlier occurrence on its path. Distinguishing occurrences from components is essential for this convention.
+\end{remark}
+\fi
+
+\section{The additional rank at an address}\label{sec:schedule-increment}
+\ifoutline\else
+
+The estimate for \eqref{eq:schedule-terminal} allows for an entire path of addresses. In one block we can use the much smaller conditional index of \eqref{eq:schedule-conditional}. A possible difficulty is that we still need nodes in $G_0$, where the scalar space $W$ can be much smaller than $\bar V$. We estimate the two parts of the index in $\bar G$ first. The resulting denominator will be a dimension in $\bar V$.
+
+% PP Pseudo-Proofs/12_paths/1_model.md#12_paths/1_model::lem::increment
+\begin{lemma}\label{lem:paths-model-increment}
+At a block $\beta$ put $b=b_\beta$. For a fresh reading at $\xi$, including a designated next address, let $d_\xi$ be the dimension of a full middle for its least high mark. The terminal of Lemma~\ref{lem:paths-model-records} satisfies
+\begin{equation}\label{eq:schedule-increment}
+    D_\xi\Le D_b,\qquad
+    0\Le r(D_\xi)-r(D_b)
+       \Le \frac{\log_q[\bar G_b:\bar G_\xi]}{d_\xi}=O_A(w).
+\end{equation}
+In this formula $r(X)$ is the rank of a chart node. For a fixed underlying point with the same stabilizer, prescribing intrinsic columns leaves its least high mark and both terminals unchanged. The same estimate holds at the dummy root address $b$, where $D_b=G_0^\infty$. In particular on a path of bare addresses $b_0,\ldots,b_l$ from the root,
+\begin{equation*}
+    \sum_{i=1}^l d_{b_i}\bigl(r(D_{b_i})-r(D_{b_{i-1}})\bigr)
+        \Le\log_q|\bar G b_l|.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $\bar a_b,\bar a_\xi$ for the least high marks, and $a_b,a_\xi$ for the least projected marks in the original cover $G_0$. Every column space required at $\xi$ is intrinsic under the point action. There are no extra columns at $b$. We have $\bar a_b\subseteq\bar a_\xi$ by projection of points and Corollary~\ref{cor:chart-frames-minimal-mark}. Projecting those marks to $W$ gives $a_b\subseteq a_\xi$ by the same argument. Thus $D_\xi\Le D_b$ by perfection.
+
+Use $R_0=O_A(M)$ large enough for all the preceding mark and node bounds. We can increase this constant and the formal cap $R_0\Le R=O_A(M)$ by fixed factors in the argument. Both the high dimension $\bar n=\dim\bar V$ and $n=\dim W$ exceed $100(R+1)+100$ at the common floor by Lemma~\ref{lem:return-sizes-margins}. Increasing the mark cap does not change an existing least mark. Indeed its intersection with a candidate under the larger cap is still eligible under the old cap by Lemma~\ref{lem:chart-frames-join}.
+
+\textup{(1)}\enspace \emph{Scalar index.} Put $\widehat P=\ker(\pi|_{\bar G_b})$. The equivariant projection to $b$ gives $\bar G_\xi\Le\bar G_b$. Factoring the index through $\widehat P\bar G_\xi$ gives
+\begin{equation}\label{eq:schedule-factors}
+    [\bar G_b:\bar G_\xi]=I_s I_p,\qquad
+    I_s=[\pi(\bar G_b):\pi(\bar G_\xi)],\qquad
+    I_p=[\widehat P:\widehat P\cap\bar G_\xi].
+\end{equation}
+Here $I_p$ is the kernel index, a power of $p$. The factor $I_s$ may also be divisible by $p$. The group $T(\bar a_b)\cap\pi(\bar G_\xi)$ preserves $\bar a_\xi$ setwise by equivariance. Its index in $T(\bar a_b)$ is at most $I_s$ by coverage at $b$. By Lemma~\ref{lem:chart-intervals-index},
+\begin{equation*}
+    d_\xi\bigl(s(\bar a_\xi)-s(\bar a_b)\bigr)\Le\log_q I_s,
+    \qquad d_\xi\Ge\bar n-2R\asymp_A h.
+\end{equation*}
+In particular compare two readings at the same point, one bare and one with intrinsic columns. The bare high mark is contained in the other, and the pointwise scalar of the former preserves the latter setwise. The same index estimate with $I_s=1$ forces equality of the marks, hence equality of both the high terminals and the projected terminals. This argument requires invariance of the two column spaces under the whole point stabilizer. It does not apply to a new selector.
+
+\textup{(2)}\enspace \emph{A high kernel and a smaller scalar.} Put $a_0=a_b+\operatorname{pr}_W\bar a_\xi$ on both signs, and take $T_0=T(a_0)$ supported on $W$. Then
+\begin{equation*}
+    a_b\subseteq a_0\subseteq a_\xi,\qquad
+    s(a_0)-s(a_b)\Le s(\bar a_\xi)-s(\bar a_b).
+\end{equation*}
+Indeed in each sign the space added to $a_b$ modulo that mark is an image of the corresponding quotient for the two high marks. Consider the covers of $T_0$
+\begin{equation*}
+    J=(G_0)_b\cap\pi^{-1}T_0,\qquad
+    \widehat G=\bar G_b\cap\pi^{-1}T_0.
+\end{equation*}
+The first projects onto $T_0$ by the mark at $b$. The second contains the first, and $\widehat G_\xi$ covers $T_0$ since $T_0$ fixes the high mark $\bar a_\xi$ pointwise. We do not assume that $J_\xi$ covers $T_0$.
+
+Choose a full middle of $T_0$. Its paired complement in $\bar V$ contains $\bar a_\xi$ by projection, so contains a minimum completion of $\bar a_\xi$ by Lemma~\ref{lem:chart-frames-completion}. The complementary high middle has dimension $d_\xi$ and contains the chosen smaller middle as a supported block.
+
+Use the characteristic central series of $\widehat P$ for the point $\xi$, first with lifts of that high middle in $\bar G_\xi$. The orbit grades have total prime dimension $\log_p I_p=O_A(k/\log p)<\binom{d_\xi}{2}$ by the conditional bound in Definition~\ref{def:paths-model-blocks} and $k=o(h^2)$. By Lemma~\ref{lem:chart-orbits-grade-action} they are thin. Each moving simple has prime dimension $fd_\xi$ by Definition~\ref{def:chart-thin-thin}. Thus the total moving count $m$ satisfies
+\begin{equation*}
+    d_\xi m\Le\log_q I_p.
+\end{equation*}
+On restriction to the smaller middle these are the very grades in $\widehat G$, since the kernel, point and series are unchanged. The lifts of each scalar used on that support can be taken in $\widehat G_\xi$. The count stays $m$ by Lemma~\ref{lem:chart-orbits-inheritance}.
+
+\textup{(3)}\enspace \emph{Projected mark and kernel together.} Use Lemma~\ref{lem:chart-intervals-observations} on $\xi$ with these $J,\widehat G$. The final least mark in Definition~\ref{def:chart-intervals-chain} is $a_\xi$. Indeed $a_\xi$ contains $a_0$ and is eligible. Every candidate at the end is also a candidate at $\xi$ with just its projected high columns required. At the end we have $J_\xi=(G_0)_\xi\cap\pi^{-1}T_0$ and $T(a_\xi)\Le T_0$. The terminal at $a_\xi$ is consequently $D_\xi$ of \eqref{eq:schedule-terminal}. Part 2 gives the thin modules for this chain, with each count at most $R$.
+
+Let $S$ be a full middle of $T(a_\xi)$. By Lemma~\ref{lem:chart-intervals-balance},
+\begin{equation*}
+    s(a_\xi)-s(a_0)+m_S(P_0\cap J,P_0\cap D_\xi)\Le m.
+\end{equation*}
+The group $P_0\cap J$ is the stabilizer of $b$ in $P_0$, containing $P_0\cap D_b$. Hence the count from $P_0\cap D_b$ to $P_0\cap D_\xi$ is no larger, by Lemma~\ref{lem:chart-orbits-inheritance} using the lifts in $D_\xi$. By Lemma~\ref{lem:chart-nodes-rank-drop} this is $u(D_\xi)-u(D_b)$. Thus
+\begin{equation*}
+    d_\xi\bigl(r(D_\xi)-r(D_b)\bigr)
+    \Le d_\xi\bigl(s(\bar a_\xi)-s(\bar a_b)+m\bigr)
+    \Le\log_q I_s+\log_q I_p.
+\end{equation*}
+This gives \eqref{eq:schedule-increment} by \eqref{eq:schedule-factors} and \eqref{eq:schedule-conditional}. The indices along a path multiply to $[\bar G:\bar G_{b_l}]$, since every address projects to the preceding one and the root is fixed. Summing proves the path bound.
+\end{proof}
+
+We give two checks on the estimate. First take $\bar G=V\rtimes\SL(V)$ acting on an affine space $V$ of dimension $n$ over $\F_q$, with $W=V$ and $H_1=\SL(V)$. Use large $n$, a single component with trivial root group and no outputs, and no extra labels. The group used to compute ranks can vary with $C$. The indices in \eqref{eq:schedule-factors} are always computed in $\bar G$.
+
+With $C=V$ consider the two distinct points $a,b$ of the example in Section~\ref{sec:intro-rank}. For the first point from the dummy address we have $I_s=1$, $I_p=q^n$, $d_a=n$ and rank increase one. At the next step the new record is $(a,b)$. In the stabilizer of $a$ the kernel of the scalar projection is trivial. Hence $I_p=1$, while $I_s=q^n-1$ by the action on $b-a\ne0$. The new mark fixes $b-a$, its full middle has dimension $n-1$ and the rank increases by one again.
+
+For the second check we make both terms of \eqref{eq:schedule-factors} contribute to the same step. Here \eqref{eq:schedule-increment} will be an equality. Take a bare address $u\in V\setminus\{0\}$, with the linear action on $u$. At this address use a fresh record
+\begin{equation*}
+    \xi=(u,\lambda,v+\F_q u),\qquad
+    \lambda\in V^\vee,\quad \lambda(u)=1.
+\end{equation*}
+The form moves by the dual action and the last entry by the affine action on cosets of the moving line. Use the full families of these records and addresses. Choose $v\ne0$ in $\ker\lambda$. These examples satisfy the conditional bound with $n\log q=O_A(k)$, for instance with fixed $q$ and $n$ of order $k$ in the range of the field entrance.
+
+The scalar stabilizer of $u$ permutes the $q^{n-1}$ possible forms transitively by shears along $u$. Translations supply all $q^{n-1}$ cosets. The two least high marks are $(\F_q u,0)$ and $(\F_q u,\F_q\lambda)$, since every scalar fixing $u,\lambda$ can be accompanied by a suitable translation and the fixed spaces are exactly those in the marks. Thus
+\begin{equation*}
+    d_\xi=n-1,\qquad I_s=I_p=q^{n-1}.
+\end{equation*}
+
+For $C=1$ a linear map fixing $u,\lambda$ and the coset must fix $v$, since its displacement at $v$ belongs to $\F_q u\cap\ker\lambda=0$. The two pointwise scalar groups in $G_0$ are perfect by Lemma~\ref{lem:chart-frames-normal-generation}. The ranks are $1$ and $3$, entirely from the ordinary marks. In particular $J_\xi$ in the proof need not cover $T_0$.
+
+For $C=V$ the stabilizer of $u$ contains every translation even in its perfect terminal. Indeed differences under the special linear group on $\ker\lambda$ span $\ker\lambda$, and differences under the shears give $\F_q u$. At $\xi$ the stabilizer is a direct product of translations along $\F_q u$ and the group fixing $u,\lambda$ linearly, with the latter acting about the affine origin $v$. The central translation subgroup disappears in the terminal. Thus the ordinary sizes are $1,2$ and the moving counts are $0,1$, respectively. Both cases attain \eqref{eq:schedule-increment} with increase $2$.
+\fi
+
+\section{The order of the maps in a block}\label{sec:paths-schedule}
+\ifoutline\else
+
+We now give the schedule of comparisons. As in \citet[Appendix~Q.1--4]{HJSub26}, a test of one map must include its predecessors in the chart and the pointers to earlier components. We begin the order at each block with the terminal of its own address. The same map can then occur in several lists. We must keep track of its earlier occurrences to compare two witnesses.
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::def::bounds
+\begin{definition}\label{def:paths-schedule-bounds}
+Write $\gamma\Le_t\beta$ for physical ancestry, allowing equality. The path through $\beta$ always means the finite path from the root \emph{ending at} $\beta$. Thus an entrance on this path ends at a child $\delta\Le_t\beta$. Use $u\preceq v$ for component ancestry. With the terminals of Lemma~\ref{lem:paths-model-records} put
+\begin{equation*}
+    B_\beta=D_{b_\beta},\qquad
+    B^\beta_u=F_{u,v_\beta}(B_\beta)\qquad (u\preceq v_\beta).
+\end{equation*}
+The first is the upper node at the last component of $\beta$. The others are its successive pointers to the component root.
+
+Fix an absolute test length $l\Ge2$ and common positive integers $R_0=O_A(M)$ and $w_0=O_A(w)$. Take $R_0$ to bound all original record ranks. Take $w_0$ to bound $r(D_\xi)-r(B_\beta)$ for all fresh record terminals at their block $\beta$, possible by Lemma~\ref{lem:paths-model-increment}. Thus $R_0$ is an absolute rank bound for records within a chart and $w_0$ is an increment bound. Use the parameters
+\begin{equation}\label{eq:schedule-cost}
+    t=l w_0,\qquad
+    R_0\Ge t,\qquad R=3(l+1)R_0.
+\end{equation}
+Increase $R_0$ by a fixed factor if necessary. All these ranks are in $G_0$. We retain the original formal rank cap $R$. The quantity $t$ bounds the rank differences in the augmented tests and in the intervals inherited by children. In Chapter~\ref{ch:differences} we will show that at a correction root the allowed parents at one node fit in rank difference $\max\{t,w_0+2\}$. In particular $r(B_\gamma)+t\Le R$ at every block. The dimension condition $\dim W\Ge 100(R+1)+100$ holds by Lemma~\ref{lem:return-sizes-margins}.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::lem::nested
+\begin{lemma}\label{lem:paths-schedule-nested}
+For $a\in\cA$ the upper node $B^\beta_u$ is carried to $B^{a\beta}_{au}$ by conjugation by $a_u$. For $\gamma\Le_t\beta$ and $u\preceq v_\gamma$ we have
+\begin{equation*}
+    B^\beta_u\Le B^\gamma_u.
+\end{equation*}
+If $\delta$ is the child of $\gamma$ on this path, then also $B^\beta_{v_\gamma}\Le B_\delta$.
+\end{lemma}
+
+\begin{proof}
+At the last component use the point transport of Definition~\ref{def:paths-model-blocks} and equivariance of terminals. Transport of pointers is Lemma~\ref{lem:chart-tuples-predecessor}. For nesting, $B_\beta\Le B_\gamma$ by Lemma~\ref{lem:paths-model-records}. Every ratio group used on the way back to $v_\gamma$ fixes the earlier bare address by Definition~\ref{def:paths-model-blocks}, hence normalizes its terminal by equivariance. Thus $F_e(B_\gamma)=B_\gamma$ for each such edge $e$. Use monotonicity first up to $v_\gamma$ and then to $u$.
+
+The same proof with $B_\delta$ works up to $v_\gamma$ since at a change of component the ratio group fixes the entering address itself. When the component stays the same, just use nesting at $\delta$.
+\end{proof}
+
+Suppose that a reading gives a key $(v,D)$. If the same component has to supply a whole map at an overgroup of $D$, this map is a restriction of the first one. If $v$ has an incoming edge, its immediate predecessor has to supply a map at the pointer. We close under both operations, with the upper bounds just specified. The closure concerns a single block. We will then add requirements from the path to that block.
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::def::birth
+\begin{definition}\label{def:paths-schedule-birth}
+At $\beta$ start with all $(v_\beta,D_\xi)$ for fresh readings, including the designated keys for next addresses. Each such pair is a key as in Definition~\ref{def:chart-tuples-tree}. Close this list under both steps
+\begin{equation}\label{eq:schedule-close}
+    \begin{array}{ll}
+        (v,D)\longmapsto(v,E) & D<E\Le B^\beta_v,\\
+        (v,D)\longmapsto(u,F_e(D)) & e:u\to v.
+    \end{array}
+\end{equation}
+Call the resulting set $Z_\beta$. Keep one occurrence $y=(\beta,v,D)$ for each key in this set. Its birth block is $\beta$. The same pair at another block has a distinct occurrence. At a fixed occurrence use grade
+\begin{equation*}
+    r(D)-r(B^\beta_v)+\operatorname{depth}(v).
+\end{equation*}
+The prerequisites of $y$ are the transitive closure of the following moves.
+\begin{itemize}[leftmargin=1.8em]
+\item Use a step of \eqref{eq:schedule-close} within this block.
+\item Include every occurrence $(\gamma,v,E)$ with $\gamma<_t\beta$ and $D\Le E$, allowing equality of nodes.
+\item Take the designated key at the parent for any entrance on the path through $\beta$.
+\end{itemize}
+Prerequisites always refer to the uncut system. The variables are the whole maps at occurrences with their targets in the image blocks, the target of each block even when it has no keys, and one value in $N_i$ for each initial output position $i$ at the root. In particular on a path with two occurrences of $(v,D)$, the second has the first among its prerequisites. Their equality will follow from the test at the second.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::lem::separation
+\begin{lemma}\label{lem:paths-schedule-separation}
+All occurrences and prerequisite lists are transported by $\cA$. For $y=(\beta,v,D)$ we have the following properties.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item We have $v\preceq v_\beta$, $D\Le B^\beta_v$ and $0\Le r(D)-r(B^\beta_v)\Le w_0$. All grades lie between $0$ and $w_0+j$. Prerequisites occur in earlier blocks on the path or at strictly smaller grades of the current block.
+\item Each $L_e$ on the component path from $v$ to $v_\beta$ normalizes $D$. The node of every prerequisite in component $v$ contains $D$.
+\item There is a fresh terminal $D_\xi$ at $\beta$ contained in $D$ and in the nodes of all its prerequisites. The bound applies for each starting terminal from which this occurrence was reached. Including the occurrence itself, the list has size at most
+\begin{equation*}
+    N_*=(d_*+1)(j+1)(1+h_*),\qquad \log(2+N_*)=O_A\bigl((1+M)^2 z+\log(2+j+d_*)\bigr),
+\end{equation*}
+where $h_*$ is the ancestor bound of Lemma~\ref{lem:chart-intervals-ancestor-bound}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Transport follows from Lemma~\ref{lem:paths-model-records}, Lemma~\ref{lem:paths-schedule-nested} and the pointer formula of Lemma~\ref{lem:chart-tuples-predecessor}. A comparison with an older occurrence in the same component uses one conjugating element at both blocks.
+
+\textup{(1)}\enspace \emph{Order.} For a fresh terminal use \eqref{eq:schedule-increment} and the choice of $w_0$. Within the interval an enlargement strictly decreases the rank by Lemma~\ref{lem:chart-nodes-rank-drop}. At an upward pointer apply Lemma~\ref{lem:chart-tuples-predecessor} to both the node and its bound. The rank difference cannot increase and the depth falls by one. The remaining moves to prerequisites always pass to a strictly earlier block. These facts prove all the grade assertions.
+
+\textup{(2)}\enspace \emph{A fixed component.} Each pointer introduces normalization by its ratio group. This and all earlier normalizations pass to enlargements by Lemma~\ref{lem:chart-tuples-predecessor}. This proves the assertion about $D$.
+
+Follow a sequence of prerequisite moves from $y$. Whenever it reaches $(\gamma,u,E)$ with $v\preceq u$, we claim that $D\Le F_{vu}(E)$. This holds initially. An enlargement within a block or at an earlier block preserves it by monotonicity. The upward pointer step preserves it by composition as long as the component remains at or below $v$.
+
+A move to an entering address can start again in a deeper component. For an entrance from $\alpha$ to $\delta$ its key is $(\alpha,v_\alpha,B_\delta)$. If $v\preceq v_\alpha$, then by Lemma~\ref{lem:paths-schedule-nested}
+\begin{equation*}
+    D\Le B^\beta_v
+              \Le F_{v,v_\alpha}(B_\delta).
+\end{equation*}
+This establishes the claim anew at every such move. All other moves stay in the same component or go up. In particular the claim at $u=v$ gives $D\Le E$.
+
+\textup{(3)}\enspace \emph{One starting terminal.} Each occurrence is constructed from a fresh terminal $D_\xi$. The two steps of \eqref{eq:schedule-close} preserve containment of $D_\xi$. So does a move to an earlier occurrence above the current node. Any entering address on this or a shorter physical path contains $B_\beta$ on the level of nodes by Lemma~\ref{lem:paths-model-records}, and $D_\xi\Le B_\beta$. This proves the containment after any number of moves.
+
+There are at most $d_*+1$ older or current blocks and $j+1$ components on their paths. Each block and component uses each node at most once. The number of nodes containing $D_\xi$ is at most $1+h_*$. Apply Lemma~\ref{lem:chart-intervals-ancestor-bound} with $R=O_A(M)$ for the logarithm.
+\end{proof}
+
+Thus the number of earlier entries needed by one occurrence and the number of grades have quite different bounds. The bound on the logarithm of the former is of order $M^2z$. The latter is at most $1+w_0+j=O_A(\sqrt x)$, since $w=O_A(\sqrt{x/z})$ by Lemma~\ref{lem:return-sizes-margins}. Each grade starts a new sequence of movement and map stages. The length of a prerequisite list contributes no additional stages.
+\fi
+
+\section{What can move with earlier maps fixed?}\label{sec:schedule-motion}
+\ifoutline\else
+
+Fix one grade. Prescribing its earlier maps may still permit changes to the destinations of its keys. Two passing tuples with common earlier maps act on each movement orbit by bijections whose right difference is a translation in an elementary abelian group. We must take the action of genuine passing tuples here, since the same component may have maps already fixed in several different blocks.
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::def::motion
+\begin{definition}\label{def:paths-schedule-motion}
+For $y=(\beta,v,D)$ put
+\begin{equation}\label{eq:schedule-orbit}
+    T_y=\{t\in\cT:t\beta=\beta,\
+ t\text{ has identity whole maps at every prerequisite of }y\},\qquad O_y=T_y y.
+\end{equation}
+The set $T_y$ is a subgroup by Lemma~\ref{lem:chart-maps-composition}, since it fixes the block path and each prerequisite. It does not impose a zero initial output. We call $O_y$ the \emph{movement orbit} of the occurrence. It consists of actual occurrences, with their birth tags. Let $V(O_y)$ be the permutation group induced by $T_y$ on $O_y$.
+
+Let $J_y$ be the intersection of the underlying nodes of \emph{all} prerequisites in component $v$, taking $G_0$ for the empty intersection. By Lemma~\ref{lem:paths-schedule-separation}, $D\Le J_y$. With $U=K_0$ at the root component and $U=L_e$ at a component with incoming edge $e$, put
+\begin{equation*}
+    W_y=W_D(U;J_y)
+         =(U\cap J_y\cap N_{G_0}(D))/(U\cap D).
+\end{equation*}
+We keep these groups from the uncut system through all restrictions of the source. As in Definition~\ref{def:chart-tuples-loop} the quotient $W_y$ is a group. The group $V(O_y)$ controls where the members move. The group $W_y$ controls differences of maps at $y$ once its destination is known.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::lem::orbits
+\begin{lemma}\label{lem:paths-schedule-orbits}
+The following properties hold in each block and grade.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The sets $O_y$ partition the occurrences. Members of a set have the same prerequisites entry by entry, the same block and component, the same ordinary mark, and the same group $T_y$. All orbits, their permutation groups and the groups $W_y$ transport under $\cA$.
+\item With upper node $B^\beta_v$, $O_y$ identifies on its nodes with a subset of $O_D$ in Definition~\ref{def:chart-maps-movement}. The group $V(O_y)$ embeds as a subgroup of the elementary abelian $V_D$ and acts regularly. For a true transport with specified scalar and target block and component, the whole map at any one member determines the induced bijection on $O_y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Common prerequisites.} By Lemma~\ref{lem:paths-schedule-separation} and normality of $\cT$ in $\cA$ we have $aT_ya^{-1}=T_{ay}$. If $y'=t y$ with $t\in T_y$, the tuple $t$ takes every prerequisite of $y$ to itself, so $y'$ has precisely these prerequisites. It is in the same block, component and grade. The definition in \eqref{eq:schedule-orbit} gives $T_{y'}=T_y$ and hence $O_{y'}=O_y$. This gives a partition, and $t_v\in C\Le P_0$ leaves the mark unchanged.
+
+The action on permutation groups is conjugation of the induced permutations. The intersection $J_y$ is carried by the conjugation in component $v$, since all its defining occurrences are in this same component. Apply Lemma~\ref{lem:chart-tuples-loop-action} for $W_y$.
+
+\textup{(2)}\enspace \emph{The interval action.} Each $t\in T_y$ has $t_v\in P_0$ normalizing $B^\beta_v$ by Lemma~\ref{lem:paths-schedule-nested}. It belongs to each $D<E\Le B^\beta_v$, by the same-component prerequisites in the block. Thus $t_v\in Q_D$ for this interval. By Lemma~\ref{lem:chart-maps-orbit} the induced action is by translations. Its image in $V_D$ acts regularly on the orbit of $D$ under that image. In particular the image is identified faithfully with $V(O_y)$. When $D=B^\beta_v$ the normalization of this upper node already makes $O_y$ a singleton.
+
+For any specified scalar, changing the representative at $D$ with the same whole class multiplies it on the right by a member of $P_0\cap D$, which fixes all the nodes in $O_D$ by Lemma~\ref{lem:chart-maps-induced-map}. The same holds on $O_y$. The target tags are given, so the resulting bijection of occurrences is determined.
+\end{proof}
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::rem::actual
+\begin{remark}\label{rem:paths-schedule-actual}
+The whole interval action only bounds the permutations. An element of $Q_D$ need not preserve the earlier maps in the same component outside this interval. The subgroup $T_y$ fixes the earlier maps required in the comparison. Its orbit is already present since the uncut list at $\beta$ is transported by every passing tuple fixing $\beta$. Passing from a member to its movement orbit adds no keys.
+\end{remark}
+\fi
+
+\section{A test on a short list}\label{sec:schedule-lists}
+\ifoutline\else
+
+The principal entries of a test are chosen by a length bound. Once these entries and the endpoint have been chosen, we enlarge the list by a fixed rule. For example, the test at an endpoint with no principal entries still checks the entering addresses of the entire path.
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::def::lists
+\begin{definition}\label{def:paths-schedule-lists}
+For a physical endpoint $\gamma$ choose an ordered list of at most $l$ principal entries. An entry may be any initial output position or any variable for a key born on the path through $\gamma$. The empty list is included. Its augmentation consists of
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item the principal entries and all prerequisites of their keys, using their birth occurrences,
+\item all blocks on the path to $\gamma$, the designated keys reading their entering bare addresses, and every prerequisite of those keys.
+\end{enumerate}
+A test requires \emph{one} $g\in\cT$ realizing the assignment on the entire augmentation, including target blocks, whole maps with their targets and the selected translations $d(g_0)_i$. Take every such list at every endpoint. In particular a list having no principal variable born at the endpoint is tested there too. All appearances of one variable in all tests use its one assigned value. The tuple realizing these values can vary with the test.
+
+A witness on the uncut system is an assignment passing these tests. A subset of blocks and variables will be used only if it contains the path of each of its blocks, the entering address keys for that path, and the prerequisites and birth block of each of its keys. There a witness uses every retained endpoint and every list of retained variables permitted there. For a retained source the targets of a witness always lie in the original system. No requirement that they survive a source restriction is made.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::lem::cost
+\begin{lemma}\label{lem:paths-schedule-cost}
+For every test at $\gamma$ there is a node $Z$ below all the nodes read on the augmentation with
+\begin{equation*}
+    Z\Le B_\gamma,\qquad r(Z)-r(B_\gamma)\Le l w_0=t.
+\end{equation*}
+In particular the readings form a permitted test of Definition~\ref{def:chart-correction-allowance} when placed on a block path ending at $\gamma$ with this upper bound. A tuple giving the whole maps at $Z$ in every component determines all the requested whole maps by restriction. Initial outputs are read separately. For fixed block labels the entering address images give the path of block targets.
+\end{lemma}
+
+\begin{proof}
+For each principal key with birth block $\delta_i$ choose a fresh terminal $D_i$ at its birth contained in its node and in all its prerequisite nodes, by Lemma~\ref{lem:paths-schedule-separation}. There are at most $l$ such choices. By Lemma~\ref{lem:paths-model-increment} and Lemma~\ref{lem:paths-schedule-nested},
+\begin{equation*}
+    D_i,B_\gamma\Le B_{\delta_i},\qquad
+    r(D_i)-r(B_{\delta_i})\Le w_0.
+\end{equation*}
+By Lemma~\ref{lem:chart-intervals-meet} the node $Z_i=D_i\wedge B_\gamma$ exists and $r(Z_i)-r(B_\gamma)\Le w_0$, since $r(B_\gamma)+w_0\Le R$. Apply the same lemma to the $Z_i$ below $B_\gamma$. Their meet $Z$ exists and satisfies the claimed bound since $r(B_\gamma)+l w_0\Le R$ by \eqref{eq:schedule-cost} and $r(B_\gamma)\Le R_0$. In the absence of principal keys take $Z=B_\gamma$.
+
+For all the entering keys and their prerequisites use $B_\gamma$ itself. Each such key starts at its own bare address terminal, which contains $B_\gamma$ by Lemma~\ref{lem:paths-model-records}. Its prerequisites contain the same starting terminal by Lemma~\ref{lem:paths-schedule-separation}. Thus all the indicated nodes contain $Z$.
+
+The nodes along the block path also satisfy the single-step bounds of Definition~\ref{def:chart-correction-allowance} by \eqref{eq:schedule-increment}. For an occurrence $(\delta,v,E)$ use $C_0=B^\delta_v$ by Lemma~\ref{lem:paths-schedule-separation}. At the original root both chains can be trivial. We will specify the two chains separately when starting a correction at an internal block.
+
+Whole maps restrict by Lemma~\ref{lem:chart-maps-composition}. The address at its designated component is a bare reading of that restriction, and Definition~\ref{def:paths-model-blocks} gives the child target at every step. The initial positions separately require the values of $d$ in the test.
+\end{proof}
+
+At a test on two keys with different birth blocks, those blocks must be on one path. Two children of one parent need not lie on one path. Nevertheless we can distinguish their destinations by using the two keys at the parent.
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::lem::injection
+\begin{lemma}\label{lem:paths-schedule-injection}
+A witness on any retained system as above maps blocks injectively to a rooted subtree, preserving and reflecting ancestry. It is injective on the set of key occurrences. On any of its tests the augmentation maps onto the augmentation of the image list in the uncut system. The latter statement refers only to the named operands of that test.
+\end{lemma}
+
+\begin{proof}
+The empty test sends each path to an actual path. For distinct children of a retained parent, take their two designated address keys as principal entries in a test at that parent. A true tuple there sends the two children to their prescribed destinations, since the parent destination, bare images and fixed labels determine them. They are distinct. This applies to equal bare points with differing labels as well, since passing tuples fix the labels. The two keys are available even when the children themselves have no fresh readings. The joint test at the parent is allowed by $l\Ge2$. Ancestry in both directions follows by taking the first split of two paths, with lengths preserved.
+For two keys born at one block use their pair test and the bijection on these occurrences given by a true tuple. For keys with different births use the injectivity on blocks. Initial positions are fixed. Finally every augmentation has a true representative, and these representatives and their inverses preserve the prerequisite, address, birth and path rules by Lemma~\ref{lem:paths-schedule-separation}. This proves the last assertion.
+\end{proof}
+
+We have specified how to test witnesses without asserting that such a witness comes from one passing tuple on the whole source. To recover the correct equations at the initial output we shall need just the following assertion.
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::def::recovery
+\begin{definition}\label{def:paths-schedule-recovery}
+The recognition condition on the physical presentation is that the joint initial output of \emph{every witness on the uncut system} belongs to $d(K_0)$. It suffices to recognize a true original map with this output in the full shared kernel, together with membership of the output in its designated invariant summand, if that intersection is $d(K_0)$. A witness need not be induced on all its maps by a single passing tuple.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/2_schedule.md#12_paths/2_schedule::lem::root
+\begin{lemma}\label{lem:paths-schedule-root}
+Under the recognition condition the set of initial outputs of witnesses on the uncut system is $d(K_0)$. On a restricted source a prescription of zero values at earlier stages is imposed only on those earlier positions which are still present.
+\end{lemma}
+
+\begin{proof}
+Recognition gives one inclusion. For the other inclusion extend any root value $g_0\in K_0$ to a passing tuple by Lemma~\ref{lem:chart-tuples-tuple-group}. Its assignment is a witness. The last assertion is the definition of a test on a retained system.
+\end{proof}
+\fi
+
+\section{Prescriptions and restrictions of the source}\label{sec:paths-scope}
+\ifoutline\else
+
+The next definitions specify the partial information on a key at each stage. We use the order of movement and abelian quotients of \citet[Appendix~Q.3--6]{HJSub26}, applied separately at the original occurrences just constructed. Once an output or map has been processed, we regard it as prescribed on the surviving positions. We must keep track of what survives through repeated restrictions, even at a stage with no new prescription.
+
+% PP Pseudo-Proofs/12_paths/3_scope.md#12_paths/3_scope::def::stages
+\begin{definition}\label{def:paths-scope-stages}
+Select the root first. At the root process all initial outputs together. In each selected block $\beta$ use the successive grades of $Z_\beta$ in increasing order. Include empty grades if convenient. At a grade use one simultaneous movement stage over all components, one simultaneous stage per quotient index over the remaining members, then one simultaneous free stage.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item \emph{Movement.} At a component $v$ process each $O_y$ of Definition~\ref{def:paths-schedule-motion} as one position, prescribing the induced bijection to its destination orbit. Include singleton orbits even when the reading is already determined. Use every member of the orbit at this stage.
+\item \emph{Map quotients.} At each individual remaining key process $c$ successive abelian quotients, for a common integer $c\Ge 1$. Use the group $W_y$ of Definition~\ref{def:paths-schedule-motion} at the occurrence $y$ and put
+\begin{equation*}
+    W_y^{[0]}=W_y,\qquad
+    W_y^{[i+1]}=[W_y^{[i]},W_y^{[i]}].
+\end{equation*}
+Prescribe the whole map successively modulo $W_y^{[i+1]}$, starting at $i=0$, by the right action at its source. This means composition on the right with a loop in the indicated derived subgroup.
+\item \emph{Free choice.} Now prescribe the entire remaining map at each member. We shall choose $c$ in Chapter~\ref{ch:differences}. There we prove the independence assertion needed for these final choices on the stars used to test witnesses.
+\end{enumerate}
+For example, if $W_y$ is abelian, the first quotient already determines the whole remaining map. Additional quotients at that site then have zero coefficient group. The site stays on the list until this grade is finished. In particular no new choice of the positions to be acted on is made when passing a zero quotient.
+
+After all grades take an end stage for the block. The continuation selects one child, with the preceding values prescribed on that child's path. The implication to be proved will use all children separately. A \emph{prefix} consists of the prescriptions made at completed stages, restricted to the variables still present. These are prescriptions on readings of complete maps. Their consistency on any specified test is required of the witness. When a movement has been prescribed and only part of the orbit survives, require the prescribed action as read at each remaining member. No reading is required on an empty orbit.
+\end{definition}
+
+The destination of a member and the destination of its orbit become known at different times. For the first step we know which orbit is the target. Once the movement is prescribed we know the destination of every member in the source. Only then do we start using the loop group $W_y$.
+
+% PP Pseudo-Proofs/12_paths/3_scope.md#12_paths/3_scope::lem::order
+\begin{lemma}\label{lem:paths-scope-order}
+The prerequisites of an orbit at a movement stage are common to its members, using the same birth occurrences. Its destination orbit is fixed by the prefix. The prescribed movement fixes the individual destinations on every retained member. At a quotient or free stage the maps at a given member, with all prerequisites and movement prescribed, differ on the right by elements of $W_y$.
+
+These assertions compare witnesses passing the indicated tests. For single-site comparisons the two witnesses can be on different sources retaining that site with the same preceding prescription.
+\end{lemma}
+
+\begin{proof}
+The prerequisite list is common by Lemma~\ref{lem:paths-schedule-orbits}. Each map on it is prescribed in full when the movement stage is reached by Lemma~\ref{lem:paths-schedule-separation}. For any retained member take a representative of its singleton test with augmentation. The target block is determined by the designated entering maps and fixed labels.
+
+Two such representatives for this member with the same preceding prescription have right difference fixing its block and all prerequisite maps. In fact for representatives $g,h\in\cT$ the difference $h^{-1}g$ lies in $T_y$ by \eqref{eq:schedule-orbit}. It need not have zero on the entire initial output. By Lemma~\ref{lem:paths-schedule-orbits} the target orbit is the same, and the induced bijections differ on the right by a translation in $V(O_y)$. Any one whole map at this member determines the bijection once the block target is given. A pair test on two retained members therefore forces their induced bijections to agree. This applies also when only part of a previously prescribed orbit is retained.
+
+For comparisons between witnesses using different members of the orbit, use the common list at those members. Their representatives again have right difference in $T_y$, since the block and all prerequisite maps have the same prescribed images. This gives the asserted independence of the target orbit. For a fixed individual member after movement, the destination is known. Use Lemma~\ref{lem:chart-tuples-loop-difference} with $J_y$, since the incoming pointer if present and every defining occurrence for $J_y$ are prerequisites. This gives the relative class in $W_y$. At a later quotient, agreement through the first $i$ quotients means precisely that this class belongs to $W_y^{[i]}$.
+\end{proof}
+
+We restrict the source by two operations. Selecting a child continues the comparison down one branch. Applying a filter removes positions, which can also remove the blocks or positions requiring them.
+
+% PP Pseudo-Proofs/12_paths/3_scope.md#12_paths/3_scope::def::source
+\begin{definition}\label{def:paths-scope-source}
+Start with the uncut system. Keep the selected path ending at the current block $\beta$ and, below it, the branches not removed. Retain the earlier variables on that path. A selection of a child deletes the other branches but retains the variables on the path to its parent. Every set so obtained has the original tests of Definition~\ref{def:paths-schedule-lists} on precisely its surviving operands. No deleted occurrence can be restored. A later occurrence of the same key on this path requires the earlier one and so is also lost.
+
+A cut can apply a Boolean filter at the positions of an initial, movement, map or free stage already reached. At the end there is no additional position. A filter may depend on the position name in the uncut system, including its occurrence. It may be defined just on the set present when used. For an initial output it tests $i$.
+For movement it tests the orbit as a whole. For an individual map it tests the member, after its movement has been determined. A movement test applied again after a later deletion tests the orbit name on all its remaining members. In particular it does not restore a deleted member.
+
+Within the previous source an initial position stays exactly when it passes the applied tests there. A key stays exactly when it passes the tests at its own applicable positions and all its prerequisites remain, with its birth block present. A child stays precisely when its parent and the designated address key there remain. For a future key use only the tests reached on any of these requirements.
+Retain every future label above a retained address. All filters are intersected with the previous source. After selection a cut is admissible only if the selected path with all its entering requirements survives the rules above. A cut used to select a child must itself contain that child. Selecting the child separately removes the other branches. Restrictions at the same stage may be repeated before any new prescription is made.
+
+A star will mean one more such cut by a frame, applied to this fixed inherited source. We will require the projected visibility conditions of \emph{all} earlier stages again at a star. The requirement also applies to an earlier position that occurs in no currently active test. The new filters need not equal the functions used at an earlier cut.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/3_scope.md#12_paths/3_scope::lem::closure
+\begin{lemma}\label{lem:paths-scope-closure}
+Whether a block or variable survives is determined without any of its assigned values. The retained set satisfies the closure requirements for witnesses. A movement position reached but not yet prescribed is either wholly present or absent.
+\end{lemma}
+
+\begin{proof}
+For each cut first decide the initial positions independently. Visit the blocks from the root down and visit their keys by grade. All address requirements are on a shorter path. All other prerequisite tests are determined by Lemma~\ref{lem:paths-schedule-separation}. If some prerequisite has been removed, stop at that failure. This never uses a filter where it was undefined.
+The decisions imply the closure requirements. By Lemma~\ref{lem:paths-scope-order} every prerequisite before a movement is common to the orbit. No individual member test has occurred and every current orbit test applies to it as a whole. The retained set at this movement is therefore saturated there.
+\end{proof}
+\fi
+
+\section{The image of a retained source}\label{sec:schedule-names}
+\ifoutline\else
+
+Consider two witnesses having the same prefix. If they came from two passing tuples on the whole source, we could use the action of each tuple to study the image of the retained positions. We have a representative only on one test at a time. The idea is to partition the source into classes according to all the names used in deciding which positions survived. A representative for just one entry of a class will suffice to count its image.
+
+% PP Pseudo-Proofs/12_paths/3_scope.md#12_paths/3_scope::def::names
+\begin{definition}\label{def:paths-scope-names}
+Temporarily disregard the results of all filters. Work on the uncut system consisting of the selected path through $\beta$ and the full subtree below it, with the selected path marked. Use the same history of stages and cut types, disregarding the particular filter functions. Call this the comparison domain.
+
+An entry is a block, a key occurrence or an initial position. Form its singleton test, or the empty list for a block, at its own block. If that block is at or above $\beta$, use $\beta$ as endpoint instead. Also use $\beta$ for an initial position. The following data of the augmentation form its \emph{signature}.
+\begin{itemize}[leftmargin=1.8em]
+\item Keep the kind of entry, the selected path, and the sets of uncut position names in the augmentation at which a filter has been used or could be used at the reached stages. Record each set with its stage. Use the orbit at a movement stage. Use the member only at an individual map or free stage. For initial positions use their own names. When several operands use one name it suffices to list it once.
+\item Record only names at stages along the selected path. In particular do not test a future branch by its unprescribed address image, and do not use the individual name of an unresolved moving member as a filter. A name includes its birth occurrence when applicable. The history indicates which stages of a grade have been reached. At a repetition it also indicates which name type was used.
+\item Use the analogous signature on any uncut comparison domain with another selected path of the same length transported by a passing tuple. Use the transported path and the same stage types there. All grade ranges are the common padded ones.
+\end{itemize}
+For example an address key used along a future path contributes its tested prerequisites even before any member at its own grade can be tested. It contributes a movement name if this is the stage currently reached for it.
+\end{definition}
+
+The need for different kinds of names is already apparent for a regular orbit of size three. Identify it with $\F_3$ and suppose all three translations are allowed by the preceding prescriptions. Before choosing the translation we know the target orbit. A filter retaining only the member $0$ would let two choices of translation give different images of the retained set. At this stage a filter on the orbit name retains all three members or none of them.
+
+% PP Pseudo-Proofs/12_paths/3_scope.md#12_paths/3_scope::lem::footprint
+\begin{lemma}\label{lem:paths-scope-footprint}
+The inherited source or any star of it is a union of entire signature classes in the comparison domain. A true passing tuple takes such an uncut class bijectively to the corresponding uncut class on the image comparison domain. For any two witnesses on the same retained source with the same prefix, the target signature of an entry is the same, depending only on its source signature and the prefix.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Dependence of the cut.} In each augmentation the needed keys and all earlier entering keys are accompanied by their complete prerequisite and path requirements. If the entry lies strictly above $\beta$, the additional addresses on the selected path must all survive. They were retained at every earlier cut, since no removed block is ever restored. An entry in the comparison domain is in the surviving source exactly when every applicable test on its required names passed, in order.
+This follows by the decision procedure of Lemma~\ref{lem:paths-scope-closure}. For the extra names on the selected path it follows from the preceding observation. Thus membership is constant on the class. If functions were defined only on previously surviving names, first compare the two entries up to the first failure. Before that failure all the relevant names are present.
+
+\textup{(2)}\enspace \emph{True transport.} A passing tuple and its inverse transport paths, births, grade types, prerequisites and address keys. They transport the orbit partition and all its members by Lemma~\ref{lem:paths-schedule-orbits}. Therefore they transport equality of signatures in both directions. This statement ignores all filter values.
+
+\textup{(3)}\enspace \emph{Prefix.} Initial position names are fixed, even before their outputs are prescribed. Every block on the selected path has a determined destination by the prescribed entering keys and the labels. For every reached movement the image of the orbit name is determined by Lemma~\ref{lem:paths-scope-order}. For each reached individual map position its destination name is already determined by the same lemma. In particular this does not require that the map itself be prescribed.
+These rules use only the name in question with its prescribed prerequisites, available on every retained occurrence carrying that name. At an unresolved movement the prerequisites are independent of the member carrying the orbit name. The image of the entry's augmentation is the augmentation of its image by Lemma~\ref{lem:paths-schedule-injection}, using the singleton or empty test at the chosen endpoint. Hence these rules determine exactly its image signature.
+\end{proof}
+
+% PP Pseudo-Proofs/12_paths/3_scope.md#12_paths/3_scope::lem::image
+\begin{lemma}\label{lem:paths-scope-image}
+Two witnesses on the same source with the same prefix map it bijectively onto the same subsystem of the original domain. This holds at every cut including a repetition of the current stage. Within the image, block paths, prerequisites and their incidences pull back under either witness.
+\end{lemma}
+
+\begin{proof}
+The selected path is the same in both images by Lemma~\ref{lem:paths-scope-footprint}. Write $X_s$ for the class of signature $s$ in the uncut comparison domain, and $\Sigma$ for the signatures retained in the source. For $s\in\Sigma$ the prefix determines the target signature $\tau(s)$. We claim that for either witness $f$,
+\begin{equation*}
+      f(X_s)=X'_{\tau(s)}\qquad(s\in\Sigma),
+\end{equation*}
+where the prime indicates the target comparison domain. Fix one such class $X_s$. A representative for the indicated singleton or empty test of any one member is a true tuple and hence gives a bijection from this full class to the target class by that lemma. Its target class is the one determined by the prefix, since the entire augmentation is read. By the same lemma each witness maps every member into that class.
+Each witness is injective by Lemma~\ref{lem:paths-schedule-injection}. The classes have the same finite cardinality, so its image is the whole class. Both images are therefore $\bigcup_{s\in\Sigma}X'_{\tau(s)}$. Inverses respect paths by that injection lemma. On a key or an endpoint, pull back the relevant incidences using the true representative of the single-entry or empty test, which acts bijectively on the entire augmentation. Uniqueness of pullbacks follows from injectivity.
+\end{proof}
+
+We can consequently compare two witnesses $f,g$ with the same prefix by forming $g^{-1}f$ on their common source. To use the result on a test we must still show that this difference has one representative on that test. To apply the locality estimates we will also need to change a map at one occurrence without losing earlier prescriptions. We do both in the next chapter.
+\fi

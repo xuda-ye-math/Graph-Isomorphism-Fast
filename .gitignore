@@ -1,0 +1,14 @@
+# Local research notes, archives and build workspaces
+/.work/
+
+# LaTeX intermediates. Keep Paper/main.pdf.
+/Paper/**/*.aux
+/Paper/**/*.bbl
+/Paper/**/*.blg
+/Paper/**/*.fdb_latexmk
+/Paper/**/*.fls
+/Paper/**/*.log
+/Paper/**/*.out
+/Paper/**/*.synctex*
+/Paper/**/*.thm
+/Paper/**/*.toc

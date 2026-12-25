@@ -1,0 +1,482 @@
+\chapter{Entropy and intermediate color classes}\label{ch:density}
+\ifoutline\else
+In a given direction, an extension outside the ordinary span of a tuple now has more than $p^j$ choices of the same color. We will show that, unless we can select a target for the search, the number of choices must be much larger. We use the following observation. Fix a color class $A$ and let $v$ be the difference of two of its members. Adjoining $v$ to the tuple lets us recognize the intersection $A\cap(A+v)$. If that intersection is small, we may be able to work with a smaller class. If most differences have large intersections, the number of differences is small.
+
+A set with few differences gives us a subspace which we can try to match. It matters that the choice be determined by the set. On each proposed preimage of the new tuple and its class we then have just one proposed preimage of the subspace. The first part of the chapter gives such a choice, uniformly over the primes. The second part treats the remaining large classes by comparing their correlations with the ones predicted by the given forms.
+
+This will complete the choice of a geometric target in Proposition~\ref{thm:matrix-cells-target}. We retain the hypotheses and notation of Chapter~\ref{ch:orbits} for that application. The estimates on subsets of $\F_p^n$ in the first two sections hold for every prime and dimension.
+\fi
+
+\section{Entropy gain with a variable prime}\label{sec:matrix-entropy}
+\ifoutline\else
+
+In the subspace construction of \citet[Appendix~E.5]{CL26} the prime is fixed. We need to bound the loss in terms of its bit length. Chen and Li compare the squared Euclidean distance of a marginal law from uniformity with $1/(4p)$. We use the $\ell^1$ distance with the fixed threshold $1/2$. A difference-set argument gives one logarithmic factor in the entropy estimate. An example below shows why such a factor is necessary.
+
+% PP Pseudo-Proofs/4_matrix/11_entropy.md#4_matrix/11_entropy::def::entropy
+\begin{definition}\label{def:matrix-entropy-entropy}
+Use the entropy $H$ and relative entropy $D_{\mathrm{KL}}$ in bits of Definition~\ref{def:alternating-exchange-distance}. For a random variable $X$ with law $\mu$ write $H(X)=H(\mu)$. For laws on the same set put
+\begin{equation*}
+              \|\mu-\nu\|_1=\sum_x|\mu(x)-\nu(x)|.
+\end{equation*}
+This is twice the total variation distance. Write $u_p$ for the uniform law on $\F_p$ and $\tau_t\mu$ for the law of $X+t$ when $X$ has law $\mu$.
+\end{definition}
+
+We will use Lemma~\ref{lem:alternating-exchange-calculus}, in particular $\|\mu-\nu\|_1^2\Le2D_{\mathrm{KL}}(\mu\Vert\nu)$. Recall also the chain rule $H(X,Y)=H(Y)+H(X\mid Y)$. Adding an independent variable to $X$ cannot decrease entropy, since conditional on that variable the sum is just a translate of $X$.
+
+% PP Pseudo-Proofs/4_matrix/11_entropy.md#4_matrix/11_entropy::lem::stability
+\begin{lemma}\label{lem:matrix-entropy-stability}
+Let $X,X'$ be independent with the same distribution $\mu$ in the additive group of $\F_p$, and put $d=H(X-X')-H(X)$. With $c=2^{-22}$,
+\begin{equation*}
+    d\ \Ge\ c\,\frac{\|\mu-u_p\|_1^2}{\log(2p)}H(X).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+If $d\Ge 2^{-20}$, use $\|\mu-u_p\|_1\Le2$ and $H(X)\Le\log p$. Suppose $d<2^{-20}$. Let $\nu$ be the law of $X-X'$. Conditioning on $X'$ gives
+\begin{equation*}
+    \mathbb E_{x'\sim\mu} D_{\mathrm{KL}}(\tau_{-x'}\mu\Vert\nu)
+                 =H(X-X')-H(X-X'\mid X')=d .
+\end{equation*}
+Put $\eta=32\sqrt{2d}$ and
+\begin{equation*}
+       A=\{a:\|\tau_{-a}\mu-\nu\|_1\Le\eta\},\qquad U=A-A.
+\end{equation*}
+Then $\mu(A)\Ge1-2^{-10}$ by the squared distance bound and Markov's inequality. If $d=0$ this holds since every translate of positive weight agrees with $\nu$.
+
+For every $t\in U$ we have $\|\tau_t\mu-\mu\|_1\Le2\eta$ by comparing the two corresponding translates to $\nu$. For $s,t\in U$ the same distance for $s+t$ is at most $4\eta$. Thus
+\begin{equation*}
+                 \mu(A+s+t)\Ge\mu(A)-2\eta>1/2 .
+\end{equation*}
+Consequently $A$ meets $A+s+t$, so $s+t\in U$. This is the difference-set argument of Lemma~\ref{lem:matrix-growth-overlap}, now with mass in place of cardinality. Since $U$ is closed under negatives, it is a subgroup. Primality gives two cases.
+
+If $U=\F_p$, average the translates over $t\in U$. Their average is $u_p$, so $\|\mu-u_p\|_1^2\Le4\eta^2=2^{13}d$. This gives the estimate since $H(X)\Le\log p$.
+
+If $U=\{0\}$, $A$ consists of one point. Translate this point to zero and put $a=\Pr[X\ne0]\Le 2^{-10}$. The case $a=0$ is immediate. Write $h$ for binary entropy and $\omega$ for the conditional law on nonzero outcomes.
+
+The event that exactly one of $X,X'$ is nonzero has probability $b=2a(1-a)$. It forces $X-X'\ne0$, and conditional on this event the difference has entropy at least $H(\omega)$ by concavity. Put $b'=\Pr[X-X'\ne0]$. Then $b\Le b'\Le 2a<1/2$, so $h(b')\Ge h(b)$. The conditional law given a nonzero difference contains the preceding event with weight $b/b'$, giving
+\begin{equation*}
+    H(X-X')\Ge h(b)+bH(\omega),
+    \qquad H(X)=h(a)+aH(\omega).
+\end{equation*}
+We have $h(b)\Ge b\log(1/b)$ and $h(a)\Le a(\log(1/a)+\log e)$. Since $\log(1/a)\Ge10$,
+\begin{equation*}
+    \frac{h(b)}{h(a)}\Ge 2(1-a)\frac{\log(1/a)-1}{\log(1/a)+\log e}>\frac43.
+\end{equation*}
+Since $b/a=2(1-a)>4/3$ as well, this gives $d\Ge H(X)/3$ and finishes the last case.
+\end{proof}
+
+We now place the distance on one variable and the entropy on a second, independent variable. This asymmetry lets us average over two independent sets of conditioning data.
+
+% PP Pseudo-Proofs/4_matrix/11_entropy.md#4_matrix/11_entropy::lem::gain
+\begin{lemma}\label{lem:matrix-entropy-gain}
+Let $X,Y$ be independent variables in $\F_p$ and let $\mu$ be the law of $X$. Then
+\begin{equation*}
+    H(X+Y)-\frac{H(X)+H(Y)}{2}
+    \ \Ge\ c'\frac{\|\mu-u_p\|_1^2}{\log(2p)} H(Y),
+\end{equation*}
+with an absolute $c'>0$.
+\end{lemma}
+
+\begin{proof}
+If $H(Y)>2H(X)$ the left side is at least $H(Y)/4$. Otherwise take an independent copy $X'$ of $X$, independent also of $Y$. The pair $X+Y,X'+Y$ determines $X-X'$ and has conditional entropy given that difference at least $H(Y)$, as one sees by further conditioning on $X,X'$. Therefore
+\begin{equation*}
+    H(X-X')+H(Y)\Le 2H(X+Y).
+\end{equation*}
+Apply Lemma~\ref{lem:matrix-entropy-stability} and $H(X)\Ge H(Y)/2$.
+\end{proof}
+
+What remains of a nonempty set $B$ after prescribing the values of all linear functionals whose distributions on $B$ are far from uniform? We give a bound in terms of the doubling ratio $|B+B|/|B|$.
+
+% PP Pseudo-Proofs/4_matrix/11_entropy.md#4_matrix/11_entropy::def::spectrum
+\begin{definition}\label{def:matrix-entropy-spectrum}
+For a nonempty $B$ in $G=\F_p^n$, write $q_\ell$ for the law of $\ell(\xi)$ with $\xi$ uniform on $B$ and $\ell\in G^*$. Define
+\begin{equation*}
+    \Sigma(B)=\{\ell:\|q_\ell-u_p\|_1\Ge1/2\},
+    \qquad W(B)=\bigcap_{\ell\in\Sigma(B)}\ker\ell.
+\end{equation*}
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/11_entropy.md#4_matrix/11_entropy::prop::spectrum_size
+\begin{proposition}\label{prop:matrix-entropy-spectrum-size}
+For all primes with an absolute implicit constant,
+\begin{equation*}
+    \log |W(B)|\Ge \log|B|
+       - O\!\Bigl(\log(2p)\log\frac{|B+B|}{|B|}\Bigr).
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Take a maximal linearly independent list $\ell_1,\ldots,\ell_t$ in $\Sigma(B)$ and complete it to a basis of $G^*$. Let $\xi,\xi'$ be independent uniform samples on $B$. Put $X_i=\ell_i(\xi)$ and $Y_i=\ell_i(\xi')$.
+
+Write $X_{<i}$ for the first $i-1$ values, and likewise for $Y$. Let $\mu_i$ be the conditional law of $X_i$ given $X_{<i}$ and $\nu_i$ the conditional law of $Y_i$ given $Y_{<i}$. These are independent random laws because their prefixes are independent. Their respective averages equal the common marginal law $q_{\ell_i}$. Conditional on both prefixes, the sum of the two entries has the convolution law $\mu_i*\nu_i$.
+
+Both prefixes determine the prefix of the sum. Thus its $i$-th chain rule term satisfies
+\begin{equation*}
+    H(X_i+Y_i\mid X_{<i}+Y_{<i})\Ge\mathbb E H(\mu_i*\nu_i).
+\end{equation*}
+Subtract the average of the two original chain rules and use Lemma~\ref{lem:matrix-entropy-gain} for each conditional pair. All gains are nonnegative, so use just the first $t$. Independence separates the expected squared bias from the expected entropy, giving
+\begin{equation*}
+    H(\xi+\xi')-\log|B|\Ge \frac{c'}{\log(2p)} \sum_{i\Le t}\mathbb E\|\mu_i-u_p\|_1^2\,\mathbb E H(\nu_i)
+    \Ge \frac{c'}{4\log(2p)}\,H(Y_1,\ldots,Y_t).
+\end{equation*}
+For the second inequality, convexity bounds the expected squared bias from below by the squared marginal bias. Fixing the first $t$ values locates $\xi'$ in a single coset of $W(B)$. Thus $H(Y_1,\ldots,Y_t)\Ge\log |B|-\log |W(B)|$. The upper bound $H(\xi+\xi')\Le \log|B+B|$ gives the assertion.
+\end{proof}
+
+The logarithmic factor in Proposition~\ref{prop:matrix-entropy-spectrum-size} is necessary for this spectrum. Take $G=\F_p$ for odd $p$ and any set $B$ of size $(p-1)/2$. Every nonzero linear functional has a law whose $\ell^1$ distance from $u_p$ is
+\begin{equation*}
+                   2(1-|B|/p)>1.
+\end{equation*}
+Thus $W(B)=0$, whereas $|B+B|/|B|\Le 2p/(p-1)\Le3$. Similarly, a uniform variable on this $B$ has entropy of order $\log p$, while the gain on taking a difference of two independent copies is at most $\log 3$. This shows the same necessity in Lemma~\ref{lem:matrix-entropy-stability}.
+\fi
+
+\section{Choosing a subspace from a difference bound}\label{sec:matrix-periods}
+\ifoutline\else
+
+We now apply Proposition~\ref{prop:matrix-entropy-spectrum-size} to a set of approximate periods. We use the construction of \citet[Theorem~E.5.1]{CL26}. The resulting common kernel must be large enough to account for the size of the given set, yet small enough to leave a substantial codimension when that set has small relative density. We use a sample to prove the first bound and a convolution to prove the second. The algorithm needs neither the sample nor the convolution powers.
+
+% PP Pseudo-Proofs/4_matrix/12_periods.md#4_matrix/12_periods::lem::periods
+\begin{lemma}\label{lem:matrix-periods-periods}
+Let $\varnothing\ne A\subseteq G=\F_p^n$. Let $s\Ge0$ be the least integer for which $|A-A|\Le p^s |A|$. There is a deterministic construction of a subspace $V(A)$ such that for all $T\in\GL_{\F_p}(G)$ and $b\in G$
+\begin{equation*}
+    V(TA+b)=T V(A),\quad \log_p|A|-O\bigl((1+s)^4(\log(2p))^4\bigr)\Le \dim V(A)\Le \log_p|A|+2s.
+\end{equation*}
+Moreover $V(A)\subseteq 2A-2A$, where $2A=A+A$. The implicit constant is absolute. The construction costs $p^{O(n+1)}$ bit operations on a membership table.
+\end{lemma}
+
+\begin{proof}
+Put $K=p^s$. If $s=0$, then $A-a=A-A$ for every $a\in A$. In particular $A-A$ contains zero and is closed under differences. Return this subspace. Assume $s\Ge1$ and set
+\begin{equation*}
+    \tau=(s+1)\lceil\log p\rceil,\quad
+    R=8\tau,\quad l=4\tau+4,\quad m=2^{16}Rl^2.
+\end{equation*}
+
+\textup{(1)}\enspace \emph{Choice of periods.} Define
+\begin{equation*}
+    \begin{aligned}
+       F(x)&=|A|^{-1}\sum_{a\in A}1_{A-A}(x-a),
+        & P(v)&=|A|^{-1}\sum_{x\in A}F(x+v),\\
+       \|g\|_{R,A}^R&=|A|^{-1}\sum_{x\in G}|g(x)|^R,
+        & B&=\{h:\|F(\cdot+h)-F\|_{R,A}\Le(16l)^{-1}\}.
+    \end{aligned}
+\end{equation*}
+The norm uses all of $G$, with denominator $|A|$ so that its $R$-th power bounds the average of $|g|^R$ over every translate of $A$. It is translation invariant. Since $0\Le F\Le1$, $F|_A=1$ and $\sum_vP(v)=\sum_x F(x)=|A-A|$, we have $P(0)=1$. For any sum $h$ of at most $l$ elements of $B$, translation invariance and the triangle inequality bound the norm of the change in $F$ by $1/16$. Hölder's inequality on $A+v$ gives
+\begin{equation*}
+    |P(v+h)-P(v)|\Le1/16.
+\end{equation*}
+In particular $P(h)\Ge15/16$ on $B+B$ since $l\Ge2$, giving $|B+B|\Le2K|A|$ by summing $P$.
+
+\textup{(2)}\enspace \emph{Counting periods.} Average the same indicator as in $F$ over $m$ uniform independent samples $a_i\in A$ to get $F_a$. For fixed $x$ take a second independent sequence $a_i'$ and write
+\begin{equation*}
+    Z_i=1_{A-A}(x-a_i)-1_{A-A}(x-a_i').
+\end{equation*}
+Jensen's inequality using the second sequence and an expansion give
+\begin{equation*}
+    \mathbb E |F_a(x)-F(x)|^R
+       \Le m^{-R}\mathbb E\Bigl(\sum_{i=1}^m Z_i\Bigr)^R
+       \Le 2F(x)(R/m)^{R/2}.
+\end{equation*}
+Indeed, the $Z_i$ are independent and symmetric about zero, so only even multiplicities survive. Assigning a common index to each pair of a pairing of the $R$ positions gives at most $(Rm)^{R/2}$ possible terms. Each expectation is at most $2F(x)$ since the factors have modulus at most one and an index in the term must have a nonzero difference.
+
+Sum over $x$ and use Markov's inequality. The probability that $\|F_a-F\|_{R,A}>1/(32l)$ is at most
+\begin{equation*}
+    2K(32l)^R(R/m)^{R/2}\Le2K\,8^{-R}<1/2.
+\end{equation*}
+Partition the successful sequences by their differences $a_i-a_1$ for $i>1$. There are at most $(K|A|)^{m-1}$ classes, hence one class has at least $|A|/(2K^{m-1})$ members. Fix a member $a$ of this class. Every member of the class is $a+h$, adding one common shift to each entry, and $F_{a+h}(x+h)=F_a(x)$. Thus
+\begin{equation*}
+    \|F(\cdot+h)-F\|_{R,A}
+      \Le \|F-F_{a+h}\|_{R,A}+\|F_a-F\|_{R,A}\Le1/(16l).
+\end{equation*}
+The shifts are distinct members of $B$, so
+\begin{equation*}
+    |B|\Ge |A|/(2K^{m-1}).
+\end{equation*}
+
+\textup{(3)}\enspace \emph{Lower bound and construction.} Return $V(A)=W(B)$ from Definition~\ref{def:matrix-entropy-spectrum}. By Proposition~\ref{prop:matrix-entropy-spectrum-size},
+\begin{equation*}
+    \log_p|W(B)|\Ge \log_p|B| -O\!\Biggl(\log(2p)\log_p\frac{|B+B|}{|B|}\Biggr)
+    \Ge \log_p|A|-O\!\Biggl(\log(2p)(1+ms)\Biggr).
+\end{equation*}
+Indeed $|B+B|/|B|\Le4K^m$ and $m=O((1+s)^3(\log(2p))^3)$. Multiplying the loss $O(1+ms)$ by the single logarithmic loss of Proposition~\ref{prop:matrix-entropy-spectrum-size} gives the claimed fourth power of $\log(2p)$.
+
+For $A'=TA+b$ one has $F_{A'}(Tx+b)=F_A(x)$, writing the set as a subscript here. Its periods form $TB$, so the histograms for $\ell$ on $TB$ are those for $\ell T$ on $B$. This gives the required transport of the common kernel. To compute it, enumerate the points and the linear forms, test membership in $B$ and in the spectrum, then use elimination. The tests are rational comparisons on counts after raising the norm bound to the $R$-th power. The integers have bit length polynomial in $n+\log(2p)$ since $s\Le n$.
+
+\textup{(4)}\enspace \emph{Upper bound.} For independent uniform $b_i\in B$, let $P_*(v)=\mathbb E P(v+b_1+\cdots+b_l)$. This differs from $P(v)$ by at most $1/16$. Use the characters $\chi_\ell(x)=\exp(2\pi\mathrm i\ell(x)/p)$ for $\ell\in G^*$. They form an orthonormal basis for uniform probability on $G$, by orthogonality in each coordinate.
+
+Write $\widehat F(\ell)=\mathbb E_x F(x)\overline{\chi_\ell(x)}$ and $\alpha_S(\ell)=\mathbb E_{x\in S}\chi_\ell(x)$ for nonempty $S$. Then
+\begin{equation*}
+    P_*(v)=\sum_\ell \widehat F(\ell)\,\chi_\ell(v)\,
+                       \alpha_A(\ell)\,\alpha_B(\ell)^l.
+\end{equation*}
+Outside $\Sigma(B)$ the character average on $B$ has modulus at most $\|q_\ell-u_p\|_1<1/2$. For $v\in W(B)$ the terms from $\Sigma(B)$ cancel in $P_*(v)-P_*(0)$. Applying Cauchy--Schwarz and Parseval to the remaining sum yields
+\begin{equation*}
+    |P_*(v)-P_*(0)|
+      \Le 2^{1-l}\|F\|_2\,\|(|G|/|A|)1_A\|_2
+      \Le 2^{1-l}\sqrt K<1/8.
+\end{equation*}
+Here $F^2\Le F$ and $\sum_x F(x)\Le K|A|$. It follows that $P(v)>1/2$ for every $v\in W(B)$. Positivity of $P(v)$ gives $x,a\in A$ with $x+v-a\in A-A$, so $v\in 2A-2A$. Summing $P$ gives $|W(B)|\Le 2K|A|\Le p^{2s}|A|$.
+\end{proof}
+\fi
+
+\section{Marks from linear and quadratic tests}\label{sec:matrix-density}
+\ifoutline\else
+
+We return to the tuples of Chapter~\ref{ch:orbits}. We specify the remaining marks of the refinement and analyze only the final stable colors. As in \citet[Appendix~E.6.5--E.6.7]{CL26}, we need two kinds of test. The first detects large Fourier coefficients using only counts of values of linear functionals. The second concerns an alternating direction in characteristic two without a specified quadratic refinement. Here many different refinements may pass an individual test. Marking the differences of refinements, including across different tests, will force one correspondence.
+
+% PP Pseudo-Proofs/4_matrix/13_density.md#4_matrix/13_density::def::spectra
+\begin{definition}\label{def:matrix-density-spectra}
+For each direction $i$ write $p=p_i$, $K=K_i$, $N=p^{m_i}$. In each round and for every cell $A$ in that direction over $|b|\Le t_0/5$ use the following tests on the old data.
+\begin{itemize}[leftmargin=1.8em]
+\item For every prime-field linear functional $\ell$ let $n_c=|\{x\in A:\ell(x)=c\}|$. At $(b,\ell^\sharp)$ mark for the old name of $A$ whether
+\begin{equation*}
+    p\sum_{c\in\F_p} n_c^2-|A|^2\Ge p^{-200J}N^2.
+\end{equation*}
+Here $\ell^\sharp$ is the vector in the paired direction representing $\ell$ by trace.
+\item In an unrefined symplectic direction of characteristic two and for each $\lambda\in K^\times$, take all quadratic refinements $Q$ of the alternating form $B$ for which
+\begin{equation*}
+    \bigl|\mathbb E_{x\in X_i}1_A(x)(-1)^{\Tr_{K/\F_2}(\lambda Q(x))}\bigr|
+                        \Ge 2^{-100J}.
+\end{equation*}
+Mark existence at $b$ with the name of $A$ and $\lambda$.
+The individual forms are not names in a tuple color. For two such tests in one direction, including a test paired with itself, use the ordered split of $(b,b')$ and both old cell names and multipliers. At $(b,b',v)$ mark membership in the set of differences $v$ of qualifying refinements, defined by $Q-Q'=B(v,-)^2$.
+\end{itemize}
+An \emph{outside cell} in direction $i$ over $b$ means a cell disjoint from $S_b^i$. At stability a cell is either outside or contained in the span, by the recorded membership.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/13_density.md#4_matrix/13_density::lem::spectra
+\begin{lemma}\label{lem:matrix-density-spectra}
+The marks are equivariant and computable within the working time. At stability every linear mark lies in the corresponding paired span over $b$. Each normalized Fourier coefficient of $1_A$ of modulus at least $p^{-100J}$ has a marked frequency. Every marked refinement difference belongs to $S_{b,b'}^i$.
+\end{lemma}
+
+\begin{proof}
+Write $\zeta=\exp(2\pi\mathrm i/p)$ and normalize Fourier transforms by averaging on $X_i$. By character orthogonality,
+\begin{equation*}
+    p\sum_c n_c^2-|A|^2=\sum_{d\in\F_p^\times}
+                             \Bigl|\sum_c n_c\zeta^{dc}\Bigr|^2.
+\end{equation*}
+The term $d=1$ on the right is the squared modulus at $\ell$, multiplied by $N^2$. For each $d\ne0$ the map $\ell\mapsto d\ell$ permutes the frequencies. Thus summing over $\ell$ and applying Parseval bounds the total by $(p-1)N^2$, giving at most $(p-1)p^{200J}<p^j$ marked positions. They form a union of cells over $b$ in the paired direction and hence lie in its span.
+
+In characteristic two put $f(x)=\sqrt{Q(x)-Q'(x)}$ for two refinements. The equality of polar forms gives additivity of $f$, and quadratic homogeneity gives $f(cx)=cf(x)$ for $c\in K$. Thus $f$ is field-linear. Nondegeneracy identifies it with a unique vector by the pairing, and symplectic transport sends this vector by its linear action. For fixed nonzero $\lambda$ we have
+\begin{equation*}
+    \Tr(\lambda f(x)^2)
+                        =\Tr(\sqrt\lambda\,f(x)).
+\end{equation*}
+This identity shows that changing a refinement runs through multiplication of a fixed phase by all prime-field linear characters. Thus each test has at most $2^{200J}$ qualifying forms by Parseval. The at most $2^{400J}<2^j$ differences for a pair of tests form a union of cells over the combined tuple and are in its span.
+
+The second test uses no complex arithmetic, and in the first test one compares a sum of squares of integers with a rational number. Thus all tests use integer counts and comparisons, including the signs in the second test. The number of refinements is $N$ and all frequencies and tests may be scanned within a fixed power of the tuple bound of Lemma~\ref{lem:matrix-spans-stability}. Representatives of the origin in the affine space of forms do not affect the tests. Trace pairings are transported on paired directions and the test uses every refinement before taking differences. This proves equivariance and the time bound.
+\end{proof}
+\fi
+
+\section{Cells of intermediate size}\label{sec:density-intermediate}
+\ifoutline\else
+
+We now use the subspace construction. At this point we have included all the marks of the refinement and checked the spans. A small intersection with a translate will give a new cell of smaller size, provided we can keep it outside the span. This is why we only use differences of vectors independent modulo the old span.
+
+% PP Pseudo-Proofs/4_matrix/13_density.md#4_matrix/13_density::lem::intermediate
+\begin{lemma}\label{lem:matrix-density-intermediate}
+Assume the ordinary-span equality of Proposition~\ref{thm:matrix-growth-ordinary} on both sides, at stability with all marks. One can give a permitted target output or assume on both sides that for $|b|\Le t_0/2$ every outside cell $A$ in direction $i$ satisfies
+\begin{equation*}
+    |A|\Ge N p^{-J}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Shrinkage.} Start from a target violation $A$. Every outside cell has size greater than $p^j$. Call a difference $v=x-y$ useful if $x,y\in A$ are independent over $K$ modulo $S_b^i$ in some such representation. If a useful $v$ satisfies
+\begin{equation*}
+    |A\cap(A+v)|<p^{-u}|A|,
+\end{equation*}
+adjoin $v$ to $b$ and replace $A$ by the new cell of $x$ for that representation. The new ordinary span is $S_b^i+K v$. It does not contain $x$, by independence modulo $S_b^i$. Its new cell determines the old cell of $x-v$ by Lemma~\ref{lem:matrix-spans-stability}, so lies in the indicated intersection. There can be at most $M/u=o(t_0)$ such steps by size decrease and Lemma~\ref{lem:matrix-parameters-slack}. Thus all intermediate lengths are below $t_0$ and the ordinary-span rule continues to apply.
+
+\textup{(2)}\enspace \emph{A small difference set.} Use the final tuple $b$ and cell $A$. Let $B$ be the useful differences. Each has at least $p^{-u}|A|$ representations, whence $|B|\Le p^u|A|$. For each difference of $A$ fix one representation $x-y$.
+
+At least $|A|/2$ points $z\in A$ have both $x,z$ and $y,z$ independent modulo the span. Indeed the two forbidden enlarged spans have total size at most $2p^{D(t_0+1)}<p^j/2$. The pairs $(x-z,y-z)\in B^2$ determine $x-y$ and are distinct for different $z$ at a fixed representation. Hence
+\begin{equation*}
+    |A-A|\Le 2p^{2u}|A|,\qquad p^j<|A|<N p^{-J}.
+\end{equation*}
+Use Lemma~\ref{lem:matrix-periods-periods} with $s\Le 2u+1$. In prime dimension we get
+\begin{equation*}
+    j-O((1+u)^4(1+L)^4)
+           \Le\dim V(A)\Le m_i-J+4u+2.
+\end{equation*}
+Both the lower error and $4u+2$ are $o(J)$ uniformly in the prime by Lemma~\ref{lem:matrix-parameters-slack}. Thus the dimension and codimension of $V(A)$ are both at least $J/2$.
+
+\textup{(3)}\enspace \emph{One terminal tuple.} Use $O=V(A)$ and $h=\lfloor J/2\rfloor$ on this final target cell. For each source tuple of the same stable color take the extension cell with the corresponding name and list its subspace from the same construction if the dimension agrees. The actual inverse image of the final tuple works for every solution by equivariance of Lemma~\ref{lem:matrix-periods-periods}.
+
+The earlier steps impose no conditions on the compared tuples. The logarithm of the number of candidates, with zero replaced by one, is at most $LMt_0=o(LDMh/C)$, since $Ct_0\Le w/(100D)$ and $w=o(J)$. Also $h\Le M/(3D)$, so the subspace is an eligible object. Scan tuples, pairs and differences and compute the subspaces within the working time. An initial violation only on the source excludes a solution by invariance of the test.
+\end{proof}
+\fi
+
+\section{A forced quadratic refinement}\label{sec:density-refinement}
+\ifoutline\else
+
+We next consider a successful quadratic test. We will associate a point to all the successful tests in a direction together. As in the subspace step, this choice has to be equivariant. In this case we cannot afford to propose several possible preimages.
+
+% PP Pseudo-Proofs/4_matrix/13_density.md#4_matrix/13_density::lem::refinement
+\begin{lemma}\label{lem:matrix-density-refinement}
+At stability with the ordinary spans and the outside cell bound of Lemma~\ref{lem:matrix-density-intermediate}, any successful quadratic test gives a permitted target output.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Affine cosets.} Work in the direction of a successful target test. Index the refinements of $B$ by $v\in X_i$ through $Q_0+B(v,-)^2$. This makes the set of refinements an affine space with direction $X_i$. A change of $Q_0$ just translates the index. The vectors of differences in any one test are in $S_b^i$ by Lemma~\ref{lem:matrix-density-spectra}. Thus its nonempty set of qualifying forms lies in one uniquely determined coset of $S_b^i$ in this affine space. For qualifying points $q,q'$ of any two successful tests in this direction one has
+\begin{equation*}
+    q-q'\in S_{b,b'}^i=S_b^i+S_{b'}^i,
+\end{equation*}
+by the difference mark and ordinary spans. Here the left side denotes the vector of the difference. Equivalently, $q+S_b^i$ and $q'+S_{b'}^i$ meet.
+
+\textup{(2)}\enspace \emph{Avoiding an old space.} For any successful tuple, its stable color can be realized with span in this direction disjoint from any prescribed $K$-space of dimension at most $3t_0$. Choose entries successively by the extension counts for the required prefix colors. In this direction, an entry in the preceding span is prescribed by its linear relation.
+
+An independent entry has at least $2^{m_i-J}$ choices by Lemma~\ref{lem:matrix-density-intermediate}, so it can avoid the sum of the prescribed space and the previous span, of size at most $2^{4D t_0}$. Here $m_i>M/D$ and $J+4Dt_0=o(M/D)$. At other directions take any valid extension. Counts guarantee the required next color at every prefix. The existence mark for the indicated test persists.
+
+\textup{(3)}\enspace \emph{One point.} Use part 2 to choose two successful cosets $L_1,L_2$ with independent direction spaces $W_1,W_2$. They meet in a single point $q_*$. For any further successful coset $L_3$ with direction $W_3$, choose one auxiliary successful coset $L$ with direction $W$ disjoint from $W_1+W_2+W_3$. This is possible since each $W_i$ has dimension at most $t_0/5$.
+
+For $i=1,2,3$ take $q_i\in L\cap L_i$. For any two indices $i,j$ choose a point in $L_i\cap L_j$. Subtracting this point from $q_i$ and $q_j$ shows
+\begin{equation*}
+              q_i-q_j\in W\cap(W_i+W_j)=0.
+\end{equation*}
+Hence $q_1=q_2=q_3=q_*$ and $L_3$ contains $q_*$. The argument includes zero direction spaces.
+
+Intersect all such cosets by linear equations on each side. A solution matches the uniquely forced points, whether or not those points individually qualify in any test. Absence of the required source tests excludes a solution, as does a source-only success with no target match. All constructions are within the working time by Lemma~\ref{lem:matrix-density-spectra}.
+\end{proof}
+\fi
+
+\section{Correlation on a geometry class}\label{sec:matrix-cells}
+\ifoutline\else
+
+Suppose there is still no target. Fix the pairings of an extension $x$ against a tuple and the prescribed form value, if any. If two colors are possible outside the span, one of them has density at most one half among the extensions with those readings. Following \citet[Appendix~E.6.7]{CL26}, we will intersect a set of this density with a translate, obtaining a new set of density close to the square of the old density. Repetition will contradict Lemma~\ref{lem:matrix-density-intermediate}.
+
+An unrestricted average over translations would not account for the pairings against the new entry. To prescribe those we have to estimate the correlation also with a bilinear phase. We give the calculation, including the two different uses of the characteristic in treating such a phase.
+
+% PP Pseudo-Proofs/4_matrix/14_cells.md#4_matrix/14_cells::def::slice
+\begin{definition}\label{def:matrix-cells-slice}
+Assume joint stability with all the marks of Definition~\ref{def:matrix-graphs-medians} and Definition~\ref{def:matrix-density-spectra}, ordinary spans through length $t_0$, the outside cell lower bound of Lemma~\ref{lem:matrix-density-intermediate} on both sides, and no successful quadratic test. In a direction $X_i$ write $p=p_i$, $K=K_i$, $N=p^{m_i}$.
+
+For $|b|\Le t_0/5$ a \emph{geometry class} $G\subseteq X_i$ prescribes the pairings against the tuple, as well as the quadratic value or Hermitian norm when specified. A general linear direction uses only the pairings against its dual. Include the points inside $S_b^i$ satisfying these readings.
+
+For a nonempty union $A$ of outside cells contained in $G$ set
+\begin{equation*}
+    \delta=|A|/|G|,\qquad F=1_A-\delta\,1_G.
+\end{equation*}
+Use normalized averages, $\zeta=\exp(2\pi\mathrm i/p)$ and $\Tr=\Tr_{K/\F_p}$. For a self-paired direction and $\lambda\in K$ use the bilinear form
+\begin{equation*}
+    C_\lambda(a,x)=\Tr(\lambda B(a,x)).
+\end{equation*}
+This form is bilinear over $\F_p$ even in the Hermitian case. For a general linear direction use just $C_0=0$.
+\end{definition}
+
+In the next lemma all function norms and Fourier coefficients on $X_i$ use uniform probability. For clarity, if $L$ is complex valued, the two conventions are
+\begin{equation*}
+     \|L\|_2^2=\mathbb E_x |L(x)|^2,\qquad
+     \widehat L(\ell)=\mathbb E_x L(x)\zeta^{-\ell(x)}
+                          \qquad(\ell\in X_i^*).
+\end{equation*}
+Here $X_i^*$ denotes the prime-field dual for this calculation.
+
+% PP Pseudo-Proofs/4_matrix/14_cells.md#4_matrix/14_cells::lem::correlation
+\begin{lemma}\label{lem:matrix-cells-correlation}
+For either $(L_1,L_2)=(F,1_A)$ or $(\delta 1_G,F)$ put
+\begin{equation*}
+    T_\lambda(a)=\mathbb E_x L_1(x)L_2(x+a)\zeta^{C_\lambda(a,x)}.
+\end{equation*}
+The root mean square of $T_\lambda(a)$ over $a$ is at most $p^{-80J}$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Small Fourier coefficients.} We have $|G|\Ge|A|\Ge Np^{-J}$ by the outside cell bound, hence $\delta\Ge p^{-J}$. A prime-field character represented in the paired span is constant on $G$. Indeed ordinary spans express its representing vector as a combination of the paired entries of $b$. All the necessary pairings are prescribed, including conjugates if needed. The corresponding coefficient of $F$ vanishes since $F$ has mean zero.
+
+For other characters each outside cell has normalized Fourier coefficient of modulus less than $p^{-100J}$ by Lemma~\ref{lem:matrix-density-spectra}. The class $G$ is a union of cells, of which at most $p^J$ are outside. Its points in the span have normalized mass at most $p^{Dt_0-m_i}$. Since $0\Le\delta\Le1$, all coefficients of $F$ have modulus at most
+\begin{equation*}
+                 2p^J p^{-100J}+p^{Dt_0-m_i}\Le p^{-90J},
+\end{equation*}
+using $J+Dt_0=o(M/D)$.
+
+On an unrefined symplectic direction of characteristic two the same bound applies to $F$ multiplied by $(-1)^{\Tr(\lambda Q)}$ for any refinement $Q$ and $\lambda\ne0$. Indeed all linear characters multiplying this phase are realized by changing the refinement as in Lemma~\ref{lem:matrix-density-spectra}. No cell passed the corresponding test. Summing over the same cells and bounding the inside mass gives the assertion.
+
+\textup{(2)}\enspace \emph{Symmetric twists.} Write $C$ for $C_\lambda$ locally in this proof. If $C$ is the polar form of a prime-field quadratic function $q$, put $\varphi=\zeta^q$. Since $q(x+a)-q(x)=q(a)+C(a,x)$, we obtain the ordinary correlation
+\begin{equation*}
+    \varphi(a) T_\lambda(a)
+         =\mathbb E_x(\varphi^{-1}L_1)(x)(\varphi L_2)(x+a).
+\end{equation*}
+Substituting $y=x+a$ shows that the Fourier coefficient at $\ell$ is $\widehat{\varphi^{-1}L_1}(-\ell)\widehat{\varphi L_2}(\ell)$. By Parseval the root mean square is at most the largest Fourier modulus of $\varphi^{\pm1}F$ since the other factor has norm at most one.
+
+For zero twist take $q=0$, and for a specified quadratic form take $q=\Tr(\lambda Q)$. In a Hermitian direction with $\lambda$ in the fixed field $K_0$, use $q(x)=\Tr_{K_0/\F_p}(\lambda B(x,x))$. Its polar form is $C$ by transitivity of trace. These phases are constant on $G$, giving the required bound from step 1. In the unrefined symplectic case in characteristic two use any refinement and the second bound of step 1.
+
+\textup{(3)}\enspace \emph{Nonsymmetric twists.} In every remaining case the alternating form $C-C^{\mathsf T}$ is nondegenerate. We show that this forces a large multiplicity of the largest squared singular value of the correlation operator. For an alternating form in odd characteristic the multiplier in the trace becomes $2\lambda\ne0$. For a Hermitian form it becomes $\lambda-\bar\lambda\ne0$. In each case use nondegeneracy of the field trace pairing. On the complex vector spaces of functions take the matrix and unitary operators
+\begin{equation*}
+    R_{a,x}=N^{-1}L_2(x+a)\zeta^{C(a,x)},\qquad (U_t f)(x)=\zeta^{-C(t,x)} f(x+t),
+    \qquad (V_t g)(a)=\zeta^{-C(a-t,t)} g(a-t).
+\end{equation*}
+The substitution $y=x+t$ gives the intertwining relation $R U_t=V_t R$. Indeed $x+a=y+(a-t)$ and the phase exponent becomes
+\begin{equation*}
+    C(a,x)-C(t,x)=C(a-t,y)-C(a-t,t).
+\end{equation*}
+Thus $R^*R$ commutes with all $U_t$. On its top eigenspace $W$ each $U_s$ restricts to an invertible operator and
+\begin{equation*}
+    U_t U_s U_t^{-1}=\zeta^{C(t,s)-C(s,t)} U_s.
+\end{equation*}
+Indeed in the two orders of the translated operators the extra phases are $\zeta^{-C(s,t)}$ and $\zeta^{-C(t,s)}$. The displayed characters in $t$ for distinct $s$ are distinct by nondegeneracy. Conjugating a linear relation and averaging against each character separately shows the $N$ restrictions are linearly independent. These restrictions lie in $\End(W)$, so $(\dim W)^2\Ge N$. Since every matrix entry of $R$ has modulus at most $1/N$,
+\begin{equation*}
+    \sqrt N\,\|R\|_{\mathrm{op}}^2
+        \Le (\dim W)\|R\|_{\mathrm{op}}^2
+        \Le \tr(R^*R)\Le1.
+\end{equation*}
+This bounds the operator norm by $N^{-1/4}$. The same norm bound holds with uniform probability on both function spaces. Applying $R$ to $L_1$ proves the claim since $m_i/4>80J$.
+\end{proof}
+\fi
+
+\section{Squaring a relative density}\label{sec:density-unique}
+\ifoutline\else
+
+We now constrain one pairing. The modulus bound from the correlation lemma is needed only at a single suitable shift. Once it holds there for all multipliers, we can impose any prescribed pairing at that shift.
+
+% PP Pseudo-Proofs/4_matrix/14_cells.md#4_matrix/14_cells::lem::unique
+\begin{lemma}\label{lem:matrix-cells-unique}
+For $|b|\Le t_0/10$ each geometry class contains at most one outside cell.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Start with density at most one half.} Suppose two outside cells occur. Take a smaller one for $A$, breaking a tie arbitrarily for this existence argument. We will maintain a nonempty union of outside cells in a geometry class, with $p^{-J}\Le\delta\Le1/2$, adjoining one entry per step. At a shift $a$ require $x,x+a\in G$, and in the self-paired case also prescribe $B(a,x)=v$.
+
+Denote the resulting set by $G_{a,v}$, omitting $v$ for a general linear direction. A nonempty such set is exactly a geometry class over $b,a$. Indeed the new pairing and the previous readings determine the pairings and any specified value for $x+a$ by polarization. In a general linear factor $a$ and $x$ lie in the same named direction, and the evaluation pairing is only between opposite directions.
+
+\textup{(2)}\enspace \emph{A dense slice with small error.} The mean over $a$ of $|G\cap(G-a)|/N$ is $(|G|/N)^2\Ge p^{-2J}$. Thus at least a fraction $p^{-2J}/2$ of shifts have intersection fraction at least $p^{-2J}/2$. Discard shifts in $S_b^i$ and those with $|T_\lambda(a)|>p^{-10J}$ for either function pair and any multiplier. By Lemma~\ref{lem:matrix-cells-correlation} the discarded fraction is at most
+\begin{equation*}
+    p^{Dt_0-m_i}+2 p^{D-140J}=o(p^{-2J}).
+\end{equation*}
+At a remaining good shift with intersection fraction at least $p^{-2J}/2$, choose a largest slice. Then $|G_{a,v}|/N\Ge p^{-2J-D}/2$ since $|K|\Le p^D$.
+
+The error in replacing the intersection for $A$ by $\delta^2$ times the intersection for $G$ is controlled by
+\begin{equation*}
+    1_A(x)1_A(x+a)-\delta^2 1_G(x)1_G(x+a)
+             = F(x)1_A(x+a)+\delta 1_G(x)F(x+a).
+\end{equation*}
+For the additional pairing constraint multiply by the average over $\lambda\in K$ of $\zeta^{C_\lambda(a,x)-\Tr(\lambda v)}$. Its value is precisely the constraint indicator. Thus the absolute normalized error is at most $2p^{-10J}$.
+
+\textup{(3)}\enspace \emph{Iteration.} Delete the span over $b,a$ from the intersection for $A$ on this slice. The remaining $A'$ is a union of outside cells over $b,a$, since the old cell of $x+a$ is determined by the linear relation and Lemma~\ref{lem:matrix-spans-stability}. The error normalized by $N$ after this deletion, for $|b|+1\Le t_0/5$, is at most
+\begin{equation*}
+    2p^{-10J}+p^{D t_0-m_i}<0.1\delta^2 p^{-2J-D}/2.
+\end{equation*}
+Thus $A'$ is nonempty and its relative density $\delta'$ in $G_{a,v}$ satisfies
+\begin{equation*}
+    0.9\delta^2\Le\delta'\Le1.1\delta^2.
+\end{equation*}
+Here the denominator for $\delta'$ includes the points of $G_{a,v}$ in the new span. In particular $1.1\delta$ starts at most $0.55$ and each step bounds the next value by its square. After $O(\log(2+J L))=O(\log M)$ steps this contradicts the lower bound $p^{-J}$, with all lengths still below $t_0/5$. No enumeration of unions is required.
+\end{proof}
+
+We can assemble the procedure. The random samples and the shifts used to square a density served only to prove existence. The algorithm computes the marks and tests explicitly.
+
+% PP Pseudo-Proofs/4_matrix/14_cells.md#4_matrix/14_cells::thm::target
+\begin{proposition}\label{thm:matrix-cells-target}
+For the problem of Definition~\ref{def:matrix-spans-target}, finding a permitted target output takes deterministic bit time $2^{O(LMw)}(I+2)^{O(1)}$.
+\end{proposition}
+
+\begin{proof}
+Run the refinement of Definition~\ref{def:matrix-spans-refinement} with the marks of Definitions~\ref{def:matrix-graphs-medians} and~\ref{def:matrix-density-spectra}. These marks are computable and equivariant by Lemma~\ref{lem:matrix-graphs-median} and Lemma~\ref{lem:matrix-density-spectra}. Check joint color counts. Apply Lemma~\ref{lem:matrix-spans-fast}, Lemma~\ref{lem:matrix-graphs-fields}, Proposition~\ref{thm:matrix-growth-ordinary}, Lemma~\ref{lem:matrix-density-intermediate} and Lemma~\ref{lem:matrix-density-refinement} in order, stopping at any permitted output.
+
+The bounds on the number and cost of rounds and on every list are those in these results. The target-side witness in each case may be chosen using only the target partition and fixed coordinate orders. A mismatch on the other side can rule out a solution, without requiring any source choice to define the target.
+
+If no output resulted, the hypotheses of Definition~\ref{def:matrix-cells-slice} hold. Induct on tuple lengths up to the input arity on the target side. Tuples with the same direction names, field-linear relations, pairings and specified form values have the same color. The empty tuple starts the induction. For the last entry, prefixes of the same color have identical counts of each extension color.
+
+If the entry lies in the ordinary span, its linear relations determine it. The stable color then follows from Lemma~\ref{lem:matrix-spans-stability}. Otherwise consider the extension color over the first prefix. The matching counts guarantee an extension with this same color over the second prefix. It is outside and has the prescribed geometry since both are recorded. By Lemma~\ref{lem:matrix-cells-unique}, the actual second extension must also have that color. Thus the input colors, retained throughout, are invariant under $P$ and in particular under $E$. This contradicts the hypothesis and proves termination with a permitted output.
+\end{proof}
+
+The construction began with a table moved by an elementary group. We next explain where that table comes from in a matrix comparison. It may describe orbits of the current group before the colors of the original strings are used at all.
+\fi

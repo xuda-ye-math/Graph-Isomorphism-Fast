@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    vertex/.style={draw=Accent,fill=white,rounded corners=2pt,minimum width=17mm,minimum height=7mm},
+    used/.style={vertex,fill=Accent!10},
+    endpoint/.style={vertex,fill=Ink!8,draw=Ink},
+    faces/.style={draw=Accent,line width=.66pt},
+    stem/.style={draw=Ink!75,line width=.58pt}]
+   \node[endpoint] (z) at (0,0) {$z$};
+   \node[endpoint] (y) at (0,4.68) {$y$};
+   \foreach \i/\x in {1/-3,2/0,3/3}{
+      \node[used] (a\i) at (\x,1.52) {$z_{\i}$};
+      \draw[faces] (z)--(a\i);
+   }
+   \foreach \i/\j/\x in {1/2/-3,1/3/0,2/3/3}{
+      \node[vertex] (b\i\j) at (\x,3.16) {$z_{\i\j}$};
+      \draw[stem] (a\i)--(b\i\j)--(a\j);
+      \draw[stem] (b\i\j)--(y);
+   }
+   \foreach \h/\txt in {0/U,1.52/{U+F_i},3.16/{U+F_i+F_j},4.68/Y}
+     \node[anchor=west] at (4.55,\h) {$\txt$};
+\end{tikzpicture}
+

@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+  block/.style={minimum height=.85cm,inner sep=1.5pt,draw=Ink!62},
+  marked/.style={block,fill=Accent!12,draw=Accent,thick},
+  mate/.style={block,dashed,fill=white},
+  free/.style={block,fill=Ink!4,draw=Ink!32},
+  labeltop/.style={font=\small,text=Ink!84}]
+  \node[labeltop] at (1.7,2.65) {Paired};
+  \node[labeltop] at (4.65,2.65) {Vectors};
+  \node[labeltop] at (8.55,2.65) {Middle};
+  \node[labeltop] at (12.12,2.65) {Forms};
+  \node[anchor=east] at (.30,1.78) {$V$};
+  \node[anchor=east] at (.30,0) {$V^\vee$};
+  \foreach \x in {1.7,4.65,8.55,12.12}{
+    \draw[Ink!45] (\x,.43) -- (\x,1.35);
+  }
+  \node[marked,minimum width=2.12cm] at (1.7,1.78) {$B$};
+  \node[marked,minimum width=2.12cm] at (1.7,0) {$B^\vee$};
+  \node[marked,minimum width=3.16cm] at (4.65,1.78) {$X$};
+  \node[mate,minimum width=3.16cm] at (4.65,0) {$X^\vee$};
+  \node[free,minimum width=4.03cm] at (8.55,1.78) {$W$};
+  \node[free,minimum width=4.03cm] at (8.55,0) {$W^\vee$};
+  \node[mate,minimum width=2.50cm] at (12.12,1.78) {$Z$};
+  \node[marked,minimum width=2.50cm] at (12.12,0) {$Z^\vee$};
+  \foreach \x/\a in {1.7/c,4.65/{r-c},8.55/n,12.12/{s-c}}{
+    \node[fill=white,inner xsep=2.2pt,text=Ink] at (\x,.89) {$\a$};
+  }
+\end{tikzpicture}
+

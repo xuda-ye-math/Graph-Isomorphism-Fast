@@ -1,0 +1,441 @@
+\chapter{Affine equations with a moving kernel}\label{ch:packets}
+\ifoutline\else
+We have two tasks left at the current height. One is to require the actual maps at the given roles to belong to a legal table. The other is to send zero to zero in an affine action in which the linear part can depend on the lift of the shared map. Even the first task leads to the second. At an elementary abelian chief section of a local group, the cosets that have to be compared can be made into an affine space.
+
+There is a useful way of treating many occurrences of a simple module together. Consider a sum of copies of a simple module for the true shared kernel $A=A_0$. If a map in $A$ acts linearly trivially on just one copy, it acts linearly trivially on all of them. Thus we may have a linear prescription at a single occurrence and a translation test on an entire sum. We need to know how to force the same prescription in all the tests that use this occurrence.
+
+We develop the method of \citet[Appendices~J.5 and~J.6]{HJSub26}. First we assume that the ambiguity in the linear action comes only from the envelope. We then use this case to treat a nontrivial linear action of $A$. In the latter argument we will show that an affine point is fixed by considering the space of differences of points of a single orbit. Finally we identify the simultaneous inner automorphisms available for the nonabelian chief sections.
+\fi
+
+\section{A linear prescription at one occurrence}\label{sec:literal-packets}
+\ifoutline\else
+
+Use the three tasks in Definition~\ref{def:interfaces-model-task} and the groups in Definition~\ref{def:interfaces-model-system}. All comparisons are on the currently attained maps, with any indicated individual and paired narrowings. In particular $A$ and $B$ always mean kernels for the same shared map, taken in the true group and the envelope, respectively.
+
+% PP Pseudo-Proofs/6_literal/3_packets.md#6_literal/3_packets::def::occurrences
+\begin{definition}\label{def:literal-packets-occurrences}
+Write $A=A_0$ at the current entrance. We use a family of occurrences $(i,j)$, with the second designation absent when unnecessary. The parent and decorated path of $i$ are shared. The sibling designation $j$ moves by the higher action. The actual common local tuple is denoted by $x_i$, including the corresponding position, decorations and top.
+Every linear action at $(i,j)$ is read from that tuple. A displacement at $(i,j)$ may use a further specified map there. Write $M_{ij}$ for the local summand and $M=\bigoplus_{i,j}M_{ij}$ for the full direction. A linear map $m_{ij}(x_i)$ goes from $M_{ij}$ to the summand at the transported occurrence.
+
+Unless a reduction explicitly allows reducible summands, the coefficient summands are in one prime characteristic and are irreducible for the corresponding \emph{true} fixed-occurrence action. They form one transported family under the attained comparison. For an arbitrary transported list proceed as follows. At one occurrence choose a maximal proper invariant subspace for its stabilizer and use the simple quotient. Transport this choice to its orbit. The choice is independent of the transports by invariance under the stabilizer. If there is no cross, do this separately on the two sides.
+
+After prescribing zero on the quotient, pass to its kernel on the attained fiber. Retain the condition just imposed on the original occurrences, so any later corrections must preserve it. Recompute simple quotients when an intervening strict restriction changes the group. The local linear action always uses the common tuple, also on the transported subquotients.
+
+We work with the actual whole tuples when pinning a local action. If two source copies have the same fixed-position group $F$ and are to have equal images under a homomorphism $f$, the allowed pairs on the homogeneous side form
+\begin{equation*}
+    \{(u,v)\in F^2:f(u)=f(v)\}=\diag(F)\,(1\times\ker f).
+\end{equation*}
+Indeed $f(u)=f(v)$ holds exactly when $u^{-1}v\in\ker f$. On a fixed cross use a common occurrence transport to identify the two sides. Thus this equality uses a permutation preimage even when $f$ is a matrix action without a specified small faithful permutation realization. Further restrictions on the pair use Definition~\ref{def:literal-prefix-fixed}.
+\end{definition}
+
+We call the sum belonging to one rational type, taken over \emph{all} occurrences where it is present, a \emph{packet}. We will specify the group whose types are used. An \emph{anchor} at $i$ is a variable $v_i$ for the actual local tuple, adjoined to the higher data of the comparison. We will have two uses for an anchor.
+\begin{itemize}[leftmargin=1.8em]
+\item When $m(A)=1$, an anchor will prescribe a common linear reading. It will be enough to have witnesses in the envelope.
+\item When $m(A)\ne 1$, we will ask if a prescribed $v_i$ extends to a true map carrying a point of a packet quotient to its target.
+\end{itemize}
+In the first case we use the following consequence of the nilpotent quotient in Corollary~\ref{cor:literal-prefix-difference}. The second assertion of the lemma is needed when we come back to this case after imposing a prescription.
+
+% PP Pseudo-Proofs/6_literal/3_packets.md#6_literal/3_packets::lem::prime
+\begin{lemma}\label{lem:literal-packets-prime}
+Suppose $m(A)=1$ on an irreducible comparison. Then $m(B)$ is nilpotent of order prime to the coefficient characteristic $p$. More generally, if $U\triangleleft D$ and both are normal in an irreducible linear group $F$ over $\F_p$, with $D/U$ nilpotent, then $C_D(U)$ is nilpotent of order prime to $p$.
+\end{lemma}
+
+\begin{proof}
+In the first assertion $B$ fixes all occurrences. At a single occurrence $(i,j)$ the designation $j$ is already fixed at top identity. By narrowing, the fixed-occurrence projection of the envelope is that of the true group. Hence the linear image of $B$ is normal in the full irreducible image and factors through $B_i/A_i$, using the actual current occurrence projection with its top. This quotient is nilpotent by Corollary~\ref{cor:literal-prefix-difference}. A normal nilpotent subgroup of an irreducible linear group has characteristic Sylow $p$-subgroup.
+
+This Sylow subgroup is normal in the full group. Its orbits on the nonzero vectors have sizes powers of $p$, and the number of these vectors is prime to $p$. Hence it fixes a nonzero vector. Its fixed space is invariant under the full group and is therefore the whole space. The Sylow is trivial. The joint image of $B$ lies in the product of these nilpotent $p'$-groups, proving the claim.
+
+For the second assertion the map of $C_D(U)$ into $D/U$ has kernel $Z(U)$, central in $C_D(U)$. A central extension of a nilpotent group is nilpotent, by one further step of the lower central series. This centralizer is normal in $F$, so the same Sylow argument applies.
+\end{proof}
+
+The reductions use the following operations. The distinction between these operations and the tasks being reduced will be important for the induction on height.
+
+% PP Pseudo-Proofs/6_literal/3_packets.md#6_literal/3_packets::def::packet
+\begin{definition}\label{def:literal-packets-packet}
+Assume the fixed-address and shorter operations of Definition~\ref{def:literal-prefix-prefix}, the pure operation of Definition~\ref{def:literal-prefix-translation}, and the applicable affine operations with all their hypotheses, including the witness and support data of Definition~\ref{def:literal-affine-return} on the indicated remainders. Keep both true and literal actions with narrowings on the specified real projections. On the envelope the higher action and the designated paths must determine the entire $h$ in both forms of affine return. A local anchor added to $h$ must therefore be included in the higher projection of each comparison sharing it.
+
+On introducing a local anchor $v_i$, take all its stationary readings as higher data. Its movement is on a real projected tuple in the appropriate group, with no independent stationary permutations. When a witness comparison uses a copied reference it specifies whether the ordered point conditions belong to that reference.
+
+For a general shared-linear input we additionally allow the local-map task on its common occurrence $i$. This additional operation is never used to implement an elementary chief condition inside that very local-map task.
+\end{definition}
+\fi
+
+\section{Linear ambiguity of order prime to the characteristic}\label{sec:packets-coprime}
+\ifoutline\else
+
+For a simple example, on $M=\F_3^2$ take the affine group generated by simultaneous translation by $(1,1)$ and the map
+\begin{equation*}
+        (x,y)\longmapsto(1-x,-y).
+\end{equation*}
+The latter map inverts the translation and is an involution. The image of the linear action has order two, and both coordinates have the same nontrivial type. The translation vectors form exactly the diagonal. Thus we can cancel the offset $(1,0)$ of the involution on either coordinate separately. We cannot cancel it on the packet, which in this case is the whole space.
+
+This is why we work with a translation image on the original sum. We will first ask for zero modulo that image by an operation on packets. The ambiguity left inside this image will be treated on a different quotient.
+
+% PP Pseudo-Proofs/6_literal/3_packets.md#6_literal/3_packets::prop::coprime
+\begin{proposition}\label{prop:literal-packets-coprime}
+Suppose on the tested raw direction $M$ that $m(A)=1$ and $N=m(B)$ is a nilpotent $p'$-group. The local summands need not now be irreducible. Put
+\begin{equation*}
+    P_B=d(B\cap\ker m),\qquad D=d(A)^\perp,\qquad D'=P_B^\perp.
+\end{equation*}
+Here $P_B$ consists of the vectors of the translations in the affine image of $B$. In particular $d(A)\Le P_B$ and $D^\prime\Le D$. Use the operations in Definition~\ref{def:literal-packets-packet} without its extra local-map task.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Anchored pure translations, prefix joins and central discrepancies give exactly the true maps satisfying $d\in P_B$, with all of $A$ available.
+\item The remaining direction has dual $D/D'$, with $D$ and $D'$ computed using the \emph{original} translation spaces. The second form of Definition~\ref{def:literal-affine-return} on this dual gives the whole zero answer. If $B=A$ use the pure operation directly.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Removing the translations of the envelope.} The additive group $P_B$ is the translation image in the affine image of $B$. It is a submodule for $N$ and is transported by all the actual maps, by conjugating translations. On $M/P_B$ the affine action of $B$ factors through $N$. Every $\F_p N$-module is semisimple here. Indeed average a projection to any invariant subspace over $N$ to obtain an invariant complement. Thus $M$ and $P_B$ split by the rational $N$-types. In particular the summand at $\lambda$ in the quotient is $M_\lambda/(M_\lambda\cap P_B)$, where $M_\lambda$ is the packet in $M$.
+
+For a type $\lambda$ occurring in one local summand its linear kernel there on that type equals its kernel on the whole $M_\lambda$. Both are kernels on sums of the same simple type. In the quotient by $P_B$ that kernel acts also with zero offset on the type. Its affine image there is a subgroup of translations and has order prime to $p$.
+
+\emph{The anchored tests.} At a fixed alignment $i\to i'$ choose a variable $v_i$ in the whole local table with its indicated top, shared across every incidence $j$. For each displayed $(i,j,\lambda)$ require a witness $u$ in the \emph{literal envelope} over the indicated $h$, with
+\begin{equation*}
+    m_{ij}(u_i)=m_{ij}(v_i),\qquad
+    \operatorname{pr}_{\lambda'}d(u)=0,
+\end{equation*}
+on the entire destination type $\lambda'$. The first equality is on the displayed occurrence and the second includes every occurrence of the type. In particular, with $M_{ij,\lambda}=M_{ij}\cap M_\lambda$, the second equality ranges over all target positions $(r,s)$ with $M_{rs,\lambda'}\ne0$. A different displayed incidence can have its own witness.
+
+The local type move through $v_i$ is well defined. The type carried by an actual transport is determined at its displayed nonzero summand, since the decomposition by $N$ there is the restriction of the global isotypic decomposition. Also $N$ fixes its own rational type names. In particular all envelope lifts of a common $h$ induce the same move of these names.
+
+Write $g$ for the top value of $h$. Hold $(g,v_i)$ as higher data and $(h,v_i)$ as the shared movement. Prescribe the first equality by the actual map preimages of Definition~\ref{def:literal-packets-occurrences}. At $(h,v_i)=1$ the witness belongs to $B$ and acts linearly trivially on the displayed summand. By the kernel identity it acts linearly trivially on the entire tested isotype.
+
+The second requirement is therefore a pure translation on that packet. The reference of this child is the literal entering system with the first equality. There is no extra copy of the old ordered point tests. Its exact zero is returned on that entering system.
+
+\emph{Sharing the readings.} For each fixed $i$ combine the completed packet witnesses over $(h,v_i)$ by Lemma~\ref{lem:literal-prefix-prefix}. At this fixed $i$ read first $j$ through $g$, then $\lambda$ through the induced map at the indicated summand. Both moves use only $(g,v_i)$. In particular, the one anchor at this stage is already a higher coordinate. Then combine all $i$ over $h$ using the one true reference. At this second merge keep all $v_i$ in the displayed exterior until the next test. For the true reference $x$ with local tuple $x_i$, the remaining condition at $i$ is the single legal pair table
+\begin{equation*}
+    (m_{ij}(v_i))_j=(m_{ij}(x_i))_j.
+\end{equation*}
+The components of each list use one tuple on that side.
+
+At shared identity of this product envelope each reference entry belongs to its original $B$-image. Each $m_{ij}(v_i)$ entry does also, separately for the displayed position, because a packet witness there was in $B$ with that linear map. A nonzero summand has a displayed type, and zero summands impose no linear condition. Hence the joint action on the two lists is contained in a product of the individual nilpotent images.
+
+Consequently the image of the shared kernel in the product of the two list actions is nilpotent. This argument works even if there is no single old $B$-lift of the anchor list. Let $\widehat B_i$ be the image at this pair of the kernel of $h$ in the product envelope. Take $C_i$ to be the kernel on $\widehat B_i$ of the two list actions together. It is normal in the full role group and contained in the equality table. The quotient $\widehat B_i/C_i$ embeds in the product just described, hence is nilpotent. Apply Lemma~\ref{lem:literal-prefix-blind}. All required witnesses retain their equations while this match is made.
+
+\emph{Exactness.} If a true reference $x$ has $d(x)\in P_B$, take $v_i=x_i$ and choose one destination $b\in B\cap\ker m$ with $d(b)=-d(x)$. Then $bx$ supplies every packet witness. Conversely for any displayed type compare an accepted witness with the reference.
+
+The destination ratio $u x^{-1}$ lies in $B$ and acts linearly trivially on the displayed occurrence by the two equalities. It acts trivially on that type of $M/P_B$, including the offset. Thus the reference has zero displacement there. This holds for every type and their sum is the whole quotient. All of $A$ survives on the reference since $A\Le B\cap\ker m$ and hence $d(A)\Le P_B$.
+
+\textup{(2)}\enspace \emph{The original discrepancy.} The affine direction left on the whole shared movement is $P_B/d(A)$, whose dual is $D/D'$. Here $P_B$ was computed before making any packet tests. In Definition~\ref{def:literal-affine-return} we have used $E=D^\prime$, since its annihilator is exactly the preserved translation image $P_B$. Keep the complete product of packet witnesses during the return. At this stage the shared map is the original $h$. The new $v_i$ remain as variables in the product, with their matching equations, outside this $h$. An anchor of an enclosing call is still in the higher data if it was there at the entrance. The reference has its previous ordered tests and the actual shared kernel still projects onto all of $A$.
+
+Use Proposition~\ref{prop:literal-affine-affine-return}, including the central discrepancies for the tables invisible to $A$. Correct by the full preimage of the original $A$ on the reference and return the literal zero test on the original slots. In the generated case $B=A$ makes the starting action a pure translation and no packet product is necessary.
+\end{proof}
+\fi
+
+\section{Choosing a chief section}\label{sec:packets-chief}
+\ifoutline\else
+
+Consider a local-map task. We are given a legal table $\cL$ at the roles of the task. We call this table \emph{permanent} to distinguish it from the larger tables used to approximate it. We may reduce a permanent table by a necessary condition, including a condition obtained by forgetting all but part of the data of a successful map. This reduction commits us to the smaller table throughout the rest of the task. It need not have computed the subgroup satisfying the condition.
+
+We will use an intermediate table obtained by allowing multiplication on the left at the destination by a normal subgroup of the local automorphism group. With the subgroups transported, the new table is again legal. The step that determines which sections to use is as follows.
+
+% PP Pseudo-Proofs/6_literal/3_packets.md#6_literal/3_packets::lem::chief
+\begin{lemma}\label{lem:literal-packets-chief}
+Let $\cL$ be a permanent legal table of a local-map task. We use the local-map comparisons in which, after fixing the top and shared paths, the only free endpoints are whole stationary maps. Recall the two kinds of next-map comparisons in Definition~\ref{def:literal-prefix-prefix}. Intersect each legal entry with the current whole readings for its alignment, including the specified top. For each entry $i\to i'$ impose $A_{i'}\cL_{ii'}$ by Lemma~\ref{lem:literal-prefix-blind}. Repeat on the attained restriction until the group and entries are unchanged. At stability let
+\begin{equation*}
+    S_i=A_i\cap\cL_{ii}.
+\end{equation*}
+Here $A_i,B_i$ are the current images of the shared kernels at $i$, and $F_i$ is the full group of current readings there. For a transported orbit of unsolved roles there are $F_i$-normal subgroups $W_i<U_i\Le A_i$ with
+\begin{equation*}
+    U_i/W_i=N_i\text{ chief},\qquad
+    U_i S_i=A_i,\qquad W_i S_i<A_i.
+\end{equation*}
+The condition $W\cL$ on this orbit is necessary and strictly restricts the true homogeneous maps. If $N_i$ is elementary abelian this condition is an affine test of the kind in Definition~\ref{def:literal-packets-occurrences}, with zero exactly on $W\cL$.
+\end{lemma}
+
+\begin{proof}
+The enlarged table is invisible to $A_i$ by normality and can be imposed by Lemma~\ref{lem:literal-prefix-blind} using Corollary~\ref{cor:literal-prefix-difference}. Intersections and preimages are on the original actions. If the current homogeneous group falls, restart with its actual images. With the groups unchanged an entry can be restricted only to the empty set or to a coset of a smaller group, unless it too is unchanged. Thus the stabilization terminates. At a stable role the full local group satisfies $F_i=A_i\cL_{ii}$, and every current candidate between roles has a corresponding factorization. If $S_i=A_i$, then every current reading into $i$ is legal.
+
+Otherwise choose a chief series through $A_i$ under $F_i$ and descend until supplementing $S_i$ first fails. This gives the two indicated terms. Transport the normal series through the current maps. Legal maps carry $S_i$ to the corresponding destination, and each current map has a legal part up to an element of $A_{i'}$. Consequently the two supplement conditions hold throughout the orbit.
+
+An element in $A_i\setminus W_i S_i$ has an actual $A$-lift since $A_i$ is that image. Its map fails $W\cL$. This proves strictness for the homogeneous condition, while every legal map passes. The enlarged cosets are computed using normality and their genuine generators.
+
+For an elementary grade write $R_i=W_i S_i/W_i$. Then
+\begin{equation*}
+    A_i/W_i=N_i R_i,\qquad N_i\cap R_i=1.
+\end{equation*}
+Indeed $N_i\cap R_i$ is invariant under legal automorphisms and under $N_i$ since the latter is abelian. Together they generate the action of $F_i$ on this section, since $F_i=U_i\cL_{ii}$ and $W_i$ acts trivially. Chief minimality and $W_i S_i<A_i$ give trivial intersection. Each left coset of $R_i$ in $A_i/W_i$ consequently has a unique representative in $N_i$. We use these representatives as the points, with the identity element as zero.
+
+For a candidate $x:i\to i'$ we have
+\begin{equation*}
+    x\in A_{i'}\cL_{ii'}
+      =U_{i'}S_{i'}\cL_{ii'}=U_{i'}\cL_{ii'}.
+\end{equation*}
+Choose a legal $y$ with $x y^{-1}\in U_{i'}$. Send the coset represented by $n$ to the coset represented by $x n y^{-1}$ on the destination, modulo $W_{i'}$. A different legal choice changes this expression by right multiplication in $R_{i'}$. The formula respects changing a representative by $R_i$ since $y$ transports the legal subgroup and $W_i$. Taking the product of legal choices for composable maps verifies composition. We have
+\begin{equation*}
+    x n y^{-1}=(x n x^{-1})(x y^{-1}).
+\end{equation*}
+This gives an affine law, with linear part conjugation by $x$ on $N_i$. Its displacement is zero precisely when $x\in W_{i'}\cL_{ii'}$. Chief minimality is irreducibility for the indicated true fixed-role action.
+\end{proof}
+\fi
+
+\section{A nontrivial linear action of the true kernel}\label{sec:packets-anchor}
+\ifoutline\else
+
+Suppose the choice of a chief section has led to an affine point condition, or we have started with a shared linear reading. We return to one transitive family as in Definition~\ref{def:literal-packets-occurrences}. For $m(A)=1$ we may use Lemma~\ref{lem:literal-packets-prime} and Proposition~\ref{prop:literal-packets-coprime}. So suppose $m(A)\ne1$.
+
+We will first remove the translations coming from $A$ on the separate packets. Each anchor will ask about a point of one resulting quotient. We display its two uses in Table~\ref{tab:packets-anchor}. In the second line, $A_{\lambda'}$ denotes the kernel on the destination packet. In both lines the zero condition on the witness will still be imposed on all occurrences of the packet.
+\begin{table}[htbp]
+   \centering
+   \small
+   \begin{tabular}{@{}llll@{}}
+   \toprule
+   Linear action & Types for & Witness $u$ & Local requirement \\
+   \midrule
+   $m(A)=1$ & $m(B)$ of order prime to $p$ & envelope & $m_{ij}(u_i)=m_{ij}(v_i)$ \\
+   $m(A)\ne 1$ & $A$ & true group & $u_i v_i^{-1}\in\operatorname{pr}_{i'} A_{\lambda'}$ \\
+   \bottomrule
+   \end{tabular}
+   \caption{Tests used with an anchor $v_i$ at a displayed occurrence.}
+   \label{tab:packets-anchor}
+\end{table}
+
+% PP Pseudo-Proofs/6_literal/3_packets.md#6_literal/3_packets::lem::anchor
+\begin{lemma}\label{lem:literal-packets-anchor}
+Suppose $A$ acts nontrivially on the linear part of one transitive family with irreducible local summands in Definition~\ref{def:literal-packets-occurrences}. Write $M_\lambda$ for the rational isotypes under $A$. Set
+\begin{equation*}
+    A_\lambda=\ker(m|_{M_\lambda}:A\to\GL(M_\lambda)),
+    \qquad W_\lambda=\operatorname{pr}_\lambda d(A_\lambda),
+    \qquad A_*=\bigcap_\lambda A_\lambda.
+\end{equation*}
+A displayed incidence $(i,j,\lambda)$ means that $M_{ij,\lambda}=M_{ij}\cap M_\lambda$ is nonzero. In this lemma use the types for $A$. The calculation in Proposition~\ref{prop:literal-packets-coprime} uses the types for its own $m(B)$. At each such incidence define a table on the local map $v_i$. Require the existence of a true map with this indicated local map, transporting the point zero of $M_\lambda/W_\lambda$ to its target zero. There is no independent prescription on the offset map at $(i,j)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item One can compute this table by a true reference $u$ with the two tests
+\begin{equation*}
+    u_i v_i^{-1}\in \operatorname{pr}_{i'} A_{\lambda'},
+     \qquad \operatorname{pr}_{\lambda'}d(u)=0.
+\end{equation*}
+Here $\operatorname{pr}_{i'}$ takes the true local image and $\operatorname{pr}_{\lambda'}$ takes the coefficient projection to the destination isotype. The comparison now keeps the entire stipulated tuple $v_i$ in the higher data. The shared movement is $(h,v_i)$.
+\item At this anchored zero test the true shared kernel acts linearly trivially and its envelope has nilpotent $p'$ linear image on the packet. Consequently the computation uses Proposition~\ref{prop:literal-packets-coprime}, or just the pure operation in generated mode.
+\item The corrections available to $A_*$ are precisely $\bigoplus_\lambda W_\lambda$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Occurrence transport and exactness.} At each incidence the projection of $A$ is normal in the true fixed-occurrence group. By Lemma~\ref{lem:literal-prefix-clifford} restriction to $A$ is semisimple with one orbit of simple types there. They are nontrivial, since the family is transitive and the action of $A$ is nontrivial. The types over all occurrences are conjugate under the whole true action. Their labels move through $h$, since conjugation by $A$ preserves its own rational types.
+
+At a displayed occurrence the move of the type is already determined by the actual projected tuple $v_i$. Indeed a lift inducing identity there acts as identity on the summand and sends its isotypic spaces to those of the transported types. On a nonzero isotypic space this forces equality of type. Thus each input label and its actual image can be used as a fixed-role incidence. The subgroups $A_\lambda$ are transported by conjugation. Each acts by translations on its packet, so conjugation transports the spaces $W_\lambda$ by the linear parts of the maps. The quotient affine action on $M_\lambda/W_\lambda$ is well defined along these transported packets. Each $A_\lambda$ acts trivially there by definition.
+
+If a witness has the exact map $v_i$ and correct quotient point, a destination element of $A_{\lambda'}$ corrects its entire $\lambda'$-offset, allowing the stated ratio at $i'$. Conversely given the two tests, multiply on the left by a lift in $A_{\lambda'}$ of the inverse of that ratio. The local map becomes $v_i$ and the quotient point remains correct. This proves the equivalence.
+
+For computation fix the source incidence, its candidate target and the source and target packet types. Use actual local projected maps with that incidence alignment. The displayed ratio condition is a subgroupoid condition by transport of $A_\lambda$. At fixed coordinates it is imposed by the diagonal and the actual subgroup on one side as in Definition~\ref{def:literal-packets-occurrences}. Intersect with the current map tables. Use one true reference $u$, including its old ordered conditions, and keep $v_i$ exterior.
+
+A displayed incidence suffices to specify the transport of the entire packet. To see this in the envelope as well, use the original paired narrowings of $i$ with each other incident endpoint before pinning. For an envelope witness $u$, its reading $u_i$ transports the displayed space to the space specified by $v_i$, by the ratio condition. A true realization of each such pair gives the same transported type from the displayed incidence, and gives the actual local map at the other endpoint. Thus it transports the corresponding summand there. Inversion gives equality of the entire packet spaces.
+
+The true realization of each pair also sends the sum of the other local isotypic spaces to the corresponding sum at the destination. It permutes the full decomposition, also at the displayed occurrence. Hence
+\begin{equation*}
+             \operatorname{pr}_{\lambda'} m(u)=m(u)\operatorname{pr}_{\lambda}.
+\end{equation*}
+The projected displacement satisfies the affine law in the anchored envelope. We have used no single true lift for all the pairs.
+
+\textup{(2)}\enspace \emph{The linear image after pinning.} At $(h,v_i)=1$ a true $u$ belongs to $A$. Its local tuple $u_i$ is the projection of some member of $A_\lambda$, so $u$ is linearly trivial on $M_{ij,\lambda}$. The kernel in $A$ on this summand is exactly $A_\lambda$ because every nonzero sum of copies of the same simple $A$-type has that kernel. Hence $u\in A_\lambda$ and acts linearly trivially on the whole packet.
+
+Let $b$ instead be in the anchored envelope kernel. Its reference component belongs to the original $B$ and its reading at $i$ agrees with one from $A_\lambda$. For each other incident position $a$ use the paired narrowing to choose a true map $t\in V$ at top identity realizing the two entire readings at $i,a$. The map $t$ preserves the displayed type and acts linearly trivially there.
+
+Consequently for every $c\in A$ the commutator $[t,c]$ lies in $A_\lambda$. Indeed it lies in $A$ by normality in $V$, and on the displayed space the two linear actions commute. This space is faithful for $A/A_\lambda$. In particular $t$ preserves the $\lambda$-space at $a$ and centralizes the image of $A$ on it. So does the local linear action of $b$ there.
+
+In the original fixed-occurrence inertia group at $a$, before the pin, take its linear image on the $\lambda$-space. It is irreducible. Otherwise, choosing a nonzero proper invariant subspace there and transporting it to the other isotypic spaces would give a proper nonzero invariant sum in the original irreducible summand. Let $D_a$ be the image there of the type stabilizer in the local $B$-image and $U_a$ the image of $A$.
+
+Intersecting the two old normal images with the type stabilizer, and then mapping to the displayed space, shows that both are normal in this inertia image, and $D_a/U_a$ is nilpotent as a section of the original local $B_a/A_a$ by Corollary~\ref{cor:literal-prefix-difference}. Therefore $C_{D_a}(U_a)$ is a nilpotent $p'$-group by Lemma~\ref{lem:literal-packets-prime}. The anchored ambiguity lies in a product of these centralizers. Apply Proposition~\ref{prop:literal-packets-coprime} to the resulting real packet test. With no distinction between true and envelope kernels the first paragraph already gives the pure case.
+
+\textup{(3)}\enspace \emph{One correcting image.} The kernels of the rational types in $A$ have equal index by conjugacy. The linear restriction is semisimple. Apply Lemma~\ref{lem:literal-affine-independent} on the current family. It gives $d(A_*)=\bigoplus_\lambda W_\lambda$, as asserted.
+\end{proof}
+
+We must now explain how much the anchored comparisons determine. The issue is that their witnesses need not be the same. For one affine point $z$, the comparisons will show that every point in $Az$ can be obtained from $z$ even while fixing the entire local map at a specified display. We can take any display we please. We give an argument with the span of this orbit, which avoids descending through successive socles of the packet dual.
+
+% PP Pseudo-Proofs/6_literal/3_packets.md#6_literal/3_packets::lem::unique
+\begin{lemma}\label{lem:literal-packets-unique}
+In the setting of Lemma~\ref{lem:literal-packets-anchor}, assume every displayed prescribed local map of an $a\in A$ has a witness in the true top kernel $V$ fixing the packet point with that map. It suffices to prescribe the map up to a factor realized in $A_\lambda$. Then the zero point of every packet quotient $M_\lambda/W_\lambda$ is its unique $A$-fixed point.
+\end{lemma}
+
+\begin{proof}
+Work with one type $\lambda$ and the point $z$ given by zero in $M_\lambda/W_\lambda$. Let $P$ be the subgroup of the stabilizer of $\lambda$ in $V$ preserving the set $Az$. We use it only in the proof. No point orbit needs to be computed. We have $A\triangleleft P$, and every element of the type stabilizer in $V$ fixing $z$ belongs to $P$ by normality of $A$.
+
+For a displaying incidence $(i,j,\lambda)$ let $L_i\Le P$ fix the decorated address and the entire local tuple at $i$. Here $j$ is fixed at top identity. By Lemma~\ref{lem:interfaces-model-kernel-order} and restriction to $P$, the subgroup $L_i$ is subnormal in $P$. Since $A$ fixes the address, and $L_i$ is the kernel of a homomorphism on its stabilizer in $P$,
+\begin{equation*}
+             [A,L_i]\Le A\cap L_i\Le A_\lambda.
+\end{equation*}
+The last inclusion follows from faithfulness of the displayed space for $A/A_\lambda$. Thus $A$ and $L_i$ commute on the packet quotient, including the affine parts of their actions.
+
+For $a\in A$ take the prescribed witness $t$. Its local reading preserves the displayed type, so it stabilizes $\lambda$. It fixes $z$ and thus belongs to $P$. By the permitted correction in $A_\lambda$ we may assume that it has exactly the tuple of $a$ and still fixes $z$. Then $at^{-1}\in L_i$ and $az=at^{-1}z$. The converse inclusion of orbits follows from $L_i\Le P$. Thus at \emph{every} displaying incidence we have
+\begin{equation}\label{eq:packets-orbit}
+                   L_i z=A z.
+\end{equation}
+
+Put $X=\Span\{a z-z:a\in A\}$. This is the direction of the affine span of $Az$, so it is invariant under the linear action of $P$. For $H\Le P$ write
+\begin{equation*}
+        [H,X]=\Span\{(m(h)-1)x:h\in H,\ x\in X\},
+\end{equation*}
+using the linear action on this quotient. Since $X$ has only nontrivial $A$-constituents, its trivial quotient $X/[A,X]$ is zero. Now for any $a\in A$ and $l\in L_i$, commutation gives
+\begin{equation*}
+            (m(a)-1)(lz-z)=(m(l)-1)(az-z).
+\end{equation*}
+Indeed the expressions are $alz-az-lz+z$ and $laz-lz-az+z$. By \eqref{eq:packets-orbit} the two lists of differences $lz-z$ and $az-z$ both span $X$. Taking spans on each side therefore gives
+\begin{equation*}
+                 [L_i,X]=[A,X]=X.
+\end{equation*}
+Thus $(X^*)^{L_i}=0$ for every $i$.
+
+If $X\ne0$, take a simple $P$-submodule $Y$ of $X^*$. Use all the displaying summands $M_{ij,\lambda}$, a list transported by $P$. The space $Y$ is a subquotient of the dual of their sum, and $L_i$ acts trivially on its displayed summand. By Lemma~\ref{lem:literal-affine-span} the spaces $Y^{L_i}$ span $Y$, a contradiction. We conclude $X=0$, so $A$ fixes $z$. The difference of two $A$-fixed points would be an $A$-fixed vector. There is no nonzero such vector on this packet quotient.
+\end{proof}
+
+We can now distinguish two sorts of progress. A necessary condition at a role may shrink the entry in the permanent table, even though the test asking whether a candidate satisfies the whole table is still pending. Alternatively we may have solved a point condition, in which case we have the actual subgroup or coset passing it. The first possibility is important when the affine point condition was itself introduced to solve a local-map task.
+
+% PP Pseudo-Proofs/6_literal/3_packets.md#6_literal/3_packets::prop::active
+\begin{proposition}\label{prop:literal-packets-active}
+With the operations of Definition~\ref{def:literal-packets-packet}, an elementary critical section of a local-map task either gives strict necessary permanent table progress or is solved exactly. A general shared-linear comparison reduces to local-map tasks on the common tuple and the same lower operations. Neither reduction needs a new unqualified local-map comparison at a chief occurrence.
+\end{proposition}
+
+\begin{proof}
+For one transitive family on which $m(A)=1$, use Lemma~\ref{lem:literal-packets-prime} and Proposition~\ref{prop:literal-packets-coprime}. This also applies after a restriction and a new choice of irreducible quotient. For an active family use Lemma~\ref{lem:literal-packets-anchor} for every displayed occurrence and type. Each resulting requirement is necessary for a zero solution, since its true map itself witnesses the packet point.
+
+\textup{(1)}\enspace \emph{Necessary conditions.} At a fixed $i$ combine all these requirements on the one $v_i$ by the fixed-address operation. The positions of this comparison are the actual incidences $j,\lambda$ moved by the higher data and the fixed-role tuple, as established in Lemma~\ref{lem:literal-packets-anchor}. The result is a table at $i$, with the entire local-map preimages.
+
+In the chief case of Lemma~\ref{lem:literal-packets-chief} intersect the necessary tables with the \emph{permanent} legal tables at these roles, on both sides and between the sides. The final legal maps must preserve zero on the chief sections, so the intersection loses none of the answers to the task. A loss of entries or a strict coset restriction calls for a restart on these smaller permanent tables.
+
+At this step the chief computation shrinks the \emph{permanent legal entries}. The ambient group remains available for the restart. We have yet to compute the group passing the enlarged condition $W\cL$. In a shared-linear task impose the tables by the local-map task at $i$. A strict restriction gives a restart on the actual smaller candidate action. In either situation recompute the active section and irreducible quotients on the new attained system.
+
+\textup{(2)}\enspace \emph{Stability.} Suppose no such decrease occurs. In the shared-linear case every $a\in A$ therefore has all prescribed witnesses in $V$ of Lemma~\ref{lem:literal-packets-unique}. In the chief case we have those witnesses on the legal maps. At the displaying role write $a_i=u_i y_i$ with $u_i\in U_i$ and $y_i$ legal by Lemma~\ref{lem:literal-packets-chief}. Lift $u_i$ to $c\in A$. The legal tuple $y_i$ has top identity because $a_i$ and $u_i$ do. The linear action of $u_i$ on the elementary chief grade at the display is trivial by commutativity of that grade. It follows that $c\in A_\lambda$. Apply the table at $y_i$ and use this correction to get the hypothesis of Lemma~\ref{lem:literal-packets-unique} for $a$.
+
+\textup{(3)}\enspace \emph{Exact correction.} All packet points are thus the unique $A$-fixed points of their respective quotients. Every candidate transports these points, also between the two sides, by conjugacy of the $A$ actions. Its full offset therefore belongs to $\bigoplus_\lambda W_\lambda$. This is the actual joint translation image of $A_*$ by Lemma~\ref{lem:literal-packets-anchor}. Apply Lemma~\ref{lem:literal-affine-correct} once to that subgroup. This returns precisely the homogeneous stabilizers and the allowed cross at zero on the current direction. The same construction is done on each homogeneous side when the cross is empty.
+
+In a chief comparison the achieved condition is $W\cL$ and is strict by Lemma~\ref{lem:literal-packets-chief}. In the general comparison pass to the remaining affine direction on the attained system. Each exact grade reduces the remaining dimension. Every restart has a strict group or table loss. The temporary anchors and packet witnesses are projected out only after their complete answers, leaving the original literal conditions on their actual domains.
+\end{proof}
+
+In particular the two uses of the packet comparison are ordered. Within a chief section the necessary tests on an active elementary section are obtained by an anchor, followed by the case of ambiguity of order prime to the characteristic and the operations of Chapter~\ref{ch:prefix}. Only after we have a local-map procedure may we use it for the general comparison with a shared linear reading. The remaining input to the local-map procedure is a nonabelian chief section.
+\fi
+
+\section{Simple factors on small sets of letters}\label{sec:literal-frames}
+\ifoutline\else
+
+Suppose now that the critical section in Lemma~\ref{lem:literal-packets-chief} is nonabelian. Its simple factors admit inner automorphisms, and the same group element may supply such automorphisms at several occurrences. For example, take a nonabelian simple group $S$ and consider the subgroup
+\begin{equation*}
+    \{(s,s,t,t):s,t\in S\}\Le S^4.
+\end{equation*}
+It surjects onto all four factors but has only two independent coordinates. The exchanges within the two pairs and the exchange of the pairs together act transitively on the four coordinates. We need to detect such identifications and to compute the isomorphisms involved. We use the construction in \citet[Appendix~J.6]{HJSub26}.
+
+A \emph{frame} here will be a set of letters used to represent isomorphisms of simple groups. We must keep these sets small enough that a bounded tuple of letters can be compared. In particular we cannot in general enumerate all the elements of a simple group.
+
+% PP Pseudo-Proofs/6_literal/4_frames.md#6_literal/4_frames::def::incidence
+\begin{definition}\label{def:literal-frames-incidence}
+Use a transitive family at the stable stage of Lemma~\ref{lem:literal-packets-chief}. On a homogeneous side put $A=A_0=\ker(h|_\Gamma)$. At a role $i$ write $A_i$ for its image and $S_i=A_i\cap\cL_{ii}$ for the legal part of this image. In the local quotient modulo $W_i$ write
+\begin{equation*}
+    \overline A_i=A_i/W_i=N_i R_i,\qquad
+    N_i=U_i/W_i,\qquad R_i=W_i S_i/W_i<\overline A_i.
+\end{equation*}
+We consider a nonabelian chief subgroup $N_i$. As we recall below it is a direct product of isomorphic nonabelian simple groups, permuted transitively by the actual role group $F_i$. In this section a \emph{factor} means a simple direct factor of $N_i$. An \emph{incidence} $\beta$ is a role $i$ and an $A$-orbit of factors at it. The local tuple includes the position, the top and the whole endpoint maps. In these chief comparisons the only maps left free after fixing the top and the shared paths are whole stationary endpoint maps. At a next affine step the comparison instead uses a difference of shifts as in Lemma~\ref{lem:literal-prefix-prefix}.
+
+For an incidence $\beta$ write $Q_\beta$ for its product of simple factors and use
+\begin{equation*}
+    \theta_\beta:A\longrightarrow\Aut(Q_\beta),\qquad
+    D_\beta=\theta_\beta(A),\qquad J_\beta=\Inn(Q_\beta).
+\end{equation*}
+For an original incidence $\theta_\beta$ is conjugation through $A_i/W_i$. The inner group $J_\beta$ is a product of the simple inner groups. The actual maps between roles transport the incidences and induce isomorphisms of their products. This is also the convention when the list of displays is augmented by another action having the same factor names.
+
+All the indicated isomorphisms must compose on actual transports. At each incidence $A$ must be transitive on the factors and its image must contain the full product of the inner groups. In using the simultaneous construction we require all the $D_\beta$ to have the same order.
+
+A \emph{frame} of a factor is a retained set on which its inner group acts faithfully and the specified isomorphisms act by their genuine transports. Products use the tagged union of their frames. A permutation of these sets will be called a frame map only when it is induced by the specified factor isomorphisms.
+\end{definition}
+
+% PP Pseudo-Proofs/6_literal/4_frames.md#6_literal/4_frames::lem::frames
+\begin{lemma}\label{lem:literal-frames-frames}
+In the critical sections of Definition~\ref{def:literal-frames-incidence} the incidence actions satisfy the given hypotheses. They admit faithful frames closed under the indicated isomorphisms, any further specified isomorphisms between factors, and all their inverses. The disjoint frames, all fixed tuple powers required below and all incidence lists have retained degree. The original frame actions at fixed roles are stationary.
+\end{lemma}
+
+\begin{proof}
+The first assertion uses the description of a minimal normal subgroup from Chapter~\ref{ch:width}. The group $N_i$ is minimal normal in $F_i/W_i$, hence characteristically simple. The automorphic images of a minimal nontrivial normal subgroup of $N_i$ generate $N_i$. Distinct images commute since their intersection is trivial and contains their commutator group. Since $Z(N_i)$ is characteristic and $N_i$ is nonabelian, $Z(N_i)=1$. The center of each image commutes with all the images and is therefore trivial. Hence their product is direct. Each is simple since a normal subgroup of one factor is normal in $N_i$.
+
+The factors are permuted transitively by $F_i$, since an orbit product is normal. The actual $A_i$ contains representatives of all the inners in $N_i$ simultaneously. Its action at one incidence permutes those factors transitively by definition. The role movements and $F_i$ together are transitive on the whole factor list, so the incidences and their images $D_\beta$ are transported, in particular of equal order.
+
+Let $m\Ge 2$ majorize the retained fixed-role degree. A factor $Q$ is a section of that action. Take a faithful representation of degree at most $m$ by Proposition~\ref{thm:basics-groups-operations}. On a nontrivial orbit take a point stabilizer $P<Q$. If $P=1$ then $|Q|\Le m$ and we can take all elements of $Q$, acted on by automorphisms. Otherwise take the conjugate subgroups of $P$ as letters. There are $[Q:N_Q(P)]\Le[Q:P]\Le m$ such letters. The inner action is faithful since $Q$ is simple and $P$ is nontrivial and proper.
+
+For each connected list of specified isomorphisms choose this construction on one factor and transport it to the others. Close the resulting lists under the supplied isomorphisms, their inverses and the inner generators. After one connecting isomorphism has been chosen, every other identification differs by an automorphism. Thus in the subgroup case the number of letters on one factor is at most
+\begin{equation*}
+    [Q:P]\ |\Out(Q)|\Le 3m\log m,
+\end{equation*}
+by Lemma~\ref{lem:basics-classical-outer}. If a previously evaluated domain must also be kept, retain the corresponding transported lists with their tags. At most a polynomial number of such lists is used. An automorphism acting trivially on the resulting frame centralizes the faithful inner action. Since $\varphi\operatorname{Int}(q)\varphi^{-1}=\operatorname{Int}(\varphi(q))$ and $Q$ is centerless, this forces $\varphi=1$.
+
+Generator transport, orbit traversal and equality by subgroup membership construct these frames on the actual sections. Further specified isomorphisms can be included before evaluating the next test. The number of factors in one role is bounded by its log order. The total role count and fixed-role degrees are retained, so the total size and a fixed power thereof are retained.
+
+It remains to check the stationary actions. In the original construction the normal section $U_i/W_i$ lies at shared identity, in particular at top identity. Conjugation on it by a fixed-role tuple uses just the whole stationary actions. Indeed project the tuple to the remaining stationary alphabets, writing this projection as $\sigma$. It is injective on $A_i$, since the earlier shared readings and top are already identity there. For each $b\in U_i$ and tuple $x$ at that role,
+\begin{equation*}
+    \sigma(x b x^{-1})=\sigma(x)\sigma(b)\sigma(x)^{-1}.
+\end{equation*}
+This determines $x b x^{-1}\in U_i$ and hence its class modulo $W_i$. Thus each resulting frame action at a prescribed role is a section of a stationary action.
+\end{proof}
+\fi
+
+\section{Which inner automorphisms can be chosen together?}\label{sec:packets-subdirect}
+\ifoutline\else
+
+We first recall the product argument used in the proof of Lemma~\ref{lem:basics-primitive-structure}. Here we need to recover all the identifications in that argument, even when two occurrences of a factor are in different presentations.
+
+% PP Pseudo-Proofs/6_literal/4_frames.md#6_literal/4_frames::lem::subdirect
+\begin{lemma}\label{lem:literal-frames-subdirect}
+A subgroup of a finite product of nonabelian simple groups surjecting onto each coordinate is a product of full diagonals on disjoint parts of the coordinate set. Two coordinates lie in the same part exactly when their kernels on this subgroup agree. The identifications are computable by true preimages on the subgroup.
+\end{lemma}
+
+\begin{proof}
+Induct on the number of coordinates. Drop the last coordinate. The kernel on the remaining product is normal in the last simple coordinate by surjectivity. If it is the whole coordinate it gives an independent factor. Otherwise it is trivial, so the product obtained by induction surjects onto the last factor.
+
+The simple direct factors of that product have commuting normal images in the last group. Just one can be nontrivial by centerlessness and simplicity, and it maps isomorphically. This gives one more coordinate of its diagonal. On a diagonal the kernels agree, and on distinct independent factors they differ. Lift generators of one projection and evaluate at the other to compute the actual isomorphism.
+\end{proof}
+
+For an incidence $\beta$ we wish to allow precisely the inner action in $D_\beta$. In requiring inner action at every incidence simultaneously, we are intersecting subgroups of $A$. The main point is that each projection of their intersection still contains all the inners at that incidence.
+
+Consider the example above with the two pairs of equal coordinates. Take four incidences with one factor apiece and each image inner. We shall associate one vertex to each pair. In general a vertex can itself have several factors, moved transitively by $A$.
+
+% PP Pseudo-Proofs/6_literal/4_frames.md#6_literal/4_frames::lem::inner
+\Needspace{9\baselineskip}
+\begin{lemma}\label{lem:literal-frames-inner}
+Use the incidence actions $\theta_\beta$ of Definition~\ref{def:literal-frames-incidence}. In $A$ put
+\begin{equation*}
+    A_*=\bigcap_\beta \theta_\beta^{-1}(J_\beta).
+\end{equation*}
+The following statements hold.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item $J_\beta$ is the unique minimal normal subgroup of $D_\beta$, with trivial centralizer there. The image of $A_*$ at each $\beta$ is $J_\beta$.
+\item Partition the simple inner coordinates into the diagonals of Lemma~\ref{lem:literal-frames-subdirect} on the $A_*$-image. Call a part a \emph{strip} and an $A$-orbit on strips a \emph{vertex}. Each incidence uses exactly one vertex and each strip of that vertex exactly once. We say the incidence \emph{displays} this vertex. On the original list two incidences of one role cannot use the same vertex.
+\item After identifying the strips there is a common frame at each vertex, and its actual map is read at any displaying incidence. The image of $A_*$ is the product of all independent inner groups of the vertices. This description includes algorithms to lift simultaneous corrections and to retain their full kernel.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Surjection to each inner group.} In the automorphisms of a centerless product of nonabelian simple groups the centralizer of all inners is trivial, by the conjugation formula in Lemma~\ref{lem:literal-frames-frames}. Every nontrivial normal subgroup of $D_\beta$ therefore intersects $J_\beta$ nontrivially by taking commutators. The intersection is normal in $J_\beta$. A normal subgroup of such a product contains each factor on which it projects nontrivially, by taking commutators with that factor and using simplicity and triviality of the center. Thus the intersection consists of whole factors and is invariant under their transitive permutations. It is $J_\beta$.
+
+For each incidence $\xi$ put $L_\xi=\theta_\xi^{-1}(J_\xi)$. This is normal in $A$. For every $\beta$ we have
+\begin{equation*}
+                |A/L_\xi|=|D_\xi/J_\xi|<|D_\xi|=|D_\beta|.
+\end{equation*}
+Thus the surjection $\theta_\beta$ cannot factor through $A/L_\xi$. The image $\theta_\beta(L_\xi)$ is nontrivial and normal in $D_\beta$, and hence contains $J_\beta$.
+
+Take the iterated commutator of all the $L_\xi$, in any order, using the subgroup itself if there is only one. This lies in their intersection $A_*$ since each is normal. Its image at $\beta$ still contains $J_\beta$ since $[J_\beta,J_\beta]=J_\beta$. As $A_*\Le L_\beta$, this proves $\theta_\beta(A_*)=J_\beta$.
+
+\textup{(2)}\enspace \emph{Incidence of strips.} By part 1 the $A_*$-image is subdirect on the simple inner factors, so Lemma~\ref{lem:literal-frames-subdirect} applies. The system of strips is transported by the actual maps since $A_*$ is defined equivariantly and kernel equality is preserved. Within an incidence there is no repeated strip, by surjectivity to its whole product $J_\beta$. Its factors are transitive under $A$, so its set of strips is precisely an orbit.
+
+In the original list, suppose two factors at one role from different incidences used a common strip. Choose an element of $N_i$ supported on the first factor. One may conjugate the first nontrivially and the second trivially by an actual $A$-lift of an element of $N_i$. The induced conjugation must preserve the diagonal between the two, since $A$ normalizes $A_*$. If the diagonal is the graph of $\varphi$ and the first inner change is by $s$, invariance would give $\varphi(sxs^{-1})=\varphi(x)$ for all $x$. This contradicts centerlessness. The additional assertion here is only for the original simultaneous inner action of $N_i$.
+
+\textup{(3)}\enspace \emph{One transport per vertex.} Identify the coordinate factors in each strip by the true identifications of Lemma~\ref{lem:literal-frames-subdirect}, identifying inner groups with the simple groups themselves. Complete the frames under these identifications by Lemma~\ref{lem:literal-frames-frames}. At a vertex take the disjoint union of its strip frames.
+
+For an actual map, the action on the independent inner elements of a strip is its conjugation on $A_*$ in those charts. Every displaying incidence therefore gives the same isomorphism of the strip and hence the same transported frame map. In particular the actions of $A$ at all these displays have a common image $D$, and the independent inners of the vertex give $J$.
+
+The image of $A_*$ has one independent simple factor per strip by Lemma~\ref{lem:literal-frames-subdirect}. Write $J_v$ for the product of inner groups on the strips of $v$. Consider the joint map
+\begin{equation*}
+    A_*\ \longrightarrow\ \prod_v J_v.
+\end{equation*}
+It is onto by the independence of the strips. A repeated display of $v$ receives this same coordinate. Use the actual action homomorphism on the union of frames. Group operations compute the full kernel, lift a prescribed tuple and take preimages of specified subgroups of this product.
+\end{proof}
+
+We record the form of the correction we shall use on the frames. It is the analogue of Lemma~\ref{lem:literal-affine-correct}, allowing for the fact that several different corrections of the same frame map can succeed.
+
+% PP Pseudo-Proofs/6_literal/4_frames.md#6_literal/4_frames::lem::correction
+\begin{lemma}\label{lem:literal-frames-correction}
+In a current comparison suppose a transported normal correcting group $P$ maps onto the prescribed product of independent inner changes on the adjustable vertices. Suppose each candidate can be corrected by these changes to satisfy a specified system of equations on the frames, the successful maps satisfy the map laws, and the successful subgroup inside $P$ is the preimage of a known subgroup of the product. Given the changes for a candidate and the subgroup generators, one obtains the exact answer by group operations.
+\end{lemma}
+
+\begin{proof}
+Correct a cross-representative by the corresponding target changes. Correct each source and target generator in the same way on its own side. These maps cover the whole entering image modulo $P$. Adjoin the full preimage of the prescribed subgroup in $P$, including the kernel on all the tested frames. Any successful map differs from a generated lift of its image by just such an element. This proves completeness as well as soundness. The same group computations apply on the two sides of an empty cross.
+\end{proof}
+
+We now know which inner changes can be made together. In the next chapter we ask which changes are needed. Two possibilities arise according as the image of $S_i=A_i\cap\cL_{ii}$ at one incidence is proper in $D_\beta$ or equals $D_\beta$. In the second case, a restriction can still reside in a relation between two incidences, even though it cannot be detected at either one separately.
+\fi

@@ -1,0 +1,278 @@
+\chapter{The running time on graphs}\label{ch:algorithm}
+\ifoutline\else
+We prove Theorem~\ref{thm:main}. At the end of Chapter~\ref{ch:outer} we needed a comparison on a group with bounded alternating sections. We required the comparison on the actual permutations, including both stabilizers and the restoration of an allowed coset representative. All the ingredients are now available.
+
+The cost of this last comparison depends on the scale $k$ of the original graphs and a parameter $x$. In the exponent of the running time we have room for $O(k^2/x)$. Some of the terms to be included are products of $k$ with powers of the list lengths found in Chapter~\ref{ch:recovery}. We shall choose $x$ so that even these products take a vanishing fraction of the available exponent.
+
+There are two uses of the reduction of Chapter~\ref{ch:links}. We first specify which algorithms supply their terminals. We can then use the reduction on the input from the graphs. At the end we trace the fourth root in the time bound back to the two chains used in the correction of maps.
+\fi
+
+\section{The scale of the original graphs}\label{sec:assembly-scale}
+\ifoutline\else
+
+The choice is made once for both graphs. In the order of parameter choices of \citet[Appendix~Y.4--5]{HJSub26}, one must leave room for all the earlier data before choosing the relation between $\log k$ and $x$. Here the required lower bound on $\log k$ will be a fixed multiple of $x^4$.
+
+% PP Pseudo-Proofs/13_assembly/1_scale.md#13_assembly/1_scale::def::parameters
+\begin{definition}\label{def:assembly-scale-parameters}
+For two graphs with larger order $n\Ge2$, let
+\begin{equation*}
+    K=\lceil\log(2n+2)\rceil,\quad N=4n,\quad
+    K_g=\lceil\log(N+2)\rceil,\quad k=aK_g.
+\end{equation*}
+Take the fixed integer $\kappa$ and then the sufficiently large fixed integer $a$ of Definition~\ref{def:alternating-ports-scale}. We use $a$ here only for the padding in \eqref{eq:axes-scale}. Fixed coefficients of retained log degrees may be larger. Choose an integer $D_{\mathrm{cut}}\Ge128$ as in Definition~\ref{def:basics-model-cuts} and an integer $C_{\mathrm{test}}>256D_{\mathrm{cut}}$.
+
+For a positive integer $j$ put $x=2^j$ and take
+\begin{equation*}
+    \rho=x^{-3},\qquad
+    \eta=\delta=\tfrac12 x^{-3},\qquad
+    \gamma=x^{-1},\qquad
+    \alpha=2^{-\lfloor j/2\rfloor}.
+\end{equation*}
+Keep the same parameters in all invocations. In particular a small orbit does not change the denominator in a cut.
+
+Use a common height bound and list constants as in Definition~\ref{def:return-dispatch-budget} for the retained sizes in the literal calculation. With $C_{\mathrm{out}}$ from \eqref{eq:axes-window}, choose a sufficiently large integer $C_*\Ge C_{\mathrm{out}}$ \emph{after} these constants. Put $J=\lfloor\log K\rfloor$. Use the largest $x=2^j$ with $j\Ge1$ satisfying
+\begin{equation*}
+    C_* x^4\Le J.
+\end{equation*}
+If no such $j$ exists or the resulting $x$ lies below a fixed initial threshold, use exhaustive search on the original graphs. Call the remaining orders the \emph{unbounded range}.
+\end{definition}
+
+% PP Pseudo-Proofs/13_assembly/1_scale.md#13_assembly/1_scale::lem::arithmetic
+\begin{lemma}\label{lem:assembly-scale-arithmetic}
+On the unbounded range we have
+\begin{equation*}
+    K\Le K_g\Le K+1,\quad C_* x^4\Le \log K < 16 C_*x^4+1,\quad k=\Theta(K),\quad K\Ge 2^{C_{\mathrm{out}} x^4},
+    \quad x=\Theta\bigl((\log K)^{1/4}\bigr).
+\end{equation*}
+All four cutoffs in Table~\ref{tab:cuts} apply. The cutoff for medium groups is below $k^2$ at sufficiently large $x$. The parameters and comparisons in Definition~\ref{def:assembly-scale-parameters} and the decisions at the group order cutoffs admit deterministic integer implementations.
+\end{lemma}
+
+\begin{proof}
+For the first comparison, $4n+2$ lies between $2n+2$ and twice that number. The test succeeds at $x$ and fails at $2x$, which gives both inequalities for $\log K$. The remaining growth bounds follow, since $C_*$ is at least $C_{\mathrm{out}}$ and the latter exceeds one. The finite branch in the definition thus covers a fixed finite set of graph orders.
+
+By Lemma~\ref{lem:basics-classical-minimum}, $128$ suffices for \eqref{eq:cut-degree}. The definitions give
+\begin{equation*}
+     \eta\Le\rho\Le\gamma\Le\alpha,\qquad
+     1/x\Le\alpha^2\Le 2/x,\qquad
+     \delta\Le a\eta.
+\end{equation*} Thus the cuts have all their required separations for sufficiently large $x$, including $C_{\mathrm{test}}\alpha^2<1$.
+
+Compute $J$ by bit length. For the speed test compare the integers $C_* x^4$ and $J$. For a positive integer $m$ and a rational cutoff $r/s$, $s>0$, the comparison $\log m\Le r/s$ is $m^s\Le 2^r$ for $r\Ge0$. For $r<0$ the test fails. Our cut numerators and denominators have size polynomial in $x,k$ by value. For example, to compare the degree $m$ of an alternating section with $2^{\eta k}$ it suffices to compare $m^{2x^3}$ with $2^k$. The threshold $Q$ of \eqref{eq:axes-scale} is the least positive integer $h$ with $h^{2x^3}\Ge N$. Find it by binary search in $[1,N]$. The other ceilings there are computed as in Chapter~\ref{ch:axes}. The time for these tests is polynomial in the lengths of the orders and in $k,x$.
+\end{proof}
+\fi
+
+\section{The order of choice of constants}\label{sec:algorithm-absorption}
+\ifoutline\else
+
+Suppose for the moment that a length $b$ has logarithm at most $C_b x^4$. Replacing this length by a fixed power of it changes the coefficient $C_b$. We have to allow for these powers when choosing $C_*$. The following observation will take care of all of them at once.
+
+% PP Pseudo-Proofs/13_assembly/1_scale.md#13_assembly/1_scale::lem::absorption
+\begin{lemma}\label{lem:assembly-scale-absorption}
+Suppose there are finitely many fixed cost and admission formulas. Let $b\Ge1$ be a common bound with
+\begin{equation*}
+    \log(2+b)\Le C_b x^4,
+\end{equation*}
+where $C_b$ is independent of $C_*$. For each formula let $P$ be a fixed polynomial with nonnegative coefficients independent of $C_*$. Put $U_*=2+x+b+\log(2+k)$. Then one can choose $C_*$ so that, simultaneously for all the formulas on the unbounded range,
+\begin{equation*}
+    P(U_*)\Le k^{1/10},\qquad
+    xP(U_*)\log(2+k)=o(k).
+\end{equation*}
+In particular fixed polynomial admission floors in these quantities and fixed lower bounds on $\log k/x^4$ can be met at once. Costs of log size $P(U_*)k\log(2+k)$ are $o(k^2/x)$.
+\end{lemma}
+
+\begin{proof}
+Take a fixed polynomial majorant for the finite list, including any powers in the floors. If it has degree $d$, its value is at most
+\begin{equation*}
+    C\bigl(1+x^d+(2+b)^d+\log^d(2+k)\bigr),
+\end{equation*}
+for a fixed $C$. Choose $C_*>20(d+1)(1+C_b)$. By Lemma~\ref{lem:assembly-scale-arithmetic},
+\begin{equation*}
+        (2+b)^d\Le 2^{d C_b x^4}
+             \Le K^{d C_b/C_*}\Le K^{1/20}\Le k^{1/20}.
+\end{equation*}
+The other terms in the parentheses are $o(k^{1/20})$. Increasing the initial threshold gives the first conclusion. For the second use $x\Le\log k$ to get
+\begin{equation*}
+      \frac{xP(U_*)\log(2+k)}{k}
+                  =O\bigl(k^{-9/10}\log^2(2+k)\bigr)=o(1).
+\end{equation*}
+Take the maximum with the separately required fixed bounds for $\log k/x^4$.
+
+The finite list here concerns the \emph{formulas}, including the exponents in them. The number of objects to which any one of them is applied can grow. That number enters the time estimate in each algorithm.
+\end{proof}
+
+To apply the lemma we have to obtain $C_b$ independently of $C_*$. The possible dependence comes from selecting a list at a high field rank. We used the trial floor $\log k\Ge c_*x^4$ in that calculation.
+
+% PP Pseudo-Proofs/13_assembly/1_scale.md#13_assembly/1_scale::cor::lengths
+\begin{corollary}\label{cor:assembly-scale-lengths}
+At every literal terminal of Definition~\ref{def:core-stars-terminals} the list length $B_0$ and the support, auxiliary and numerical bounds polynomial in $2+x+B_0$ satisfy the hypotheses of Lemma~\ref{lem:assembly-scale-absorption} with common constants.
+\end{corollary}
+
+\begin{proof}
+First fix the conventions of Definition~\ref{def:alternating-ports-scale} and the cuts of Table~\ref{tab:cuts}. By Theorem~\ref{thm:core-stars-driver} and Definition~\ref{def:core-stars-terminals}, the literal terminals have a fixed retained degree coefficient and compact log-order coefficient $O(\rho^{-4})=O(x^{12})$. This bound is obtained in the reduction before using a terminal algorithm. The bound on the log order is the stated coefficient times $k^2$. The constants for retained alphabets can be chosen for that bound. Inside a literal terminal the path calculation uses $u=\alpha$, so $1+1/u=O(\sqrt x)$. Take a common original height cap $H_*\Le C_H\lceil\sqrt x\rceil$ for these terminals, as allowed by Lemma~\ref{lem:interfaces-paths-cost}. The terminal algorithms may use the same upper cap at different entrances.
+
+With these fixed conventions, Corollary~\ref{cor:paths-entry-operation} and Lemma~\ref{lem:return-dispatch-install} choose the two length constants independently of the subsequent admission constant $c_*$. Thus
+\begin{equation*}
+    \log(2+B_0)\Le 2+
+    A_0^{\mathrm{len}} x^4
+          +A_1^{\mathrm{len}} C_H\bigl\lceil\sqrt{x}\bigr\rceil\bigl\lceil\sqrt{x^7}\bigr\rceil
+    \Le C_b x^4,
+\end{equation*}
+with $C_b$ independent of $C_*$. The bounds likewise hold for all smaller installed lengths within the invocation. Use Lemma~\ref{lem:assembly-scale-absorption} with $b$ the maximum of these $B_0$ and take $C_*\Ge\max(c_*,C_{\mathrm{out}})$. Here the constant $c_*$ takes account of the trial floor for all these terminals. This gives the stated estimates for the original $k$ and $x$.
+\end{proof}
+\fi
+
+\section{The two uses of the reduction}\label{sec:assembly-calls}
+\ifoutline\else
+
+In the reduction of Theorem~\ref{thm:core-stars-driver} we begin with the entire group as kernel. Large nonalternating sections can be transferred to a compact action. At the terminal it is the remaining kernel for which we have to provide an algorithm.
+
+Figure~\ref{fig:uses} shows the order in which we obtain these algorithms. Read an arrow from an input to the result using that input. In the generated case the kernel at a terminal is specified by generators and is fine. The result on medium strings is used in solving the general comparison of coefficients. In the literal case we have the additional information of relations recognizing the kernel at the terminal. The algorithm there can use the general comparison of coefficients and the results of the previous chapter.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/uses}
+  \caption{The order of the reductions. The boxes labeled by $u$ use Theorem~\ref{thm:core-stars-driver} with different hypotheses on the terminal. Each arrow indicates a dependence. Only the inputs relevant to this order are shown.}
+  \label{fig:uses}
+\end{figure}
+
+We first convert a terminal in the second use to the literal input of Definition~\ref{def:interfaces-model-entry}. In this conversion $K$ denotes the terminal kernel. We return to the logarithmic scale $K$ of the graphs at the end of the chapter.
+
+% PP Pseudo-Proofs/13_assembly/2_calls.md#13_assembly/2_calls::lem::terminal
+\begin{lemma}\label{lem:assembly-calls-terminal}
+Each literal terminal of Definition~\ref{def:core-stars-terminals} with fixed entering coefficient $A$ has a literal extension input of bit length $2^{O(k)}$. It has the same solutions and allows conversion of a complete extension answer with compressed generators on $X\sqcup Y$ to the required answer on the original sets in time $2^{O(k)}$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Original maps.} Use the specified faithful action of $E$ on $X$ and its kernel $K\triangleleft E$ over the supplied faithful compact action $C=E/K$. Use $E\to C\times L$ with $L=1$. The log order of $C$ is $O(\rho^{-4}k^2)$ and $K$ is low at $\rho$. If an allowed cross-map is supplied, pull back the target along it and compare the two strings on the same $E$-set $Y$. If there is no allowed cross-map, compare each string with itself in its own allowed group.
+
+\textup{(2)}\enspace \emph{Decoder relations.} Take disjoint named copies of $X$ and $Y$, with the actual joint action of $E$. Keep all the original defining predicates for $K$ on $X$. Add the graph of each partial decoder, with its actual signature. For example, if the decoder at $y$ uses a tuple $v$ with $K_v\Le K_y$ as in Definition~\ref{def:core-series-state}, its graph is
+\begin{equation*}
+             R_{v,y}=\{(gv,gy):g\in K\}.
+\end{equation*}
+For $gv=g'v$ the quotient $(g')^{-1}g$ belongs to $K_v\Le K_y$, and so $gy=g'y$. Enumerate the graph as a tuple orbit. Color the remaining tuples of that signature blank. A partial decoder already given by its graph needs only the same completion by blanks.
+
+Each member of $K$ preserves these predicates. Conversely any sort-preserving permutation satisfying them restricts to some $g\in K$ on $X$. At each $y\in Y$ take a decoder and an input $v$ with output $y$. Its image is forced to have value $g y$ at $g v$ by equivariance. This proves that the full group recognized on $X\sqcup Y$ is the given joint action of $K$. In particular several decoders at $y$ give consistent values. No hypothesis on how $E$ permutes the separate names of decoders is needed. On the transported tuple domains the test of equality of $K$-orbits is $E$-equivariant by Lemma~\ref{lem:basics-kernel-recognition}.
+
+\textup{(3)}\enspace \emph{Size and return.} The arities are bounded by absolute constants including the one extra output per decoder. There are at most $2^{O(k)}$ supplied bits and we need at most one covering decoder per point of $Y$. Tuple powers of $X\sqcup Y$, the additional transported scopes and their orbit tables still use $2^{O(k)}$ bits and work.
+After normalization, the logarithm of each total size divided by $k$ is bounded by a constant. There is no preinstalled list of marks at this entrance. Each individual decoder uses a bounded number of operands, regardless of the number of separate decoder graphs. This gives the initial allowance $2^{x^4}$ of Definition~\ref{def:interfaces-model-entry} for sufficiently large $x$.
+
+For the query on the new domain give the points of $X$ one common blank and use the specified string on $Y$. All group maps are supplied on the disjoint union and its action restricts faithfully to $X$. Charge compression of the answer to the extension algorithm as in Chapter~\ref{ch:kernel}. The two lists on $X\sqcup Y$ then have at most $(|X|+|Y|)^2$ generators each. Restrict a successful map and homogeneous generators to their original domains, and restore a pulled-back target using its given identification. This loses no maps since the action on $Y$ was specified, and no new choices on it have been introduced.
+\end{proof}
+
+Theorem~\ref{thm:literal-kernel-kernel} now asks for two inputs. We check that both can be supplied at the stages where the algorithm uses them. For an affine comparison the support condition concerns the actual restrictions in that comparison. This is the reason for having included the later measurements in Theorem~\ref{thm:paths-entry-rows}.
+
+% PP Pseudo-Proofs/13_assembly/2_calls.md#13_assembly/2_calls::lem::oracles
+\begin{lemma}\label{lem:assembly-calls-oracles}
+For the literal inputs of Lemma~\ref{lem:assembly-calls-terminal}, the two inputs of Definition~\ref{def:literal-kernel-extension-oracles} are available with common constants. They use no recursive solution of a new literal extension at the entering scale.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Comparison of coefficients.} Theorem~\ref{thm:coefficients-cost-cost} supplies the prescribed-position and the general affine comparisons under their actual hypotheses. Its use of Theorem~\ref{thm:core-stars-driver} is only the generated reduction in Proposition~\ref{thm:coefficients-generated-strings}. At $u=\gamma$ the starting group there is medium. The compact parent, being an image of a subgroup of this medium group, stays medium. Its log order is $O_A(\gamma^{-4} k^2)=O_A(x^4 k^2)$. The remaining kernel is fine. Its terminal solver is Proposition~\ref{thm:coefficients-generated-generated}. That solver uses the fine case of Section~\ref{sec:coefficients-fine}, already proved before the general affine comparison. Its cost with $s=x$ in the reduction allows the $2^{O_A(x^4 k)}$ terminal calls, since $x^5=o(k)$. Thus the coefficient bound includes this use of the generated reduction.
+
+In a literal calculation the actual positions, preimages and linear witnesses are those checked by Lemma~\ref{lem:literal-kernel-admission}. The fine bound over the compact coordinate in the affine calls follows from $\rho\Le\gamma$. The size parameter of Definition~\ref{def:interfaces-contracts-sizes} is bounded by a fixed polynomial in $2+x+B_0$ by Lemma~\ref{lem:literal-kernel-complexity}, leaving the support assertion to the field calculation.
+
+These size estimates count the work of constructing the calls separately from the charge for solving each one. By Corollary~\ref{cor:assembly-scale-lengths} and Lemma~\ref{lem:assembly-scale-absorption} the common floor includes every required power $U^{d_A}$. This supplies the comparisons with the fixed polynomial in their own explicit bit lengths. The summation over calls takes place in Theorem~\ref{thm:literal-kernel-kernel}.
+
+\textup{(2)}\enspace \emph{Field input and support.} For the histories preceding a new selection use Corollary~\ref{cor:paths-entry-operation}. It supplies Definition~\ref{def:literal-field-field-output}, including the common lifts in the actual restrictions on both sides. In particular the ordered direction with prime-to-characteristic ambiguity is included. For a pure translation one uses the entire selected sublist on a single map. The remaining affine direction is $D_+^\perp/d(A_0)$ by Lemma~\ref{lem:interfaces-products-eliminate}. On its dual $D/D_+$ the same lift acts on the submodule $D'/D_+$ and on the quotient $D/D'$.
+
+Thus the asserted support for the direction, including on the required affine restrictions, is precisely the premise of Definition~\ref{def:interfaces-contracts-support}. The affine procedure does not have to find a witness to the row bound. The actual subsets and their annihilators use the operations of Theorem~\ref{thm:return-dispatch-field-output}.
+
+\textup{(3)}\enspace \emph{Induction.} The field input uses the original observations and the systems of \emph{previously completed} comparisons on a history, before the proposed new zeros. When a shorter comparison has returned over one exterior in a longer prefix, its equations are available over that exterior, as required in Definition~\ref{def:return-dispatch-charge}. Solving a selected comparison and merging its answer are steps of the surrounding induction in Lemma~\ref{lem:literal-kernel-termination}. At a given step, the hypotheses about previous comparisons in the admission and field statements are supplied by this induction. The retained and numerical bounds are uniform for the initial segments in that same proof. Thus the preceding use of the call count and sizes does not require any as yet unavailable answers.
+\end{proof}
+\fi
+
+\section{The comparison at small alternating degree}\label{sec:algorithm-directions}
+\ifoutline\else
+
+We can now take the literal use of Theorem~\ref{thm:core-stars-driver}. Its parameter $u=\rho$ allows more transfers than $u=\gamma$ in the generated case. Here we count all the terminal calls, each of which already includes the generated comparisons it uses.
+
+% PP Pseudo-Proofs/13_assembly/2_calls.md#13_assembly/2_calls::prop::directions
+\begin{proposition}\label{prop:assembly-calls-directions}
+At the chosen scale every literal entrance in Definition~\ref{def:core-stars-terminals} with fixed retained coefficient $A$ has a complete deterministic solution in time $2^{O_A(k^2/x)}$.
+\end{proposition}
+
+\begin{proof}
+Use Theorem~\ref{thm:core-stars-driver} in literal mode with $u=\rho$ and precision $s=x$. Its polynomial floor follows from Lemma~\ref{lem:assembly-scale-absorption}. At a terminal use Lemma~\ref{lem:assembly-calls-terminal} followed by Theorem~\ref{thm:literal-kernel-kernel} with Lemma~\ref{lem:assembly-calls-oracles}. The floor $\log k\Ge c_*x^4$ holds by Lemma~\ref{lem:assembly-scale-arithmetic} and the choice in Corollary~\ref{cor:assembly-scale-lengths}. A terminal has cost at most
+\begin{equation*}
+    T\Le 2^{O_A(k^2/x)}(2^{O_A(k)}+2)^{O(1)}
+      =2^{O_A(k^2/x)}.
+\end{equation*}
+Here we used $k=O(k^2/x)$ and the size bound of Lemma~\ref{lem:assembly-calls-terminal}. Every answer includes both stabilizers and the required original preimages.
+
+The given input length $I$ is at most $2^{Ak}$. The whole reduction therefore takes at most
+\begin{equation*}
+    (I+2)^{O(1)}+2^{O_A(\rho^{-4}k)} \bigl(T+2^{k^2/x}\bigr)\Le 2^{O_A(k)}+ 2^{O_A(x^{12} k)+O_A(k^2/x)}
+    =2^{O_A(k^2/x)}.
+\end{equation*}
+Indeed the ratio of $x^{12}k$ to $k^2/x$ is $x^{13}/k=o(1)$ by Lemma~\ref{lem:assembly-scale-arithmetic}. This counts the terminal calls additively over the reduction tree. The preimage and merging rules of Proposition~\ref{thm:basics-model-answer} return the claimed complete answer.
+\end{proof}
+
+We again write $K=\lceil\log(2n+2)\rceil$ for the original scale. It remains to check the precise form of the request in Chapter~\ref{ch:axes}.
+
+% PP Pseudo-Proofs/13_assembly/2_calls.md#13_assembly/2_calls::cor::exit
+\begin{corollary}\label{cor:assembly-calls-exit}
+The operation of Definition~\ref{def:alternating-ports-exits} is available in deterministic time $2^{O(K^2/x)}$.
+\end{corollary}
+
+\begin{proof}
+Let $X$ be the full presentation and take $E_0=K_0$ equal to its supplied automorphism group. The defining relations have arity at most seven. The unary string is on $Y=X$ with identity decoder. The group is given by generators on the actual set, and both the number of points and the total bit length are at most $2^k$. Its alternating sections have degrees at most
+\begin{equation*}
+    Q-1<N^\delta\Le 2^{\eta k}.
+\end{equation*}
+Thus Proposition~\ref{prop:assembly-calls-directions} applies at a fixed degree coefficient. The bound follows from $k=aK_g=O(K)$. The allowed cross-map, when supplied, is restored after comparison. For a domain of size $b\Ge2$, reduce each generating list by retaining only a generator that enlarges the subgroup generated so far, using Proposition~\ref{thm:basics-groups-operations}. Every retained generator at least doubles the order. Thus the number of retained generators is at most
+\begin{equation*}
+     \log(b!)\Le b\log b\Le b^2.
+\end{equation*}
+For $b=0,1$ the empty list suffices. This costs at most a fixed polynomial in the running time just obtained, which preserves the stated bound. This produces the required output also when only the self-comparisons succeed.
+\end{proof}
+\fi
+
+\section{Proof of the graph bound}\label{sec:assembly-theorem}
+\ifoutline\else
+
+In the proof of Theorem~\ref{thm:alternating-graph-graph} the input coloring of a pair records equality and adjacency. A solution to that comparison acts directly on the original vertices. In particular we can trace an answer back through all the reductions without a further search for an isomorphism.
+
+% PP Pseudo-Proofs/13_assembly/3_theorem.md#13_assembly/3_theorem::thm::isomorphism
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $n<2$ both automorphism groups are trivial, and a bijection exists precisely for equal orders. When it exists it is unique and preserves adjacency. For the other orders outside the unbounded range in Definition~\ref{def:assembly-scale-parameters} enumerate all permutations on each vertex set and all bijections between sets of equal size. Use \eqref{eq:adjacency} to test them. Keep the successful self-maps as generators and one successful cross-map if there is one. The cutoff on this range is an absolute constant.
+
+For the unbounded range take $K,N,K_g,k,x$ and the cuts in Definition~\ref{def:assembly-scale-parameters}. By Lemma~\ref{lem:assembly-scale-arithmetic} we have the parameters required in Theorem~\ref{thm:alternating-graph-graph}. Supply each small-cap request there by Corollary~\ref{cor:assembly-calls-exit}. It follows that we obtain both full automorphism groups, the isomorphism decision and a bijection on success in deterministic time $2^{O(K^2/x)}$. For unequal orders the cross is empty. Both homogeneous questions still use the original $K$.
+
+We have $x=\Theta((\log K)^{1/4})$ by Lemma~\ref{lem:assembly-scale-arithmetic}. Consequently
+\begin{equation*}
+        \frac{K^2}{x}
+            =O\biggl(\frac{K^2}{(\log(2+K))^{1/4}}\biggr).
+\end{equation*}
+Increasing the absolute constant to cover the bounded orders proves \eqref{eq:main}. Finally $K=\Theta(\log n)$ and $\log K=\Theta(\log\log n)$ as $n$ tends to infinity. This gives the stated exponent of $n$.
+\end{proof}
+\fi
+
+\section{The exponent}\label{sec:algorithm-gain}
+\ifoutline\else
+
+We finish the calculation begun in Table~\ref{tab:fourth-root}. Keep the relative grades at an address and consider what happens to the calculation of Chapter~\ref{ch:radii} if we vary the set of immediate overgroups used for the corrections.
+
+% PP Pseudo-Proofs/13_assembly/3_theorem.md#13_assembly/3_theorem::rem::gain
+In \eqref{eq:congruences-height} the number of steps down the chart is bounded using its full rank $R$. The other rank parameter there is the length of an interval containing all the parents used at one node. Write $t'$ for the chosen length. With $j$ now denoting component height, the bound for the number $c$ of successive abelian quotients of maps has the form
+\begin{equation*}
+       O_A\Bigl((R+1)\bigl((t'+1)z+\log(2+R+j)\bigr)\Bigr),
+       \qquad z=\log(2q).
+\end{equation*}
+Indeed the extra depth term of \eqref{eq:chains-cutoff} is absorbed in this expression by the rank padding. We can take $R=O_A(x/\sqrt z)$, $j=O_A(\sqrt x)$ and $z=O_A(x)$.
+
+If we use every parent, $t'=R$ suffices. This gives $c=O_A(x^2)$. The address and pointer chains of Lemma~\ref{lem:paths-differences-chains} let us instead use $t'=O_A(\sqrt{x/z})$ by Lemma~\ref{lem:paths-differences-step}. To obtain this bound we needed the relative rank estimate of Lemma~\ref{lem:chart-intervals-meet}. It gives one common lower node for the entries of each test. Lemma~\ref{lem:chart-correction-inheritance} then retains the prescribed readings even on a branch that starts with an old map. This yields $c=O_A(x^{3/2})$ by Lemma~\ref{lem:paths-differences-correction}.
+
+By Lemma~\ref{lem:paths-model-increment} and Lemma~\ref{lem:paths-schedule-separation} the number of grades per block is $O_A(\sqrt x)$. At a grade the number of factors in the calculation of Lemma~\ref{lem:paths-rates-block} is at most
+\begin{equation*}
+            (1+m)+(c+m),\qquad m=O_A(\sqrt x).
+\end{equation*}
+Here $m$ bounds the moving count. The map quotients together use $c+m$ because the two continuations either prescribe a whole quotient or decrease the moving count on the same set of positions. The logarithm of each factor is $O_A(x^{3/2})$. Thus the bounds for the logarithm of the multiplier for one block in these two calculations are, respectively,
+\begin{equation*}
+   O_A(\sqrt x\,x^2 x^{3/2})=O_A(x^4),\qquad
+   O_A(\sqrt x\,x^{3/2}x^{3/2})=O_A(x^{7/2}).
+\end{equation*}
+
+For either calculation Lemma~\ref{lem:literal-physical-depth} puts the entry for a word of height difference $\Delta$ within $O_A(1+\Delta)$ blocks. Only those blocks contribute to its multiplier by Lemma~\ref{lem:paths-rates-depth}. On a chain of such words the sum of the positive height differences is at most $H_*=O_A(\sqrt x)$. The term at the end of the chain, independent of all earlier lengths, passes through at most $O_A(\sqrt x)$ further blocks. The widths of the ordered directions enter by a maximum, as in Lemma~\ref{lem:return-dispatch-install}.
+
+Consequently using the full intervals in this estimate would give a logarithmic length allowance $O_A(x^{9/2})$. For that calculation one would use a base log allowance of order $x^{9/2}$ in \eqref{eq:earlier-lengths}, with increment of order $x^4$ per unit of height. Taking the largest power of two $x$ with $C_*^2x^9\Le J^2$ would then give $x\asymp(\log K)^{2/9}$. Using the short intervals gives $O_A(x^4)$ by Theorem~\ref{thm:paths-entry-rows} and Corollary~\ref{cor:paths-entry-operation}. This is the allowance that permits the fourth root in \eqref{eq:main}.
+\fi

@@ -1,0 +1,341 @@
+\chapter{Locality along a path and its cost}\label{ch:radii}
+\ifoutline\else
+The output of a comparison is a group of simultaneous displacements. We want generators for its annihilator. To get them we shall work with the dual question throughout a physical tree. Given prescriptions on the current displacements, when can we infer joint feasibility from feasibility on small stars?
+
+There are two inductions. The first takes place at one block. Its steps are the successive movement and map comparisons of Chapter~\ref{ch:schedule}. In each such comparison we have to pay for both the number of stages still to come and the changes to a smaller group. By Chapter~\ref{ch:differences} we can use the same positions through an entire sequence of map quotients. We will add the two counts once for that sequence.
+
+The second induction passes from a child to its parent. A long list of columns can be needed to fix a child. How many times will its length be multiplied on the way back to the root? We show that only the blocks strictly above the entry to this child contribute factors. This is the estimate needed for the choice of lengths in Chapter~\ref{ch:earlier}.
+\fi
+
+\section{The locality assertion}\label{sec:paths-locality}
+\ifoutline\else
+
+We combine the order of prescriptions with the one-exposure theorem derived from the method of \citet[Appendices~Q.6 and~W.3--4]{HJSub26} in Chapter~\ref{ch:exposure}. At an abelian stage we ask whether solutions on all small stars force a solution on the current source. In addition to the group and coefficient properties we need two inputs.
+\begin{itemize}[leftmargin=1.8em]
+\item Prescribe the whole current value. This lets us use the next stage with one fewer quotient to process.
+\item Keep the current stage but use a star as the entire new source. For a positive maximum moving count, taking one minimal lift inside the requested subgroup lowers this maximum. At zero the lift fixes every position. Here the attainable values are still those of the full problem on that star. Dualizing this smaller-count assertion will give the required generators for its row group.
+\end{itemize}
+A single radius has to cover both calls. During one sequence of map quotients the sum of the remaining length and the moving count decreases along \emph{either} call. We make the locality assertion for all finite families of copies so that taking duals also handles constraints coupling their values at one position.
+
+% PP Pseudo-Proofs/12_paths/7_locality.md#12_paths/7_locality::def::problem
+\begin{definition}\label{def:paths-locality-problem}
+Use the inherited sources and the stars of Definition~\ref{def:paths-visibility-star}. At the current stage, prescribe every earlier reading on the retained set. At an additive stage use any finite set $I_0$ of copies with fixed indices, with a separate prefix in each. At each current site $y$ prescribe the tuple of readings in the copies modulo
+\begin{equation*}
+    A_y^\perp\Le V_y^{I_0},\qquad A_y\Le(V_y^*)^{I_0}.
+\end{equation*}
+Require the subgroups $A_y$ to transport under the present operating group. The residues and the prefixes need not transport. Here $V_y^*$ denotes the finite character dual. Thus a prescription at $y$ is one translate of $A_y^\perp$ in the product of the current coefficient groups. The positions and groups are common to all the copies. Each copy has its own witness on the source. For a torsor use the same source origins in every star of that copy. Leave all subsequent readings free. At a free or end stage prescribe only the prefix in one copy.
+
+Locality at allowance $b$ means that feasibility on every star of rank at most $b$ implies feasibility on the whole inherited source, with these very prescriptions. In the small-dimensional case the family includes the full source. All allowances can be increased. The converse implication always holds by restriction. In particular this definition permits prescribing the entire current reading, or placing no condition at all on it. Every additive conclusion is uniform in the finite copy set.
+\end{definition}
+
+At an additive stage the choices $A_y=(V_y^*)^{I_0}$ and $A_y=0$ prescribe, respectively, an exact value and no value at $y$. A third example with two copies is
+\begin{equation*}
+           A_y=\{(\chi,-\chi):\chi\in V_y^*\}.
+\end{equation*}
+Then $A_y^\perp$ is the diagonal, so the prescription fixes the difference between the two readings. Such constraints across copies are important when we take an annihilator and then a positionwise image.
+
+There is no analogous requirement to fix all the future labels at the present comparison. For instance, over $\F_2$ suppose every ordered independent $L$-tuple, with $1\Le L\Le\dim Z$, in the ambient space labels a different child over one fixed address. A given child can be fixed off a completion of its $L$ columns. Fixing all children would fix every nonzero vector. Even on a smaller supported block of dimension at most $L$ there are children whose columns project onto a spanning family. No nontrivial supported scalar there can be required to fix each such child.
+
+The current source keeps all eligible labels of its future branches. An entering frame is needed when one child is selected. We therefore allow different radii at different original depths, including the cost of a new label only in the transition across its edge.
+\fi
+
+\section{Two ways of reducing the problem}\label{sec:radii-radii}
+\ifoutline\else
+
+For the moment fix a common upper bound on all test lengths, rank caps and numbers of grades as in the preceding two chapters. We use $\nu$ for the number of remaining additive stages in one sequence, keeping $t=l w_0$ for the rank difference allowed in a test.
+
+% PP Pseudo-Proofs/12_paths/7_locality.md#12_paths/7_locality::def::radii
+\begin{definition}\label{def:paths-locality-radii}
+Take $r,m$ to be the rounded uniform bounds $r_*,m_*$ in Lemma~\ref{lem:paths-visibility-mark} and Lemma~\ref{lem:paths-visibility-action}. Use the same bounds also when the actual counts are smaller. Fix
+\begin{equation*}
+    E\Ge 10(1+E_{\mathrm{site}}+e_{\mathrm{short}}+lr+m+n_*),\qquad F=\bigl\lceil C_F 2^{\Gamma+\sigma}\bigr\rceil,
+\end{equation*}
+where $e_{\mathrm{short}}$ and $e_d=e_{\mathrm{short}}+\Lambda_d$ are as in Lemma~\ref{lem:paths-visibility-child}, $n_*$ is the fixed stable threshold of Definition~\ref{def:horizontal-affine-cost}, and $\Gamma,\sigma$ are from Definition~\ref{def:horizontal-exposure-rate}. One may include additional initial room in $E$. Both $E$ and $F$ can be chosen independently of the $\Lambda_d$. Use $C_F\Ge2$ sufficiently large for the fixed room margins. Choose all radii as integers.
+
+Use the same upper depth bound $d_*$ and the same bounds $\Lambda_d$ at each absolute depth in the uncut tree. These remain in force after every restriction. For a block at depth $d$ write $b_{\mathrm{in}}(d)$ for its radius at the first stage, starting with the initial output only at $d=0$. Define the radii backwards, using the following rules.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item At the end of a block use
+\begin{equation*}
+    b_{\mathrm{end}}(d_*)=2E,\qquad
+    b_{\mathrm{end}}(d-1)=\max\{2E,\ e_d+b_{\mathrm{in}}(d)\}
+                    \quad(1\Le d\Le d_*).
+\end{equation*}
+The same allowance applies even when the block has no surviving children or is an original leaf at an earlier depth. Within one block suppress its depth from the notation.
+\item $b_{\mathrm{free}}=b_{\mathrm{next}}$ at a free stage.
+\item Group the map quotients at one grade into one sequence of length $c$. Each movement stage is a separate sequence of length one. The initial output is another sequence of length one. Let $b_{\mathrm{after}}$ be the radius immediately after a sequence, and $\nu\Ge1$ the number of its remaining stages, including the current one. At a current maximum moving count bounded by $u\Le m$ use
+\begin{equation*}
+    b_\nu(u)=F^{\nu+u} b_{\mathrm{after}}.
+\end{equation*}
+For the entry to a new sequence of length $\nu_0$ use $b_{\nu_0}(m)$. When $\nu>1$ the call after prescribing exact values at the current step uses $b_{\nu-1}(u)$, retaining the same bound $u$. At the last stage the successor uses $b_{\mathrm{after}}$.
+\end{enumerate}
+Use the common padded grades $0,\ldots,w_0+j$ by Lemma~\ref{lem:paths-schedule-separation}. Thus the first entry of each block is defined after its end allowance. Every radius within that block is at least $b_{\mathrm{end}}$ for its depth. A smaller support or a deletion of some descendants never renumbers the remaining stages or depths. In small dimension use the whole star as in Definition~\ref{def:paths-visibility-star}. Whenever a relative floor for a locality implication is needed it may be taken equal to the corresponding radius. The resulting use of a floor gives no row condition on a scalar smaller than the floor required for that condition.
+\end{definition}
+
+Figure~\ref{fig:radius} gives an example with three quotient stages and moving count at most two. In the top right corner, specifying the present quotient leaves two quotients and moving count at most two. Keeping the same quotient and restricting the group can leave moving count one or zero. The two largest radii required in these alternatives are both $F^4 b_{\mathrm{after}}$. Our choice of $F$ will allow even the sum of all the smaller-count radii.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/radius}
+    \caption{The multiplier of $b_{\mathrm{after}}$ in one sequence. A solid arrow advances the quotient. A dashed arrow decreases the moving count at the same quotient. A decrease by more than one can skip rows.}
+    \label{fig:radius}
+\end{figure}
+\fi
+
+\section{The separate branches below a completed block}\label{sec:radii-end}
+\ifoutline\else
+
+We prove the two transitions which require no new abelian comparison. At the end of a block, the prescribed maps include all maps on the selected path. We can therefore combine extensions into its different branches. At a free stage we first have to make a common choice of the current maps across all the small stars.
+
+% PP Pseudo-Proofs/12_paths/7_locality.md#12_paths/7_locality::lem::end
+\begin{lemma}\label{lem:paths-locality-end}
+Fix a block $\beta$ at depth $a$. If $a<d_*$ assume locality at the first stage of each possible inherited child problem with radius $b_{\mathrm{in}}(a+1)$. Then locality holds at the end of $\beta$ with radius $b_{\mathrm{end}}(a)$. The assertion at the upper depth $d_*$ needs no successor hypothesis.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Completed path.} Suppose all end stars through this allowance have witnesses. If $\dim Z\Le b_{\mathrm{end}}(a)$, use the full star. Otherwise every test with endpoint on the selected path at or above $\beta$ is verified by Lemma~\ref{lem:paths-visibility-old}, since $\dim Z>2E\Ge E_{\mathrm{site}}+lr$. Its maps and translations are prescribed. Their values determine the targets of the path, so repeated uses at different endpoints agree.
+
+Each immediate child remaining in the source has its destination prescribed by its parent, the entering map and its labels. For any two such children test their designated keys together at the parent, using a single entry when they coincide. The test is available since $l\Ge2$. The end star for this pair of keys is available by the same bound. A true tuple there realizes the prescribed address images. It fixes the labels and takes the children to distinct children by Lemma~\ref{lem:paths-schedule-injection}. This test uses no frame for either set of additional labels.
+
+\textup{(2)}\enspace \emph{One child at a time.} For any retained child $\delta$ put $d=a+1$. By Definition~\ref{def:paths-locality-radii},
+\begin{equation*}
+    \dim Z>b_{\mathrm{end}}(a)
+            \ \Ge\ e_d+b_{\mathrm{in}}(d)
+            \ \Ge\ e_d+2E.
+\end{equation*}
+Use Lemma~\ref{lem:paths-visibility-child} for this child. Its new support $Z'$ has dimension at least $\dim Z-e_d>b_{\mathrm{in}}(d)$, with the requisite site room. The inherited child problem is on all of $S^\delta$, with the entire earlier path retained from the parent source $S$.
+
+For each first-stage child star on a full $X\Le Z'$ of rank at most $b_{\mathrm{in}}(d)$ use a parent end star on $X_\delta+X$. Its rank is at most $e_d+b_{\mathrm{in}}(d)$. By the test inclusion in that lemma the parent's witness restricts to the child star with the prescribed prefix. This is a separate restriction for each $X$. We have not cut the full child problem down to just one of these stars.
+
+Use the child hypothesis, with one copy and $A_y=0$ if the first stage is additive. This leaves the current child values free and gives a witness on all of $S^\delta$. No rank used to fix another child enters this argument.
+
+\textup{(3)}\enspace \emph{Union.} Every common variable of two child problems is on the path through $\beta$ and prescribed there. The remaining variables are separate births. Their targets in the different subtrees are separate by part~(1) and preservation of ancestry. Every test below $\beta$ uses just one of these branches and the prescribed path. All other tests were verified in part~(1). The union therefore gives a witness on $S$, without any requirement that a single passing tuple supply the entire union. With no retained child, including at depth $d_*$, part~(1) already gives the witness.
+\end{proof}
+
+% PP Pseudo-Proofs/12_paths/7_locality.md#12_paths/7_locality::lem::last
+\begin{lemma}\label{lem:paths-locality-last}
+If the next stage has locality with its stated radius, so does the free stage just before it.
+\end{lemma}
+
+\begin{proof}
+Suppose its stars through that radius have witnesses. They cover every current member by Lemma~\ref{lem:paths-visibility-mark} and Lemma~\ref{lem:paths-visibility-star}, or include the full source. In the former case choose consistent full maps in every star by Lemma~\ref{lem:paths-differences-free}. Restrict each resulting witness to the next star at the same frame by Lemma~\ref{lem:paths-visibility-star}. Apply next-stage locality to this extended common prefix, leaving the next values unrestricted. This gives a witness on the entire source.
+\end{proof}
+\fi
+
+\section{A single additive comparison}\label{sec:radii-step}
+\ifoutline\else
+
+We give the induction step for arbitrary earlier prescriptions. The input about smaller counts will concern only identity prescriptions at the earlier stages. It is needed with all current residue subgroups and all copies. We use the following order.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Use the next stage to test \emph{exact} current readings on the whole inherited source.
+\item On a star, obtain generators for the homogeneous rows by applying locality at strictly smaller counts on that star as a new source.
+\item Apply Theorem~\ref{thm:horizontal-exposure-one-step} to pass from the exact current readings to the prescribed residues.
+\end{enumerate}
+The second step distinguishes operating groups from groups supplying witnesses. We replace the group acting on the names by a minimal lift. The attainable group being tested is unchanged.
+
+% PP Pseudo-Proofs/12_paths/7_locality.md#12_paths/7_locality::lem::step
+\begin{lemma}\label{lem:paths-locality-step}
+Assume locality at the next stage with the allowance of Definition~\ref{def:paths-locality-radii}, uniformly on inherited sources. At a current additive stage with $\nu$ remaining stages of its sequence and count bounded by $u\Le m$, locality holds with radius $b_\nu(u)$. Moreover at this stage, on every star in the stable site range, the homogeneous row condition of Definition~\ref{def:flags-rows-row-condition} holds with paired cost $a_u$ and relative floor $D_u$ bounded by
+\begin{equation*}
+    a_u+D_u\Le b_\nu(u).
+\end{equation*}
+This holds for every row request on a paired subblock of dimension at least $D_u$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Complete locality first.} Put $b_{\mathrm{next}}=b_{\nu-1}(u)$ for $\nu>1$, and $b_{\mathrm{next}}=b_{\mathrm{after}}$ for $\nu=1$. The former is sufficient by Lemma~\ref{lem:paths-visibility-count}, part (1), since the call after prescribing the exact readings uses the same inherited source. Suppose exact current values have witnesses on all stars through the next radius.
+Restrict these witnesses to the next stars of the same frames using Lemma~\ref{lem:paths-visibility-star}. The new prefix on remaining operands includes all the specified values. In particular a movement read at only some surviving members is read as prescribed there. Next-stage locality now applies in each copy, leaving the next readings unrestricted. At the full frame all tests are the same with these exact values included in the prefix. This proves complete locality by Lemma~\ref{lem:horizontal-exposure-next}.
+
+\textup{(2)}\enspace \emph{A row statement before current locality.} Induct on $u$ at this same stage, over the whole family of inherited sources. Let $S_{s,X}$ be a star. The raw subgroup is the joint attainable $U(S_{s,X})$ with earlier identities and its rows are $D_X=U(S_{s,X})^\perp$. For any permitted row request on $D_X$ keep the entire star and choose the specified subgroup over a paired block off $X$. By Lemma~\ref{lem:paths-visibility-inheritance} the data satisfy Definition~\ref{def:flags-rows-inheritance}.
+In particular the original full preimage over that block still has the original point coverages. The single minimal lift taken inside the requested subgroup loses at least one positive count at every positive-count point by Lemma~\ref{lem:chart-orbits-strict-drop}. It fixes all zero-count points. By Lemma~\ref{lem:paths-visibility-count}, parts (2) and (3), for $u>0$ the inherited maximum is therefore strictly smaller even with the new marks, including the possibility of count zero at every remaining point. Empty position sets contribute only zero groups.
+
+For $u>0$, on these inherited sources use the induction hypothesis with homogeneous earlier values and arbitrary copies and transported residue subgroups. The new locality conclusion concerns the same witness problem on the frozen source. In the notation $I_0,A_y$ of Definition~\ref{def:paths-locality-problem}, annihilating that locality identity gives a decomposition of
+\begin{equation*}
+    D_X^{I_0}\cap\bigoplus_{y\in Y_X} A_y.
+\end{equation*}
+The summands are the finer groups extended by zero, by Lemma~\ref{lem:flags-rows-dual-generation}. Indeed the source of the new exposure has entire group $U(S_{s,X})$, with the \emph{same} position set $Y_X$. Thus the annihilator on its entire source is exactly $D_X$. Taking copies and imposing the local constraints takes place in this entire annihilator, before the sum of the finer groups is formed. 
+For $u=0$ the common lift fixes all positions and Lemma~\ref{lem:flags-rows-thin-terms} applies directly to the constrained rows. More precisely Proposition~\ref{thm:flags-rows-hereditary} gives, by \eqref{eq:exposure-cost}, the required cost and relative floor
+\begin{equation*}
+    a_u=1+\sum_{0\Le w'<u} b_\nu(w'),\qquad
+    D_u=C\Bigl(E+1+a_u+\max_{0\Le w'<u} b_\nu(w')\Bigr).
+\end{equation*}
+Use zero for an empty maximum. The coefficient actions there are those of Lemma~\ref{lem:paths-visibility-action}. The assertion allows local constraints and images and arbitrary genuine subgroups inside the relevant operating group. It makes no demand that a prescribed subgroup itself have had the original point coverage.
+
+\textup{(3)}\enspace \emph{Current residues.} The groups and cosets furnished by Lemma~\ref{lem:paths-differences-coset} and Lemma~\ref{lem:paths-differences-action} satisfy the remaining hypotheses of Theorem~\ref{thm:horizontal-exposure-one-step}, as established in Lemma~\ref{lem:paths-visibility-inheritance}. If local origins require a witnessing singleton, the stars under the claimed bound cover it.
+The origin can be fixed independently in each copy, and restrictions then use that same origin. For comparison of the hypotheses note that the residual rows of the copies on $H_X=\bigoplus_{y\in Y_X}A_y^\perp$ are the restrictions of $D_X^{I_0}$ to $H_X$. They are positionwise images. The prescribed characters on these rows agree under extension by zero between comparable stars with witnesses, by Lemma~\ref{lem:flags-rows-residual}. The horizontal theorem uses only the homogeneous equivariance and the complete locality just obtained.
+
+\textup{(4)}\enspace \emph{Room.} The relative reserve in Definition~\ref{def:flags-rows-exposure} is covered by $E$. To see this even after repeated restrictions, all preceding selected labels remain fixed by the current subgroup. Their spaces project to zero by Definition~\ref{def:paths-visibility-history}. Every future label stays present above its retained address, with its original tests and targets, by Lemma~\ref{lem:paths-visibility-inheritance}.
+
+Thus the current stars exist on \emph{all} frames as soon as the site room is available. This remains true on supports too small for a future entry. On those supports the applicable locality radius already includes the full star. This is an implication from one of the hypothesis stars. It does not replace the other stars by the full source for purposes of row generation.
+
+The call requiring a new label frame is precisely the end call of Lemma~\ref{lem:paths-locality-end}. The relevant $e_d$ occurs there inside the next-stage radii. At $u=0$ the independent row assertion of part (2) makes no smaller-count call and needs no such entry. For $u>0$ the floors of all smaller-count calls occur explicitly in $D_u$.
+
+We can sum the smaller radii in Proposition~\ref{thm:flags-rows-hereditary} directly. Put $B=F^{\nu+u-1}b_{\mathrm{after}}$. Then
+\begin{equation*}
+    b_{\mathrm{next}}\Le B,\qquad
+    \sum_{w'=0}^{u-1}b_\nu(w')
+      =B\sum_{i=0}^{u-1}F^{-i}\Le 2B.
+\end{equation*}
+The sums are zero for $u=0$. Since $B\Ge2E$, both $a_u$ and $D_u$ are $O(B)$ uniformly in $u$. Increase the constant in $D_u$ as necessary to include the stable threshold, $a_u$ and the required extra axes. With $E_*=E$ apply Theorem~\ref{thm:horizontal-exposure-one-step} directly. Its bound for the radius and the ambient room, including the floor $b_{\mathrm{next}}$ for complete locality, is at most
+\begin{equation*}
+    \Bigl\lceil C 2^\Gamma
+      \bigl(1+b_{\mathrm{next}}+r+E+2^\sigma(1+a_u+D_u)\bigr)\Bigr\rceil
+       \Le C'2^{\Gamma+\sigma} B.
+\end{equation*}
+Choose $C_F$ once so that this last bound and the sum $a_u+D_u$ are at most $FB=b_\nu(u)$. This includes $\nu=1,u=0$. In large dimension use the stated application, with the fixed relative margins absorbed by this increase. If $\dim Z\Le b_\nu(u)$, the locality assertion follows from the full inherited source as one of the hypothesis stars. Whenever the row assertion is used separately, part (2) applies with its own relative floor and the same smaller-count induction.
+\end{proof}
+\fi
+
+\section{From local witnesses to equations at the root}\label{sec:radii-local}
+\ifoutline\else
+
+We now assemble the induction. Its conclusion about locality uses only the rules for a physical presentation. The assertion about the equations for $d(K_0)$ uses the additional recognition condition of Chapter~\ref{ch:schedule}. Verifying that condition for the presentations of the algorithm will be the main task of Chapter~\ref{ch:recovery}.
+
+% PP Pseudo-Proofs/12_paths/7_locality.md#12_paths/7_locality::thm::local
+\begin{theorem}\label{thm:paths-locality-local}
+Locality as in Definition~\ref{def:paths-locality-problem} holds with the radii of Definition~\ref{def:paths-locality-radii} on the uncut tree and on every inherited source constructed by the rules above. At the initial output let $b_{\mathrm{root}}$ be the resulting radius. Suppose $\dim W\Ge 2b_{\mathrm{root}}$ and assume the recognition condition of Definition~\ref{def:paths-schedule-recovery}. Then for each fixed copy set $I_0$ and each family $A_i\Le(N_i^*)^{I_0}$ transported by $H_1$ consider the group
+\begin{equation*}
+    (d(K_0)^\perp)^{I_0}\cap\bigoplus_{i\in I} A_i.
+\end{equation*}
+It is generated by terms with the following property. For each term there is a perfect subgroup of $H_1$ projecting onto the scalar off a paired frame of rank at most $2b_{\mathrm{root}}$ in $W$. That subgroup fixes every occupied position and its value separately. This persists under transported positionwise homomorphisms.
+\end{theorem}
+
+\begin{proof}
+At absolute depth $a$ induct in lexicographic order on $d_*-a$, the number of remaining stages of this block, and the maximum moving count at an additive stage. For each triple the assertion is simultaneous for all allowed histories of cuts, preceding choices of omitted frames and nested subgroups. No induction on the length of that history is needed.
+
+The end case reduces the remaining upper bound on the height by Lemma~\ref{lem:paths-locality-end}. The free stage reduces the number of stages by Lemma~\ref{lem:paths-locality-last}. In Lemma~\ref{lem:paths-locality-step} the complete-prescription argument reduces the number of stages and the row input uses a strictly smaller count at the same stage. The source construction, the stars and the tests were fixed independently of whether any prefix had witnesses. This proves locality in the stated generality.
+
+Take $b_{\mathrm{root}}=b_{\mathrm{in}}(0)$. At the first stage the difference group of the whole source is $d(K_0)$ by Lemma~\ref{lem:paths-schedule-root}. Its preceding prescription is empty. Apply Corollary~\ref{cor:horizontal-exposure-total-output} with the row cost and floor from Lemma~\ref{lem:paths-locality-step}. Here $b_\nu(u)\Le b_{\mathrm{root}}$ at the initial stage. The remaining room after any initial star of rank at most $b_{\mathrm{root}}$ is at least $b_{\mathrm{root}}$, and hence at least the required $D_u$.
+Each term has one perfect fixing subgroup in $\cJ^\infty$, with the sum of the two rank costs at most $2b_{\mathrm{root}}$. The root homomorphism maps this subgroup into $H_1$ with the same scalar. Its image is perfect and fixes the indicated positions and values because both actions are root actions. Use Lemma~\ref{lem:flags-rows-derived} for the final positionwise maps.
+\end{proof}
+\fi
+
+\section{The multiplier for a block}\label{sec:paths-rates}
+\ifoutline\else
+
+We estimate the preceding induction before invoking any particular physical comparison. Following \citet[Appendices~O.6 and~X.9]{HJSub26}, we charge an earlier ordered selector at its use. We use the individual length allowances from Chapter~\ref{ch:earlier}. The cost of an earlier selector enters where the child using it is selected. Its contribution to the radius at the root passes only through the blocks above this entry. The part independent of all earlier lengths may pass through the entire tree.
+
+% PP Pseudo-Proofs/12_paths/8_rates.md#12_paths/8_rates::def::scale
+\begin{definition}\label{def:paths-rates-scale}
+Use a nonnegative integer initial reserve $E_0$ with $\log(2+E_0)=O_A(x^4)$ independent of the installed lengths. Take $E$ equal to $E_0$ plus the ceiling of the lower bound in Definition~\ref{def:paths-locality-radii}. The admission rank $D_{\mathrm{in}}$ of the initial caller is separate.
+
+For each depth $1\Le d\Le d_*$ let $\cC_d$ index the earlier comparisons whose nonfixed ordered lists require a complete prescription \emph{on entry to that depth}. Write $B(c)$ for the length allowance of such a comparison $c$. This use of $c$ as an index in $\cC_d$ is separate from the number of map quotients per grade. Take the union over the possible children at that depth, including every allowed occurrence before restricting the tree. A comparison may occur at several depths. Require the bounds of Definition~\ref{def:paths-model-blocks} to satisfy
+\begin{equation*}
+    L_d=\max\bigl(\{0\}\cup\{B(c):c\in\cC_d\}\bigr),\qquad \Lambda_d\Le E_0+(2+x)^{C_A}(1+L_d).
+\end{equation*}
+The bound applies to \emph{all} additional labels needed together for any one child. For instance a number of words at a child bounded by a fixed polynomial in $2+x$ can be counted by adding their separate costs and using their maximum length in this formula. Different children use the maximum even if at the same depth they have the same bare address. There is no restriction on their number. For the estimates use
+\begin{equation*}
+    Y(q)=\frac{x^{7/2}}{\sqrt z},\qquad
+    z=\log(2q),\qquad Y_x=\lceil\sqrt{x^7}\rceil.
+\end{equation*}
+In choosing the integer lengths of Chapter~\ref{ch:earlier} we use the uniform value $Y_x$. We keep $Y(q)$ in the proof to track the contribution from this field.
+\end{definition}
+
+% PP Pseudo-Proofs/12_paths/8_rates.md#12_paths/8_rates::lem::block
+\begin{lemma}\label{lem:paths-rates-block}
+Using uniform bounds $r,m=O_A(w)$ on the positions of all stages, the multiplier from an end radius to the entry of the block is at most $2^{C_A Y(q)}$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One recurrence step.} By Lemma~\ref{lem:return-sizes-margins},
+\begin{equation*}
+    z=O_A(x),\quad w=O_A(\sqrt{x/z}),\quad
+    M=O_A(x/\sqrt z),\quad 1+H=O_A(\sqrt x).
+\end{equation*}
+In Definition~\ref{def:horizontal-exposure-rate} use $\rho=2r+m$, the local degree of that calculation. By \eqref{eq:exposure-logs} we have
+\begin{equation*}
+    \log F=O_A(1+\Gamma+\sigma)
+          =O_A(w^3 z)
+          =O_A(x^{3/2}/\sqrt z).
+\end{equation*}
+Indeed $w\Ge1$, $z\Ge2$, $\rho=O_A(w)$ and $\log(2+w)=O(w)$. Thus the two contributions are bounded by $O_A(w^2(wz+w))$ and $O_A(w(z+w))$, respectively. The number of path tests is not a parameter of the one-exposure theorem. The tests determine a subgroup and cosets of current coefficients by Lemma~\ref{lem:paths-differences-coset}, with the position bounds of Lemma~\ref{lem:paths-visibility-action}.
+
+\textup{(2)}\enspace \emph{Number of grades and quotients.} On the original chart the cap is $R=3(l+1)R_0=O_A(M)$ for fixed $l$. Apply Lemma~\ref{lem:paths-differences-correction} with rank difference parameter $t=l w_0=O_A(w)$ from Definition~\ref{def:paths-schedule-bounds}. The address and pointer chains of Lemma~\ref{lem:paths-differences-chains} keep the parents used at a single node in one interval of rank difference at most $t'=\max\{l w_0,w_0+2\}\Le t+1$ by Lemma~\ref{lem:paths-differences-step}. The number $g$ of grades instead uses Lemma~\ref{lem:paths-model-increment} and Lemma~\ref{lem:paths-schedule-separation}. We obtain
+\begin{equation*}
+    c=O_A\Bigl((1+M)\bigl((1+w)z+\log(2+M+j)\bigr)\Bigr)=O_A(x^{3/2}),\quad g=1+w_0+j=O_A(1+w+j)=O_A(\sqrt x),
+\end{equation*}
+with $j=O_A(1+H)$. Indeed $(1+M)(1+w)z=O_A(x^{3/2})$ and $(1+M)\log(2+M+j)=O_A(x^{3/2})$. The correction still uses the full rank bound $R$ for the number of stages in the chart. Its dependence on the height $j$ in this bound for $c$ is logarithmic. After adding the component depth, the only rank contribution to a grade is the difference from the address bound in that component. Even an occurrence with many older prerequisites stays at this grade, since these prerequisites are occurrences in already processed blocks.
+
+\textup{(3)}\enspace \emph{Number of factors.} In one grade the movement has one stage and all the map quotients form one sequence. The free choice has no multiplier. The number of factors $F$ in the entire block, including the allowance for the initial output, is at most
+\begin{equation*}
+    (1+m)+g\bigl((1+m)+(c+m)\bigr)
+            =O_A\bigl(\sqrt x(1+\sqrt x+x^{3/2})\bigr)
+            =O_A(x^2),
+\end{equation*}
+by Definition~\ref{def:paths-locality-radii}. In particular the map term is $c+m$. To see the dependence explicitly, with $\nu$ quotient stages left the complete-prescription call goes to $\nu-1$ with unchanged moving count, or leaves the sequence. The smaller-count call retains $\nu$ and strictly lowers the count.
+
+The complete-prescription radius and the sum of the smaller-count radii are both bounded by twice the next lower power of $F$ times the radius after the sequence, by Lemma~\ref{lem:paths-locality-step}. The common bound $\nu+u$ on the remaining number of factors follows from Lemma~\ref{lem:paths-visibility-count}. Resetting the count at each successive quotient would lose this estimate. Multiplying the displayed bound by $\log F$ gives $O_A(x^{7/2}/\sqrt z)=O_A(Y(q))$.
+\end{proof}
+\fi
+
+\section{The depth at which a length enters}\label{sec:radii-depth}
+\ifoutline\else
+
+Write $Q$ for a uniform upper bound on the multiplier of one block at this field size. At depth $d$ the entering frame is needed at the \emph{end} of the parent. A contribution from this frame therefore appears with a power $Q^d$. We keep separate terms even when the same earlier comparison supplies lists at different depths.
+
+% PP Pseudo-Proofs/12_paths/8_rates.md#12_paths/8_rates::lem::depth
+\begin{lemma}\label{lem:paths-rates-depth}
+Use $b_{\mathrm{root}}=b_{\mathrm{in}}(0)$ and $a=2b_{\mathrm{root}}$ for the initial paired allowance.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item There is a constant $C_A$ independent of the earlier lengths and of $c_*$ such that
+\begin{equation*}
+    \log(2+a)\Le\max\bigl(\{\log(2+E_0)+C_A(d_*+1)Y(q)\}\cup\{\log(2+B(c))+C_A d Y(q):1\Le d\Le d_*,c\in\cC_d\}\bigr).
+\end{equation*}
+In particular one can replace the first entry by $C'_A x^4$ and use $Y_x$ in every other entry.
+\item Suppose the current comparison $v$ and each $c$ have integer shared heights $s(v)$ and $s(c)$, with
+\begin{equation*}
+    s(c)>s(v),\qquad d\Le C_{\mathrm{path}}(1+s(c)-s(v))
+                  \quad(c\in\cC_d).
+\end{equation*}
+Then for each such $c$ in either bound replace the coefficient $C_A d$ of $Y(q)$ or $Y_x$ by $2C_A C_{\mathrm{path}}(s(c)-s(v))$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Expanding the recursion.} The quantities $r,m$, the number of grades, the stable threshold, the ranks of the ordinary marks at the original addresses, $e_{\mathrm{short}}$ and $E_{\mathrm{site}}$ are bounded by fixed polynomials in $2+x$. Thus $\log(2+E)=O_A(x^4)$. In particular this estimate is independent of every $L_d$. The additional cost at one child is used in Lemma~\ref{lem:paths-visibility-child} only upon entering that child.
+
+Put $Q=2^{C_1 Y(q)}$ with $C_1$ large enough for Lemma~\ref{lem:paths-rates-block}. By Lemma~\ref{lem:paths-locality-end} and Definition~\ref{def:paths-locality-radii},
+\begin{equation}\label{eq:radii-expand}
+    b_{\mathrm{in}}(d_*)\Le 2EQ,
+    \quad b_{\mathrm{in}}(d-1)\Le Q\bigl(e_d+b_{\mathrm{in}}(d)\bigr) \quad (1\Le d\Le d_*),
+    \quad b_{\mathrm{root}}\Le 2E Q^{d_*+1} +\sum_{d=1}^{d_*} e_d Q^d.
+\end{equation}
+The middle inequality uses $b_{\mathrm{in}}(d)\Ge 2E$. A depth with no actual child can still use its numerical bound. In the bound for $b_{\mathrm{root}}$ we add the entering cost at depth $d$ \emph{after} calculating the radius at that depth. It is multiplied only at depths $d-1,\ldots,0$. Descendant restrictions reuse the omission and the resulting subgroup, by Definition~\ref{def:paths-visibility-history}. No label from this entry is required in the site reserve.
+
+With $P=(2+x)^{C_A}$ from Definition~\ref{def:paths-rates-scale} we have $e_d\Le e_{\mathrm{short}}+E_0+P+P L_d$. Consequently
+\begin{equation*}
+    b_{\mathrm{root}}
+      \Le (1+2d_*)\max\Bigl(
+          \{(2E+e_{\mathrm{short}}+E_0+P)Q^{d_*+1}\}
+                   \cup\{P L_d Q^d:1\Le d\Le d_*\}
+                        \Bigr).
+\end{equation*}
+Since $E-E_0$, $e_{\mathrm{short}}$ and $P$ have polynomial size in $2+x$, the logarithm of the first term is at most $\log(2+E_0)+O_A(\log(2+x)+(d_*+1)Y(q))$. For each positive second term the logarithm is at most $\log(2+L_d)+O_A(\log(2+x)+dY(q))$. The factor $1+2d_*$ and the inequality $2+a\Le4b_{\mathrm{root}}$ cost only $O_A(\log(2+x))$ more. Absorb these additions using $Y(q)\gg_A x^3$ by $z=O_A(x)$ and $d\Ge1$ for the second terms. This proves the maximum bound, also when $d_*=0$ or all the families are empty.
+
+Finally $Y(q)\Le Y_x$, $d_*=O_A(\sqrt x)$ and $\log(2+E_0)=O_A(x^4)$. These give the uniform bound.
+
+\textup{(2)}\enspace \emph{Height condition.} A positive integer height difference $\Delta=s(c)-s(v)$ has $1+\Delta\Le 2\Delta$. Apply the stated depth hypothesis separately to each occurrence in the maximum. An occurrence with no greater height cannot be covered by this argument.
+\end{proof}
+
+For a tree of depth two the last inequality in \eqref{eq:radii-expand} reads
+\begin{equation*}
+    b_{\mathrm{root}}\ \Le\ 2E Q^3+e_2 Q^2+e_1 Q.
+\end{equation*}
+A long list first used at depth one contributes to $e_1$. On this path its signed spaces have zero projection at depth two, even if the list occurs again in the child index. On another path the same list may first occur at depth two and contribute to $e_2$.
+
+The preceding estimates are uniform for the lengths which have already been chosen in earlier comparisons. The next assertion explains why one can prove the radius bound for a new comparison before choosing the length of a list that will be made from its rows.
+
+% PP Pseudo-Proofs/12_paths/8_rates.md#12_paths/8_rates::thm::allowance
+\begin{proposition}\label{thm:paths-rates-allowance}
+For a request as in Definition~\ref{def:return-measured-query} with $\dim W=h'\Ge D_{\mathrm{in}}$, take $H_1\Le H'$ minimal over $S(W)$. Assume for this choice the data of Definition~\ref{def:paths-model-entrance}, Definition~\ref{def:paths-model-blocks}, Definition~\ref{def:paths-model-readout} and the recognition condition of Definition~\ref{def:paths-schedule-recovery}, with the bounds in Definition~\ref{def:paths-rates-scale} and uniform constants. Suppose $\log(2+B(c))\Le C_B x^4$ for all contributing earlier lengths. Then for this request the conclusion of Theorem~\ref{thm:paths-locality-local} holds with the paired allowance in Lemma~\ref{lem:paths-rates-depth}, provided the common constant $c_*$ is sufficiently large in terms of the fixed presentation and length constants. The length of the current producer need not be assumed to apply the result to it.
+\end{proposition}
+
+\begin{proof}
+Use the uniform numerical bound in part (1) of Lemma~\ref{lem:paths-rates-depth}. Since $d_*=O_A(\sqrt x)$, the new log allowance is at most $(C_B+C'_A)x^4$ for a fixed $C'_A$. Both this estimate and the bounds for the entry frames are independent of $c_*$. Take $c_*$ so large that $a$ and all the $e_d$ are at most $k^{1/10}$ under $\log k\Ge c_* x^4$, and use Lemma~\ref{lem:return-sizes-margins} for the original high frames.
+
+At $\dim W\Ge D_{\mathrm{in}}=\Theta_A(\sqrt k)$ we therefore have the room of Theorem~\ref{thm:paths-locality-local} and the original formal cap. All smaller supports use their own relative floors within this same measurement. In particular if a support is too small to make the next entry, the current locality allowance includes the full star. No fresh high-rank admission is needed for such a support.
+
+The constraints transported by $H'$ are transported by $H_1$, and each fixing subgroup obtained inside $H_1$ lies in $H'$. Thus the bound is uniform over requests for which we have the stated uniform estimates.
+\end{proof}
+
+For the graph algorithm we must supply a physical tree and show that a witness on the uncut system gives the correct original displacement. Once we have those two facts, the bound on the length at a comparison depends on the earlier lengths through the maximum in Lemma~\ref{lem:paths-rates-depth}. We now return to the original domains of the comparisons.
+\fi

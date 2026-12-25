@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+ choice/.style={draw=Ink!60,rounded corners=2pt,minimum height=9mm,
+              minimum width=40mm,inner sep=4pt,align=center},
+ pathlabel/.style={font=\footnotesize,align=center,inner sep=1pt}]
+ \node[choice,minimum width=54mm] (alphabet) at (0,0)
+       {$Y$ on $t$ letters\\ $B\Le M\trianglelefteq X$};
+ \node[choice,minimum width=54mm] (type) at (0,-1.85)
+       {One isotypic summand $U\otimes W$\\ for $B_0=B\cap\ker\pi$};
+ \node[choice,fill=Accent!10,minimum width=54mm] (u) at (-3.25,-4)
+       {Recurse on $U$ on $t/s$ letters\\ $\im(B_0)\Le \im(M\cap X_3)$};
+ \node[choice,minimum width=54mm] (w) at (3.25,-4)
+       {Select a line on $W$\\ by the primitive action};
+ \draw[gi arrow] (alphabet) -- node[right=5pt,pathlabel] {$\pi$ on $s$ blocks} (type);
+ \draw[gi arrow] (type.south) ++(-1,0) -- node[left=7pt,pathlabel] {one block} (u.north);
+ \draw[gi arrow] (type.south) ++(1,0) -- node[right=7pt,pathlabel] {multiplicity space} (w.north);
+\end{tikzpicture}
+

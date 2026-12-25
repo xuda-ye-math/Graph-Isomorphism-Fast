@@ -1,0 +1,28 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+  block/.style={draw=Ink!80,minimum width=20mm, minimum height=7mm,
+                rectangle,inner sep=0pt,fill=white},
+  marked/.style={block,fill=Accent!15},
+  link/.style={draw=Ink!48,line width=.5pt,densely dashed},
+  transfer/.style={gi arrow,line width=.8pt}]
+  \begin{scope}
+    \draw[link] (0,0) -- (0,-1.7) (2.3,0) -- (2.3,-1.7);
+    \node[marked] at (0,0) {$E_1$};
+    \node[marked] at (2.3,0) {$E_2$};
+    \node[block] at (0,-1.7) {$F_1$};
+    \node[block] at (2.3,-1.7) {$F_2$};
+    \node at (1.15,.94) {$\SL(E_1\oplus E_2)$};
+    \draw[gi arrow] (1.85,.36) to[bend right=18] (.45,.36);
+    \draw[gi arrow] (.45,-2.07) to[bend right=18] (1.85,-2.07);
+  \end{scope}
+  \begin{scope}[xshift=66mm]
+    \draw[link] (0,0) -- (0,-1.7) (2.3,0) -- (2.3,-1.7);
+    \node[marked] at (0,0) {$E_1$};
+    \node[block] at (2.3,0) {$E_2$};
+    \node[block] at (0,-1.7) {$F_1$};
+    \node[marked] at (2.3,-1.7) {$F_2$};
+    \node at (1.15,.94) {$\SL(E_1\oplus F_2)$};
+    \draw[transfer] (.48,-1.34) -- (1.82,-.36);
+    \draw[transfer,preaction={draw=white,line width=3pt,-}] (1.82,-1.34) -- (.48,-.36);
+  \end{scope}
+\end{tikzpicture}
+

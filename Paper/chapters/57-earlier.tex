@@ -1,0 +1,520 @@
+\chapter{The constraints from earlier equations}\label{ch:earlier}
+\ifoutline\else
+The tests on the subsets of Chapter~\ref{ch:marks} use the corrections available in the envelope. In the original problem a correction must still satisfy the earlier equations. On the shared kernel of a translation comparison, let $P_B$ be the translation image in the envelope and $d(A_0)$ that in the true group. The quotient $P_B/d(A_0)$ measures the loss of corrections. Its dual is the last term of
+\begin{equation}\label{eq:two-remainders}
+   0\longrightarrow D'/D_+\longrightarrow D/D_+
+                      \longrightarrow D/D'\longrightarrow0.
+\end{equation}
+We have bounded the width of the first term, subject to a condition on rows. Here we bound the width of the last term by a maximum of earlier bounds on first terms. The argument will apply also at the entrance to a packet, where we have only the last term to consider.
+
+We follow \citet[Appendix~O.8]{HJSub26} in keeping the earlier equations in order. We construct a flag for a Sylow normalizer and change the lift of the prime group twice to use that flag. The two changes concern different spaces. In particular the second one concerns the whole quotient $D/D'$.
+
+Finally we put the two contributions together on the original positions. This will give all the conclusions required in Chapter~\ref{ch:entrance} under one quantitative form of the row condition. We will see why a long history of affine point tests is consistent with the bound on the lengths of the lists used by the algorithm.
+\fi
+
+\section{The Sylow groups at the original comparison}\label{sec:return-ordered}
+\ifoutline\else
+
+We must remember which maps determined each of the old affine tests. It is possible to lose the action on such a test by projecting away a private comparison. We therefore begin on the original reference with all the required actions still available. We use the notation of Chapter~\ref{ch:measurements}, with $V$ reserved for the true top kernel.
+
+% PP Pseudo-Proofs/11_return/9_ordered.md#11_return/9_ordered::def::reference
+\begin{definition}\label{def:return-ordered-reference}
+At a translation comparison over $\F_p$ keep the original envelope $\Gamma^\circ$, its true subgroup $\Gamma$ and the maps $\nu,\sigma,m,d$. Write $T,V$ for the kernels of the top $\nu$ in $\Gamma^\circ,\Gamma$, respectively. Similarly $B,A_0$ are the kernels of the shared motion $\sigma$. We allow also the packet entrance of Proposition~\ref{prop:literal-packets-coprime}, before the new packet tests. In either case $A_0=B\cap V$, $m(A_0)=1$ and $m(B)$ has order prime to $p$. Define
+\begin{equation*}
+    P_B=d(B\cap\ker m),\qquad
+    D=d(A_0)^\perp,\qquad D'=P_B^\perp.
+\end{equation*}
+The affine law gives $d(gbg^{-1})=m(g)d(b)$ for $g\in\Gamma^\circ$ and $b\in B\cap\ker m$. Thus $d(A_0)\Le P_B$, with $P_B$ invariant under $m(\Gamma^\circ)$ and $d(A_0)$ under $m(\Gamma)$. In a translation comparison $P_B=d(B)$.
+
+The \emph{ordered clauses} are the earlier affine point conditions retained on the one designated reference, in their original order. The $j$-th, of prime characteristic $p_j$, has an affine space of direction $W_j$ over $\F_{p_j}$ and a designated point $u_j$. Its action is defined on the subgroup satisfying the preceding clauses. Imposing the clause means fixing $u_j$.
+
+Every element of the true homogeneous group satisfies every clause. The envelope omits only the ordered clauses on this reference. Other completed copies retain their original predicates. Keep the readings determining the earlier shared actions, their raw slots, their linear transports and their displacements on this same reference.
+
+Let $\theta$ denote the simultaneous action on the following original observations.
+\begin{itemize}[leftmargin=1.8em]
+\item Include the current shared movement and the observations determining the current slot action and displacements. Record the shared movement by the family of individual decorated paths through its height and by its top. Include these paths even where no current coefficient is supported.
+\item For each ordered clause include its earlier designated shared observations, the decorated raw slots with their indicated coefficient readings and the used prefixes and qualifiers. Include required pairs as joint observations with their aligned higher coordinates.
+\end{itemize}
+Use each path with its genuine occupied parents and indicated endpoint maps, including a whole map when used to determine a coefficient. Include its permitted transported copies, with maps at the destination read by left composition. Derived readings already determined by these data require no extra coordinates.
+
+Let $\Omega$ be the disjoint union of these families of observations. Thus $\theta(T)$ acts faithfully on $\Omega$. One point of $\Omega$ can be a decorated slot or a required pair. It need not prescribe the simultaneous movement at any other slots. We do not include the vectors of an earlier direction as new points of $\Omega$. This use of $\theta$ in the proof requires no enumeration of $\Omega$.
+\end{definition}
+
+We use one joint image on all of $\Omega$. The equality of orbits we obtain for the two Sylow groups is an equality at each point of $\Omega$. Even when the points include all the required pairs, this need not give equality of the two images.
+
+% PP Pseudo-Proofs/11_return/9_ordered.md#11_return/9_ordered::lem::observations
+\begin{lemma}\label{lem:return-ordered-observations}
+Choose $\Pi\in\operatorname{Syl}_p(V)$ inside $\Pi^\circ\in\operatorname{Syl}_p(T)$. Subscripts $t,e$ denote true and envelope. Set
+\begin{equation*}
+    Q_e=\theta(\Pi^\circ),\qquad Q_t=\theta(\Pi),\qquad
+    \cN=N_\Gamma(\Pi).
+\end{equation*}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item On each indicated decorated reading, including the required joint readings and their prefixes, the $\Pi$-orbit equals the $\Pi^\circ$-orbit.
+\item Inside $\theta(T)$ the subgroup preserving each of these $Q_t$-orbits setwise is precisely $Q_e$. In particular $\theta(\cN)$ normalizes $Q_e$.
+\item The action of clause $j$ is defined on the part $Q^{(j-1)}$ of $Q_e$ that has passed its predecessors. Its direction $W_j$ is a module for this part and for $\cN$. With $d_{\mathrm{ord}}$ clauses, their successive point stabilizers give a chain
+\begin{equation}\label{eq:clause-chain}
+    Q_e=Q^{(0)}\Ge Q^{(1)}\Ge\cdots\Ge Q^{(d_{\mathrm{ord}})}=Q_t,
+\end{equation}
+normalized by $\theta(\cN)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Use the actual narrowings.} By part 2 of Proposition~\ref{prop:literal-state-boundary} the joint image keeps the single and paired narrowings, with their actual higher movement and the prescribed reference. At top identity the $T$- and $V$-orbits on each such decorated observation therefore coincide. In detail, use the true lift of the whole indicated reading with the same top.
+It has top identity. Its local maps give the same transport at every indicated operand of this observation, also when composed on the left at an already transported occurrence. Prefix readings follow by projection. The coefficient transports are determined by the included stationary maps or the indicated affine data by Lemma~\ref{lem:literal-state-coefficients}.
+
+The stabilizer of a decorated reading at top identity is subnormal in $T$ by part 3 of Lemma~\ref{lem:literal-state-coefficients} and Lemma~\ref{lem:interfaces-model-kernel-order}, including on a prescribed pair. To see why the order matters, at a stationary role fix the whole map at the fixed parent. For an affine role take the prescribed linear part first if required, and then the child displacement, a homomorphism when the linear part is identity.
+The higher coordinates of a designated earlier reference use their own indicated predecessors. A transport of the address or its label determined by these maps adds no further condition. Each designated additional map uses its own kernel in this order. Intersecting the chain with $V$ gives the same subnormality there.
+
+For a subnormal point stabilizer, a Sylow $p$-orbit has size the $p$-part of the full orbit. Indeed the Sylow group intersects that stabilizer in a Sylow subgroup by induction along its chain. Thus the two Sylow orbits are nested with equal size. This argument is on each actual observation, and makes no assertion about a new joint realization on their entire union.
+
+\textup{(2)}\enspace \emph{Orbit preserver.} Let $J$ be the subgroup of $\theta(T)$ preserving each $Q_t$-orbit setwise. Part~1 gives $Q_e\Le J$. For each $\omega\in\Omega$ we have
+\begin{equation*}
+    [J:J_\omega]=|J\omega|=|Q_t\omega|.
+\end{equation*}
+This index is a power of $p$. Moreover $J_\omega$ is subnormal in $J$. Take the image of the chain for $T_\omega$ from part 1 and intersect it with $J$.
+
+Any element of $J$ of order prime to $p$ lies in $J_\omega$. Indeed in a chain from $J_\omega$ up to $J$ with each group normal in the next, every successive index is a power of $p$. Descending from $J$, the element has trivial image in each successive quotient and thus belongs to the next smaller group.
+
+This holds for every $\omega$, so the element acts trivially on $\Omega$ and is the identity. By Cauchy's theorem $J$ is a $p$-group. Since $Q_e$ is Sylow in $\theta(T)$ it equals $J$.
+
+Finally $\cN$ normalizes $T$ and $\Pi$, and transports the system of observations. It therefore permutes the $Q_t$-orbits and normalizes their setwise preserver. This proves the required normalization downstairs even though the choice of $\Pi^\circ$ upstairs was arbitrary subject to containment.
+
+\textup{(3)}\enspace \emph{Operate in order.} By Remark~\ref{rem:literal-affine-order} the old affine action on its predecessor group is read from its original shared movement and raw linear and affine maps. Beginning with the first clause, the kernel of $\theta$ in $T$ acts trivially on the grade and hence passes the condition. Induct to obtain an action through $\theta$ at each step and set
+\begin{equation*}
+    Q^{(j)}=\{g\in Q^{(j-1)}:g u_j=u_j\}.
+\end{equation*}
+Since $\cN\Le\Gamma$ fixes every $u_j$, conjugation preserves these stabilizers, with its action on each direction given by the linear part.
+
+The final subgroup contains $Q_t$. For an element of this subgroup take any lift in $\Pi^\circ$. The factorization at each step shows in turn that the lift passes every earlier condition. Thus the final subgroup lies in $\theta(V)$ by part 2 of Proposition~\ref{prop:literal-state-boundary}. It is a $p$-group containing a Sylow $p$-subgroup of $\theta(V)$, so it equals $Q_t$.
+\end{proof}
+\fi
+
+\section{The flag on the space of lost corrections}\label{sec:earlier-filtration}
+\ifoutline\else
+
+We shall refine \eqref{eq:clause-chain} so that each successive quotient is visible in one earlier direction. In a characteristic different from $p$ we can lift an invariant vector to an invariant representative on raw slots. In characteristic $p$ the point condition can cut down the group. We use the action on the dual of the direction to obtain the required flag in this case.
+
+% PP Pseudo-Proofs/11_return/9_ordered.md#11_return/9_ordered::lem::filtration
+\begin{lemma}\label{lem:return-ordered-filtration}
+With $\cN=N_\Gamma(\Pi)$ as in Lemma~\ref{lem:return-ordered-observations}, there is a natural $\cN$-isomorphism
+\begin{equation*}
+    D/D'\ \cong\ (P_B/d(A_0))^*.
+\end{equation*}
+The ordered contribution $D/D'$ has a finite $\cN$-invariant filtration. Its nonzero layers are subquotients of $W_j^*$ for the older clauses with $p_j=p$, on their genuine predecessor domains restricted to $\cN$. Moreover
+\begin{equation*}
+    \dim_{\F_p}(D/D')\Le\sum_{j:\,p_j=p}\dim_{\F_p}W_j.
+\end{equation*}
+In particular $D/D'=0$ if there are no such clauses.
+\end{lemma}
+
+\begin{proof}
+Use the chain of Lemma~\ref{lem:return-ordered-observations}. For the clause at step $j$ abbreviate $Q'=Q^{(j-1)}$, $W=W_j$ and $u=u_j$. Here $gu$ uses the affine action at the specified point and $gw$ for $w\in W$ its linear part.
+
+\textup{(1)}\enspace \emph{A different prime makes no drop.}
+Suppose $p_j\ne p$. The $p$-group $Q'$ has an affine fixed point $v$, the average of the translates of any point over $Q'$. Since $Q_t$ fixes the tested point $u$, it fixes $w=u-v\in W$.
+
+By Remark~\ref{rem:literal-affine-order}, $W$ is a subquotient of the earlier raw slot module or its dual on this very predecessor group. Write $W=L/L'$ in that presentation. Lift $w$ to $w_0\in L$ and take
+\begin{equation*}
+    \widetilde w=\frac{1}{|Q_t|}\sum_{g\in Q_t}g w_0.
+\end{equation*}
+This is a $Q_t$-fixed representative of $w$, since $Q_t\Le Q'$ and $|Q_t|$ is invertible in $\F_{p_j}$.
+
+Let $g\in Q'$ and let $i$ be a raw slot. Part 1 of Lemma~\ref{lem:return-ordered-observations} gives $g_i\in Q_t$ with the same destination $g i$ and the same coefficient transport there, also on duals by inverse transpose. Hence
+\begin{equation*}
+    (g\widetilde w)_{g i}=(g_i\widetilde w)_{g i}=\widetilde w_{g i}.
+\end{equation*}
+As $i$ ranges over the slots all destinations are covered. Thus $Q'$ fixes $\widetilde w$, hence $w$ and $u$. We have $Q^{(j)}=Q'$. The witnesses $g_i$ can differ from one slot to the next.
+
+\textup{(2)}\enspace \emph{The same prime gives elementary drops.}
+Suppose $p_j=p$. Starting with $W_0'=W$ put
+\begin{equation*}
+    W_{i+1}'=\Span_{\F_p}
+      \{g w-w:g\in Q',\ w\in W_i'\},
+\end{equation*}
+using the linear parts. Each space is $Q'$-invariant and $\cN$-invariant since $\theta(\cN)$ normalizes $Q'$. Whenever $W_i'\ne0$, the number of fixed points of $Q'$ on $(W_i')^*$ is divisible by $p$, since every nonsingleton orbit has size divisible by $p$. Zero is fixed, so there is a nonzero invariant functional $f_i$ on $W_i'$. Then
+\begin{equation*}
+    W_{i+1}'\Le\ker f_i<W_i'.
+\end{equation*}
+Thus the series reaches zero in at most $\dim W$ steps. The chosen functional need not be invariant under $\cN$. The subspace $W_{i+1}'$ used for the next step is independent of the choice.
+
+Put
+\begin{equation*}
+    J_i=\{g\in Q': gu-u\in W_i'\}.
+\end{equation*}
+These are stabilizers modulo $W_i'$ and run from $Q'$ to $Q^{(j)}$. Each is normalized by $\theta(\cN)$ since $\cN$ fixes $u$. We obtain a homomorphism
+\begin{equation*}
+    J_i\longrightarrow W_i'/W_{i+1}',\qquad g\longmapsto (gu-u)+W_{i+1}'.
+\end{equation*}
+Indeed for $g,h\in J_i$ the affine law gives
+\begin{equation*}
+    ghu-u=(gu-u)+g(hu-u)
+        \equiv(gu-u)+(hu-u)\pmod {W_{i+1}'}.
+\end{equation*}
+The kernel of the homomorphism is $J_{i+1}$ and the map is equivariant for conjugation by $\cN$, since every element of $\cN$ fixes $u$. Thus the steps of this refined chain have elementary abelian quotients before duality.
+
+\textup{(3)}\enspace \emph{Restrict the current shared motion.}
+The observations include the whole current shared motion $\sigma$. In $Q_e$ intersect every subgroup of the refined chain with the kernel of $\sigma$. This kernel is normalized by $\theta(\cN)$, as $\sigma$ is a group action determined by the observations. On this intersection the current linear action is trivial. Indeed it gives a $p$-group image in $m(B)$, of order prime to $p$. Thus the current displacement $d$ is a homomorphism there and is $\cN$-equivariant by affine conjugation. The images at the two ends are
+\begin{equation*}
+    d(\Pi^\circ\cap B)=P_B,\qquad d(\Pi\cap A_0)=d(A_0).
+\end{equation*}
+Indeed an element of $Q_e$ with shared identity lifts to $\Pi^\circ\cap B$ and an element of $Q_t$ with shared identity lifts to $\Pi\cap A_0$. For the first equality $\Pi^\circ\cap B$ is Sylow in $B$, lies in $\ker m$, and is Sylow also in $B\cap\ker m$. The latter's translation image is a $p$-group. The other equality follows by the same Sylow argument with $\Pi$ and $A_0$.
+
+Discard the repeated subgroups from part 1. For consecutive subgroups $K\Ge K'$ after intersection, the old and current displacements give the two maps
+\begin{equation*}
+    W_i'/W_{i+1}'\ \longleftarrow\ K/K'\ \longrightarrow\ d(K)/d(K').
+\end{equation*}
+The first is injective by part 2, and the second is surjective. Both are $\cN$-equivariant. This gives the required layers on $P_B/d(A_0)$ before duality.
+
+Finally restrict functionals in $D$ to $P_B$. The kernel is $D'$ and the image is $(P_B/d(A_0))^*$ since linear functionals extend. Each $W_i'/W_{i+1}'$ at a given $j$ is used at most once, so the dimensions at that step sum to at most $\dim W_j$. Dualizing the filtration gives both assertions.
+\end{proof}
+
+% PP Pseudo-Proofs/11_return/9_ordered.md#11_return/9_ordered::rem::pair
+\begin{remark}\label{rem:return-ordered-pair}
+Here is a point condition for which the inclusion at one step of \eqref{eq:clause-chain} is strict despite agreement on all pairs of decorated rows. Take $T=\F_3^3$ and $V=\{x:\sum_i x_i=0\}$. Let $T$ shift the three rows of a three-by-three array separately by $x_i$, with column labels $j\in\F_3$. The third coordinate can always be chosen to give zero sum. Thus $T$ and $V$ project to the same group on the complete shifts of any two rows. Over $\F_3$ the permutation module on this array has the quotient
+\begin{equation*}
+    s_i=\sum_j z_{ij},\qquad t=\sum_{i,j}j z_{ij},
+    \qquad x(s,t)=\Bigl(s,t+\sum_i x_i s_i\Bigr).
+\end{equation*}
+Indeed the change of index $j\mapsto j+x_i$ adds $x_i s_i$ to the first moment of row $i$. A unit entry at $(i,0)$ supplies the corresponding unit vector in $s$, and the difference of unit entries at $(1,1)$ and $(1,0)$ supplies $t$ independently. The point $((1,1,1),0)$ has stabilizer $V$, of index three.
+
+Every $V$-fixed vector on the original array has constant rows and is fixed by $T$. In characteristic three this property was lost on passing to the quotient. In a different characteristic it passes to every subquotient by averaging, exactly the step in Lemma~\ref{lem:return-ordered-filtration} which requires $p_j\ne p$.
+\end{remark}
+\fi
+
+\section{Projecting a later test to its earlier groups}\label{sec:earlier-history}
+\ifoutline\else
+
+For the rest of the width argument we fix a test on a subgroup reached later in the comparison. One element of this group can be used in several earlier actions. We need the agreement of the actions on each space common to two of these earlier comparisons. We also need to record the group on which each of these actions was originally defined.
+
+% PP Pseudo-Proofs/11_return/9_ordered.md#11_return/9_ordered::def::history
+\begin{definition}\label{def:return-ordered-history}
+Within one invocation of the construction of Chapter~\ref{ch:kernel}, retain the actual earlier comparisons from which the ordered point predicates of the designated reference arose. Index a comparison by $a$ in order of first formation. Use subscripts $a$ for its groups and spaces before its own new equations. The following are the two possible sources of a completed grade.
+\begin{itemize}[leftmargin=1.8em]
+\item At a translation comparison put $Z^{\mathrm{ret}}_a=D_a/D_{+,a}$. Here $D_{+,a}$ is the sum for the original subset selections. It is zero when the defining residual is trivial.
+\item At a comparison with the prime-to-characteristic linear packet use $Z^{\mathrm{ret}}_a=D_a/D'_a$, computed before the new packet pins.
+\end{itemize}
+Thus $Z_a^{\mathrm{ret}}$ is the dual of the remaining direction before taking its successive grades. On its predecessor group the direction of a completed affine grade is an invariant subquotient of the corresponding return or its dual. Follow each ordered clause at the entrance of $a$ back to the earlier comparison where its direction arose. Include a completed grade even on a fiber still being processed. Neither its later unfinished grades nor private witnesses of an unfinished projection are available.
+
+For a current test of characteristic $p$ make the aligned choice of Lemma~\ref{lem:return-system-compatible} once, in the preserving preimage. Use its actual nested prime lift $U_*$, the scalar $S=\SL_h(p)$ and the $m_c=\lfloor h/r\rfloor$ cycles of Lemma~\ref{lem:return-stars-width} on $S$, of length $r=3$ if $p\ne3$ and $r=5$ otherwise.
+
+For each required earlier reference let $U_a$ be the image of $U_*$ in the true group $\Gamma_a$, retaining the same compact coordinate. A live reference uses the actual predecessor domain. A completed product uses the full joint preimage of its recorded exterior. Take a projection needed for a test while its action is still retained. Follow the designated reference or a role that has already been fixed. For example, in a product indexed by a moving list $F$, the projection giving the internal action at $F$ is a group homomorphism only on the stabilizer of $F$. These comparisons and projections are the \emph{history} for this test.
+\end{definition}
+
+The image $U_a$ just defined retains the entire compact coordinate. It need not normalize the Sylow subgroup used to prove Lemma~\ref{lem:return-ordered-filtration}. In the next argument $H_a$ will denote a second lift at $a$, chosen in a normalizer. Figure~\ref{fig:ordered} records the two uses of Proposition~\ref{thm:return-lift-change}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ordered}
+  \caption{Transfer of a width bound at comparison $a$. Each arrow is an implication for the bounds on the displayed modules. The lower horizontal arrow uses the filtration of Lemma~\ref{lem:return-ordered-filtration}.}
+  \label{fig:ordered}
+\end{figure}
+
+% PP Pseudo-Proofs/11_return/9_ordered.md#11_return/9_ordered::lem::archive
+\begin{lemma}\label{lem:return-ordered-archive}
+Consider a comparison $a$ of characteristic $p$ in this history. Write $S_{0,a}$ for the compatible prime image in its old $Q_a$. At this entrance put
+\begin{equation*}
+    E_a=(\pi_{b,a}|_{\cR_a\cap\Gamma_a})^{-1}(S_{0,a}),
+    \qquad T_a^*=T_a^+\cap\Gamma_a.
+\end{equation*}
+Here $\pi_{b,a}$ is the quotient by $T_a^+$ on the preimage of the old pure residual. The same top preimages apply to a packet. The group $E_a$ is taken \emph{before} any of the new equations of $a$.
+
+Suppose the directions $W_j$ of all earlier ordered clauses at this entrance with $p_j=p$ have width at most $b$ with $p$-kernel under the actual $U_a$ paired with $S_{0,a}$. Take $b$ of installed size. Then $D_a/D'_a$ has width at most $b$ with $p$-kernel under that same paired action. An empty set of relevant clauses allows $b=0$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Common group for both changes.} By Lemma~\ref{lem:return-system-compatible} we have surjections
+\begin{equation*}
+    E_a\xrightarrow{\ \pi_{b,a}\ }S_{0,a}\longrightarrow S.
+\end{equation*}
+The first has kernel $T_a^*$, an extension of $V_a$ by the old $p$-core. The only exclusion we need on $T_a^*$ is that it has no $\PSL_h(p)$ section. This uses the attained top and the vertical bounds, valid also for a packet before pinning by Lemma~\ref{lem:literal-state-vertical}.
+
+The \emph{second} map has $p$-group kernel. The actual $U_a$ lies in $E_a$, maps onto $S_{0,a}$ and is minimal over $S$. Indeed any proper subgroup of this image mapping onto $S$ would pull back to a proper subgroup of $U_*$ with the same scalar projection.
+
+Choose $\Pi\in\operatorname{Syl}_p(V_a)$ and put $\cN=N_{\Gamma_a}(\Pi)$ as in Lemma~\ref{lem:return-ordered-observations}. For $e\in E_a$, both $\Pi$ and $e\Pi e^{-1}$ are Sylow subgroups of $V_a$, since $V_a$ is normal in $E_a$. Choose $v\in V_a$ with $v\Pi v^{-1}=e\Pi e^{-1}$. Then $v^{-1}e\in E_a\cap\cN$, giving
+\begin{equation*}
+    E_a=V_a(E_a\cap\cN).
+\end{equation*}
+Since $V_a\Le T_a^*$, the group $E_a\cap\cN$ still maps onto $S_{0,a}$. Choose $H_a$ there minimal over $S$. It covers $S_{0,a}$ since this image is itself minimal over $S$. This auxiliary choice at the old comparison needs only the prime preimage. The actual $U_a$ still comes from a nested choice in the later field lift.
+
+Every nontrivial quotient of either $H_a$ or $U_a$ has a $\PSL_h(p)$ section by Lemma~\ref{lem:return-sizes-minimal}. No such quotient is isomorphic to a section of $T_a^*$.
+
+The modules below use original unreplicated slots. By Remark~\ref{rem:literal-affine-order} and Lemma~\ref{lem:literal-field-rank}, $\log(2+\dim W_j)$ and $\log(2+\dim(D_a/D'_a))$ are $O_A(k)=o(h^2)$. Hence the inequalities of \eqref{eq:lift-margins}, including $m_c>12b$, follow as in Lemma~\ref{lem:return-stars-width}. Use the same rank, cycles and bound in both directions.
+
+\textup{(2)}\enspace \emph{First change, on the older directions.} Each $W_j$ is an $E_a$-module. Indeed the true $\Gamma_a$ satisfies all preceding conditions on its designated reference, so it acts on this grade and fixes its tested point. That action is still available through the old shared movement and original readings by part 4 of Proposition~\ref{prop:literal-state-boundary}. The assertion uses only the domain of $j$ after its predecessors. It imposes no newer point tests on $E_a$.
+
+For each $W_j$ of characteristic $p$ apply Proposition~\ref{thm:return-lift-change} with
+\begin{equation*}
+    X=E_a,\qquad T=T_a^*,\qquad L=U_a,\qquad Y=H_a.
+\end{equation*}
+By hypothesis the paired image under $U_a$ on $S_{0,a}$ and $W_j$ has $p$-kernel over $S$ and width at most $b$. We obtain both conclusions under $H_a$.
+
+\textup{(3)}\enspace \emph{One filtration and one cycle group.} Since $H_a\Le\cN$, it preserves the filtration of $D_a/D'_a$ in Lemma~\ref{lem:return-ordered-filtration}. Its layers are subquotients of the $W_j^*$ of part 2. Hence by Lemma~\ref{lem:return-lift-flags} each has the asserted bound paired with $S_{0,a}$.
+
+Apply the flag assertion of the same lemma to the whole filtration. A single simultaneous lift in the paired image projects to simultaneous lifts on every layer. The bound on the entire ordered quotient under $H_a$ is therefore $b$, independently of the number of clauses or layers.
+
+\textup{(4)}\enspace \emph{Second change, on the original ordered quotient.} The two original translation images defining $D_a/D'_a$ are invariant under $E_a$. Thus we can apply Proposition~\ref{thm:return-lift-change} to \emph{this whole quotient} with
+\begin{equation*}
+    X=E_a,\qquad T=T_a^*,\qquad L=H_a,\qquad Y=U_a.
+\end{equation*}
+This gives the conclusion. The intermediate flag only needed to be $H_a$-invariant. The proof uses no compatibility of $H_a$ with preferred lifts at any other comparison.
+\end{proof}
+\fi
+
+\section{The maximum of the earlier widths}\label{sec:earlier-ordered}
+\ifoutline\else
+
+We can now induct on the time at which a comparison was formed. Two different comparisons may have the same original shared height. The strict order we use here is that each point condition in force at a comparison must have been introduced earlier. We continue to fix the later test and its actual lift $U_*$.
+
+% PP Pseudo-Proofs/11_return/9_ordered.md#11_return/9_ordered::thm::ordered
+\begin{proposition}\label{thm:return-ordered-ordered}
+Fix a heavy defining factor in an actual aligned test of characteristic $p$. Assume the marked sum at each required moving comparison and the augmented width estimate at each required stationary comparison $c$ over the compatible field image, with bound $b_c$ of installed size. For a source $a$ of characteristic $p$ go back to the source of each earlier clause of characteristic $p$, and repeat this operation. Let $\cS_p(a)$ consist of the stationary translation sources thus used, including $a$ itself if it is one. Put
+\begin{equation*}
+    b(a)=\max\bigl(\{0\}\cup\{b_c:c\in\cS_p(a)\}\bigr).
+\end{equation*}
+Then $Z^{\mathrm{ret}}_a$ under $U_a$ has width at most $b(a)$ with $p$-kernel, paired with the projected prime cover. The same holds on every required invariant subquotient at this test and its dual and when paired back with the original current compact cover. These bounds supply the support test at the chosen factor when the uniform maximum is within its allowance. There is no condition on an increase of shared height for an ordered clause.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Sources and projections.} Take the return spaces of Definition~\ref{def:return-ordered-history}. At a translation this follows from Lemma~\ref{lem:interfaces-products-eliminate}, which computes the image on the whole shared movement. At a prime-to-characteristic packet it follows from Proposition~\ref{prop:literal-packets-coprime} with the original $P_B$. The active comparison uses such a packet by Lemma~\ref{lem:literal-packets-anchor}.
+Its internal translation comparisons have their own translation returns. By Remark~\ref{rem:literal-affine-order} only the completed grades on the remaining fiber add ordered clauses. The data at a comparison are frozen before the first of its own new point conditions. Thus every clause entering the filtration there comes from a strictly earlier comparison.
+
+The projection needed for an earlier grade is made on the original reference left by its predecessors. For a completed product the joint preimage exists over the entire recorded exterior by Lemma~\ref{lem:interfaces-products-independence}. For a live grade use the earlier actual reference by Proposition~\ref{prop:literal-state-boundary}, including the already imposed point tests. This works before later forgetting of any needed projection. In particular the action induced on that grade by a current true element is the action through these original data.
+
+\textup{(2)}\enspace \emph{Induction with the actual scalar.} Keep the same $U_*$ throughout. For each surviving earlier comparison of characteristic $p$, Lemma~\ref{lem:return-system-compatible} applies before any projection to an auxiliary witness group. If the earlier defining residual is trivial there can be no such later heavy factor retained on this compact coordinate at the same cut, by Lemma~\ref{lem:return-sizes-retained}. If a component is read only through a vertical action excluding the prime simple section, its image of $U_*$ is trivial by Lemma~\ref{lem:return-sizes-minimal}. The history excludes clauses dropped at a restart.
+
+Induct in order of formation. The base for the ordered part is Lemma~\ref{lem:return-ordered-filtration}. With no earlier clause of characteristic $p$ we have $D_a/D'_a=0$, even if there are clauses of other characteristics.
+
+Suppose a clause $j$ at $a$ with $p_j=p$ comes from $c$. Its direction $W_j$ on the predecessor group is a subquotient of the return at $c$, using duality if necessary. The actions of $U_*$ on it through $U_c$ and through $U_a$ agree by part 1. Denote this action by $\rho_j$. Write $\lambda_c:U_*\to S_{0,c}$ and $\lambda_a:U_*\to S_{0,a}$ for the two prime projections. To change the paired coordinate, take the following images of the \emph{same} $U_*$. The arrows forget one coordinate.
+\begin{equation*}
+    (\lambda_c,\rho_j)
+       \ \longleftarrow\
+    (\lambda_c,\lambda_a,\rho_j)
+       \ \longrightarrow\
+    (\lambda_a,\rho_j).
+\end{equation*}
+By induction and Lemma~\ref{lem:return-lift-flags} the left image has $p$-kernel over $S$ and width at most $b(c)$. The additional coordinate $\lambda_a$ has the same map to $S$ with $p$-kernel in its image. Thus the middle and right images retain both bounds by part 3 of that lemma. The right image is exactly the pair through $U_a$. The two original $p$-cores need not be equal.
+
+Now Lemma~\ref{lem:return-ordered-archive} gives width with $p$-kernel on $D_a/D'_a$, bounded by the maximum of these previous widths. Each is at most $b(a)$ since $\cS_p(c)\subseteq\cS_p(a)$.
+
+\textup{(3)}\enspace \emph{Combine at this comparison.} For a packet the ordered term is the whole required return. For a translation use \eqref{eq:two-remainders} under this one actual lift $U_a$, giving the sequence
+\begin{equation*}
+    0\longrightarrow D'_a/D_{+,a}
+      \longrightarrow D_a/D_{+,a}
+      \longrightarrow D_a/D'_a\longrightarrow0.
+\end{equation*}
+In the moving case the first term is zero by Proposition~\ref{thm:return-marked-marked}. The equality $D_{+,a}=D'_a$ was established for the original subspaces, so no new pin calculation is needed. In the stationary case Lemma~\ref{lem:return-stars-width} applies on the original star quotient. Its change of lift in the envelope gives width at most $b_a$ on this same $U_a$ for the same cycle generators. By Lemma~\ref{lem:return-lift-flags}, the maximum suffices for the middle term. This completes the induction.
+
+Finally pair the action with the original current $\widehat S_0$ by exactly the simultaneous-image argument of part 2. Pass to the needed invariant subquotient or its dual by Lemma~\ref{lem:return-lift-flags}. There are $m_c$ disjoint coprime cycles, more than the bound at the common floor.
+This gives Definition~\ref{def:interfaces-contracts-support} on the tested factor in the prescribed actual subgroup. Repeat separately for each defining factor and each actual later affine restriction, always beginning with its own genuine field and prime choice. The maximum used here concerns only the affine return. In particular it does not enter the length needed to span $D'$ in a moving comparison.
+\end{proof}
+
+For example, suppose that two earlier stationary comparisons contribute widths $b_1$ and $b_2$, that a packet uses a grade from each, and that a later moving comparison has a clause from the packet. If there are no other relevant clauses, the packet and the moving comparison each have width at most $\max(b_1,b_2)$. Even a long chain of further moving comparisons can use this same bound. The reason is that a character on a filtered space at each step is already present on one layer, for the simultaneous lift at that step.
+\fi
+
+\section{Choosing all lengths in advance}\label{sec:return-dispatch}
+\ifoutline\else
+
+Besides the old affine directions, another kind of earlier data enters the comparison. Suppose a list from an earlier call can still move, and its value has to be prescribed to test some equations. The cost can depend on the length of that list. Here we follow the analysis of \citet[Appendix~O.6--7]{HJSub26}, keeping track of the height where each list is needed. We resume the lengths of Definition~\ref{def:literal-field-field-output}. We will use a cost of order $x^{7/2}$ in their logarithms per unit of height.
+
+% PP Pseudo-Proofs/11_return/10_dispatch.md#11_return/10_dispatch::def::budget
+\begin{definition}\label{def:return-dispatch-budget}
+Fix the original shared height cap $H_*=O_A(\sqrt x)$, including the required stationary padding. Use a common upper bound for all original families in this invocation, on both sides and on their transported choices. For positive integers $A_0^{\mathrm{len}},A_1^{\mathrm{len}}$ to be fixed below put
+\begin{equation}\label{eq:earlier-lengths}
+    Y_x=\lceil\sqrt{x^7}\rceil,\qquad \ell_s=A_0^{\mathrm{len}} x^4 +A_1^{\mathrm{len}}(H_*-s)Y_x,
+    \qquad B_s=2^{\ell_s},\qquad 0\Le s\Le H_*.
+\end{equation}
+The superscript distinguishes these constants from original kernels. The parameter $x$ is a positive integral power of two. Compute $Y_x$ as the least positive integer whose square is at least $x^7$. Choose the constants before the common floor constant $c_*$.
+
+At original shared height $s$ use all ordered markers of Definition~\ref{def:return-marked-list} through \emph{total} length $B_s$ in the moving case. In the stationary case use the original orbit test of Definition~\ref{def:return-decorated-pin}. There $B_s$ will bound a width.
+\end{definition}
+
+We first record what can be included in the term $A_0^{\mathrm{len}}x^4$ of \eqref{eq:earlier-lengths}. This term is available even at the greatest height. All constants in the following lemma are independent of $A_0^{\mathrm{len}}$, $A_1^{\mathrm{len}}$ and $c_*$.
+
+% PP Pseudo-Proofs/11_return/10_dispatch.md#11_return/10_dispatch::lem::initial
+\begin{lemma}\label{lem:return-dispatch-initial}
+At a literal entrance the following quantities have logarithm $O_A(x^4)$, also after fixed powers, fixed products, sums of $2^{O_A(x^4)}$ such quantities and maxima.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The initial size coefficients of the original presentation, the number of height and factor types, the tag group orders along a retained path, and the numbers of their induced tag permutations in fixed charts.
+\item Counts of all matrices with $O_A((1+M)^3)$ rows and $O_A(1+M)$ columns over the measured field.
+\item A population of at most $b_\circ^{O_A(1+H_*)}$ for $\log(2+b_\circ)=O_A(x^2)$.
+\end{enumerate}
+These bounds concern initial lists and coefficients. They do not count all members of a bare position orbit as new marks.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Presentation and tags.} The normalized data at the original entrance and the tag permutations satisfy this bound by Lemma~\ref{lem:literal-field-supply}. There are $O_A(\sqrt x)$ original heights and only polynomially many heavy factors by Lemma~\ref{lem:return-marked-outer}. This suffices for their type indices as well.
+
+\textup{(2)}\enspace \emph{Small matrices.} Use $M=(1+H)w$ at the measured field. Allow each dimension to range up to its stated bound. The number of entries of one matrix is $O_A((1+M)^4)$, so the logarithm of the number of matrices is $O_A((1+M)^4\log(2q))=O_A(x^4)$ by Lemma~\ref{lem:return-sizes-margins}. The number of pairs of dimensions costs another $O_A(\log(2+M))$ in the logarithm. The field in this count is the one defining the actual positions. This also holds when the measured field itself has prime order.
+
+\textup{(3)}\enspace \emph{Short paths.} The stated log population is $O_A(x^{5/2})$. The closure assertions follow by taking logarithms. The admission rank $D_{\mathrm{in}}$ for a fresh test is separate from these allowances.
+\end{proof}
+
+Here is the input which remains to be proved. It assigns to each earlier list a term in a maximum, charging that list by the difference between its original height and the height of the current comparison. A path using the list could continue much further. The rest of that path cannot be charged in full to the length of this list.
+
+% PP Pseudo-Proofs/11_return/10_dispatch.md#11_return/10_dispatch::def::charge
+\begin{definition}\label{def:return-dispatch-charge}
+A \emph{producing comparison} $v$ is a pure translation comparison on the original system before merging its new subset equations. Write $s=s(v)$ for its original shared height. Use the system at $v$ with the preceding comparisons in force there. The input is required on both homogeneous sides for each of the following measurements.
+\begin{itemize}[leftmargin=1.8em]
+\item In the moving case use every required original marked measurement.
+\item In the stationary case include the original augmented measurement for each factor tested and every required later measurement over a compatible high field. Keep the original positions and stars.
+\end{itemize}
+For this measurement let $\cC_v$ be the earlier producers whose nonfixed complete words have to be prescribed in this row calculation. Include $c$ when a suffix of its word has already been completed with its own exterior at a still open prefix. The entire raw test of $c$ need not have returned. For each such $c$ put $\Delta_c=s(c)-s(v)$ and use its original length limit $B_{s(c)}$. Require $\Delta_c\Ge1$ and Definition~\ref{def:return-measured-query} with $D_0=D_{\mathrm{in}}$ and paired allowance $a$ satisfying
+\begin{equation}\label{eq:earlier-requirement}
+    \log(2+a)\ \Le\
+    \max\bigl(\{Cx^4\}\ \cup\
+      \bigl\{\log(2+B_{s(c)})+C(1+\Delta_c)Y_x:
+               c\in\cC_v\bigr\}\bigr).
+\end{equation}
+The allowance $a$ may depend on the measurement. One constant $C=C(A)$ must work for both sides, all producers and all indicated measurements, independently of the installed lengths and of $c_*$. Initial bounds of log size $O_A(x^4)$ enter the first term of this maximum. The second term uses the height difference for the \emph{same producer} as the length in that term. The calculation may use the common trial floor to justify the small fractions of rank required for earlier lengths.
+
+In particular the initial layer of the row problem includes the \emph{complete} joint output of this measurement, even the values already fixed. Returning to the invariant dual uses these same coordinates by Lemma~\ref{lem:return-measured-measure}. It costs no further allowance per original output. No width of an ordered affine remainder occurs on the right.
+\end{definition}
+
+To see why $B_{s(c)}$ and $\Delta_c$ in \eqref{eq:earlier-requirement} must refer to the same producer, take two producers at respective heights $s+1$ and $s+t$, where $t>1$. Their two terms, up to an additive constant, are
+\begin{equation*}
+    \ell_{s+1}+2CY_x,\qquad \ell_{s+t}+C(1+t)Y_x.
+\end{equation*}
+The first length has only one height step available. Replacing both lengths by the larger one and using the larger height difference for both would require $\ell_s-\ell_{s+1}$ to absorb $C(1+t)Y_x$. For unbounded $t$ no fixed $A_1^{\mathrm{len}}$ would suffice in \eqref{eq:earlier-lengths}.
+
+% PP Pseudo-Proofs/11_return/10_dispatch.md#11_return/10_dispatch::lem::install
+\begin{lemma}\label{lem:return-dispatch-install}
+Under the row input of Definition~\ref{def:return-dispatch-charge}, the constants in the installed lengths and then the common floor constant can be fixed so that all the following inequalities hold simultaneously.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Every marked sum is valid using all lists through total length $B_s$. Every stationary star quotient has width at most $B_s$ on its full measured action, including on the required fresh measurements.
+\item $\log(2+B_0)=O_A(x^4)$ and each of the finitely many fixed polynomials needed in $x,B_0$ is at most $k^{1/10}$ after increasing $c_*$.
+\item All fresh rank admissions, supported-rank fractions in the marked construction, rank conditions in the augmented estimate and changes of lift are valid. All ordered widths are at most $B_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Lists and stationary quotients.} We choose the lengths by comparing numerical upper bounds, with the rank conditions to be checked in part 3. Thus the choices do not depend on a prior execution of the algorithm. The moving case needs total length at most
+\begin{equation*}
+    C_A\sum_\nu(1+w_\nu+a_\nu)
+       \ \Le\ \poly_A(2+x)(1+\max_\nu a_\nu),
+\end{equation*}
+by Proposition~\ref{thm:return-marked-marked}, Lemma~\ref{lem:return-marked-outer} and Lemma~\ref{lem:return-sizes-margins}. Take $a_\nu$ to be the maximum allowance over all measurements for factor $\nu$. In the stationary case Proposition~\ref{thm:return-stars-augmented} gives width at most $F(1+a)$, with $\log F=O_A(x^{3/2})$.
+
+By \eqref{eq:earlier-requirement}, in both cases the log of the required length or width, rounded up to at least one, is at most
+\begin{equation*}
+    \max\bigl(\{C' x^4\}\ \cup\
+       \bigl\{\ell_{s(c)}+C'(1+\Delta_c)Y_x:c\in\cC_v\bigr\}\bigr).
+\end{equation*}
+Here take the union over the measurements used in the bound at $v$. Indeed $\log(2+B_{s(c)})\Le\ell_{s(c)}+2$, and the logarithms of all the extra multipliers are $O_A(x^{3/2}+\log(2+x))$. They fit in the increase from $C$ to $C'$ in \emph{each} term. This uses the linear dependence on $1+a$ in both estimates.
+
+Choose $A_0^{\mathrm{len}}>C'+1$ and $A_1^{\mathrm{len}}>2C'+2$. The first term fits in $\ell_s$ at every height. For each remaining term use $\Delta_c\Ge1$ to get
+\begin{equation*}
+    \ell_s-\ell_{s(c)}
+    =A_1^{\mathrm{len}}\Delta_c Y_x
+    \Ge C'(1+\Delta_c)Y_x.
+\end{equation*}
+Starting at $s=H_*$ with no possible higher producer and descending in $s$ proves the bound for every measurement. A path in the literal system can still extend beyond the occurrence where an old list is prescribed. The input bounds the cost of this continuation separately from that of the list.
+
+\textup{(2)}\enspace \emph{One size floor.} The height cap $H_*=O_A(\sqrt x)$ gives
+\begin{equation*}
+    \ell_0=A_0^{\mathrm{len}} x^4+A_1^{\mathrm{len}} H_* Y_x
+              =O_A(x^4).
+\end{equation*}
+With these constants fixed, apply part 3 of Lemma~\ref{lem:return-sizes-margins} to the finitely many needed polynomials. Increase $c_*$ to work for all of them.
+
+\textup{(3)}\enspace \emph{Admissions and ordered returns.} Now every allowance in part 1 is $o(D_{\mathrm{in}})$ and $D_{\mathrm{in}}=o(h)$ since $h\gg_A k/x$. The marked omissions leave at least half the near-full rank. For the stationary estimate the same choice gives
+\begin{equation*}
+    F(1+a+D_{\mathrm{in}})\ \Le\ k^{1/10}(1+D_{\mathrm{in}})=o(h).
+\end{equation*}
+The prime cycle and valuation inequalities needed for changing lifts hold by the estimates in Lemmas~\ref{lem:return-stars-width} and~\ref{lem:return-ordered-archive}. This checks the rank hypotheses using only the predetermined lengths.
+
+Finally Proposition~\ref{thm:return-ordered-ordered} bounds each ordered return by the maximum of the applicable stationary bounds. All are at most $B_0$. This induction runs in order of formation of the comparisons. It consumes no height and contributes no term to the row input.
+\end{proof}
+\fi
+
+\section{Enumerating the subsets and computing their row spaces}\label{sec:earlier-population}
+\ifoutline\else
+
+All length limits are now fixed. To count the work at one comparison, we must distinguish disjoint domains indexed by all lists from a product on which every list would be a separate input coordinate. We keep disjoint domains, with the stated identifications over their common exterior. The number of generators on the union can be kept polynomial in its size.
+
+% PP Pseudo-Proofs/11_return/10_dispatch.md#11_return/10_dispatch::lem::population
+\begin{lemma}\label{lem:return-dispatch-population}
+For the field operation use the original retained alphabets and their explicitly supplied auxiliary domains. At one marked or augmented comparison the log count of indices and prefixes is $O_A(k(1+B_s))$, plus the outer log count of Lemma~\ref{lem:return-marked-outer} when used. If an entering auxiliary domain has size at most $2^{b'k}$, a disjoint copy product over these indices has normalized log size
+\begin{equation*}
+    O_A\bigl(b'+1+B_s\bigr),
+\end{equation*}
+before the separately counted outer trials. The same bound holds with a fixed multiplier on the normalized logarithm for a fixed number of simultaneous operand and pair enumerations. The number of indices and the factor by which the entering data are replicated on one chain of same-grade subset calls, including serial processing of the list prefixes, are bounded in the logarithm by
+\begin{equation*}
+    \poly_A(2+x+B_0)\, k\log(2+k).
+\end{equation*}
+The group and comparison operations on the indicated domains are separate.
+\end{lemma}
+
+\begin{proof}
+Enumerate the lists of Proposition~\ref{thm:return-marked-marked} with their prescribed types, retaining all prefixes. For an alphabet of size $2^{Pk}$ the number of ordered prefixes through length $u$ is at most
+\begin{equation*}
+    (1+u)(2^{Pk}+1)^{1+u}.
+\end{equation*}
+Here $u=B_s$ and $P$ is bounded in terms of $A$ alone, using the whole alphabet with its factor and type information. In the stationary case there are $2^{O_A(k)}$ possible bare positions by Lemma~\ref{lem:literal-field-rank}. Their additional whole maps are carried on their own presentations by Lemma~\ref{lem:return-stars-ranks}.
+
+A disjoint product takes a union of the copied domains and the common data. Its copied part has size at most the number of choices times the largest copied size, giving normalized log size
+\begin{equation*}
+    \frac1k\log\bigl(2^{O_A(k(1+B_s))}2^{b' k}\bigr)
+          =O_A(b'+1+B_s).
+\end{equation*}
+A common projection identifies entries in this union. A fixed number of simultaneous operands raises the size bound to a fixed power, multiplying the normalized logarithm by at most a constant. Keeping the whole reference in Lemma~\ref{lem:interfaces-products-independence} is compatible with this count.
+
+There are $O_A(x)$ successive nontrivial subset choices by Lemma~\ref{lem:return-stars-progress}. Their log counts add along a branch. Each outer log count is at most $\poly_A(x)\log(2+k)$ and each list has at most $1+B_s$ successive prefixes. Even multiplying the full log estimate by this last number leaves a fixed polynomial in $2+x+B_0$ in the final bound. Writing out the copies also costs a factor polynomial in the explicit length of the entering data. In particular the initial degree $2^{b'k}$ contributes $b'k$ to the log degree bound. Each disjoint product multiplies the largest copied degree by at most the number of indices, with any additional domains counted separately. Calls on shorter shared heights and the solution of each child are separate charges. No auxiliary copy domain is used as a new original retained degree.
+\end{proof}
+
+% PP Pseudo-Proofs/11_return/10_dispatch.md#11_return/10_dispatch::lem::local
+\begin{lemma}\label{lem:return-dispatch-local}
+At one entrance, besides the required comparisons, one can execute the field operation in deterministic time at most a fixed polynomial in the explicit input length times
+\begin{equation*}
+    2^{\poly_A(2+x+B_0) k\log(2+k)}.
+\end{equation*}
+This includes computing the subspaces $D,D'$ and, in a pure translation, $D_+$ at the entrance. The subspaces refer to the original addresses, with separate spaces for each outer branch when used.
+\end{lemma}
+
+\begin{proof}
+Obtain the top groups and charts of Lemma~\ref{lem:literal-field-detector} and Corollary~\ref{cor:return-sizes-structure}. Compute the word or anchor subsets and the necessary representatives by Lemma~\ref{lem:return-marked-outer}, Proposition~\ref{thm:return-marked-marked} and Lemma~\ref{lem:return-stars-ranks}. These computations use actual generator images, including the kernels of the indicated maps in the order in which they are defined. The number of choices, including prefixes and outer branches, fits the stated bound by Lemma~\ref{lem:return-dispatch-population}.
+
+Compute generators of $A_0,B$ on their respective groups by Proposition~\ref{thm:basics-groups-operations}. In the coprime packet also take the kernel of $m$ on $B$. The relevant translation images are spanned over $\F_p$ by the displacements of these generators since each restricted displacement is a homomorphism. In a pure translation, for a selected sublist $J$ project the translation image of $B$ to $J$, take its annihilator and extend by zero to obtain $D'[J]$, by Lemma~\ref{lem:return-system-public}.
+Use the sum of these subspaces for $D_+$. The matrices for ordinary elimination have $2^{O_A(k)}$ columns by Lemma~\ref{lem:literal-field-rank}. After adjoining the rows from each new sublist reduce to a basis. We retain at most as many rows as columns, even when there are more sublists. On each preserving group use basis extension and the supplied generator maps for the action on the corresponding quotient.
+
+Apart from construction of the residual charts, each group calculation is polynomial in the stated covers, alphabets and supplied maps. The chart cost fits the bound above. For successive prefixes use compressed generators on the same covers, the specified disjoint copies and the original matrix spaces. Their sizes satisfy Lemma~\ref{lem:return-dispatch-population} for a fixed number of simultaneous operands. This proves the cost for the entire explicit input and tables. The algorithm needs the spaces and the quotient actions. It does not construct the generating terms in the hereditary row conclusion.
+\end{proof}
+\fi
+
+\section{The field operation conditional on row generation}\label{sec:earlier-field-output}
+\ifoutline\else
+
+We can now summarize the conclusions which will be used in the algorithm. Only the generation of rows with the allowance in \eqref{eq:earlier-requirement} remains to be proved for this part of the algorithm.
+
+% PP Pseudo-Proofs/11_return/10_dispatch.md#11_return/10_dispatch::thm::field_output
+\begin{theorem}\label{thm:return-dispatch-field-output}
+Assume the row input of Definition~\ref{def:return-dispatch-charge} for the indicated producing comparisons. Use the lengths and common floor of Lemma~\ref{lem:return-dispatch-install}. Then all four requirements of Definition~\ref{def:literal-field-field-output} hold on the original presentations.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item At original shared height $s$ the moving case uses all marked lists through total length $B_s$ and the stationary case uses the original stars.
+\item The subset comparisons have the required continuations, progress and local costs.
+\item At height $s$ the stationary quotient has width at most $B_s$. The ordered and combined returns have support bound $B_0$.
+\item These tests use common actual lifts on each required factor, including under the prescribed later affine restrictions.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Subsets on the original groups.} Use Lemma~\ref{lem:literal-field-detector} on the attained projection at the coefficient prime $p$, with the compact data of Corollary~\ref{cor:return-sizes-structure}. The top and vertical kernels are those of Lemma~\ref{lem:return-system-public}. If $R=1$, take $D_+=0$ and no field subsets. A heavy defining factor cannot reappear at this cut by Lemma~\ref{lem:return-sizes-retained}. The original affine comparison including the genuine $A_0$ correction still applies.
+
+In the moving case use Lemma~\ref{lem:return-marked-outer} for both homogeneous calculations and the actual pulled-back cross. In each branch Proposition~\ref{thm:return-marked-marked} gives $D_+=D'$ with the predetermined lists. In the stationary case use the pins of Definition~\ref{def:return-decorated-pin} and compute their original stars by Lemma~\ref{lem:return-stars-ranks}.
+
+\textup{(2)}\enspace \emph{Continuations and costs.} The common value is the entire original shared movement. Keep all private constraints of each pre-zero comparison. One selector uses a single envelope lift on its whole selected sublist. Its existence is required even for an empty sublist. By Lemma~\ref{lem:interfaces-products-eliminate}, a true map passes the simultaneous product exactly when its displacement vanishes against $D_+$ on the target. Return all preimages by Lemma~\ref{lem:interfaces-products-returned}.
+
+The number of nontrivial same-height subset continuations is $O_A(\alpha^{-2})$ by Lemma~\ref{lem:return-stars-progress}. Their indexing is bounded in Lemma~\ref{lem:return-dispatch-population} and the local space and group computations in Lemma~\ref{lem:return-dispatch-local}.
+
+\textup{(3)}\enspace \emph{Directions.} In a pure translation the remaining affine direction is dual to $D/D_+$, with $D$ computed from the original $A_0$. In a prime-to-characteristic packet the separately returned direction is dual to $D/D'$ from the packet's original translation image.
+
+For a stationary comparison Proposition~\ref{thm:return-decorated-coverage} and Proposition~\ref{thm:return-stars-augmented} give width at most $B_s$ for $D'/D_+$ on the full measured action. This estimate holds on each required later measurement with the same original positions, stars and quotient. For a moving comparison this quotient is zero. Thus Proposition~\ref{thm:return-ordered-ordered} bounds the ordered and combined returns by the maximum of the applicable stationary widths, at most $B_0$.
+
+\textup{(4)}\enspace \emph{Common lifts.} At each actual later restriction choose a defining heavy factor there. Use its field block on its natural chart and the nested prime lift in the genuine preserving preimage, as in Lemma~\ref{lem:return-system-compatible}. Each stationary source in its history uses the row input on that original source over the projected field. By Lemma~\ref{lem:return-stars-width} and Proposition~\ref{thm:return-ordered-ordered} the pure translation uses the same actual prime lift on the submodule and the quotient of \eqref{eq:two-remainders}. For a packet the same choice of actual lift tests only the ordered quotient $D/D'$. In either case the bound on the return persists on the stated subquotients and duals. This gives Definition~\ref{def:interfaces-contracts-support} per factor on both sides.
+
+The choices of lifts in the proof place no additional conditions on the allowed maps. Return the permanent zero equations and their lifted answers before restoring and combining any outer branches.
+\end{proof}
+
+The condition in Definition~\ref{def:return-dispatch-charge} is about an annihilator on the \emph{entire} original list. Testing its rows requires the available maps on earlier comparisons, including intermediate grades, before the output positions are restricted. In the next part we order these tests along paths and apply the locality result of Chapter~\ref{ch:exposure}. The last step in Chapter~\ref{ch:recovery} will verify the height and size bounds for each term of \eqref{eq:earlier-requirement}.
+\fi

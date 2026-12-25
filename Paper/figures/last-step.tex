@@ -1,0 +1,19 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    grp/.style={draw=Ink!52,rounded corners=2pt,minimum width=2.3cm,minimum height=.76cm},
+    marked/.style={grp,draw=Accent!85,fill=Accent!7},
+    tag/.style={font=\footnotesize,text=Ink,inner sep=2pt}]
+    \node[marked] (d) at (0,0) {$D^-$};
+    \node[marked] (top) at (0,2.05) {$J[T_D]$};
+    \node[grp] (a) at (-4.95,0) {$E_1^-$};
+    \node[grp] (b) at (4.95,0) {$E_2^-$};
+    \node[grp] (ta) at (-4.95,2.05) {$J[T_1]$};
+    \node[grp] (tb) at (4.95,2.05) {$J[T_2]$};
+    \draw[gi arrow] (d) -- node[tag,below] {release 1} (a);
+    \draw[gi arrow] (d) -- node[tag,below] {release 2} (b);
+    \draw[gi arrow] (top) -- node[tag,above] {release 1} (ta);
+    \draw[gi arrow] (top) -- node[tag,above] {release 2} (tb);
+    \draw[gi arrow] (d) -- node[tag,right=2pt] {$T_D$} (top);
+    \draw[gi arrow] (a) -- node[tag,right=2pt] {$T_1$} (ta);
+    \draw[gi arrow] (b) -- node[tag,right=2pt] {$T_2$} (tb);
+\end{tikzpicture}
+

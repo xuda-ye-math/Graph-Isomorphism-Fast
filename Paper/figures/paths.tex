@@ -1,0 +1,14 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+        data/.style={minimum height=.72cm,minimum width=3.1cm,inner sep=3pt,
+                     rounded corners=2pt,draw=Ink!60},
+        show/.style={data,draw=Accent,fill=Accent!7}]
+    \node[data] (s) at (0,2.08) {$v$};
+    \node[data] (t) at (6.6,2.08) {$v'=Lv+t$};
+    \node[show] (ds) at (0,0) {$y=\sigma v$};
+    \node[show] (dt) at (6.6,0) {$y'=\sigma'v'$};
+    \draw[gi arrow] (s)--node[above] {old action} (t);
+    \draw[gi arrow] (ds)--node[below] {$y\mapsto\ell y+\sigma't$} (dt);
+    \draw[gi arrow] (s)--node[left] {$\sigma$} (ds);
+    \draw[gi arrow] (t)--node[right] {$\sigma'$} (dt);
+    \node at (3.3,1.04) {$\sigma' L=\ell\sigma$};
+\end{tikzpicture}

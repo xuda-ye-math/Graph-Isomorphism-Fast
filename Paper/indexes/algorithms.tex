@@ -1,0 +1,171 @@
+\IndexHeading{Index of algorithms}{idx:algorithms}
+The links lead to the hypotheses and constructions. In a complete comparison the output includes both stabilizers even when no match exists. A necessary test retains every match. When the algorithm branches, the branches together cover all matches. Where an algorithm changes the group or the domain, the construction also specifies how to recover the maps on the input.
+
+\begin{ProcedureList}
+\AlgorithmBlock{Graphs and allowed maps}
+\Procedure{Graph isomorphism}{Two simple undirected graphs}{Both automorphism groups and, on success, an isomorphism}{sec:assembly-theorem}
+\Procedure{Choice of scale}{Larger order and fixed constants}{Common parameters or a bounded exhaustive search}{def:assembly-scale-parameters}
+\Procedure{Joining answers}{Branch transporters covering all solutions}{A single coset or the empty answer}{thm:basics-model-answer}
+\Procedure{Trial images}{One tuple and a group of known symmetries}{Representatives of the candidate image orbits}{lem:basics-model-pins}
+\Procedure{Lifting a coset}{An old answer, the new kernel and a test for admissible lifts}{Lifted generators on success and a bound on the number of trials}{lem:basics-model-restart}
+\AlgorithmBlock{Permutation sections}
+\Procedure{Maps of sections}{Generating permutations and their prescribed images}{Images, kernels, lifts and full preimages}{thm:basics-groups-operations}
+\Procedure{Simple section}{A nonabelian simple quotient of a subgroup}{Abstract type and a faithful permutation action}{thm:basics-groups-operations}
+\Procedure{Sylow calculations}{A section and a prime}{A Sylow subgroup and conjugators between such subgroups}{thm:basics-groups-operations}
+\Procedure{Supplement}{A normal subgroup}{A supplement with nilpotent intersection}{lem:basics-groups-supplement}
+\Procedure{Minimal subgroup}{A map onto a specified quotient}{An inclusion-minimal subgroup still mapping onto it}{lem:basics-groups-minimal}
+\Procedure{Automorphisms}{An action on another permutation section}{The kernel of the action}{lem:basics-groups-kernels}
+\Procedure{Affine transporter}{Two vectors and an affine action with solvable linear image}{All maps carrying one vector to the other}{lem:basics-groups-affine}
+\Procedure{Occupied labels}{Two weighted lists, single-label tests and string transport on unions of short orbits}{Transporter of the multisets}{lem:basics-groups-occupied}
+\Procedure{Kernel recognition}{Generators of $E$ and $K\triangleleft E$, and predicates defining $K$}{Orbit tests recognizing membership on the given candidate domain}{lem:basics-kernel-recognition}
+\AlgorithmBlock{Recovering natural actions}
+\Procedure{Simple action}{A nonabelian simple permutation section}{An element list, a natural alternating action or a classical model}{lem:basics-classical-replacement}
+\Procedure{Letter identification}{An alternating section of known degree at least seven}{The natural action and letter maps realizing isomorphisms}{lem:basics-classical-alternating}
+\Procedure{Quadratic refinement}{A split quadratic form in characteristic two}{A linear action with the derived orthogonal group as a vector stabilizer}{lem:basics-classical-orientation}
+\AlgorithmBlock{String and rectangle comparisons}
+\Procedure{Primitive action}{A primitive group of mixed width $h$}{A small group or a product action on subset coordinates}{lem:basics-primitive-dichotomy}
+\Procedure{Tuple colors}{Two rectangles with an alternating action on letters}{A common palette and subgroups from full tests}{lem:basics-mixed-certificates}
+\Procedure{Large alternating image}{Tuple colors, test subgroups $F_X$ and the structural projection}{Rejection, a lower degree cap or smaller slot orbits}{lem:basics-mixed-giant}
+\Procedure{Ordered entries}{A rectangle with an inherited one-slot algorithm}{Transport of the whole rectangle}{thm:basics-mixed-ordered}
+\Procedure{Strings}{Two strings under an action of mixed width}{Full transport in the supplied group}{thm:basics-mixed-strings}
+\Procedure{Coupled rows}{Two fixed-color rectangles with linked row and slot actions}{All simultaneous row and slot maps}{thm:basics-mixed-rectangle}
+\Procedure{Comparison on blocks}{A width bound on the block action and comparisons within blocks}{String transport on all positions}{cor:basics-mixed-boundary}
+\AlgorithmBlock{Linear images and cosets}
+\Procedure{Elementary chief factor}{A permutation group and a chief factor in characteristic $p$}{Lifts preserving the linear image and permutation module subquotients for the factor and its dual}{lem:basics-linear-witness}
+\Procedure{Large components}{A finite linear group as in the component bound}{Retained product and a map from the natural covers}{lem:basics-linear-components}
+\Procedure{Sparse affine lists}{Two colored multisets on a chief section}{Affine transport with multiplicities}{lem:basics-linear-sparse}
+\Procedure{Simple quotient on triples}{A simple quotient of sufficiently large least index}{All orbits of the kernel on triples moved by the quotient}{cor:basics-triples-single}
+\Procedure{Removing a denominator}{Coset labels with an invisible normal subgroup}{Comparison on the same domain with trivial denominator}{lem:basics-implicit-denominator}
+\Procedure{Positioned table}{Transported tags and their local entries}{Simultaneous tests by ordinary string comparisons}{lem:basics-implicit-diagonal}
+\Procedure{Child symbols}{A prefix and a child at a nonabelian chief layer}{An encoding by graphs or symbols with small local action}{lem:basics-implicit-nonabelian}
+\Procedure{Occupied cosets}{Lists of coset labels at mixed width}{Weighted transport with the original preimages}{thm:basics-implicit-implicit}
+\AlgorithmBlock{Finding and comparing the alphabets}
+\Procedure{Address records}{A transported set of distinct addresses}{A presentation with one forced record per address}{lem:alternating-encodings-address}
+\Procedure{Output occurrences}{Lists of vertices and their values, indexed by old addresses}{Two literal comparisons keeping repeated uses of a vertex consistent}{lem:alternating-encodings-occurrences}
+\Procedure{Forgetting trial marks}{A covering family of directed comparisons}{The directed answer on the original points}{lem:alternating-encodings-union}
+\Procedure{Alternating coordinates}{An outer question of large cap}{A chief factor with letters read from pairs of triples}{lem:alternating-axes-chart}
+\Procedure{Parity constraints}{Local isomorphism tables without signs}{Joint comparison with the required relative signs}{lem:alternating-axes-join}
+\Procedure{Stable palette}{Selected tuple colors on several alphabets}{Compatible colors of shorter and longer tuples}{def:alternating-palette-stable}
+\Procedure{First nonconstant color}{A nonconstant selected table}{A transported partition or a reduction of the full table comparison}{prop:alternating-palette-stable}
+\AlgorithmBlock{Simultaneous tests}
+\Procedure{Visible orbits}{Test group, inspected domains and addresses}{New slice and the kernel on the unread addresses}{lem:alternating-tests-positions}
+\Procedure{Comparing packs}{All placements on both sides}{A nonuniform axis with the placement colors, or the final groups $J_D$}{lem:alternating-rounds-round}
+\Procedure{Agreement on all axes}{Final groups in the uniform case}{One table comparison with signs and at most one continuation}{lem:alternating-rounds-normalize}
+\AlgorithmBlock{Small neighborhoods and sparse relations}
+\Procedure{Root propagation}{Neighbor comparisons and one prescribed image}{A rooted comparison with the same cap bound}{lem:alternating-neighborhoods-propagation}
+\Procedure{Local graphs}{A small valency or the required cell degrees}{Comparison of the selected table using fresh requests}{prop:alternating-neighborhoods-anchor}
+\Procedure{Column selection}{The source bit matrix in the sparse case}{Source columns chosen by conditional expectation}{lem:alternating-decoding-sample}
+\Procedure{Recovery of the rows}{A selected table in the sparse case with pins}{All maps of the table}{prop:alternating-decoding-decode}
+\Procedure{Pruning at an anchor}{A dense relation on distinct letters}{A graph comparison or a law with bounded pair density}{lem:alternating-anchor-prune}
+\Procedure{Cover by two reads}{A set of letters of the specified density}{Pairs allowing recovery of the rest by two reads of the relation}{lem:alternating-anchor-cover}
+\AlgorithmBlock{From triples to a group table}
+\Procedure{Smoothing}{The pruned law on triples}{Marks and a measure with small row deficit}{lem:alternating-smoothing-smooth}
+\Procedure{Hierarchy}{Point and triple measures, $L_*$ and $D$}{A growth choice or nested partitions for the lists of marks}{lem:alternating-partitions-hierarchy}
+\Procedure{Subtotal prediction}{Leaves and total of a tree}{Most probable subtotal or a failure symbol}{def:alternating-patterns-pattern}
+\Procedure{Shared site}{Patterns from a good list and level}{A marked site giving small errors of the partial operation}{prop:alternating-decoration-orient}
+\Procedure{Abelian completion}{A weighted commutative partial operation with the required error bounds}{Group table and injection of the kept letters}{thm:alternating-completion-table}
+\Procedure{Weighted sites}{Rational point and triple measures with pair bounds and small mass loss}{Marks yielding growth or a group table with site labels}{thm:alternating-sites-sites}
+\Procedure{Maps of a table}{Finite abelian groups given by addition}{Generators and isomorphism coset}{lem:alternating-sites-abelian}
+\AlgorithmBlock{Enlargement and return to the alphabet}
+\Procedure{Choice of units}{A closed set with its marks}{A stopping decision, a larger closure or a table choice}{prop:alternating-growth-growth}\noalign{\nobreak}
+\Procedure{Releasing roots}{Local comparisons with the roots specified}{All allowed maps of the enlargement}{lem:alternating-closure-release}
+\Procedure{Agreement over sites}{Local objects and a group table with site labels}{Maps inducing one common map on the old set}{prop:alternating-host-host}
+\Procedure{Return to all letters}{Comparison on the reached set for a trial of the marks}{Comparison including all the unreached letters}{lem:alternating-dense-finish}
+\Procedure{Alphabet structures}{Family of selected tables}{Local structures with all their maps}{thm:alternating-local-local}
+\Procedure{Outer reduction}{A starting question}{Complete answer using the single scale for small caps}{thm:alternating-recursion-outer}
+\Procedure{Graph reduction}{Two graphs}{Comparison via the outer reduction}{thm:alternating-graph-graph}
+\AlgorithmBlock{Shared maps and private choices}
+\Procedure{Packet recognition}{A clause on boundedly many addressed operands}{An equivalent packet test with a unique extension to the records}{lem:interfaces-records-recognition}
+\Procedure{Stationary levels}{A transitive action or quotient and its normal kernel}{Greatest stationary equivalence refining the kernel orbits}{lem:interfaces-paths-stationary}
+\Procedure{Affine directions}{One original transitive family}{Path presentation with linear parts prescribed by the top}{lem:interfaces-paths-paths}
+\Procedure{Inner actions}{Simple charts with independent inner actions and supplements}{Normalized maps preserving the whole image modulo $L$}{lem:interfaces-paths-transport}
+\Procedure{Full lifts}{Exterior maps and admissible child fibers}{A representative and generators on all coordinates}{lem:interfaces-products-returned}
+\Procedure{Private translations}{A comparison before a zero test}{A quotient condition on the exterior}{lem:interfaces-products-eliminate}
+\Procedure{Affine origins}{Completed tests and a coprime action}{Origins for testing the displacements on each selector}{lem:interfaces-hall-origins}
+\Procedure{Successive quotients}{An affine comparison with an invariant flag}{Point comparisons on the successive directions}{lem:interfaces-cover-successive}
+\AlgorithmBlock{Vector tables and restrictions of the action}
+\Procedure{Extension of vector maps}{Two short lists with matching linear and form data}{Extension of the prescribed images to the full group}{lem:matrix-geometry-extension}
+\Procedure{Vector readings}{Colorings on a short orbit with noninvariant target}{Necessary vector tables with target still moved by $E$}{lem:matrix-cosets-vector-reading}
+\Procedure{Isometry equation}{Algebra with involution and a self-adjoint unit $b$}{The full coset solving $u^*u=b$ or an empty answer}{thm:matrix-adjoint-lift}
+\Procedure{Transport of objects}{Two specifications and a subgroup of the classical product}{Complete transporter in the subgroup}{thm:matrix-objects-transporter}
+\Procedure{Refinement on vectors}{Named tables and the initial linear and form data}{Stable colors or an earlier target output}{lem:matrix-spans-stability}
+\Procedure{Graph marks}{Current spans, local map classes and global maps}{Marks on graphs and on single directions}{lem:matrix-graphs-median}
+\Procedure{Test for ordinary spans}{Refined vector data}{A target output or ordinary linear spans on short tuples}{thm:matrix-growth-ordinary}
+\AlgorithmBlock{From density to a complete matrix comparison}
+\Procedure{Equivariant subspace}{A set with a given difference bound}{A subspace with bounds on both sides of its dimension}{lem:matrix-periods-periods}\noalign{\nobreak}
+\Procedure{Geometric target}{Short named vector tables with target moved by $E$}{A permitted output, possibly a family of branches}{thm:matrix-cells-target}
+\Procedure{Large quotient}{A subgroup of the joint image}{A proper subgroup for coset branching with a decrease in $\Psi$ or $\Phi$, or a quotient containing the elementary product}{thm:matrix-detection-detect}
+\Procedure{Fiber correction}{An action on tables over fibers}{Coordinates with constant or bounded-degree corrections}{lem:matrix-corrections-normalize}
+\Procedure{Fourier comparison}{A transitive family in the Fourier case}{Conditions on the same group for the transformed tables}{lem:matrix-phases-phase}
+\Procedure{Degree descent}{Equal-characteristic tables after matching the Fourier data}{Exact comparison by descending degree}{lem:matrix-phases-lower}
+\Procedure{Nilpotent kernel}{A kernel comparison of ordinary tables}{Exact cross-comparison or a necessary vector comparison with its source translation}{thm:matrix-reductions-kernel}
+\Procedure{Matrix strings}{Point colors and the paired matrix input}{All allowed color transports and both stabilizers}{thm:matrix-matrix-strings}
+\AlgorithmBlock{Compact groups and occupied labels}
+\Procedure{Anchored orbit}{A subgroup of $G_{\mathrm{in}}$ fixing the anchor}{One cover retaining the action on points and all prime coordinates}{thm:core-residual-anchor}
+\Procedure{Compact strings}{A compact group acting on the string positions}{Complete string transport within the compact comparison budget}{thm:core-retained-ordinary}
+\Procedure{Compact intersection}{Two cosets under the compact bounds}{Intersection with representatives lifted}{cor:core-retained-diagonal}
+\Procedure{Occupied labels}{Typed cosets in the compact group with multiplicities}{All maps preserving the weighted lists}{lem:core-auxiliary-occupied}
+\Procedure{Mixed comparison}{Weighted cosets or positioned objects with the two actions}{Complete comparison under the joint group}{thm:core-mixed-occupied}
+\AlgorithmBlock{Crossing nonalternating factors}
+\Procedure{Outer classes}{A high simple section $S$ in its chart and $S\Le F\Le\Aut(S)$}{A small subgroup meeting every outer class present}{lem:core-charts-supplement}
+\Procedure{Chart cuts}{A current layer and the original point action}{Decoders and restrictions retaining the required quotient}{lem:core-series-cut}
+\Procedure{Ordinary star}{A prescribed move of an axis}{Comparison of the strings on the corresponding stars}{lem:core-progress-promotion}
+\Procedure{Above a layer}{Ordinary strings with the specified trivial action}{Complete comparison using an advanced call in each direction}{lem:core-above-above}
+\Procedure{Consistent links}{Links between simple axes including a nontrivial one}{A necessary proper restriction or failure}{lem:core-links-linked}
+\Procedure{Alternatives at a layer}{Full comparisons on the stars}{Failure, restart, second actions or source correctors}{thm:core-exhaustion-alternatives}
+\Procedure{Temporary star}{A specified axis move at a later layer}{Comparison with low kernel and lifts to the original group}{lem:core-controllers-direct}
+\Procedure{Nonalternating factors}{An entrance in either mode}{Complete comparison using terminal requests}{thm:core-stars-driver}
+\AlgorithmBlock{From prefixes to equations between frames}
+\Procedure{Narrowing}{Whole observations of the given scope}{Restriction to their attained projections}{lem:literal-prefix-narrow}
+\Procedure{Central descent}{A legal table with nilpotent ambiguity modulo a legal normal subgroup}{Maps satisfying the legal table after successive translation tests}{lem:literal-prefix-blind}
+\Procedure{Affine return}{Projected test and the original affine action}{Exact zero test on the original space}{prop:literal-affine-affine-return}
+\Procedure{Coprime ambiguity}{Affine packet with $m(A)=1$ and $m(B)$ a nilpotent $p'$-group}{Reduction of the packet comparison}{prop:literal-packets-coprime}
+\Procedure{Chief section}{Permanent legal table of a local comparison}{Preparation of a critical section or progress on the table}{lem:literal-packets-chief}
+\Procedure{Frames}{A stable family of nonabelian incidences}{Faithful frames on retained letters}{lem:literal-frames-frames}
+\Procedure{Equations on frames}{Full projections of the legal images}{An oriented graph with frame equations}{lem:literal-links-construction}
+\Procedure{Partial anchor}{An oriented edge and proposed image}{Comparison retaining the tail frame and actions on names}{lem:literal-links-arrival}
+\Procedure{Local and shared maps}{Local-map task or shared linear readings}{Solution at the given height from the stated lower operations}{cor:literal-links-progress}
+\AlgorithmBlock{Retaining the maps of a literal comparison}
+\Procedure{Reference observations}{A history of the comparison}{Reference system and its envelope with the required projections}{prop:literal-state-boundary}
+\Procedure{Generated extension}{Generated input with the indicated compact and second coordinates}{Full comparison using the first affine operation}{cor:literal-state-medium}
+\Procedure{Field case}{Pure translation entrance, envelope action and top projection}{Trivial $R$, or whether $Q$ moves any class in $I/T^+$}{lem:literal-field-detector}
+\Procedure{Public image}{A field entrance before the new zeros}{Presentation on the public observations}{prop:literal-field-representation}
+\Procedure{Reconstruction}{Consistent joint readings satisfying the stated local tests}{A map of the literal envelope realizing the joint public values}{lem:literal-physical-recognize}
+\Procedure{Return from sublists}{Selected comparisons and the two inputs at this height}{Zero comparison on the entering system}{lem:literal-kernel-selection}
+\Procedure{Literal extension}{An action with literal kernel, given the field and coefficient operations}{String comparison and both groups with full preimages}{thm:literal-kernel-kernel}
+\AlgorithmBlock{From lists to a test on a simple quotient}
+\Procedure{Cyclic spaces}{Listed groups, joint projective labels and a commuting algebra}{All labels carrying one cyclic space to the other}{lem:coefficients-products-maximum}
+\Procedure{One extra factor}{Affine points or projective subspaces in the listed coordinates}{Complete comparison on the actual cover}{thm:coefficients-products-product}
+\Procedure{Supported groups}{A classical model and the permitted omissions}{Enumeration of the indicated supports}{lem:coefficients-frames-enumerate}
+\Procedure{Common weight}{A nonzero module for factors in other characteristics}{An extension field and nonzero weight space with supported groups}{thm:coefficients-symbols-symbol}
+\Procedure{Preparing slots}{A direction with a permutation witness flag}{Finer flag and translated test spaces for its grades}{lem:coefficients-slots-prepare}
+\Procedure{Primitive actions}{A specified slot of the refined flag}{A record of the primitive actions at the slot}{lem:coefficients-slots-companion}
+\Procedure{One fine value}{Aligned slot and genuine offsets}{Comparison of the value under the allowed maps}{lem:coefficients-slots-whole-fine}
+\AlgorithmBlock{The three coefficient operations}
+\Procedure{Choice of a letter}{A simple dual with its effective group}{A subgroup $J_a$ of bounded index with $\cA^{J_a\cap N}\ne0$}{lem:coefficients-opposite-point}
+\Procedure{Paired tensor tags}{Weight space and the two families of supported actions}{Transported tags and their test spaces}{lem:coefficients-opposite-span}
+\Procedure{Central product}{A section with the required linear quotient and actual affine offsets}{Complete affine point comparison}{thm:coefficients-centralizer-terminal}
+\Procedure{Simple direction}{Two vectors and any allowed subcoset of the effective group}{Linear transporter and its actual preimages}{thm:coefficients-tensors-linear}
+\Procedure{Displacements}{An affine action on a simple quotient for the alignment}{Affine point transporter}{lem:coefficients-ascent-simple}
+\Procedure{Assembly at slots}{An affine operation}{Reduction to comparisons on prescribed positions}{thm:coefficients-ascent-positions}
+\Procedure{Generated kernel}{A fine normal subgroup with medium compact quotient}{String comparison in the given subcoset}{thm:coefficients-generated-generated}
+\Procedure{Medium strings}{Ordinary strings in the medium case}{Complete comparison}{thm:coefficients-generated-strings}
+\Procedure{Occupied values}{Lists with multiplicities at an aligned pair of tags}{Comparison under the cover}{lem:coefficients-marginal-list}
+\Procedure{Compact palette}{Maps or binary relations between the two coordinate sets}{Exact transporter in the joint group}{lem:coefficients-medium-palette}
+\Procedure{Implicit labels}{Rows carrying cosets of specified types}{Complete transport of the assignment}{thm:coefficients-rows-rows}
+\Procedure{Prescribed positions}{Positioned object data with both coordinates acting}{All allowed transports of the objects}{thm:coefficients-positions-positions}
+\Procedure{General affine action}{Compact first and medium second coordinate with the permutation witness, fine kernel and support bound}{Complete comparison of the two points}{thm:coefficients-singleton-singleton}
+\AlgorithmBlock{Calculations with paired frames}
+\Procedure{Paired completion}{A signed mark in the given space}{A containing paired frame of minimum rank}{lem:chart-frames-completion}*
+\Procedure{Canonical restriction}{A node and a larger admissible mark}{Perfect terminal with unchanged moving count}{lem:chart-nodes-canonical-restriction}
+\AlgorithmBlock{The comparisons on selected sublists}
+\Procedure{Inner actions on factors}{The joint top acting on $Q/Z(Q)$ at a moving entrance}{The subgroup acting by inner automorphisms and its coset representatives}{lem:return-marked-outer}
+\Procedure{Stationary subsets}{Original group action with the indicated readings}{The subsets $J_x^+$ and data for the corresponding comparisons}{lem:return-stars-ranks}
+\Procedure{List enumeration}{Length allowances and the entering domains}{Selected lists and indexed copies with the stated size bounds}{lem:return-dispatch-population}
+\Procedure{Row spaces}{One entrance and the comparison data}{Row spaces for the projected tests and the ordered return}{lem:return-dispatch-local}
+\Procedure{Field operation}{Literal histories with the hereditary row input}{All four field conclusions}{thm:return-dispatch-field-output}
+\AlgorithmBlock{Returning to the original graphs}
+\Procedure{Field comparison}{Original literal comparison at the common scale}{Field operations with the chosen list lengths}{cor:paths-entry-operation}
+\Procedure{Literal strings}{Literal entrance satisfying the alternating bound}{Complete comparison at cost $2^{O_A(k^2/x)}$}{prop:assembly-calls-directions}
+\Procedure{Small alternating degree}{Small-cap request after the outer reduction}{Exact answer on the initial domains of that request}{cor:assembly-calls-exit}
+\end{ProcedureList}

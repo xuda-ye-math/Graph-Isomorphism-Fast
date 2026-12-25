@@ -1,0 +1,27 @@
+\begin{tikzpicture}[gi label,x=1cm,y=1cm,
+    atblock/.style={draw=Ink!44,rounded corners=2pt,minimum width=2.25cm,
+                     minimum height=.61cm,fill=Ink!2},
+    child/.style={atblock,draw=Accent!66,fill=Accent!6},
+    comp/.style={circle,draw=Ink!75,minimum size=.67cm,inner sep=1pt}]
+    \node at (0,.85) {Components};
+    \node at (6.3,.85) {Blocks and last components};
+    \node[comp] (root) at (0,0) {$0$};
+    \node[comp] (u) at (0,-2.23) {$u$};
+    \node[comp] (v) at (0,-4.45) {$v$};
+    \draw[gi arrow] (root)--node[right] {$L_e$} (u);
+    \draw[gi arrow] (u)--node[right] {$L_{e'}$} (v);
+    \node[atblock] (a) at (6.3,0) {$\beta_0,\ 0$};
+    \node[atblock] (b) at (6.3,-1.08) {$\beta_1,\ 0$};
+    \node[child] (c) at (4.35,-2.23) {$\delta,\ u$};
+    \node[child] (d) at (8.25,-2.23) {$\delta',\ u$};
+    \node[atblock] (f) at (4.35,-3.34) {$\gamma,\ u$};
+    \node[atblock] (g) at (4.35,-4.45) {$\eta,\ v$};
+
+    \draw[gi arrow] (a)--(b);
+    \draw[gi arrow] (b)--(c);
+    \draw[gi arrow] (b)--(d);
+    \node[anchor=east] at (4.89,-1.53) {$b,F$};
+    \node[anchor=west] at (7.71,-1.53) {$b,F'$};
+    \draw[gi arrow] (c)--(f);
+    \draw[gi arrow] (f)--(g);
+\end{tikzpicture}

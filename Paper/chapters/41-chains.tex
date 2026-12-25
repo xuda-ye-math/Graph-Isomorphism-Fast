@@ -1,0 +1,454 @@
+\chapter{Relative rank and correction along two chains}\label{ch:chains}
+\ifoutline\else
+The estimate~\eqref{eq:congruences-height} separates the total rank $R$ from the local parameter $t$. There are $R$ possible rank steps, but at any one step we pay for the number of parents used there. For a nonempty list in an interval of length at most $t$, the logarithm of the number of parents used is at most $t\log q$. We must retain enough edges for a correction while keeping the intervals short.
+
+Consider the following situation. A table assigns a word to each subgroup under consideration. Two entries have to agree on their common readings. A test can require a single tuple realizing the readings of several entries at once. One way to satisfy the test is to use a word at a common descendant of these subgroups. We need that descendant to be within the rank bound, and to be connected to all the entries by edges on which we have imposed agreement.
+
+We first give an estimate for the \emph{additional} rank of such a descendant under a given upper node. The coefficient of the estimate is one. The same argument will bound the change of rank when a single point is observed in Chapter~\ref{ch:schedule}. In the second half of this chapter we select the edges needed for two increasing chains of nodes. We then show how to retain the old readings when the upper node changes, even along several branches of a tree.
+\fi
+
+\section{The cost of adding columns}\label{sec:chart-intervals}
+\ifoutline\else
+
+The rank of a node has two parts. One counts scalar columns, the other counts moving factors of the kernel. In a refinement of a point, a moving factor can pay for a new column or for movement in the kernel. To obtain an estimate with leading constant one we have to separate these two uses.
+
+Write $T(a)$ for the pointwise scalar of a signed mark $a$ in $V$ as in Definition~\ref{def:chart-frames-frame}, and $s(a)$ for its ordinary size. The field is $F=\F_q$ of characteristic $p$, and $n=\dim_F V$. We use the usual dimension bound $n\Ge100(R+1)+100$. The rank cap $R\Ge1$ and the order by inclusion are as in Definition~\ref{def:chart-nodes-rank}.
+
+When a group preserves the two larger spaces setwise, we can bound their increase in dimension by a subgroup index. This estimate concerns only the scalar action. We will later apply it before restricting the scalar to a smaller space.
+
+% PP Pseudo-Proofs/8_chart/19_intervals.md#8_chart/19_intervals::lem::index
+\begin{lemma}\label{lem:chart-intervals-index}
+For signed marks $a\subseteq a'$ of ordinary size at most $2R$, let $H\Le T(a)$ preserve the two spaces of $a'$ setwise. For the minimum paired rank $r'$ of a completion of $a'$ we have
+\begin{equation*}
+    (n-r')\bigl(s(a')-s(a)\bigr)\Le\log_q[T(a):H].
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $a=(U,L)$ and $a'=(U',L')$. By Lemma~\ref{lem:chart-frames-completion} use a minimal paired completion of $a'$, giving $V=B\oplus W$ with $U'\Le B$, $L'\Le B^\vee$ and $\dim W=n-r'$. Consider products
+\begin{equation*}
+    \begin{pmatrix}1&Y\\0&1\end{pmatrix}
+    \begin{pmatrix}1&0\\X&1\end{pmatrix},
+\end{equation*}
+with $X:B\to W$ killing $U$ and $Y:W\to B$ annihilated by $L$. Both factors belong to $T(a)$. Choose $X$ once for each map $U'/U\to W$ and $Y$ once for each map $L'/L\to W^\vee$ given by $\lambda\mapsto\lambda Y$, possible by extension of linear maps. For the second choice, extend a map defined on $L'$ to $B^\vee$ and take its transpose. Since it kills $L$, the image of $Y$ lies in $\ker L$.
+
+The right factor fixes $L'$ pointwise, and the inverse of the left factor has upper right block $-Y$. Thus the image of $L'$ under the dual action is the graph of $\lambda\mapsto-\lambda Y$, so determines the chosen $Y$. Undo the left factor. The image of $U'$ now records the graph of $X|_{U'}$ and determines the chosen $X$. Thus all $q^{(n-r')(s(a')-s(a))}$ resulting pairs are distinct. Each left coset of $H$ gives only one pair since $H$ preserves both original spaces of the larger mark.
+\end{proof}
+\fi
+
+\section{A sequence of affine observations}\label{sec:chains-chain}
+\ifoutline\else
+
+We now account for what is lost inside the kernel. Suppose we observe several points one at a time. After the preceding points have been fixed, the subgroup at hand may no longer cover the original pointwise scalar. A further observation can reduce the scalar once again. To describe this process it is convenient to begin with arbitrary affine actions on successive elementary abelian sections.
+
+% PP Pseudo-Proofs/8_chart/19_intervals.md#8_chart/19_intervals::def::chain
+\begin{definition}\label{def:chart-intervals-chain}
+Use a finite $p$-cover $G\to\SL(V)$ with kernel $P$ and scalar projection $\pi$. For $Y\Le G$ write $P_Y=P\cap Y$. Start with $J\Le G$ with $\pi J=T(a_0)$, $s(a_0)\Le2R$. Take a chain
+\begin{equation*}
+    J=J_0\Ge J_1\Ge\cdots\Ge J_b,
+\end{equation*}
+in which $J_i$ acts affinely on an elementary module $Q_i$ with stabilizer of the origin equal to $J_{i+1}$, for $0\Le i<b$. The linear part must be the restriction via $\pi$ of a linear $T(a_0)$-action on $Q_i$. In particular the kernel of $\pi$ in $J_i$ acts by translations. Require $Q_i$ thin on a full middle of $T(a_0)$, with moving count $m_i\Le R$. We assume either
+\begin{equation*}
+    s(a_0)+\sum_{i<b}m_i\Le 2R,
+\end{equation*}
+or that there is a mark of size at most $2R$ containing $a_0$ whose pointwise scalar is contained in $\pi J_b$.
+
+For $J_i$ use the least mark $a_i$ of size at most $2R$ containing $a_0$ with pointwise scalar in $\pi J_i$. Whenever a candidate exists the least one is given by Corollary~\ref{cor:chart-frames-minimal-mark}. The initial mark remains $a_0$ and the marks increase by inclusion. The proof below establishes existence through the chain also under the numerical hypothesis alone.
+\end{definition}
+
+There are two groups in the next observation. The larger group supplies the elementary abelian sections. We follow their affine actions on a subgroup, which may have fewer translations available. The groups may coincide. When they differ, the moving counts will be obtained by studying the larger group.
+
+% PP Pseudo-Proofs/8_chart/19_intervals.md#8_chart/19_intervals::lem::observations
+\begin{lemma}\label{lem:chart-intervals-observations}
+Let $\widehat G$ be a finite $p$-cover of $T(a_0)$ with kernel $\widehat P$, containing $J$ with the same projection on $J$. For each of a list of points $y$ in $\widehat G$-sets assume that $\widehat G_y$ covers $T(a_0)$. Use the orbit grades of each point with the characteristic series of $\widehat P$.
+
+There is a chain from $J$ to its joint point stabilizer with affine actions and linear parts as in Definition~\ref{def:chart-intervals-chain}, using these very orbit grades as modules, one point after another. The assertion about actions is independent of the thinness and final mark conditions.
+\end{lemma}
+
+\begin{proof}
+At a point $y$ use its partial observations $\widehat P_i y$ in the order of the central series $\widehat P_i$ of Definition~\ref{def:chart-orbits-grades}. The first is fixed by all of $\widehat G$ by scalar coverage, and the last is the point. Retain all preceding observations. Over $\widehat P_i y$ take $\widehat P_{i+1}y$ as origin. The set of finer observations is a torsor for
+\begin{equation*}
+    Q_i=\widehat P_i/
+          \bigl(\widehat P_{i+1}(\widehat P_i\cap\widehat G_y)\bigr),
+\end{equation*}
+by transitivity and centrality. More explicitly, the stabilizer in $\widehat P_i$ of the finer observation is the denominator. It contains $\widehat P_{i+1}$ and is normal in $\widehat P_i$ since the corresponding quotient by $\widehat P_{i+1}$ is abelian. Thus the quotient acts freely and transitively on these finer observations. An element preserving the old observation is $u h$ with $u\in\widehat P_i$ and $h\in\widehat G_y$. In additive coordinates the action is $z\mapsto\bar u+h z$. Conjugation by $h$ induces its linear part, which depends only on the scalar by centrality. This gives the stated action of the current subgroup. These are the orbit grades by Lemma~\ref{lem:chart-orbits-grade-action}.
+\end{proof}
+\fi
+
+\section{Separating the two uses of a moving factor}\label{sec:chains-balance}
+\ifoutline\else
+
+Recall the affine example in Section~\ref{sec:intro-rank}. For the action of $V\rtimes\SL(V)$ on $V$ take two distinct points $a,b$. Before observing the first point, the kernel supplies the entire translation space. After fixing $a$, the kernel of the scalar action in the stabilizer is trivial. The displacement of the second point by a lift of $g\in\SL(V)$ is now
+\begin{equation*}
+             g(b-a)-(b-a).
+\end{equation*}
+Thus fixing the second point imposes one additional column. The two observations have cost one translation module and one column.
+
+At step $i$ let $L_i$ consist of the translations supplied by the kernel $P_{J_i}$. We will apply Lemma~\ref{lem:chart-sections-affine-mark} to the displacement on $Q_i/L_i$. The moving counts of $L_i$ and $Q_i/L_i$ add to $m_i$.
+
+It matters which group supplies the translations. Take the identity cover, $\lambda\in V^\vee$ and $\lambda(v)=1$. The group $T(0,F\lambda)$ acts on $\ker\lambda$ by $x\mapsto gx+gv-v$. The shears $1+u\lambda$ for $u\in\ker\lambda$ give every translation. Here the kernel of the cover is trivial. Fixing the origin costs a scalar column, namely $v$.
+
+% PP Pseudo-Proofs/8_chart/19_intervals.md#8_chart/19_intervals::lem::balance
+\begin{lemma}\label{lem:chart-intervals-balance}
+For a chain as in Definition~\ref{def:chart-intervals-chain}, every least mark exists. Put $Z=J_b[T(a_b)]$ and use any full middle $S$ of $T(a_b)$. The relative grades from $P_J$ to $P_Z$ are thin on $S$ using the lifts in $Z$, and
+\begin{equation*}
+    s(a_b)-s(a_0)+m_S(P_J,P_Z)\Le \sum_{i<b}m_i.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Translations in one step.} Suppose $a_i$ has been obtained. Write $T_i=T(a_i)$. On any full middle of $T_i$, the module $Q_i$ is still thin with moving count $m_i$. Indeed a minimal completion of $a_0$ can be taken inside the completion defining that middle by Lemma~\ref{lem:chart-frames-completion}. To change the full middle of $T(a_0)$, complete the sum of the two minimal frames in both signs, losing at most $8R$ axes overall. Restrict first to that common support and apply Lemma~\ref{lem:chart-thin-promotion} on the second middle. Restrict each moving simple from that larger middle by Definition~\ref{def:chart-thin-thin}.
+
+Let $L_i$ be the image of $P_{J_i}$ acting by translations on $Q_i$. Normality makes it a $T_i$-submodule. Write $z_i$ for its moving count on the full middle. The quotient $Q_i/L_i$ is thin there with count $m_i-z_i$. Indeed the moving simple multiplicities add in a submodule and its quotient. The action of $J_i\cap\pi^{-1}T_i$ on this quotient factors through $T_i$ since all kernel translations have been removed. If two elements of this group lift the same scalar, their quotient belongs to $P_{J_i}$, so on $Q_i/L_i$ their affine actions agree. The new displacement is therefore an actual cocycle
+\begin{equation*}
+            T_i\longrightarrow Q_i/L_i.
+\end{equation*}
+
+\textup{(2)}\enspace \emph{Paying for scalar motion.} Apply Lemma~\ref{lem:chart-sections-affine-mark} to the displacement of zero in this quotient. We have $s(a_i)+m_i+3\Le3R+3\Le n$. Adding at most $m_i-z_i$ signed columns to $a_i$ gives a mark $a^*$ with
+\begin{equation*}
+    T(a^*)\Le\pi J_{i+1}.
+\end{equation*}
+Indeed each such scalar has a lift in $J_i$ moving zero into $L_i$. Multiplication on the left by a member of $P_{J_i}$ cancels that displacement and fixes the scalar.
+
+Under the numerical hypothesis in Definition~\ref{def:chart-intervals-chain}, induction gives $s(a^*)\Le s(a_0)+\sum_{j\Le i}m_j\Le2R$. In this case $a^*$ is a candidate. Under the alternative hypothesis a candidate at every step is supplied by the final mark. Here $s(a^*)\Le s(a_i)+m_i\Le3R$. Even if $s(a^*)>2R$, intersect $a^*$ with that candidate in both signs. The intersection is eligible by Lemma~\ref{lem:chart-frames-join}, since the sum of sizes is at most $5R$.
+
+Thus $a_{i+1}$ exists and in both cases $a_{i+1}\subseteq a^*$. We obtain
+\begin{equation*}
+    s(a_{i+1})-s(a_i)\Le m_i-z_i.
+\end{equation*}
+
+\textup{(3)}\enspace \emph{Paying for the kernel.} The translation map gives an isomorphism
+\begin{equation*}
+    P_{J_i}/P_{J_{i+1}}\longrightarrow L_i.
+\end{equation*}
+Indeed the kernel on $P_{J_i}$ is exactly the subgroup that fixes the origin at this step. The isomorphism is equivariant for $Z$ since $Z\Le J_b\Le J_{i+1}$ fixes this origin and conjugates translations by its linear part. On $S$ the action on $L_i$ is through the scalar with moving count $z_i$, by the same completion and restriction argument as in part 1. The interval from $P_{J_b}$ to $P_Z$ is static since $[P_{J_b},Z]\Le P_Z$ by Lemma~\ref{lem:chart-frames-restriction}. All these series are invariant under the preimage of $S$ in $Z$, and the actions on their grades and on the ambient relative grades factor through $S$. By Lemma~\ref{lem:chart-orbits-refinement} we obtain thinness and
+\begin{equation*}
+    m_S(P_J,P_Z)=\sum_{i<b}z_i.
+\end{equation*}
+Adding the inequalities of part 2 gives the result.
+\end{proof}
+\fi
+
+\section{A greatest common descendant}\label{sec:chains-meet}
+\ifoutline\else
+
+A node below all the $D_i$ lies in their intersection. We seek a perfect subgroup of this intersection with a pointwise scalar image. The intersection can have a nontrivial abelian quotient, even within the cap, as we will see in Appendix~\ref{app:ranks}. We will take the terminal over a suitable pointwise scalar in the joint stabilizer. In the example of two points this amounts to adjoining the condition that $b-a$ be fixed.
+
+We use $\bigwedge_iD_i$ only when there is a greatest common descendant in the formal family. This qualification is necessary because of the cap. With trivial kernel and $R=1$, the pointwise stabilizers of two different lines in $V$ have no common descendant in the family. Such a descendant would already need a primal mark of dimension at least two.
+
+% PP Pseudo-Proofs/8_chart/19_intervals.md#8_chart/19_intervals::lem::meet
+\begin{lemma}\label{lem:chart-intervals-meet}
+For nodes $D_i\Le B$ in a finite nonempty list, suppose that
+\begin{equation*}
+    r(B)+\sum_i\bigl(r(D_i)-r(B)\bigr)\Le R,
+\end{equation*}
+or that a common descendant exists. There is a greatest common descendant $Z=\bigwedge_i D_i$ and
+\begin{equation*}
+    r(Z)-r(B)\Le\sum_i\bigl(r(D_i)-r(B)\bigr).
+\end{equation*}
+For the empty list inside the interval below $B$ take $Z=B$.
+\end{lemma}
+
+\begin{proof}
+Write $a_D=\mathfrak m(D)$ and $P_D=P\cap D$ as in Definition~\ref{def:chart-nodes-node}. Put $a_0=\sum_i a_{D_i}$, separately on each sign. Since every summand contains $a_B$,
+\begin{equation*}
+    s(a_0)-s(B)\Le\sum_i\bigl(s(D_i)-s(B)\bigr).
+\end{equation*}
+Use the identity coset points $y_i$ of the $B$-sets $B/D_i$. On a full middle of $T_{D_i}$ the interval from $P_B$ to $P_{D_i}$ is thin with count $u(D_i)-u(B)$ by Lemma~\ref{lem:chart-nodes-rank-drop}. We can use the characteristic central series of $P_B$ here. Indeed compare it with the series induced from $P$ by Lemma~\ref{lem:chart-orbits-refinement}. The acting lifts are in $D_i$, so their kernel lies in $P_B$ and the action on the internal grades factors through the scalar. For a paired frame containing $a_{D_i}$ with at least $15$ complementary axes, we can complete $a_{D_i}$ minimally inside the frame and then restrict. This preserves the counts.
+
+\textup{(1)}\enspace \emph{The chain at the joint stabilizer.} If there is a common descendant, its mark contains $a_0$, so $s(a_0)\Le R$. Under the rank inequality instead we have
+\begin{equation*}
+    s(a_0)+\sum_i(u(D_i)-u(B))
+    \Le s(B)+\sum_i(r(D_i)-r(B))\Le R.
+\end{equation*}
+In either case take
+\begin{equation*}
+    J=\widehat G=B\cap\pi^{-1}T(a_0).
+\end{equation*}
+The scalar is covered since $T(a_0)\Le T_B$, and $P_J=P_B$. Use Lemma~\ref{lem:chart-intervals-observations} at all $y_i$. Every stabilizer in $\widehat G$ of an individual point covers $T(a_0)$. Indeed $T(a_0)\Le T_{D_i}$, so the scalar has lifts in $D_i\cap\widehat G$. The joint point stabilizer in $\widehat G$ is the intersection of all $D_i$, since the scalar image of the intersection is contained in $T(a_0)$. On a full middle of this scalar the modules for $y_i$ have total moving count $u(D_i)-u(B)$ by the interval calculation above. Thus each count is at most $R$. The mark of a given common descendant supplies a candidate at the final step. Under the rank inequality the sum just bounded gives the numerical hypothesis in Definition~\ref{def:chart-intervals-chain}.
+
+\textup{(2)}\enspace \emph{The terminal at the least final mark.} Write $J_b$ for this joint point stabilizer. For the terminal $Z=J_b[T(a_b)]$ at the least final mark $a_b$, Lemma~\ref{lem:chart-intervals-balance} gives
+\begin{equation*}
+    s(a_b)-s(a_0)+m_S(P_B,P_Z)
+                 \Le\sum_i (u(D_i)-u(B)).
+\end{equation*}
+Here $S$ is a full middle of $T(a_b)$. We have $s(a_b)\Le R$, either by the displayed bound combined with part~1 or by comparison with the mark of a given common descendant. The grades from $P$ to $P_B$ remain thin on $S$ with count $u(B)$ by Lemma~\ref{lem:chart-nodes-support}. Concatenation by Lemma~\ref{lem:chart-orbits-refinement} now gives thinness for $Z$, with $u(Z)=u(B)+m_S(P_B,P_Z)$. Together with the estimate for $s(a_0)$ this gives
+\begin{equation*}
+    r(Z)-r(B)=s(a_0)-s(B)+s(a_b)-s(a_0)+m_S(P_B,P_Z)\Le\sum_i\bigl(s(D_i)-s(B)\bigr)+\sum_i\bigl(u(D_i)-u(B)\bigr).
+\end{equation*}
+This is the required rank inequality.
+
+\textup{(3)}\enspace \emph{Eligibility and maximality.} The terminal lies in every $D_i$. Any node below all the $D_i$ has mark containing $a_0$ and a scalar covered by the final joint stabilizer. Hence its mark contains $a_b$ and perfection puts it in $Z$ by Lemma~\ref{lem:chart-frames-restriction}.
+
+Under the rank cap on the sum, part 2 gives $r(Z)\Le R$. Under the other hypothesis, apply the preceding containment to the known common descendant. Thus $s(a_b)\Le R$ and $Z$ is a node by Lemma~\ref{lem:chart-nodes-rank-drop}.
+\end{proof}
+
+We can now complete the example of two points. Suppose $R\Ge2$, let $0\ne v\in V$ and put
+\begin{equation*}
+       B=V\rtimes\SL(V),\qquad T=T(Fv,0),\qquad D=0\rtimes T.
+\end{equation*}
+Write $H_a$ for the stabilizer of $a\in V$. It is the graph of $g\mapsto a-ga$ and has rank one. We have $D=H_0\cap H_v$ of rank two, so the intersection itself gives the meet. How many parents of $D$ are there? The $q$ groups $H_{cv}$, $c\in F$, are distinct and contain $D$. The remaining parent is $V\rtimes T$. This group is perfect. Indeed $T$ is perfect and $[T,V]=V$, since differences on a middle generate a complement to $Fv$ and the shears into $Fv$ supply the missing line. Thus this last group gives a rank-one node with the same scalar as $D$. These are all the parents by Lemma~\ref{lem:chart-boundaries-line}. In particular its bound is sharp even when both kinds of parent occur.
+\fi
+
+\section{Modularity and the size of an interval}\label{sec:chains-modular}
+\ifoutline\else
+
+Recall that $r$ increases on going down. The bound for a meet and the bound from exchange give opposite inequalities for the sum of the ranks of a meet and a join. Both inequalities will be useful. The first assertion below applies even in the absence of a meet.
+
+% PP Pseudo-Proofs/8_chart/19_intervals.md#8_chart/19_intervals::cor::modular
+\begin{corollary}\label{cor:chart-intervals-modular}
+For $X\Le Y$ and any $C$,
+\begin{equation*}
+    r(Y)-r(Y\vee C)\Le r(X)-r(X\vee C).
+\end{equation*}
+If $D,E$ have any common descendant, then
+\begin{equation*}
+    r(D\wedge E)+r(D\vee E)=r(D)+r(E).
+\end{equation*}
+In particular the node intervals are modular lattices.
+\end{corollary}
+
+\begin{proof}
+Take a parent chain from $X$ to $Y$ and join it with $C$. Each original step has rank difference one by Lemma~\ref{lem:chart-parents-immediate}. It becomes equality or a single parent step by Lemma~\ref{lem:chart-boundaries-exchange}, applied to the join of the lower endpoint with $C$. Thus $r(X\vee C)-r(Y\vee C)\Le r(X)-r(Y)$, as required.
+
+Take $X=D\wedge E$, $Y=D$, $C=E$ for one direction of the equality. For the other use Lemma~\ref{lem:chart-intervals-meet} under $B=D\vee E$. In an interval all meets exist by its lower endpoint and the same lemma. If $A\Le C$ in that interval and $B$ is also in it, then
+\begin{equation*}
+    A\vee(B\wedge C)\Le(A\vee B)\wedge C.
+\end{equation*}
+Apply the rank equality twice on each side. Since $A\wedge(B\wedge C)=A\wedge B$ and $(A\vee B)\vee C=B\vee C$, the ranks agree. By Lemma~\ref{lem:chart-nodes-rank-drop} the two nodes are equal.
+\end{proof}
+
+In Chapter~\ref{ch:congruences} we needed only the first level of an interval. Later we will follow all the ancestors of a node, in many components and at different addresses. The first level estimate by itself would bound their number by counting all chains. Modularity allows us to count the elements at each height directly.
+
+% PP Pseudo-Proofs/8_chart/19_intervals.md#8_chart/19_intervals::lem::ancestor_bound
+\begin{lemma}\label{lem:chart-intervals-ancestor-bound}
+In an interval $[D,B]$ of length $d=r(D)-r(B)$ the number of nodes $X$ at height $k=r(D)-r(X)$ is at most the number $G_q(d,k)$ of $k$-subspaces of $F^d$. Equality at every height is possible. Write $h_*$ for the maximum number of strict ancestors of one node, with zero allowed. Then
+\begin{equation*}
+    1+h_*\Le 16q^{\lfloor R^2/4\rfloor}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Use height in the interval, increasing from zero to $d$. It satisfies the valuation identity by Corollary~\ref{cor:chart-intervals-modular}. Call elements at heights $1$ and $d-1$ atoms and coatoms respectively.
+
+\textup{(1)}\enspace \emph{Coatoms missing an atom.} For $d\Ge1$ fix an atom $E$. At most $q^{d-1}$ coatoms fail to contain $E$. This is immediate for $d=1$. For $d\Ge2$ take $Z\Ge E$ of height two. For a coatom $Y$ missing $E$ we have $Z\vee Y=B$.
+Thus $Z\wedge Y$ has height $2+(d-1)-d=1$. It is an atom different from $E$, with at most $q$ choices by Lemma~\ref{lem:chart-boundaries-line}. Above each choice $Z\wedge Y$, in the interval ending at $B$, the element $Y$ is a coatom missing its atom $Z$. Induction gives at most $q^{d-2}$ choices per case.
+
+\textup{(2)}\enspace \emph{Counting a level.} Use induction on $d$ with the endpoints clear. Fix an atom $E$. Among nodes at height $0<k<d$, those containing $E$ number at most $G_q(d-1,k-1)$ by induction in $[E,B]$. Every other node $X$ gives a join $X\vee E$ of height $k+1$, by Corollary~\ref{cor:chart-intervals-modular}. There are at most $G_q(d-1,k)$ possible joins. For a given join, $X$ is a coatom missing $E$ below it, giving at most $q^k$ choices. The same decomposition for subspaces at a fixed line gives
+\begin{equation*}
+    G_q(d,k)=G_q(d-1,k-1)+q^k G_q(d-1,k).
+\end{equation*}
+Indeed complements of the fixed line in a given $(k+1)$-space are graphs of maps from one complement to the line. This proves the bound. With trivial kernel and $D=T(U,0)$, $\dim U=d\Le R$, the interval up to $\SL(V)$ consists exactly of the $T(U',0)$ for $U'\Le U$, since over a trivial kernel each node equals its scalar. In this order $U'$ has codimension $k$ in $U$ exactly at height $k$. Taking annihilators in $U^\vee$ gives equality at every height.
+
+\textup{(3)}\enspace \emph{Summing.} Counting ordered independent lists and dividing by the number of ordered bases gives
+\begin{equation*}
+    G_q(d,k)=q^{k(d-k)}
+          \prod_{i=1}^{k}\frac{1-q^{-(d-k+i)}}{1-q^{-i}}
+          \Le4 q^{k(d-k)}.
+\end{equation*}
+Indeed the product of denominator factors after the first is at least $1-\sum_{i\Ge2}2^{-i}=1/2$. For $k=\lfloor d/2\rfloor-a$, $a\Ge0$, the loss from $\lfloor d^2/4\rfloor$ in the exponent is $a^2$ or $a(a+1)$ according as $d$ is even or odd. Each is at least $a$. By symmetry,
+\begin{equation*}
+   \sum_{k=0}^d G_q(d,k)
+   \Le 8q^{\lfloor d^2/4\rfloor}\sum_{a\Ge0}q^{-a}
+   \Le 16q^{\lfloor d^2/4\rfloor}.
+\end{equation*}
+Finally take $B=G^\infty$ of rank zero by Lemma~\ref{lem:chart-nodes-record-terminal}.
+\end{proof}
+\fi
+
+\section{The tests on two trees}\label{sec:chart-correction}
+\ifoutline\else
+
+We give a version of the simultaneous correction of \citet[Appendices~P.9 and~Q.3]{HJSub26}. There are two rooted trees. A vertex of the \emph{component tree} labels a coordinate of a tuple. Its edges impose the equations in Definition~\ref{def:chart-tuples-tree}. A vertex of the \emph{block tree} tells us which maps we may have to read. A test uses maps along one path of blocks. There is no reason why the components of those maps should lie on one path of the component tree.
+
+Here is the situation that will arise in Chapter~\ref{ch:differences}. We want to change the map at one position in an ordered list. Some positions have already been read. We place all their readings at the root of the block tree. Two chains of subgroups account for the upper nodes of these readings. One chain follows the earlier addresses. The other follows the pointers in the component tree. After this block, the upper node can change with each new address. We need a way of keeping the previous maps while passing to each of the new blocks.
+
+% PP Pseudo-Proofs/8_chart/20_correction.md#8_chart/20_correction::def::allowance
+\begin{definition}\label{def:chart-correction-allowance}
+Assume $n\Ge100(R+1)+100$. Use a finite $p$-cover over $\SL_n(q)$ with its formal chart of cap $R$. Fix the component tree and its passing group $\cT$ as in Definition~\ref{def:chart-tuples-tree}, with height at most $j$. Take positive integers $w_0,t$ with $2w_0\Le t$. The following data specify the maps to be assigned.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item A second finite rooted tree has blocks $\delta$, root $\beta$, and one node $B_\delta$ per block. Require $r(B_\delta)+w_0\Le R$. For each child $\eta$ of $\delta$ require
+\begin{equation*}
+    B_\eta\Le B_\delta,\qquad
+    r(B_\eta)-r(B_\delta)\Le w_0.
+\end{equation*}
+\item At the root take two increasing chains of nodes starting at $B_\beta$. Call the joins of one node from each chain \emph{centers}. Refine each chain so that consecutive nodes are related by a parent edge, retaining all the old members. This may add centers. Only joins of pairs, one from each refined chain, are used.
+\item At each block there are occurrences, each labeled by a component $u$ and a node $E$. Distinct occurrences may have the same label. For every occurrence at $\delta$ require some node $C_0$ such that
+\begin{equation*}
+    B_\delta\Le C_0,\qquad E\Le C_0,\qquad
+    r(E)-r(C_0)\Le w_0.
+\end{equation*}
+At $\delta=\beta$ require that $C_0$ be a center. At later blocks it can be arbitrary. The reading is a whole map at $E$ in component $u$.
+\end{enumerate}
+A test at $\eta$ may use any occurrences on the path from $\beta$ through $\eta$ for which there is a node $Z$ below all their nodes with
+\begin{equation*}
+    Z\Le B_\eta,\qquad r(Z)-r(B_\eta)\Le t.
+\end{equation*}
+One passing tuple must represent all the readings of the test. The tuple can depend on the test. The assignment to each occurrence is made once for the entire tree. In an application the root can carry readings already made along a path leading to the correction.
+\end{definition}
+
+The rank difference allowed for a test will be $t$. The length bound in the descent lemma is a second parameter. For the common first member $B_\beta$ we allow a rank drop of $t$. For any other member of either chain we allow a drop of $w_0+1$. Thus it suffices to enlarge $t$ by at most two for the descent.
+
+% PP Pseudo-Proofs/8_chart/20_correction.md#8_chart/20_correction::def::cutoff
+\begin{definition}\label{def:chart-correction-cutoff}
+Put $t_+=\max\{t,2(w_0+1)\}$. Use $m,\tau,\eta,\ell,b$ from Definition~\ref{def:chart-gauge-parameters} and Definition~\ref{def:chart-gauge-stage} with parameters $R,j,t_+,q$, so that $\ell=2^{\lceil t_+\log q\rceil}$. The numerical parameter $\eta$ there is unrelated to a block. Put
+\begin{equation}\label{eq:chains-cutoff}
+    \rho=\lceil\log(1+j(2R+1))\rceil,\quad c_q=1+\rho+b=O\bigl((R+1)\bigl((t+1)\log(2q)+\log(2+R+j)\bigr)\bigr).
+\end{equation}
+The bound follows from~\eqref{eq:congruences-height} with $t_+$ in place of $t$. The first derived step ensures zero output or passage of an incoming edge by Lemma~\ref{lem:chart-tuples-extend-identity}. We allow $\rho$ derived steps for the entire component tree by Lemma~\ref{lem:chart-tuples-root-lift} and $b$ for descent. The latter bound uses the absolute cap in the number of stages and the local difference $t_+\Le t+2$ for the size and height of each parent list.
+\end{definition}
+\fi
+
+\section{Reaching the root readings}\label{sec:chains-centers}
+\ifoutline\else
+
+For a node $X$ we will choose a single upper node $H_X$ and allow every first step from $X$ towards $H_X$. If $X\Le Y$ implies $H_X\Le H_Y$, the two edges required at the join of two allowed parents will be present. We use this observation with an upper node defined by the members of the two chains individually. In particular we do not have to examine the set of all pairs of members.
+
+% PP Pseudo-Proofs/8_chart/20_correction.md#8_chart/20_correction::lem::centers
+\begin{lemma}\label{lem:chart-correction-centers}
+Put $\delta_X(A)=r(X)-r(X\vee A)$. Define $H_X$ as the join of $X$ with the following nodes.
+\begin{itemize}[leftmargin=1.8em]
+\item Include $B_\beta$ if $\delta_X(B_\beta)\Le t$.
+\item Include each member $A$ of either refined chain with $\delta_X(A)\Le w_0+1$.
+\end{itemize}
+Allow all parent edges from $X$ to nodes below or equal to $H_X$. Use $t_+$ of Definition~\ref{def:chart-correction-cutoff} as the length bound in Definition~\ref{def:chart-free-edges}.
+
+Write
+\begin{equation*}
+    I(B)=\{X\Le B:r(X)-r(B)\Le t\}.
+\end{equation*}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The allowed edges on the whole chart satisfy Definition~\ref{def:chart-free-edges}. They include all internal parent edges of $I(B_\beta)$. For any $B$, the internal parent edges of $I(B)$ form a system satisfying those same two conditions on $I(B)$.
+\item For every root occurrence at $E$, each $Z\in I(B_\beta)$ with $Z\Le E$ has an allowed path to $E$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The upper node.} By Corollary~\ref{cor:chart-intervals-modular}, $\delta_X(A)$ is nonincreasing in $X$. Consequently every term included at $X$ by either rule is included at $Y\Ge X$ as well. This gives $H_X\Le H_Y$. If no chain member is included by the second rule, the first gives a drop of at most $t$. Otherwise the two largest included chain members, one from each chain, suffice since both chains start at $B_\beta$. Indeed if one member qualifies, $B_\beta$ qualifies in both chains. Writing $A,A'$ for the two maxima gives
+\begin{equation*}
+      r(X)-r(H_X)=\delta_X(A)+\delta_{X\vee A}(A')
+             \Le \delta_X(A)+\delta_X(A')\Le 2(w_0+1).
+\end{equation*}
+In either case $r(X)-r(H_X)\Le t_+$.
+
+For distinct allowed parents $Y,Y'$ of $X$ we have $Y\vee Y'\Le H_X\Le H_Y,H_{Y'}$. Both required edges are parent edges by Lemma~\ref{lem:chart-boundaries-exchange} and both are allowed. On $I(B_\beta)$ the first rule includes all internal parent edges. In any $I(B)$ the constant upper node $B$ gives the same two properties since the join of two internal parents stays in $I(B)$ and $t\Le t_+$.
+
+\textup{(2)}\enspace \emph{A path to each reading.} Write $C_0=A_1\vee A_2$ for a center of the occurrence with $A_i$ in chain $i$. Suppose $Z\Le X<E$. We show $E\wedge H_X>X$, which gives an allowed parent below or equal to $E$. The meet exists by Lemma~\ref{lem:chart-intervals-meet} since $X$ lies below both nodes.
+
+Suppose to the contrary that $E\wedge H_X=X$. For any $A\Le C_0$ with $A\Le H_X$ we then have $E\wedge(X\vee A)=X$. By Corollary~\ref{cor:chart-intervals-modular},
+\begin{equation*}
+    \delta_X(A)=r(E)-r(E\vee A)\Le r(E)-r(C_0)\Le w_0.
+\end{equation*}
+Start at $B_\beta$, which lies in $H_X$ by the first rule since $Z\in I(B_\beta)$ and $Z\Le X$. Indeed $\delta_X(B_\beta)\Le\delta_Z(B_\beta)=r(Z)-r(B_\beta)\Le t$. Going up either chain as far as $A_i$, each next member raises $\delta_X$ by at most one by Lemma~\ref{lem:chart-boundaries-exchange}. Hence it too lies in $H_X$ by the second rule. This gives $E\Le C_0\Le H_X$, a contradiction. Thus there is a step whenever $Z\Le X<E$. Each step lowers rank by one, so we reach $E$ after $r(Z)-r(E)$ steps.
+\end{proof}
+
+The two terms in $t_+$ come from separate requirements of this lemma. Each can be attained. To see this, use the interval of Lemma~\ref{lem:chart-intervals-ancestor-bound} with trivial kernel, identified with the subspace lattice of $U^\vee$. We take $R$ large enough for the nodes used below and for the margin $w_0$ at the root.
+
+If $\dim U=t$ and $B_\beta$ is the top, all edges from the bottom to the lines are internal to $I(B_\beta)$. Their upper endpoints generate the top. A common upper node therefore requires a drop of $t$.
+
+Next take the bottom as $B_\beta$ and put
+\begin{equation*}
+               U^\vee=P\oplus Q,\qquad \dim P=\dim Q=w_0+1.
+\end{equation*}
+Use a complete flag in each summand as one of the two chains. Both $P$ and $Q$ are centers, by pairing the last member of one chain with the first member of the other. In each summand take the lines of a basis as the nodes of root occurrences. Each has codimension $w_0$ in its center. From $Z=B_\beta$ the only path to a given line consists of its one parent edge. These edges together require the whole space as an upper bound, a drop of $2(w_0+1)$. Figure~\ref{fig:two-flags} illustrates the case $w_0=1$.
+\begin{figure}[htbp]
+    \centering
+    \input{figures/two-flags}
+    \caption{Four required parent edges at the bottom. The lines $L_1,L_2$ span $P$, and $M_1,M_2$ span $Q$. The dashed inclusions up to the common upper bound have length two.}
+    \label{fig:two-flags}
+\end{figure}
+
+The same proof works for $h\Ge1$ chains starting at $B_\beta$ and centers formed from one member of each chain. Use $\max\{t,h(w_0+1)\}$ as the length bound. The join of the qualifying maxima has drop at most $h(w_0+1)$ by successive applications of Corollary~\ref{cor:chart-intervals-modular}. If $E\wedge H_X=X$, the argument up each chain still puts its designated member in $H_X$. Taking $h$ independent summands in the example gives the corresponding lower bound for this path requirement.
+\fi
+
+\section{Keeping earlier readings}\label{sec:chains-inheritance}
+\ifoutline\else
+
+In the first block we will have a table of words on the whole chart. In later blocks we will only have a table on $I(B_\delta)$. A subgroup $E$ at which a map has been read need no longer be in this set. Its meet with $B_\delta$ will be there. On passing to a child we keep the old words on the intersection of the two sets, which suffices for all previous readings.
+
+% PP Pseudo-Proofs/8_chart/20_correction.md#8_chart/20_correction::lem::inheritance
+\begin{lemma}\label{lem:chart-correction-inheritance}
+Fix a component $v$ with its subtree group $\cT_v$ and a single surjection $\theta:\cF\to\cT_v$ with $\cF$ free. For a word $w$ write $g(w)\in\cT$ for the extension by identities of $\theta(w)$. Denote full preimages by tildes as in Lemma~\ref{lem:chart-free-descent}, and use~\eqref{eq:chains-cutoff} throughout.
+
+Suppose that for each allowed edge $X\to Y$ of Lemma~\ref{lem:chart-correction-centers} the words $w_X$ on the original chart satisfy
+\begin{equation*}
+    w_Y^{-1}w_X\in\Psi_{\tau-r(X)}(\widetilde K_Y).
+\end{equation*}
+Use the map of $g(w_E)$ at each root occurrence labeled by $(u,E)$, in its component $u$.
+
+These root readings extend to an assignment passing every test of Definition~\ref{def:chart-correction-allowance}. The tuple for each test can have its entire initial output zero and be the identity outside the subtree of $v$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Inheritance at one child.} At block $\delta$ we keep words $w_X^\delta$ on $I(B_\delta)$ with the indicated congruences on all internal parent edges. Start with the given table restricted to $I(B_\beta)$ by Lemma~\ref{lem:chart-correction-centers}. As in Lemma~\ref{lem:chart-free-descent} the congruences hold along every upward path of internal edges. In particular if $X\Le Y$ in this region, then for every component $u$,
+\begin{equation*}
+    g(w_Y^\delta)_u^{-1}g(w_X^\delta)_u\in C\cap Y.
+\end{equation*}
+Here $C$ is the normal subgroup used for whole maps. This follows by projecting $\widetilde K_Y$ and applying Lemma~\ref{lem:chart-tuples-extend-identity}.
+
+At a child $\eta$ retain the parent's table on
+\begin{equation*}
+    I(B_\eta)\cap I(B_\delta).
+\end{equation*}
+This intersection is upward closed in $I(B_\eta)$ since $B_\eta\Le B_\delta$. Indeed for $X$ in the intersection and $X\Le Y\Le B_\eta$ we have $r(Y)-r(B_\delta)\Le r(X)-r(B_\delta)\Le t$. Every internal edge there already satisfies the congruence. By Lemma~\ref{lem:chart-correction-centers} and Lemma~\ref{lem:chart-free-descent}, extend the words to all of $I(B_\eta)$, using the same free group, stages and bound $t_+$. Copying words on the intersection leaves their absolute ranks and hence their stages unchanged. Perform this construction separately for each child. A node outside the intersection can have different words in two branches, since a test visits only one branch.
+
+\textup{(2)}\enspace \emph{A reading through any later block.} For an occurrence at $\gamma$ with label $(u,E)$ and a descendant block $\eta$, allowing $\eta=\gamma$, use
+\begin{equation*}
+    E_\eta=E\wedge B_\eta.
+\end{equation*}
+The upper node $C_0$ at $\gamma$ contains $B_\eta\Le B_\gamma$ and $E$. The existence and rank bound in Lemma~\ref{lem:chart-intervals-meet} apply since
+\begin{equation*}
+    r(B_\eta)+r(E)-r(C_0)\Le r(B_\eta)+w_0\Le R.
+\end{equation*}
+Thus $r(E_\eta)-r(B_\eta)\Le w_0$. We have $E_\eta\in I(B_\eta)$ since $w_0\Le t$. For $\gamma\ne\beta$ assign the map of $g(w^\gamma_{E_\gamma})$ \emph{at $E$} in component $u$. For $\gamma=\beta$ this rule gives the prescribed map too. Indeed there is an allowed path from $E_\beta$ to $E$ by Lemma~\ref{lem:chart-correction-centers}, so multiplication of edge differences gives agreement at $E$.
+
+On passing from a block $\delta$ at or below $\gamma$ to its child $\eta$ we have
+\begin{equation*}
+    E_\eta\Le E_\delta,\qquad
+    r(E_\eta)-r(B_\delta)\Le 2w_0\Le t.
+\end{equation*}
+The first inclusion follows because $E_\eta$ is below both $E$ and $B_\delta$. The second bound adds the change of the upper node to the distance from $E_\eta$ to $B_\eta$. Hence $E_\eta$ lies in the intersection, so its word is inherited. In the parent table the path from $E_\eta$ to $E_\delta$ gives agreement at $E_\delta$, and therefore at $E$ by Lemma~\ref{lem:chart-maps-composition}. It follows by induction that $g(w^\eta_{E_\eta})$ reads the originally assigned map at $E$.
+
+\textup{(3)}\enspace \emph{One tuple per test.} At endpoint $\eta$ choose the node $Z\in I(B_\eta)$ of the test. For every occurrence in it we have $Z\Le E_\eta$ since $Z\Le E$ and $Z\Le B_\eta$. By the internal congruences and part 2, the single tuple $g(w_Z^\eta)$ gives all the requested whole maps. By Lemma~\ref{lem:chart-tuples-extend-identity} it has the required zero output and is the identity outside the subtree. The same argument applies to an empty test.
+\end{proof}
+\fi
+
+\section{Changing one map}\label{sec:chains-correction}
+\ifoutline\else
+
+We now change a single map by a loop in the group $W_\Delta(U;J)$ of Definition~\ref{def:chart-tuples-loop}. We must preserve some earlier maps. We call the corresponding occurrences protected. In the component subtree where we make the change, we prescribe the identity word at every node containing a protected one.
+
+% PP Pseudo-Proofs/8_chart/20_correction.md#8_chart/20_correction::thm::correction
+\begin{theorem}\label{thm:chart-correction-correction}
+Use the trees of Definition~\ref{def:chart-correction-allowance} and the cutoff $c_q$ in~\eqref{eq:chains-cutoff}. At the root of the block tree fix an occurrence labeled by $(v,\Delta)$. Use $U$ and an intersection $J$ at this key as in Definition~\ref{def:chart-tuples-loop}. Specify any collection of protected root occurrences. Let $\cY$ be the upward closure in the full chart of their nodes from components in the subtree rooted at $v$. Suppose
+\begin{equation*}
+    E\Ge\Delta,\quad E\in\cY
+                \quad\Longrightarrow\quad J\Le E.
+\end{equation*}
+For every $w\in W_\Delta(U;J)^{[c_q]}$ there is an assignment of whole maps to all occurrences with these properties.
+\begin{itemize}[leftmargin=1.8em]
+\item At the selected occurrence it fixes the name and represents $w$.
+\item It is the identity at the protected occurrences and in all components outside the subtree at $v$.
+\item For each test of Definition~\ref{def:chart-correction-allowance}, some passing tuple represents all its assigned maps and has entire initial output zero.
+\end{itemize}
+The assignment may depend on the protected collection and on $w$. The same cutoff works for all of them.
+\end{theorem}
+
+\begin{proof}
+If $w=1$ use identity maps. Otherwise $\Delta\notin\cY$, since $J\Le\Delta$ would give $U\cap J\cap N_G(\Delta)=U\cap\Delta$ and hence a trivial quotient. Use $\cT_v$ of Definition~\ref{def:chart-tuples-subtree} with root subgroup $U^{[1]}$. Lift $w$ to $b_0\in B_\Delta(U;J)^{[c_q]}$ by surjectivity on derived groups. Since $c_q=1+\rho+b$ and $\rho_v\Le\rho$, by Lemma~\ref{lem:chart-tuples-root-lift},
+\begin{equation*}
+    b_0\in \operatorname{pr}_v\bigl((K_J)^{[b]}\bigr).
+\end{equation*}
+Choose a free epimorphism $\theta:\cF\to\cT_v$. As $\widetilde K_J$ maps onto $K_J$, take $f\in(\widetilde K_J)^{[b]}$ mapping to $b_0$ at $v$.
+
+Prescribe the word $1$ on $\cY$ and $f$ on $\{D:D\Ge\Delta\}\setminus\cY$. The union is upward closed. The value at $\Delta$ is $f$. We verify the congruences even for every comparable pair in this union. For two comparable prescribed nodes $D<E$ with different words the lower one has word $f$ and the upper one lies in the intersection $\cY\cap\{E:E\Ge\Delta\}$. Thus $J\Le E$, so $K_J\Le K_E$ and the same inclusion holds for their full preimages. The required congruence follows from
+\begin{equation*}
+    f\in(\widetilde K_E)^{[b]}
+         \Le\Psi_\tau(\widetilde K_E)
+         \Le\Psi_{\tau-r(D)}(\widetilde K_E),
+\end{equation*}
+by Lemma~\ref{lem:chart-gauge-stage}. Equal words need no check. Apply Lemma~\ref{lem:chart-free-descent} on the edges of Lemma~\ref{lem:chart-correction-centers}. The word at $\Delta$ is still $f$, and every protected root occurrence in the component subtree has word $1$. Reading the extended tuples gives the first two conclusions at the root by Lemma~\ref{lem:chart-tuples-extend-identity}. Apply Lemma~\ref{lem:chart-correction-inheritance} for all later blocks and all tests. Each later individual reading is from a tuple extended by identities as well, so the entries outside the component subtree are still identities.
+\end{proof}
+
+The depth of the block tree does not enter~\eqref{eq:chains-cutoff}. Passing to a child retains the same stages. In the next part we study the linear conditions imposed by comparing maps up to a single abelian quotient. Which relations among them already follow from those on small sets of positions?
+\fi

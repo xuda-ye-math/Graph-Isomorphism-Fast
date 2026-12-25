@@ -1,0 +1,308 @@
+\chapter{Affine transport on the retained positions}\label{ch:affine}
+\ifoutline\else
+In Chapter~\ref{ch:weights} we replaced a vector by its evaluations on a family of subspaces of the extended dual. We now want to compare such vectors under an affine action. We will solve the problem at one prescribed pair of slots, for the actual translations from the current comparison. The result is a table of allowed maps for the positions of the slots.
+
+When the second projection is fine, Chapter~\ref{ch:core} already gives the required comparison of a whole table. This will let us impose a string condition under a medium group, by means of the generated case of Chapter~\ref{ch:state}. In turn, medium strings will be useful in solving the position problem for a medium second projection. At the end of the chapter we prepare the elementary abelian case of this last calculation.
+
+Thus our first goal is narrower than the comparison of arbitrary position tables. We must prove that all their individual entries can be computed before we use any comparison of the whole table.
+\fi
+
+\section{Comparing affine points by their displacements}\label{sec:coefficients-ascent}
+\ifoutline\else
+
+To pass from the linear comparisons to affine transport we use the residual displacements of \citet[Appendix~L.5]{HJSub26}. Applying the fourth-power tests directly to affine points would require transporting terms involving the offsets. Displacements between points transform by the linear part.
+
+There are two successive restrictions to distinguish. When we pass to the next affine fiber we select a new simple linear quotient for the actual subgroup left by the completed answer. Within a comparison on this one quotient we may restrict the allowed coset many times while keeping its ambient simple direction and its tags.
+
+Fix the alignment of Definition~\ref{def:coefficients-residual-aligned}. On the effective image $J$ the group $R$ from Lemma~\ref{lem:coefficients-residual-effective} will play two roles. Its quotient is fine, and it has a short list of generators closed under conjugation by $J$. For a simple direction either this group fixes every vector linearly or its generators detect the difference between any two distinct points.
+
+% PP Pseudo-Proofs/7_coefficients/12_ascent.md#7_coefficients/12_ascent::lem::simple
+\begin{lemma}\label{lem:coefficients-ascent-simple}
+Let $H$ be the full current allowed subgroup in the alignment. Take the simple quotient $V$ for this subgroup, with any induced affine offsets. Its affine point comparison is available with full preimages at the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Reduction to the fixed space.} Use Lemma~\ref{lem:coefficients-residual-effective}. If the translation kernel is transitive, Lemma~\ref{lem:interfaces-cover-translations} completes the calculation by a zero-dimensional quotient. Otherwise use the descended affine action of $J$ on $V$, writing its linear part as $\rho$. The linear action of its normal subgroup $R$ has invariant space $V^R$ stable under $\rho(J)$. By simplicity this is $V$ or zero.
+
+\textup{(2)}\enspace \emph{All fixed.} If $V^R=V$, the linear action factors through $Q=J/R$, which is fine. Every element of $R$ acts on the affine space by a translation, and $R$ is perfect by Proposition~\ref{thm:basics-residual-residual}. Thus the homomorphism to the translation group is trivial. In particular Proposition~\ref{thm:coefficients-centralizer-terminal} applies with $M=1$, the retained cover $\widehat H$ and the inherited linear witness. This branch can use the given affine offsets as they stand.
+
+\textup{(3)}\enspace \emph{Zero fixed space.} On the companion compact projection $\widehat C$ take the conjugacy lists generating $R$ from Proposition~\ref{thm:basics-residual-residual}. Denote their union by $\cS$. Take the image of $R\times1\Le\Gamma_H$ in $J$, and use each member of the union as a tag via this normal copy of $R$. This is $J$-invariant because conjugation on that copy is exactly through $\widehat C$. We have
+\begin{equation*}
+    |\cS|\Le 2^{U^{O_A(1)} k}.
+\end{equation*}
+For $v\in V$ define the label at $s\in\cS$ by $\partial_s(v)=s v-v$, using the genuine affine action. For any $j\in J$,
+\begin{equation*}
+    \partial_{j s j^{-1}}(j v)=\rho(j)\,\partial_s(v),\qquad
+    \partial_s(v)-\partial_s(w)=(\rho(s)-1)(v-w).
+\end{equation*}
+For the first identity expand
+\begin{equation*}
+      j(sv)-jv
+           =\bigl(\rho(j)(sv)+d(j)\bigr)-\bigl(\rho(j)v+d(j)\bigr),
+\end{equation*}
+where $d(j)$ is the attained offset. It cancels for every $s$. The second identity follows by subtracting the two displacements, so the offset of $s$ cancels. Consequently the comparison is linear on each displacement and is exact. In fact if $j$ transports all displacements then $\partial_t(jv)=\partial_t(w)$ for every $t\in\cS$. Thus $jv-w\in V^R=0$ since $\cS$ generates $R$. The converse is the first identity.
+
+Apply Corollary~\ref{cor:coefficients-sweeps-tagged} on the full effective image of bounded log order. The action on pairs is
+\begin{equation*}
+                 (s,z)\longmapsto(jsj^{-1},\rho(j)z).
+\end{equation*}
+First align the conjugacy tags. The comparisons of the second entries use Proposition~\ref{thm:coefficients-tensors-linear} with the \emph{same} ambient group $J$ and the restricted subcosets aligning the tags. This uses simplicity of $V$ for $J$ only. The log charge of each list calculation is $O_A(k^2/x)$ and the nesting is bounded.
+
+\textup{(4)}\enspace \emph{Restoring the groups.} In all cases lift the full solution groups through the maps of Lemma~\ref{lem:coefficients-residual-effective} and project to $H$ by Proposition~\ref{thm:basics-groups-operations}. The projected sets are exact since every actual affine action came from $H$, and every member of $H$ had a genuine lift. The same argument applies to the two self-comparisons.
+\end{proof}
+
+For example, take the affine involution $s:v\mapsto -v+b$ over an odd prime field. Its displacement is $b-2v$. Changing the origin changes the displayed offset $b$, yet for corresponding points the displacement is unchanged. In this example one displacement determines the point. In the preceding proof it is the whole family of displacements that does so when $V^R=0$.
+\fi
+
+\section{Aligning the slots and assembling their maps}\label{sec:affine-aligned}
+\ifoutline\else
+
+The group left by a tag alignment need not preserve the slot used as the representative of its orbit. To avoid imposing an extra condition on the current affine fiber we move the permutation cover to the source tag. All offsets and support tests can then be used at the attained subgroup itself.
+
+% PP Pseudo-Proofs/7_coefficients/12_ascent.md#7_coefficients/12_ascent::lem::aligned
+\begin{lemma}\label{lem:coefficients-ascent-aligned}
+Use a slot from Lemma~\ref{lem:coefficients-slots-prepare} for $B=\ker(G\to C)$. In either affine task of Definition~\ref{def:interfaces-contracts-comparison} the complete transport of a value at this slot to a value at another specified slot is computable in any allowed subcoset, at the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Identifying the slots.} Use the explicit action on tags to find the permitted tag maps. On success use a permitted representative to pull the target back, including its translation from Definition~\ref{def:coefficients-slots-slot}. If the source tag is $tG'$ and its space is $tY$, the remaining subgroup lies in $tG't^{-1}$. Here $Y,D',G'$ refer to the orbit representative as in Definition~\ref{def:coefficients-residual-aligned}.
+
+Fix any lift $\hat t\in D$ of $t$. Use
+\begin{equation*}
+               D'_t=\hat tD'\hat t^{-1},\qquad
+               G'_t=tG't^{-1}.
+\end{equation*}
+Take the maps of Lemma~\ref{lem:coefficients-slots-companion} on $D'_t$ by applying the original maps to $\hat t^{-1}d\hat t$ for $d\in D'_t$. To read the old compact projection compose its former readout with conjugation by the image of $t$ in $C$. All kernels and order bounds are preserved. Use the following map on forms.
+\begin{equation*}
+    \theta_t:(tY)^*\longrightarrow Y^*,\qquad
+    (\theta_t v)(f)=v(tf).
+\end{equation*}
+It intertwines the linear actions. Indeed, for $h\in G'_t$, writing $\rho_t$ and $\rho_0$ for the actions on the two spaces of forms, we have
+\begin{equation*}
+ \bigl(\theta_t\rho_t(h)v\bigr)(f)
+                 =v(h^{-1}tf)
+                 =\bigl(\rho_0(t^{-1}ht)\theta_t v\bigr)(f).
+\end{equation*}
+Use the transported companion for the linear factorization and keep the offsets of the actual source slot. The element $t$ need not preserve the current affine fiber or belong to the current subcoset.
+
+\textup{(2)}\enspace \emph{Current simple quotients.} Pass to prime coordinates and apply the simple option of Lemma~\ref{lem:interfaces-cover-successive}. At every quotient use the attained subgroup $H$ and its full preimage in $D'_t$. By Lemma~\ref{lem:interfaces-cover-inherit} the linear module at that step is a subquotient of the original module with the indicated duals and scalar changes. In particular, if that module came from a quotient of row spaces, we can use the support bound on that quotient or its dual for this subgroup. The new offsets do not enter the linear support test.
+If the original compact projection is medium then so is every companion compact projection, since its kernel over the original projection is fine. In this case there are no heavy factors. Otherwise the support input is used on this actual $H$, by Lemma~\ref{lem:coefficients-residual-weights}.
+Thus Lemma~\ref{lem:coefficients-ascent-simple} is applicable with all the offsets on this new affine fiber.
+
+\textup{(3)}\enspace \emph{Lifting the answers.} After each completed simple comparison restrict the real subgroup, restoring the representative as in Lemma~\ref{lem:interfaces-cover-successive}. The current compact image and the simple module may change. The same $D'_t$ covers the full sequence of subgroups by taking preimages. Keep the original witnesses and the same slot. At the end restore the permitted representative of the initial tag alignment. There are at most the initial prime dimension many such steps on either homogeneous side and on the cross.
+The number of calls therefore multiplies the cost by at most a polynomial in the explicit dimensions. Each subgroup is recompressed on the starting domain. Kernels and matrices are obtained from those domains and the original maps, and all coordinates of current subspaces can be kept as bases in the original slot. This avoids any increase in the polynomial exponent with the number of quotients.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/12_ascent.md#7_coefficients/12_ascent::thm::positions
+\begin{proposition}\label{thm:coefficients-ascent-positions}
+Each affine operation of Definition~\ref{def:interfaces-contracts-comparison} reduces to prescribed-position operations using the same bounds on the two coordinates as in that affine operation. This takes polynomially many position calls on retained domains of fixed power and additional work within Definition~\ref{def:interfaces-contracts-sizes}.
+\end{proposition}
+
+\begin{proof}
+Twist the allowed coset to its subgroup and use this initial group $G$ with its actual projections. The subgroup $B=\ker(G\to C)$ is fine by the second-coordinate bound in the first task and by hypothesis in the third task. Its preimage on the supplied witness cover is fine by the section rule for extensions. Apply Lemma~\ref{lem:coefficients-slots-prepare}.
+Use the resulting grades as a fixed flag in Lemma~\ref{lem:interfaces-cover-successive}. The group which remains at a grade can be a proper subgroup of $G$.
+
+At this grade the position set consists of the retained tags. Its values are the source and target evaluations as linear forms at those tags. The affine offsets act by the genuine formula of Definition~\ref{def:coefficients-slots-slot} with the offsets induced by the previous fiber. Compute every pair table entry by Lemma~\ref{lem:coefficients-ascent-aligned} in this attained group.
+Use both sets of values, including entries between values on the same side. All pair maps come from the acting group and are the full transporters, so the identity, inverse and composition laws hold. For example, for a source value $v_i$ at slot $i$ and a target value $w_j$ at slot $j$, the entry at the attained group $H$ is
+\begin{equation*}
+        \{h\in H:hi=j,\ h v_i=w_j\}.
+\end{equation*}
+Here $h v_i$ includes the displacement at $j$. The entry is empty for positions in different orbits. Even when $i,j$ refer to the same subspace, the tag condition $hi=j$ is required.
+
+The prescribed-position test requires \emph{one} element of the attained group to satisfy the appropriate table entry at every tag. This enforces precisely the entire grade equation, because the evaluations separate rational points even when the chart fields of different components differ. The position set for one grade is bounded by $2^{O_A(k)}$. The number of grades and pairs is polynomial in the original description and the retained degree.
+Recompress after each grade on the original domains and pull back all answers, as in Proposition~\ref{thm:basics-model-answer}. Table entries place no further copies of the group on the retained domains. Their generators can be stored on the same initial domains throughout. Failures of a cross constraint do not suppress either initial homogeneous run.
+This proves the reduction and its cost.
+\end{proof}
+\fi
+
+\section{A fine second projection}\label{sec:coefficients-fine}
+\ifoutline\else
+
+The first affine operation of \citet[Appendix~L.5]{HJSub26} has a fine second coordinate. Its prescribed-position calls therefore fit the mixed width estimate already available for that coordinate. This lets us solve it before we have a string comparison for arbitrary medium groups.
+
+% PP Pseudo-Proofs/7_coefficients/13_fine.md#7_coefficients/13_fine::cor::fine
+\begin{corollary}\label{cor:coefficients-fine-fine}
+The first operation of Definition~\ref{def:interfaces-contracts-comparison} is available at the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{corollary}
+
+\begin{proof}
+Apply Proposition~\ref{thm:coefficients-ascent-positions}. Every second projection in its prescribed-position calls is fine, so it satisfies the alternating bound. For the width in \eqref{eq:mixed-width} take
+\begin{equation*}
+      D=\max(6,\lceil 2^{\eta k}\rceil),\qquad
+      M=\max(2,\lceil 2^{D_{\mathrm{cut}}k^2/x^2}\rceil),
+             \qquad R=1.
+\end{equation*}
+Indeed each alternating composition factor embeds in $\Sym(D)$, and each other nonabelian composition factor has order at most $M$. Hence
+\begin{equation*}
+    h=O(1+\eta k+\sqrt{D_{\mathrm{cut}}}\,k/x)=O(k/x),
+\end{equation*}
+at the polynomial floor. Apply Proposition~\ref{thm:core-mixed-occupied} to the complete tables with reciprocal accuracy $s=\lceil x\rceil$. Their retained degree parameter $n_0$ has $\log n_0=O_A(k)$, so the log cost outside the input polynomial is
+\begin{equation*}
+    k^2/s+O(h\log n_0)=O_A(k^2/x).
+\end{equation*}
+The polynomial number of calls and the retained domain factors preserve the bound. At a pair equation the companion compact projection has a fine kernel over the attained compact image. It is therefore medium, so no heavy support hypothesis enters.
+\end{proof}
+\fi
+
+\section{String comparison under a medium group}\label{sec:coefficients-generated}
+\ifoutline\else
+
+We follow the order of \citet[Appendix~M]{HJSub26} in passing from the first affine problem to medium strings. First we solve the case of a specified fine kernel over a medium compact image. Then we reduce ordinary medium strings to these inputs. Both steps allow arbitrary supplied actions on retained domains. There will be no use of a support bound from a row problem.
+
+% PP Pseudo-Proofs/7_coefficients/14_generated.md#7_coefficients/14_generated::thm::generated
+\begin{proposition}\label{thm:coefficients-generated-generated}
+On a faithful retained permutation domain let $K\triangleleft E$ be fine and given by generators. Suppose $E/K$ has a specified faithful retained medium compact action with order coefficient $c$ bounded by a fixed polynomial in $x$. On any supplied retained action of $E$ one can compare strings in any allowed subcoset at the cost in Definition~\ref{def:interfaces-contracts-sizes} with a polynomial scale floor in $2+x+c$.
+\end{proposition}
+
+\begin{proof}
+Undo the coset representative and keep the true remaining group $E'$ with kernel $E'\cap K$ on the indicated compact projection. This intersection is found by Proposition~\ref{thm:basics-groups-operations}. The image of $E'$ in $E/K$ has the stated bounds on the same faithful domain. Its kernel is fine by heredity of the section conditions. This gives exactly the generated input of Definition~\ref{def:interfaces-model-entry} with trivial second coordinate. In particular, no recognition of $K$ as the group preserving a list of predicates is needed.
+
+Use Corollary~\ref{cor:literal-state-medium}. At every generated reference the comparison uses the current permitted group itself as its envelope. In the notation of Definition~\ref{def:interfaces-model-system} this gives $\Gamma^\circ=\Gamma$, $B=A_0$ and $T=V$, with $B$ taken on the entire shared map. Here $T,V$ are the envelope and actual kernels over the top, while $B,A_0$ are their respective kernels on the shared movement. Thus there is no discrepancy of two translation images to be supplied from earlier references. The equality $B=A_0$ still allows a nontrivial linear action.
+The quotient by the actual translations of $A_0$ in the cited comparison is used only at a grade on which its linear action is trivial. The other grades are compared by the stated group and incidence calculations there. In particular an earlier normalization is preserved by using the actual attained kernel on every restart.
+
+The remaining hypothesis about affine transport in Corollary~\ref{cor:literal-state-medium} is supplied by Corollary~\ref{cor:coefficients-fine-fine}. In each such call the first projection is a subgroup of the given medium compact group. The additional actions at fixed positions give a fine second projection on retained alphabets.
+The prescribed tables in this generated computation use Proposition~\ref{thm:core-mixed-occupied} with that fine second projection, so the width term on each retained test is $O_A(k^2/x)$ as in Corollary~\ref{cor:coefficients-fine-fine}. Thus the generated comparison has its required operations, with no use of ordinary medium strings or of general compact-by-medium positions.
+
+The retained degrees and the count and auxiliary sizes of the generated calls are those of Corollary~\ref{cor:literal-state-medium}. To see how the floor suffices, let $P$ be the fixed polynomial bounding the coefficient of $k\log(2+k)$ in the log overhead. For $k$ sufficiently large,
+\begin{equation*}
+      P(2+x+c)k\log(2+k)
+            \Le 2P(2+x+c)k^{3/2}
+            \Le k^2/x,
+\end{equation*}
+provided $\sqrt{k}\Ge 2xP(2+x+c)$. The fixed costs of the completed calls add over the traversal, whose log size is included in that overhead.
+The answer remains on $E'$ with the full real preimages. Restore the original representative by Proposition~\ref{thm:basics-model-answer}, including independent self-comparisons.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/14_generated.md#7_coefficients/14_generated::thm::strings
+\begin{proposition}\label{thm:coefficients-generated-strings}
+A medium group given on a faithful retained domain admits full string comparison on every specified retained action. For two such groups one can intersect their cosets on a common retained domain with all preimages. Both have the cost in Definition~\ref{def:interfaces-contracts-sizes} with a polynomial scale floor in $2+x$.
+\end{proposition}
+
+\begin{proof}
+For string transport start Theorem~\ref{thm:core-stars-driver} in generated mode with $u=\gamma=1/x$, reciprocal accuracy $s=x$ and both $E$ and $K$ equal to the given medium group. After undoing an allowed representative one can use its subgroup in the same way. The initial top is trivial, as required in Definition~\ref{def:core-stars-terminals}, and the alternating bound holds because the group is medium. Each promoted compact action is an image of an actual subgroup of the starting group and therefore stays medium.
+In every terminal the kernel is fine and the quotient is supplied on a faithful retained domain with log order $O_A(x^4 k^2)$. Hence Proposition~\ref{thm:coefficients-generated-generated} supplies exactly this terminal, including under its allowed cosets.
+
+There are at most $2^{O_A(x^4 k)}$ such calls on inputs of polynomial retained size apart from the original data. In the logarithm the extra $O_A(x^4 k)$ is $O_A(k^2/x)$ for $k\Ge x^5$. The scale floor of each terminal is still polynomial in $2+x$ since $c=O_A(x^4)$. The traversal itself has the same bound by Theorem~\ref{thm:core-stars-driver}.
+
+For an intersection of two cosets on a common retained domain $\Omega$, take independent copies on $\Omega_1,\Omega_2$ and compare the diagonal string on $\Omega_1\times\Omega_2$ to itself. This is the indicator of
+\begin{equation*}
+                \{(i,i):i\in\Omega\}.
+\end{equation*}
+The direct product of the two groups is medium by the condition on sections. Transport the diagonal to itself under the product coset. Indeed $(g_1,g_2)$ sends $(i,i)$ to $(g_1i,g_2i)$, which lies on the diagonal for every $i$ exactly when $g_1=g_2$. Projecting the successful pairs gives the required intersection.
+Lift all kernels as in Proposition~\ref{thm:basics-model-answer}. The square of a retained degree still has the required size.
+\end{proof}
+\fi
+
+\section{The children of an elementary prefix}\label{sec:coefficients-marginal}
+\ifoutline\else
+
+In the affine marginal step of \citet[Appendix~M]{HJSub26}, several rows can carry labels with the same prefix. A refinement of the prefix through an elementary abelian chief layer assigns each such row a child vector. We want to expose just the values taken by these vectors at each slot. The \emph{marginal} at a prefix and a slot is the multiset of those values, counted over the rows there.
+
+Each prefix has its own permutation witness copy for the linear maps of its child coordinates. The affine offsets continue to come from the original prefix changes. This distinction lets a single marginal be compared before we impose the assignments to individual rows.
+
+% PP Pseudo-Proofs/7_coefficients/15_marginal.md#7_coefficients/15_marginal::def::level
+\begin{definition}\label{def:coefficients-marginal-level}
+Let $L$ be a medium permutation group on a faithful retained set, and let $U_0\Le L$ be a subgroup defining coset labels $aU_0$. Here we take the denominator of the initial coset refinement to be trivial. At a level of Definition~\ref{def:basics-implicit-refinement} write $W$ for the current group between $L$ and $U_0$, and $D/E$ for the indicated $W$-chief factor. Assume $S=D/E$ is elementary abelian of characteristic $p$.
+Thus $W=D U_0$ and $E U_0<W$. The subgroup $(U_0\cap D)E/E$ is proper and is invariant under $U_0$ and $D$. It is therefore normal in $W/E$ and zero by minimal normality of $S$. We can take the refining subgroup in $S$ to be zero. The next group in the chain is $E U_0$. In particular
+\begin{equation*}
+           D\cap E U_0=E(D\cap U_0)=E.
+\end{equation*}
+Thus $D$ acts transitively on the left cosets of $E U_0$ in $W$ and their set identifies with $D/E$.
+
+Use a retained set of occupied prefixes $\beta=a_\beta W$ with chosen representatives. An attained subgroup $L_0\Le L$ permutes this set. For $g\in L_0$ set
+\begin{equation*}
+    w_\beta(g)=a_{g\beta}^{-1}g a_\beta\in W.
+\end{equation*}
+The child coset $a_\beta h E U_0$ with $h\in D$ has vector $v=hE\in S$. Write $r$ for the conjugation action of $W$ on $S$. Decompose $w_\beta(g)=d u$ with $d\in D$ and $u\in U_0$. Since
+\begin{equation*}
+    g a_\beta h E U_0
+    =a_{g\beta}d(uhu^{-1}) E U_0,
+\end{equation*}
+the transition on child vectors in additive notation is
+\begin{equation*}
+    v\longmapsto r(w_\beta(g))v+\bar d.
+\end{equation*}
+The element $\bar d=dE$ is independent of the decomposition because $(U_0\cap D)E/E=0$. The linear part is correct since $D$ acts trivially on $S$. These maps compose as the actual transitions on the cosets.
+\end{definition}
+
+Take $L=\Sym(3)$, $D=\Alt(3)$, $E=1$ and $U_0=\Stab_L(1)$. We may take $W=L$ and $a_\beta=1$. With $c=(1\,2\,3)$ and $u=(2\,3)$ the three children correspond to $c^iU_0$ for $i\in\F_3$. The move $c^j u$ has transition $i\mapsto j-i$. All three choices of $j$ give the same linear part. The coset move determines the offset.
+
+% PP Pseudo-Proofs/7_coefficients/15_marginal.md#7_coefficients/15_marginal::lem::copies
+\begin{lemma}\label{lem:coefficients-marginal-copies}
+There is a medium permutation cover $\widetilde L_0\to L_0$ on a retained domain. It acts on a retained set of tags consisting of a prefix and a slot for $S$. Its affine value maps are compatible with all the child transitions. The values of a child at all slots determine its vector.
+After aligning one tag, the linear action there factors through a supplied joint image with a medium compact coordinate and a fine coordinate. Its linear image has log order $O_A(k^2)$ and it has the original permutation witness on the preimage.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:interfaces-cover-cover} on the actual permutation group $W$ and chief factor $S$. This gives $X_0\Le W$ with $r(X_0)=r(W)$ and a nilpotent kernel $N_0$ on $S$. In particular $S$ is simple for $X_0$ and has an explicit witness on the same alphabet. A prime divisor of $|W|$ is at most the faithful degree, so $p$ is within the retained bound.
+
+At every prefix put an identified copy of this alphabet. Take a generator $g$ of $L_0$ on its original action, and use between $\beta$ and $g\beta$ any $x_\beta\in X_0$ with matrix $r(w_\beta(g))$. Include also the independent groups $N_0$ at the copies. In fact, writing $I$ for the set of prefixes, take as our cover all tuples
+\begin{equation*}
+        \tilde g=(g,(x_\beta)_{\beta\in I}),\qquad
+        g\in L_0,\quad x_\beta\in X_0,\quad
+        r(x_\beta)=r(w_\beta(g)).
+\end{equation*}
+Denote the component of this lift by $x_\beta(\tilde g)$. For two tuples define their product over $gh$ by
+\begin{equation*}
+             x_\beta(\tilde g\tilde h)=x_{h\beta}(\tilde g)x_\beta(\tilde h).
+\end{equation*}
+It satisfies the condition because
+\begin{equation*}
+        w_{h\beta}(g)w_\beta(h)
+           =a_{gh\beta}^{-1}g a_{h\beta}a_{h\beta}^{-1}h a_\beta
+           =w_\beta(gh).
+\end{equation*}
+For a fixed $g$ any two lifts differ by an element of the product of the $N_0$.
+As in Lemma~\ref{lem:interfaces-cover-lifts}, all compatible lifts are therefore obtained. The kernel over the original projection is the product of the $N_0$ and the resulting permutation cover is medium. The disjoint copies and original projection have total retained degree.
+
+Apply Lemma~\ref{lem:coefficients-slots-prepare} once with whole group $X_0$ in the medium case, using the identity covering map. No further grades occur since $S$ is simple. Put its slots at each prefix. A lifted element $\tilde g$ moves the slots by its component $x_\beta(\tilde g)$, with linear part agreeing exactly with $r(w_\beta(g))$. Evaluate the actual displacement $\bar d$ on the destination slot. In particular two lifts of the same move may send a tag to distinct tags for the same subspace. They still give the same vector transition because the offset is computed from $w_\beta(g)$.
+By the formula in Definition~\ref{def:coefficients-slots-slot} this defines the genuine affine value maps, and separation follows from the spanning slots.
+
+On the stabilizer of a tag at $\beta$ in $\widetilde L_0$ the map $\tilde g\mapsto x_\beta(\tilde g)$ is a homomorphism to the stabilizer of the indicated slot in $X_0$. Apply Lemma~\ref{lem:coefficients-slots-companion} to that component, conjugating by the slot representative for a translate. The component takes values in the stabilizer of the slot tag, since the covering map on $X_0$ was the identity. This gives the factorization on the actual stabilizer. Its log order bound on the linear image follows directly from the medium case of Lemma~\ref{lem:coefficients-slots-prepare}.
+Restrict the original permutation witness of $S$ to the component at the fixed prefix. The value is a quotient of scalar-extended $S$ by the annihilator of the slot. Hence its flag is available by Lemma~\ref{lem:interfaces-cover-inherit}, with prime coordinates for extension-field entries.
+\end{proof}
+\fi
+
+\section{Comparing the marginal at one slot}\label{sec:affine-point}
+\ifoutline\else
+
+Fix the destination of a tag. For one prescribed value we can remove the translations of the kernel and apply the first affine operation. For a multiset we will first prescribe the image of one of its occupied values. The remaining comparison on differences will have a bounded linear image.
+
+% PP Pseudo-Proofs/7_coefficients/15_marginal.md#7_coefficients/15_marginal::lem::point
+\begin{lemma}\label{lem:coefficients-marginal-point}
+In any subcoset of the cover taking a tag to a prescribed tag, complete transport of one value is available at the cost in Definition~\ref{def:interfaces-contracts-sizes}. This includes allowed subgroups with additional retained coordinates acting through the cover on these tags and maps.
+\end{lemma}
+
+\begin{proof}
+Align the tags and pull back by the attained representative, with the displacement at the destination slot included. Project to the attained cover subgroup, retaining all preimages for extra coordinates. By Lemma~\ref{lem:coefficients-marginal-copies} its linear action factors through $\nu$ onto a subgroup of $C_*\times F_*$ with $C_*$ medium compact and $F_*$ fine.
+Write $D_1$ for the attained subgroup of the cover. In $D_1$ remove the translations of $\ker\nu$ by Lemma~\ref{lem:interfaces-cover-translations}. The quotient affine action is now an action of the joint image. For its linear witness take a supplement to $\ker\nu$ in the current covering group by Lemma~\ref{lem:basics-groups-supplement}. The supplement still covers this joint image and has nilpotent kernel.
+Restriction to this supplement and passage to the quotient direction preserve the original witness by Lemma~\ref{lem:interfaces-cover-inherit}.
+
+Both projections of the joint image satisfy the first part of Definition~\ref{def:interfaces-contracts-comparison}. The kernel of the supplement over that image is fine. Use Corollary~\ref{cor:coefficients-fine-fine} on the joint image and this flag. Restore all affine solutions by the translation correction in the original subgroup. All lifts, including any additional coordinates and the tag alignment, are restored by Proposition~\ref{thm:basics-groups-operations}. The same procedure allows zero offsets, as needed for differences.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/15_marginal.md#7_coefficients/15_marginal::lem::list
+\Needspace{26\baselineskip}
+\begin{lemma}\label{lem:coefficients-marginal-list}
+At a prescribed pair of tags compare two retained lists of affine values with positive multiplicities under the cover. This calculation gives complete answers with the cost in Definition~\ref{def:interfaces-contracts-sizes}. The number of occupied values controls the list length, independently of the length of a single value.
+\end{lemma}
+
+\begin{proof}
+First align the tags, retaining the source tag stabilizer. Combine equal values by adding multiplicities. Empty lists require only the emptiness and tag checks. Otherwise choose a source value and try each occupied target value of the same multiplicity. Use Lemma~\ref{lem:coefficients-marginal-point} to impose its image. After a success pull the target list back by the representative and subtract the aligned value from each list.
+The attained group fixes that value, say $v_0$. Its action on the two new lists is linear since for every element $g$ in it,
+\begin{equation*}
+    g(v_0+v)-v_0=r_g v,
+\end{equation*}
+with $r_g$ its actual linear part. Subtraction by $v_0$ is a bijection, preserving all multiplicities. Thus only the comparison of the chosen value requires control of the translations of the full cover. Every solution occurs in a trial since it sends the chosen value to an occupied value of the same multiplicity.
+
+By Lemma~\ref{lem:coefficients-marginal-copies} the linear image has log order $O_A(k^2)$. Apply Lemma~\ref{lem:coefficients-sweeps-lists} on this image with the full cover retained. It uses Lemma~\ref{lem:coefficients-marginal-point} with zero offsets for each required single difference. The enlarged orbit unions in a compact calculation of that lemma are discarded on projection.
+The current action on occupied values and the compressed answer use only the original cover. Restore the representatives and merge the successes, including both homogeneous computations, by Proposition~\ref{thm:basics-model-answer}. The number of initial choices is at most the retained list length. This gives the stated bound.
+\end{proof}
+
+These tests forget which row supplied which value. For example, on two coordinate slots consider the following two pairs of rows.
+\begin{equation*}
+          \{(0,0),(1,1)\}\qquad\text{and}\qquad
+          \{(0,1),(1,0)\}.
+\end{equation*}
+The two pairs have identical marginals. If both slot maps are identities, no permutation of the rows matches the two pairs. In Chapter~\ref{ch:medium} we keep the occupied values as column labels and place a relation between rows and columns. It is this relation that restores the row assignment.
+\fi

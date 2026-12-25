@@ -1,0 +1,392 @@
+\chapter{Avoiding an additional direction}\label{ch:probes}
+\ifoutline\else
+Take seven disjoint planes over $\F_2$, indexed by the nonzero linear forms $\alpha$ on $\F_2^3$. Embed $\F_2^3$ into their sum by
+\begin{equation*}
+              x\longmapsto\bigl((\alpha(x),0)\bigr)_{\alpha\ne0}.
+\end{equation*}
+On every two-dimensional subspace of the image, one plane projection is zero. Thus the rotation of that plane fixes the subspace pointwise. No plane rotation in the family fixes the whole image pointwise.
+
+In this example there is a single list of vectors. We will allow both vectors and covectors. In the first half of the chapter we test a vector in a module of type $(r,d)$ by a product of differences of rotations. The hypothesis on its signed mark $C$ is imposed separately on every submark of size at most $2r+2$. Each such submark must miss a prescribed fraction of the planes. The number of planes we use is linear in $1+|C|+d+a$ for fixed $q,r$, where $a$ bounds the pure degree at $C$.
+
+In the second half an element is given by a sum of terms on a frame $W$. We can avoid any one extra direction of $W$ over a given mark $D$ in such a sum, choosing a different sum for each direction if necessary. We want to bound the degree at $D$. The first test gives an identity for each direction separately. We will realize all these identities on a common list of rotations. Expanding one product of differences at a time, we can then use only subsets of the list whose associated forms span both quotient duals. These subsets will allow us to apply the test again, this time to bound the degree on the full stabilizer span.
+\fi
+
+\section{Shifts on the two signed lists}\label{sec:flags-shifts}
+\ifoutline\else
+
+Throughout this chapter the ambient paired space is over $E=\F_q$ with $q=p^f$, and $k=\F_p$. We use the probes of Definition~\ref{def:flags-promotion-probe}, the pointwise stabilizer $T_C$ and the notion of smallness from Definition~\ref{def:flags-type-field-type}. A commuting coprime lift of a family means a choice of commuting lifts of the same orders as the probes. For a family of disjoint probes such lifts exist by Lemma~\ref{lem:flags-type-coprime}.
+
+We use the two arrays of \citet[Appendix~R.7--8]{HJSub26} to move the two signed lists independently. We will show that the translates for which enough probes fix the \emph{entire} moved mark already span the original vector. A separating character would otherwise give a function of two matrices to which we can apply Proposition~\ref{thm:flags-arrays-presentation} in each variable. The shifts themselves are constructed in the scalar. In the cover we use their full inverse images.
+
+% PP Pseudo-Proofs/9_flags/15_shifts.md#9_flags/15_shifts::def::invisible
+\begin{definition}\label{def:flags-shifts-invisible}
+A probe is invisible on a signed mark if both projections of the mark onto its plane are zero. This is equivalent to the rotation fixing both lists pointwise. We also say that the mark is invisible on this plane. The bounds $r,b,d,a$ on columns, signed size and degrees are nonnegative integers. For the given $r$ fix
+\begin{equation*}
+    \ell=2r+2,\qquad \delta=q^{-2\ell}/16,\qquad K=(c q)^{c(r+1)}.
+\end{equation*}
+Choose the absolute integer $c$ sufficiently large that $K\Ge 10^6 q^{4\ell+1}(\ell+1)^2$ and $K$ dominates four times the entire factor $K_r$ in Proposition~\ref{thm:flags-arrays-presentation} at the same $r$. In particular, for $\eta=\delta q^{-2\ell}$ we have
+\begin{equation*}
+    K\eta\Ge 10^4(\ell+1)\log_2(2q).
+\end{equation*}
+\end{definition}
+
+A shear adding the first array on vectors forces a dual change on covectors. To arrange a second shear adding the other array, we use a copy of the input frame. The difference map on the two primal copies kills the diagonal, so we can have both additions without their product appearing in the group law. We write $H^\pm$ for the two lists of a paired block $H$.
+
+% PP Pseudo-Proofs/9_flags/15_shifts.md#9_flags/15_shifts::lem::shears
+\Needspace{6\baselineskip}
+\begin{lemma}\label{lem:flags-shifts-shears}
+Let $W_0$ be a full frame of rank $b$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item With a disjoint paired copy $W_1$ and two more disjoint paired blocks $H_+,H_-$, all four mutually orthogonal, the scalar contains a copy of the additive array space
+\begin{equation*}
+    \cU=\Hom_E(C^+,H_+^+)
+             \oplus\Hom_E(C^-,H_-^-),
+\end{equation*}
+for every signed $C\Le W_0$. Its element $S(A)$ acts on the two lists of $C$ by $x\mapsto x+A_\pm x$. The supported row scalars on the output blocks normalize this copy and act by the indicated row actions.
+\item With $C=W_0$, take disjoint probe planes in the output blocks, each lying in just one of the two blocks and assigned a linear map from its input sign to its corresponding output sign on the plane. A single simultaneous conjugation of the rotations makes every subproduct act on the two lists of $W_0$ by adding exactly the shifts selected. The supports remain disjoint. If a submark has zero shift on each plane, it is fixed by the rotations.
+\item Let $Q_*$ be a paired block whose two lists individually meet the corresponding lists of $W_0$ in zero. Given arbitrary lists of $z_\pm$ projections to $Q_*^\pm$, one can choose the blocks of part 1 and independent output vectors in $H_+^+$ and $H_-^-$ realizing these projections on the respective signs. The list vectors can be made basis vectors on separate planes when needed. Room of rank $6(1+b+\rk Q_*+z_++z_-)$ suffices for all these choices, including the helper copy.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Additive embedding.} Extend the two maps to the lists of $W_0$ by fixed linear retractions. On the two primal copies write $\omega(x,x_1)=x-x_1$, with zero action on the remaining coordinates, and put $\phi(x)=(x,x)$. Extend $A_-^\vee$ by zero off $H_-^+$. On the primal ambient space take
+\begin{equation*}
+    S(A)=1+A_+\omega-\phi A_-^\vee.
+\end{equation*}
+In the order $W_0,W_1,H_+,H_-$ its primal matrix, omitting the identity on the remaining axes, is
+\begin{equation*}
+       \begin{pmatrix}
+          1&0&0&-A_-^\vee\\
+          0&1&0&-A_-^\vee\\
+          A_+&-A_+&1&0\\
+          0&0&0&1
+       \end{pmatrix}.
+\end{equation*}
+Here $A_-^\vee$ uses the paired identifications with the double dual. Write $N_A=S(A)-1$. For every $A,B$ we have $N_A N_B=0$, because $\omega\phi=0$ and the input and output blocks are separated. The two copies are used precisely to make the cross term $A_+\omega\phi B_-^\vee$ vanish. Hence $S(A)S(B)=S(A+B)$ and each matrix is unipotent of determinant one.
+Since $S(A)^{-1}=1-N_A$, the dual action is $1-\omega^\vee A_+^\vee +A_-\phi^\vee$. The formulas restrict on the original $W_0$ lists to the stated shifts, so the map is injective. Both $H_+^+$ and $H_-^-$ are fixed pointwise in their respective actions. Conjugating by the output scalars gives exactly the natural and dual row changes.
+
+\textup{(2)}\enspace \emph{Rotations.} On the input list of one sign the conjugate of a rotation supported on the corresponding output block acts by
+\begin{equation*}
+    S(A)^{-1}\tau S(A)x=x+(\tau-1)A_\pm x ,
+\end{equation*}
+because $S(A)^{-1}$ fixes the added output. Here $\tau$ uses the action of that sign. It acts trivially on the other output block. To obtain a desired addition to one plane, take the corresponding projection of $A_\pm$ to be the desired map followed by the inverse of $\tau-1$ on that plane. This inverse exists by Definition~\ref{def:flags-promotion-probe}. Replacing $\tau$ by a subproduct proves additivity over the selected planes. Conjugation preserves the direct paired decomposition.
+
+\textup{(3)}\enspace \emph{Independent projections.} The projection from the paired complement of $W_0$ onto $Q_*$ is onto on each sign. Indeed a form on $Q_*^+$ corresponds to an element of $Q_*^-$. It vanishes on the projected complement just when it belongs to $W_0^-$, so it must be zero. The same argument with the signs exchanged proves the second surjectivity. This argument already works within a full completion of $W_0+Q_*$ of rank at most $2(b+\rk Q_*)$ by Lemma~\ref{lem:chart-frames-completion}.
+
+Within this completion take lifts $u_i,\lambda_j$ of the prescribed projections off $W_0$. On fresh axes off this completion use distinct primal vectors $e_i$ and dual vectors $e_i^\vee$, and a further independent dual list $f_j^\vee$ on another fresh block. Replace the lifts by
+\begin{equation*}
+    u_i+e_i,\qquad
+    \lambda_j-\sum_i\lambda_j(u_i)e_i^\vee+f_j^\vee.
+\end{equation*}
+All cross-pairings are now zero. These changes keep the projections and give two independent lists in the complement of $W_0$.
+
+Complete the primal list to a paired block using mates. The dual list lies in its paired complement, so can be completed there. Enlarge these blocks by an additional axis per list vector if separate planes are required. The helper copy is taken in the remaining complement. The stated rank bound covers the initial completion, both sets of fresh coordinates, any enlargement and the copy.
+\end{proof}
+\fi
+
+\section{Choosing the output projections}\label{sec:probes-remove-planes}
+\ifoutline\else
+
+We have to satisfy two conditions on the same pair of output blocks. We want to prescribe changes on a small set of planes simultaneously, with no advance knowledge of which planes will be used. We also want small submarks to miss many planes even after \emph{arbitrary} changes from the two blocks. The following deletion allows the original planes to have any position relative to the input. It is only the intersections with their sum that matter here. A plane on which the input has nonzero projection need not be deleted.
+
+% PP Pseudo-Proofs/9_flags/15_shifts.md#9_flags/15_shifts::lem::remove_planes
+\begin{lemma}\label{lem:flags-shifts-remove-planes}
+Given a full frame $W_0$ of rank at most $b$ and a family of disjoint probes, deleting at most $2b$ probes leaves a sum of planes meeting $W_0$ trivially on each sign.
+\end{lemma}
+
+\begin{proof}
+On the intersection on one sign the family of coordinate projections to the planes is jointly injective. Select projections successively where they decrease the dimension of the common kernel. At most $b$ are needed, and their removal makes the remaining sum disjoint on that sign. Remove also the projections chosen on the other sign.
+\end{proof}
+
+We use random maps to establish existence. All expectations will concern projections on the remaining planes. The extra coordinates used to realize these projections by Lemma~\ref{lem:flags-shifts-shears} can then be chosen deterministically. In particular we will never require independence of the two actual output lists once the pairing conditions have been imposed.
+
+% PP Pseudo-Proofs/9_flags/15_shifts.md#9_flags/15_shifts::lem::design
+\begin{lemma}\label{lem:flags-shifts-design}
+Let $C$ be of size at most $b$ and choose nonnegative integers $d,a$. Put
+\begin{equation*}
+    N=1+b+d+a,\quad k_0=K^2N,\quad z=K k_0,\quad t=Kz.
+\end{equation*}
+Suppose $t$ disjoint probes are given and every $L\Le C$ with $|L|\Le\ell$ is invisible on at least $\delta t$ of them. In ambient dimension at least $100t$, there are a full completion $W_0$ of $C$, a remaining family of probes after at most $2b$ deletions, and two rank-$z$ blocks as in Lemma~\ref{lem:flags-shifts-shears} such that the following hold.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item On either sign the projection of its output space to the corresponding list of the sum of any $k_0$ remaining planes is surjective.
+\item For every such $L$ and every array $A\in\cU$, the moved mark $S(A)L$ is invisible on at least $\delta q^{-2\ell}t/4$ remaining planes.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose $W_0$ of rank at most $b$ by Lemma~\ref{lem:chart-frames-completion}, and apply Lemma~\ref{lem:flags-shifts-remove-planes}. Since $2b\Le\delta t/2$, there are still at least $\delta t/2$ invisible planes for each $L$. From each of two abstract $z$-spaces choose an independent uniform map to its list of the remaining plane sum. We bound the two failure probabilities in the same experiment.
+
+\textup{(1)}\enspace \emph{Onto projections.} For one projection, failure means some nonzero linear form on $2k_0$ coordinates annihilates all $z$ columns. For a given nonzero form this has probability $q^{-z}$. Since $t/k_0=K^2$, the total probability on both signs is bounded by
+\begin{equation*}
+    2\binom{t}{k_0} q^{2k_0-z}
+       \Le 2(eK^2)^{k_0} q^{(2-K)k_0}<1/4.
+\end{equation*}
+\textup{(2)}\enspace \emph{Invisibility.} For each small mark $L$ take all pairs of maps of its two lists into the two abstract spaces. There are at most $(\ell+1)^2q^{(b+z)\ell}$ such data including the choices of $L$, by listing bases and their images. For fixed data and on a plane already invisible on $L$, both projected maps vanish with probability at least $q^{-2\ell}$, independently from plane to plane. Indeed, if the two images have dimensions $l_+$ and $l_-$, vanishing costs $2(l_++l_-)$ scalar conditions, and $l_++l_-\Le |L|$. The mean number of successes is at least $\mu=\delta t q^{-2\ell}/2$. Using Lemma~\ref{lem:flags-covering-tails} at $\mu/2$, total failure is at most
+\begin{equation*}
+    (\ell+1)^2 q^{(b+z)\ell}
+        \exp(-\delta q^{-2\ell}t/16)<1/4.
+\end{equation*}
+For each choice we used $2^{\mu/2}e^{-\mu/2}\Le e^{-\mu/8}$. The logarithm of the prefactor is at most $4z(\ell+1)\log_2(2q)$ while $\delta q^{-2\ell}t=\eta Kz$. The two bounds allow one common choice. Realize the maps as actual output projections by part 3 of Lemma~\ref{lem:flags-shifts-shears}, using at most $6(1+b+2t+2z)$ dimensions. When the two maps on $L$ are the restrictions of $A$, their simultaneous zeros at old invisible planes give the new invisibility. This counts only restrictions of the arrays to $L$. Counting all arrays instead would put a term of order $bz$ into the exponent.
+\end{proof}
+\fi
+
+\section{A separating function of two arrays}\label{sec:probes-separator}
+\ifoutline\else
+
+We will separate an element from an additive subgroup by a character with values in $\mathbb Q/\Z$. We need the resulting function on the arrays to take values in $k$. There are two obstructions to doing this immediately. The original additive groups can have exponent larger than $p$, and a scalar array can have many lifts. We handle both by taking a nonzero invariant on a subgroup killed by $p$.
+
+This step explains why the preceding lemma gives a condition at every array. The invariant produced by the argument can vanish at the zero array even when the original character separates at the identity.
+
+% PP Pseudo-Proofs/9_flags/15_shifts.md#9_flags/15_shifts::lem::separator
+\begin{lemma}\label{lem:flags-shifts-separator}
+In the setting of Lemma~\ref{lem:flags-shifts-design} let $M$ have type $(r,d)$ under a finite $p$-cover $\pi:G\to\SL_E(V)$ of the ambient scalar, and let $v\in M$ be $C$-small of degree $a$. For a subset $\cB\subseteq\cU$ suppose
+\begin{equation*}
+    v\notin \langle gv:\pi(g)=S(A),\ A\in\cB\rangle.
+\end{equation*}
+There is a nonzero $k$-valued function on the \emph{whole} $\cU$ vanishing on $\cB$ which is a sum of terms
+\begin{equation*}
+    f_L(A_+|_{L^+},A_-|_{L^-})P_L(A),\qquad L\Le C,\quad |L|\Le\ell,
+\end{equation*}
+with $P_L$ of total degree at most $KN$ in the underlying prime coordinates. The choices of $L$ may repeat.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Descent to the field.} By Lemma~\ref{lem:flags-rows-characters} take a character $\lambda$ of $M$ vanishing on the displayed span and nonzero on $v$. On $\widetilde{\cU}=\pi^{-1}(S(\cU))$ the function $g\mapsto\lambda(gv)$ is nonzero and vanishes on all fibers above $\cB$.
+
+Left translation by the kernel preserves each fiber. Thus the same vanishing holds throughout the additive span of its left translates by $P=\ker\pi$. The span is a nonzero finite abelian $p$-group. Its subgroup of elements killed by $p$ is nonzero. By the fixed-vector argument of Lemma~\ref{lem:flags-type-type-rules} it has a nonzero $P$-fixed element. This descends to a $k$-valued function on $\cU$ using the cyclic group of order $p$ in $\mathbb Q/\Z$.
+
+\textup{(2)}\enspace \emph{The module of functions.} Let $M_v$ be the additive span of $v$ under the preimage of the two supported row scalars. Consider the image of
+\begin{equation*}
+    M^*\otimes_{\Z} M_v
+       \longrightarrow \operatorname{Func}(\widetilde{\cU},\mathbb Q/\Z),
+    \qquad \lambda_0\otimes v_0\longmapsto[g\mapsto\lambda_0(gv_0)].
+\end{equation*}
+Left translation by $u\in\widetilde{\cU}$ replaces $\lambda_0$ by $\lambda_0\circ u^{-1}$ and leaves $v_0$ unchanged. Conjugation by a row lift acts on both factors, since the function at $h^{-1}gh$ is $(\lambda_0\circ h^{-1})(g h v_0)$. Thus the image is stable under both operations. Inside the image the $P$-fixed elements for left translation that are killed by $p$ remain stable, since $P$ is normal. They are functions on the arrays, with conjugation inducing exactly the two scalar row actions. Indeed two lifts of a given row operation induce the same map on $\widetilde{\cU}/P$, and this quotient is the additive group $\cU$ by Lemma~\ref{lem:flags-shifts-shears}.
+
+The first factor has type $(r,d)$ on either row scalar by Lemma~\ref{lem:flags-type-type-rules}. Each row block is off $W_0$, so $M_v$ lies in the $C$-small span and has pure degree at most $a$ on each such scalar by Lemma~\ref{lem:flags-type-Levi}. The tensor and subquotient rules give type $(r,d+a)$ separately on either row group. This argument uses the entire image of the tensor map to bound the function space. The vanishing on $\cB$ is needed only for the particular function from part 1.
+
+\textup{(3)}\enspace \emph{Combining the two signs.} Evaluate this space of $k$-valued functions in the negative argument at any fixed array. The image is translation-stable in the positive argument and has the same type bound there, since both the positive translations and the positive row scalars leave the negative argument unchanged. By Proposition~\ref{thm:flags-arrays-presentation} it lies in the space $V_+$ spanned by terms with free positive mark of dimension at most $r+1$ and prime degree at most $KN/2$. The input dimension is $\dim C^+\Le b$, so $K_r(1+\dim C^++d+a)\Le KN/2$. Apply the same argument to the other sign to obtain $V_-$. There is enough row dimension since $z\Ge KN\Ge(d+a+1)(r+2)-1+q^{r+2}$.
+
+If $F_\pm$ are the full function spaces of each argument, the descended function lies in
+\begin{equation*}
+    (V_+\otimes F_-)\cap(F_+\otimes V_-)=V_+\otimes V_- ,
+\end{equation*}
+by extending bases in both factors. In the resulting product basis all coefficients with either index outside the respective subspace vanish. Expanding the tensors gives exactly the asserted joint bound.
+\end{proof}
+\fi
+
+\section{Testing every small submark}\label{sec:probes-plane-test}
+\ifoutline\else
+
+We can now prove the assertion about the rotations. We will force the projection of the entire mark to vanish on any of several planes by turning on one bit for each plane. An arbitrary function of a small submark might contain products of many of the bits. What counts is how many bits it \emph{ignores}. Each ignored bit saves one unit of degree for the interpolation.
+
+% PP Pseudo-Proofs/9_flags/15_shifts.md#9_flags/15_shifts::thm::plane_test
+\begin{proposition}\label{thm:flags-shifts-plane-test}
+Let a finite $p$-cover of the scalar on $V$ act on a module $M$ of type $(r,d)$. Suppose $|C|\Le b$ and $v\in M$ is $C$-small of degree $a$. Let
+\begin{equation*}
+    t=K^4(1+b+d+a),\qquad \dim_E V\Ge100t.
+\end{equation*}
+Take $t$ disjoint probes. Suppose that for each $L\Le C$ of size at most $\ell$ at least $\delta t$ of the probes are invisible on $L$. Then for any commuting coprime lifts,
+\begin{equation*}
+    \prod_{j=1}^t(\widehat\tau_j-1)v=0.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Good shifts.} Use Lemma~\ref{lem:flags-shifts-design} and its notation. Call $A$ good when $S(A)C$ is invisible on at least $a+1$ retained planes. Every lift $g$ of such a shift has $gv$ small at $S(A)C$ with degree $a$ by Lemma~\ref{lem:flags-type-type-rules}. By Lemma~\ref{lem:flags-type-coprime} those $a+1$ invisible planes kill $gv$ by their product of differences. All probe lifts commute, so the full product annihilates $gv$. It suffices to show that the translates $gv$ for lifts of good shifts span $v$.
+
+\textup{(2)}\enspace \emph{A set of planes for one argument.} If the span fails, Lemma~\ref{lem:flags-shifts-separator} gives a nonzero function $h$ vanishing at every good shift. Fix any $A$. For each small $L\Le C$, at least $\delta q^{-2\ell}t/4$ retained planes are invisible on $S(A)L$. Choose a common $k_0$-subset $J$ of retained planes with at least $a+KN+1$ such planes for each $L$.
+
+Indeed, writing $t'$ for the number of retained planes, select each independently with probability $k_0/(2t')$. For each $L$ the expected count is at least $\eta k_0/8$, and the required threshold is at most $2KN\Le\eta k_0/32$. By Lemma~\ref{lem:flags-covering-tails} the probability of any deficiency or a total above $k_0$ is at most
+\begin{equation*}
+    (\ell+1)^2 q^{b\ell}e^{-\eta k_0/32}+2^{-k_0}e^{k_0/2}<1.
+\end{equation*}
+The two terms use the lower tail for a single submark, summed over the submarks, and the upper tail for a sum of mean $k_0/2$, respectively. Here $\eta k_0=\eta K\cdot KN$ dominates $100N(\ell+1)\log_2(2q)$. Enlarge to size $k_0$ if needed. This selection is allowed to depend on the chosen whole argument $A$.
+
+\textup{(3)}\enspace \emph{Boolean interpolation.} By the first property of Lemma~\ref{lem:flags-shifts-design} take linear right inverses $R_\pm$ from the two lists of the sum of the planes in $J$ to the respective output blocks. Write $\operatorname{pr}_j$ for projection to the $j$th plane and $\iota_j$ for inclusion into that sum. Define $\Delta_j\in\cU$ on each input sign by
+\begin{equation*}
+    (\Delta_j)_\pm x=-R_\pm\iota_j\operatorname{pr}_j(S(A)x),
+                  \qquad x\in C^\pm.
+\end{equation*}
+For $i\in J$ and bits $\epsilon_j\in\{0,1\}$ the right inverse property gives
+\begin{equation*}
+  \operatorname{pr}_i\Bigl(S\Bigl(A+\sum_{j\in J}\epsilon_j\Delta_j\Bigr)x\Bigr)
+        =(1-\epsilon_i)\operatorname{pr}_i(S(A)x).
+\end{equation*}
+Here the sum is taken in the arrays, so the formula uses only the restriction $S(A)x=x+A_\pm x$ to the indicated list. Also $\Delta_j|_L=0$ whenever $j$ is invisible on $S(A)L$.
+
+On $A+\sum_{j\in J}\epsilon_j\Delta_j$, the free part of the separator term indexed by $L$ depends on at most $k_0-(a+KN+1)$ bits. Any function of a specified set of bits has a multilinear expression in those bits, by expanding in the indicators of individual assignments. The polynomial part has degree at most $KN$ since the prime coordinates are affine in the bits. Reducing repeated bit powers, the whole function has multilinear degree at most $k_0-a-1$. When at least $a+1$ bits are on, the argument is good and the function is zero.
+
+Write $H$ for this multilinear polynomial in the omission bits $1-\epsilon_j$. For $T\subseteq J$ with $|T|\Le k_0-a-1$, its coefficient indexed by $T$ is
+\begin{equation*}
+    \sum_{B\subseteq T}(-1)^{|T|-|B|}H(\mathbf1_B)=0,
+\end{equation*}
+since at least $a+1$ planes are canceled in each evaluation. By the degree bound these are all the possible coefficients. In particular $h(A)=0$. This holds for arbitrary $A$, contradicting the choice of $h$.
+\end{proof}
+
+The proof uses a separate cube of arguments for each $A$. The increments need not be independent. Even if several vertices give the same argument, the coefficient computation takes place on the full Boolean cube.
+\fi
+
+\section{One extra direction at a time}\label{sec:flags-avoidance}
+\ifoutline\else
+
+We turn to the situation of \citet[Appendix~R.9]{HJSub26}. In a quotient for the stabilizer of a mark $D$, we can give a different presentation of the same element for each enlargement of $D$ by one direction. The terms in that presentation avoid the new direction. The source of the presentations carries the full action. The quotient need carry only the action fixing $D$.
+
+One way to exploit these presentations is to move the supporting frame, choosing a new direction in its remaining intersection with the original frame at each step. We will keep the frame fixed while choosing all our directions. Spanning in two dual spaces will take the place of a succession of intersection tests.
+
+% PP Pseudo-Proofs/9_flags/16_avoidance.md#9_flags/16_avoidance::def::relative
+\begin{definition}\label{def:flags-avoidance-relative}
+Work over $E=\F_q$, $q=p^f$, in a paired ambient space of rank $n$. Use nonnegative integer bounds $r,d,R,a$. Let $\pi:G\to\SL_E(V)$ be a finite $p$-cover, $M$ a module of type $(r,d)$, and $D\Le W$ a partial signed mark inside a full frame $W$ of rank at most $R$. Use
+\begin{equation*}
+    G_D=\pi^{-1}T_D,\qquad \rho:M\longrightarrow M',
+\end{equation*}
+with $M'$ a finite abelian $p$-group carrying a $G_D$-action and $\rho$ an equivariant additive map for $G_D$. A \emph{term at $C$}, for $C\Ge D$, is $\rho(m_C)$ for a $C$-small vector $m_C$ of degree at most $a$ in $M$ (see Definition~\ref{def:flags-type-field-type}). A \emph{presentation} is a finite sum of such terms. Repetitions of a mark are allowed. Use the constants $\ell,\delta,K$ of Definition~\ref{def:flags-shifts-invisible} at $r$, and set
+\begin{equation*}
+    t_0=K^4(1+2R+d+a),\qquad t_1=Kt_0.
+\end{equation*}
+A \emph{one-step enlargement} of $D$ is a mark $A>D$ with $|A|=|D|+1$.
+\end{definition}
+
+More generally, let $D\Le U\Le W$ and suppose $v\in M'$ is $U$-small of degree at most $a$. This handles directions outside $U$. For directions in $U$ we have to go back to the small lifts of the terms. The two cases agree in one respect. For each direction we get a product of differences annihilating $v$, all of whose factors use forms nonzero on that direction.
+
+We write $D+Ey$ for the enlargement in the sign of $y$, leaving the opposite list unchanged. Write $W^\epsilon/D^\epsilon$ for the ordinary vector-space quotient in that sign. No pairing between the quotients is needed.
+
+% PP Pseudo-Proofs/9_flags/16_avoidance.md#9_flags/16_avoidance::lem::lower
+\begin{lemma}\label{lem:flags-avoidance-lower}
+Suppose $n\Ge100t_0$ and $D\Le U\Le W$. Suppose $v\in M'$ is $U$-small of degree at most $a$. For each one-step $D<A\Le U$ suppose $v$ has a presentation by terms at marks $D\Le C\Le W$ with $A\not\Le C$.
+
+There is a list of at most $32t_0$ forms $f_j$, each on one of the two spaces $W^\epsilon/D^\epsilon$, with the following property. Suppose we realize the forms by disjoint standard probes with commuting coprime lifts $\sigma_j$ in $G_D$. The scalar of $\sigma_j$ is to act on $W$ by
+\begin{equation*}
+    x\longmapsto x+f_j(x+D^\epsilon)u_j,
+\end{equation*}
+on the chosen sign $\epsilon$ of the $j$th form, fixing the opposite list pointwise. Here $u_j$ is an output direction fixed by every other probe. Then $v$ belongs to the integral span of $\sigma_Iv$ with $\sigma_I=\prod_{j\in I}\sigma_j$, over those subsets $I$ whose forms span \emph{both} duals of $W^\epsilon/D^\epsilon$, each on its own sign.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The lists.} For each sign take $8t_0$ independent uniform forms on $W^\epsilon/D^\epsilon$ and $8t_0$ more on $W^\epsilon/U^\epsilon$. Pull the latter back to the first quotient. Zero spaces may be omitted.
+
+For each sign and $y\in W^\epsilon\setminus D^\epsilon$ use the first list if $y\in U^\epsilon$, and the second otherwise. Let $J_y$ be the first $t_0$ indices of that list whose forms are nonzero on $y$. Require that they exist and that every subspace of the relevant quotient of dimension at most $\ell$ not containing the class of $y$ is killed by at least $\delta t_0$ of these forms.
+
+For fixed $y$, a trial succeeds when the form does not vanish on $y$. Each trial succeeds with probability at least $1/2$. Conditional on the pattern of successes the selected forms are independent and uniform subject to being nonzero there. Each kills a given such subspace with probability at least $q^{-\ell}$, since the value at $y$ can be prescribed independently. Listing $\ell$ spanning vectors with padding gives at most $q^{R\ell}$ subspaces. By Lemma~\ref{lem:flags-covering-tails} the total probability of failure is at most
+\begin{equation*}
+    2q^R\bigl(2^{t_0}e^{-2t_0}+
+       q^{R\ell}2^{\delta t_0}e^{-t_0q^{-\ell}/2}\bigr)<1.
+\end{equation*}
+The first term counts a shortfall from a mean of at least $4t_0$. The second counts a shortfall among the selected forms from a conditional mean of at least $t_0 q^{-\ell}$. Here $\delta\Le q^{-\ell}/16$ and $t_0q^{-\ell}\Ge 10^4(1+R)(\ell+1)\log_2(2q)$.
+
+\textup{(2)}\enspace \emph{Identities.} We claim
+\begin{equation}\label{eq:direction-test}
+    \prod_{j\in J_y}(\sigma_j-1)v=0,
+\end{equation}
+for every $y$. In the second list all these probes fix $U$ pointwise, so their supports are off $U$. Use Lemma~\ref{lem:flags-type-coprime} in the target, since $t_0>a$.
+
+In the first list take the presentation avoiding $A=D+Ey$ on this sign. For each term at $C$, the image of $C^\epsilon$ in the quotient misses the class of $y$, since $D\Le C$. For each $L\Le C$ of size at most $\ell$, at least $\delta t_0$ of the selected forms therefore kill its list on that sign. Their probes fix $L$ pointwise because the opposite list is fixed in all cases. Apply Proposition~\ref{thm:flags-shifts-plane-test} with $b=2R$ to each lift $m_C$ in $M$. The product lies in $\Z[G_D]$, so we may project the resulting equalities by $\rho$ and sum. The shifts internal to the plane test have already served their purpose in $M$.
+
+\textup{(3)}\enspace \emph{Expansion.} Start with $I$ empty. If its forms fail to span a quotient dual, there is a $y$ as above killed by all its forms on that sign. Then $I\cap J_y=\varnothing$. Multiplying \eqref{eq:direction-test} by $\sigma_I$ gives
+\begin{equation}\label{eq:direction-expansion}
+    \sigma_Iv=\sum_{\varnothing\ne J\subseteq J_y}
+          (-1)^{|J|+1}\sigma_{I\cup J}v.
+\end{equation}
+In each term the dimension of the span on the chosen sign increases. Indeed each newly added form is nonzero on $y$, whereas the previous ones on this sign all vanish there. The other span cannot decrease. Thus at most $|W|-|D|$ expansions occur on each branch. No division in the target is required.
+\end{proof}
+
+Here is a small instance of the last calculation, abstracting from the sizes needed to obtain the identities. Take one quotient $\F_2^2$ and let the other be zero. Use the coordinate forms $\alpha,\beta$ and their sum, indexed by $1,2,3$. Suppose we have the three identities \eqref{eq:direction-test} for the sets
+\begin{equation*}
+  J_{e_1}=\{1,3\},\qquad J_{e_2}=\{2,3\},\qquad
+  J_{e_1+e_2}=\{1,2\}.
+\end{equation*}
+Suppress braces and commas for the subscripts of subproducts. The first use of \eqref{eq:direction-expansion} gives $v=\sigma_1v+\sigma_3v-\sigma_{13}v$. Use $J_{e_2}$ in the first term and $J_{e_1+e_2}$ in the second. This gives
+\begin{equation*}
+       v=\sigma_{12}v+\sigma_{13}v+\sigma_{23}v-2\sigma_{123}v .
+\end{equation*}
+The coefficient $-2$ is an integer multiplier even when the field has characteristic two. The target group need not have exponent two.
+
+For a geometric interpretation, take the auxiliary output vectors independent modulo $W$ in each sign, using separate planes off $W$. The two input copies and those planes fit since $2R+64t_0\Le n$. Use part 2 of Lemma~\ref{lem:flags-shifts-shears}. For a spanning $I$ we have
+\begin{equation*}
+                    \pi(\sigma_I)W\cap W=D .
+\end{equation*}
+Indeed, if the moved vector lies in $W$, all its selected forms must vanish on the original vector. Thus if we apply the expansion to one fixed presentation of $v$ at marks between $D$ and $W$, every moved term has a mark meeting $W$ in exactly $D$. The degree bound will follow by a different choice of the same outputs.
+\fi
+
+\section{Testing the full stabilizer span}\label{sec:probes-promote}
+\ifoutline\else
+
+There are now two families of probes. An original family tests the degree. An auxiliary family realizes the forms of Lemma~\ref{lem:flags-avoidance-lower}. It will move supports so that the original probes can be used in Proposition~\ref{thm:flags-shifts-plane-test}. The auxiliary probes must commute with one another in the cover. A member of this family can fail to commute with an original probe, even in the scalar.
+
+We first choose the projections of the auxiliary output vectors onto the original planes. The expansion lemma tells us which subsets of the auxiliary probes will matter. We can therefore choose projections for all the required subproducts before forming any of their coefficients.
+
+% PP Pseudo-Proofs/9_flags/16_avoidance.md#9_flags/16_avoidance::lem::promote
+\begin{lemma}\label{lem:flags-avoidance-promote}
+Assume the hypotheses of Lemma~\ref{lem:flags-avoidance-lower} and $n\Ge100t_1$. Then $v$ is $D$-small of degree at most $t_1+2R-1$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Output projections.} If $U=D$, the given degree suffices. We may thus suppose $D<U$. At least one presentation is available, since there is an enlargement of $D$ by one direction inside $U$.
+
+Set $m=t_1+2R$ and take any $m$ disjoint probes fixing $D$ with commuting coprime lifts in $G_D$. By Lemma~\ref{lem:flags-shifts-remove-planes} retain $t_1$ planes whose sum $Q_*$ meets $W$ in zero on both signs.
+
+For the forms of Lemma~\ref{lem:flags-avoidance-lower} prescribe the projection of each $u_j$ on each retained plane independently and uniformly on its sign. Realize these choices by Lemma~\ref{lem:flags-shifts-shears}, parts 2 and 3, with $W$ as input. Use one separate plane per output vector, then a single conjugation of all the auxiliary rotations. This fits since
+\begin{equation*}
+    6(1+R+2t_1+32t_0)\Le 100t_1.
+\end{equation*}
+The output vectors lie on the chosen output lists fixed by the conjugating shear, so each is fixed by the other auxiliary rotations. The conjugated probes fix $D$. Choose their commuting coprime lifts by Lemma~\ref{lem:flags-type-coprime}.
+
+\textup{(2)}\enspace \emph{One choice for all subsets.} For any spanning $I$, the action on each list of $W$ adds
+\begin{equation*}
+    x\longmapsto
+    \sum_{j\in I\text{ on sign }\epsilon} f_j(x+D^\epsilon)u_j.
+\end{equation*}
+On each retained plane the projection of this addition is a uniform map from $W^\epsilon/D^\epsilon$ to that plane's list. To see this, select a basis of the dual from the forms of $I$ on that sign. Condition on the projections for all the remaining forms. The two coordinates of each still random output give precisely the two coefficients for its basis form, independently and uniformly. The two signs and different planes use independent projections. For $L\Le W$ of size at most $\ell$, canceling its old projection is consistent on $L\cap D$ because the retained probes fix $D$. On each sign we need to prescribe only the values on the image of $L^\epsilon$ in $W^\epsilon/D^\epsilon$. The two prescriptions together cost at most $2|L|$ coordinates. Thus the probability that a given retained probe is invisible on $\pi(\sigma_I)L$ is at least $q^{-2\ell}$.
+
+By Lemma~\ref{lem:flags-covering-tails} the chance that some spanning $I$ and such an $L$ give fewer than $\delta t_1$ successes is at most
+\begin{equation*}
+    2^{32t_0}(\ell+1)^2 q^{2R\ell}2^{\delta t_1}
+             e^{-t_1q^{-2\ell}/2}<1.
+\end{equation*}
+Indeed $t_1q^{-2\ell}=Kq^{-2\ell}t_0$ dominates $10^4t_0(\ell+1)\log_2(2q)$. Fix one successful choice of projections, realization and lifts.
+
+\textup{(3)}\enspace \emph{Using the two actions.} Fix any one of these presentations of $v$ for use with every spanning set. For each term at $C$ the vector $\sigma_I m_C$ is small at $\pi(\sigma_I)C$ of degree at most $a$ by Lemma~\ref{lem:flags-type-type-rules}. Each of its small submarks is the image of some $L\Le C$ from part 2. Apply Proposition~\ref{thm:flags-shifts-plane-test} in $M$ with the larger bound
+\begin{equation*}
+    b=K(1+2R+d+a)-1-d-a\Ge2R,
+    \qquad K^4(1+b+d+a)=t_1.
+\end{equation*}
+Let $P$ be the product of differences of the retained original lifts, viewed in $\Z[G_D]$. For each spanning $I$, equivariance under $G_D$ gives
+\begin{equation*}
+    P\sigma_Iv=\sum_C\rho(P\sigma_I m_C)=0.
+\end{equation*}
+Thus $Pv=0$ by Lemma~\ref{lem:flags-avoidance-lower}. The omitted original factors commute with $P$, so the full product kills $v$. No commuting of original with auxiliary lifts is used.
+
+\textup{(4)}\enspace \emph{The whole span.} Take the original family off a minimum completion of $D$, of rank at most $R$ by Lemma~\ref{lem:chart-frames-completion} inside $W$. There is room since $n-R\Ge2m$. The argument works also on conjugating the original lifts by $g^{-1}$ for any $g\in G_D$. Indeed, these new probes still fix $D$. Neither membership in a fixed complementary block nor the previous choice of auxiliary outputs is required in parts 1--3. If $P_0$ is the full original product, this gives
+\begin{equation*}
+       (g^{-1}P_0g)v=0,\qquad P_0(gv)=0.
+\end{equation*}
+Thus one fixed product annihilates the full $G_D$-span of $v$.
+
+Use Lemma~\ref{lem:flags-promotion-rotation-degree} on this span under the preimage of the supported complementary scalar. Its pure degree is at most $m-1$. By Lemma~\ref{lem:flags-type-Levi} and Lemma~\ref{lem:flags-type-type-rules} this tests pure degree for the full $G_D$-action.
+\end{proof}
+
+The main case has $U=W$. Here one presentation in $W$ makes the original smallness condition automatic. For $D=W$ we have to impose a condition, since there are no avoidance tests at all.
+
+% PP Pseudo-Proofs/9_flags/16_avoidance.md#9_flags/16_avoidance::thm::avoidance
+\begin{proposition}\label{thm:flags-avoidance-avoidance}
+In the setting of Definition~\ref{def:flags-avoidance-relative} let $v\in M'$. In case $D=W$ assume $v$ is $W$-small of degree at most $a$. For every one-step $D<A\Le W$ suppose $v$ has a presentation by terms at $C$ with
+\begin{equation*}
+    D\Le C\Le W,\qquad A\not\Le C.
+\end{equation*}
+There is an absolute $C_0$ such that whenever $n\Ge D_*$, the element $v$ is $D$-small of degree at most $D_*$, where
+\begin{equation*}
+    D_*=(C_0q)^{C_0(r+1)}(1+R+d+a).
+\end{equation*}
+The bound applies also to the sum of the spans of all such elements for fixed $D$ and varying $W$ of the prescribed rank bound, as a bound on pure degree under $G_D$.
+\end{proposition}
+
+\begin{proof}
+The case $D=W$ uses the given degree. If $D<W$, a one-step enlargement inside $W$ exists, so at least one presentation is available. In that presentation each $m_C$ is $W$-small of degree at most $a$ by Lemma~\ref{lem:flags-type-type-rules}, since $C\Le W$. The sum of the projected terms is $W$-small with the same bound by equivariance and the sum and quotient rules. Take $U=W$ in Lemma~\ref{lem:flags-avoidance-promote}. One absolute $C_0$ makes $D_*$ dominate $100t_1$ and $a$, since
+\begin{equation*}
+    t_1=K^5(1+2R+d+a).
+\end{equation*}
+The resulting degree is at most $D_*$. Finite sums of these spans have the same type by Lemma~\ref{lem:flags-type-type-rules}, and all groups are finite.
+\end{proof}
+
+For instance, a single presentation at marks $D\Le C\Le W$ satisfying $C\cap U=D$ can serve for every one-step enlargement inside $U$ in Lemma~\ref{lem:flags-avoidance-promote}, provided $v$ is $U$-small as there. In the application to flags we will instead have $U=W$ and the presentations will come from different representatives of a cohomology class. All changes of representatives will be made before applying the plane test. No choice of representative compatible with a larger group is needed.
+\fi

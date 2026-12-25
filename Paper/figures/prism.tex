@@ -1,0 +1,31 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    side/.style={draw=Ink!80,line width=.65pt},
+    next/.style={draw=Accent,dashed,line width=1pt},
+    done/.style={draw=Accent,line width=1pt}]
+    \foreach \i in {0,1} {
+        \begin{scope}[shift={(\i*7.05,0)}]
+            \coordinate (a) at (0,0);
+            \coordinate (b) at (4.4,0);
+            \coordinate (c) at (4.4,1.8);
+            \coordinate (d) at (0,1.8);
+            \ifnum\i=0
+                \fill[Accent!9] (a)--(b)--(c)--cycle;
+                \draw[next] (a)--(c);
+                \node at (3,.53) {$T_1$};
+            \else
+                \fill[Accent!9] (a)--(c)--(d)--cycle;
+                \draw[done] (a)--(c);
+                \draw[next] (d)--(c);
+                \node at (1.4,1.28) {$T_0$};
+            \fi
+            \draw[side] (d)--(a)--(b)--(c);
+            \foreach \pt in {a,b,c,d} {\fill[Ink] (\pt) circle (1.35pt);}
+            \node[below=2pt] at (a) {$(z_0,0)$};
+            \node[below=2pt] at (b) {$(z_1,0)$};
+            \node[above=2pt] at (d) {$(z_0,1)$};
+            \node[above=2pt] at (c) {$(z_1,1)$};
+        \end{scope}
+    }
+    \draw[gi arrow] (5.1,.9)--(6.35,.9);
+\end{tikzpicture}
+

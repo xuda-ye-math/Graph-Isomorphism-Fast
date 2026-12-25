@@ -1,0 +1,534 @@
+\chapter{Equations selected by a marked position}\label{ch:marks}
+\ifoutline\else
+We come to the choice between the two families of subsets in Chapter~\ref{ch:entrance}. Fix one translation comparison and keep the notation of Chapter~\ref{ch:measurements}. The algorithm uses the original classes in $\Lambda=I/T^+$ to decide which family to use. It needs a set of positions and a means of specifying that set through the shared motion. The proof of correctness uses additional groups on those positions.
+
+Suppose first that $Q$ moves the classes. We will span $D'$ by rows for each of which we can mark a short list of projective points and dual points, with quadratic refinements when required. The list can depend on the row. The test for membership of a position in the resulting subset will use only the list and the original class action.
+
+Suppose next that $Q$ fixes every class. The sets we test are the stars of positions with certain maps specified. We will use the theorem on pairs of Chapter~\ref{ch:coinvariants} to bound the width of the quotient left over from these tests. To do this we shall have to prove that one map suffices to correct two prescribed images whenever the second position is outside the first star.
+
+We follow the two choices of \citet[Appendix~O.1--4]{HJSub26}. We assume the row condition of Definition~\ref{def:return-measured-query} at the indicated measurements. We shall also bound the length of a run of successive subset calls, independently of that condition.
+\fi
+
+\section{Fixing the factors of the compact quotient}\label{sec:return-marked}
+\ifoutline\else
+
+We begin with the moving case. For this choice the compact top needs to act on each projective alphabet through the indicated matrix group. This is arranged by a temporary split. It will be important for the bound on the number of subsets that the split is made once for the original coordinate of this comparison.
+
+% PP Pseudo-Proofs/11_return/6_marked.md#11_return/6_marked::lem::outer
+\begin{lemma}\label{lem:return-marked-outer}
+Let $t$ be the number of simple factors of $Q/Z(Q)$. In the moving case one may split into cosets of the top subgroup acting by inner automorphisms on $Q/Z(Q)$. It fixes each factor individually. The number of cosets has logarithm
+\begin{equation*}
+    O_A(t(\log(2+t)+\log(2+k))),\qquad t=x^{O_A(1)}.
+\end{equation*}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item In the subgroup the entire action on $Q$ is inner, and the top contains the same pure $R\times1$. The defining-$p$ part $R$ of the residual and the data $T,T^+,B,D'$ and $\Lambda$ remain unchanged.
+\item The split and the resulting actions can be computed in time polynomial in the coset count and the explicit presentations. Each cross-comparison is pulled back with its chosen representative before installing the labels. After the complete return the branch answers can be merged.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Structure and count.} Write $Q/Z(Q)=\prod_{\nu=1}^t T_\nu$. The simple factors are its minimal normal subgroups, so an automorphism permutes them. After fixing the factors the outer actions belong to $\prod_\nu\Out(T_\nu)$. Let $\mu(T_\nu)$ denote the least index of a proper subgroup of $T_\nu$.
+
+Each factor is a section on the original compact domain. Thus Lemma~\ref{lem:return-sizes-minimum} gives $\log\mu(T_\nu)=O_A(k)$ and Lemma~\ref{lem:basics-classical-outer} gives $|\Out(T_\nu)|\Le3\log\mu(T_\nu)$. Thus, writing $G$ for the original joint top and $G_{\mathrm{inn}}$ for the subgroup in the lemma,
+\begin{equation}\label{eq:branch-index}
+    [G:G_{\mathrm{inn}}]\Le t!\prod_{\nu=1}^t|\Out(T_\nu)|
+                   \Le t!\,(C_A k)^t.
+\end{equation}
+
+Since $\log|T_\nu|>\tau$ and the compact projection has log order at most $k^2\poly_A(x)$, we have $t\tau\Le k^2\poly_A(x)$. Taking logarithms in \eqref{eq:branch-index} gives the stated bound on the number of branches.
+
+For an element of $G_{\mathrm{inn}}$ the conjugating element of $Q/Z(Q)$ is unique, as this group is centerless. Lift it to $Q$ and remove its inner action. An automorphism acting trivially modulo $Z(Q)$ now has the form $u\mapsto u\,z(u)$ for a homomorphism $z:Q\to Z(Q)$. This homomorphism is trivial by perfection. Thus the action on $Q$ is determined by those same inner coordinates.
+
+On the compact projection the kernel of the outer action contains $R$. The new defining residual lies in $R$ by Lemma~\ref{lem:return-sizes-retained}. Apply part 2 there to $R$ as a subgroup of the new projection to obtain the reverse inclusion. Hence $R,Z$ and the pure $R\times1$ are unchanged. Pulling back this top restriction retains $T,T^+$ and $B$. Consequently it retains both $D'=d(B)^\perp$ and $\Lambda=I/T^+$.
+
+\textup{(2)}\enspace \emph{Real computation.} Read conjugation on the normal section, its factor permutation, and the individual actions when that permutation is trivial. Use Lemma~\ref{lem:basics-groups-kernels} on each fixed simple factor for innerness with a conjugator. This tests membership in the required subgroup. Traverse the coset graph with the supplied generators, testing equality by this membership test on differences. A spanning tree supplies representatives.
+Products along a tree path, an edge and the reversed return path generate the subgroup, since inserting each return path and its inverse decomposes every closed walk into these products. Lift using Proposition~\ref{thm:basics-groups-operations}. Each resulting generator acts on the labels by the identified natural matrices modulo scalars using Lemma~\ref{lem:basics-classical-replacement}.
+
+In a nonempty cross-comparison with representative $c$, write the branch as $c$ times the subgroup on the source. Pull all data back, including the target affine origins, by this very $c$. Transport of the groups and their kernels gives the same procedure on the other side. Restore $c$ only after solving the entire original system in that branch, including all remaining affine equations. The union is then exactly the permanent answer by Proposition~\ref{thm:basics-model-answer}. The two self-comparisons are solved independently even if there is no cross-map. A temporary label system of one such branch need not be preserved by maps exchanging branches.
+\end{proof}
+
+We recall the list rule of Definition~\ref{def:literal-field-marked}. For the proof we shall choose one field block of nearly the full possible rank in each factor. Neither that choice of block nor any choice of Sylow subgroup enters the test of membership in a selected set.
+
+% PP Pseudo-Proofs/11_return/6_marked.md#11_return/6_marked::def::list
+\begin{definition}\label{def:return-marked-list}
+Work after the split of Lemma~\ref{lem:return-marked-outer}. Use the central epimorphism
+\begin{equation*}
+    \prod_{\nu=1}^t G_\nu\longrightarrow Q.
+\end{equation*}
+Here the $G_\nu$ are the perfect natural matrix groups. Use matrix sizes $d_\nu,q_\nu$ and the following near-full field blocks.
+\begin{itemize}[leftmargin=1.8em]
+\item In linear type take all but one axis.
+\item In a form space use a hyperbolic decomposition and keep one spare pair besides the bounded anisotropic part. Use the full first remaining half, with the linked dual or conjugate dual action on the second. In even symplectic type fix the split quadratic refinement $P(u,v)=u^{\mathsf T}v$ for this construction, including the spare pair.
+\end{itemize}
+In both cases the field block has $h_\nu\Ge d_\nu/4$ axes in large dimension.
+
+The labels of a factor are projective points of the natural space and of its dual. In even symplectic type one additional label is a quadratic refinement of the alternating form. At each factor take $r_\nu\Ge0$ ordered pairs of a point and a dual point, chosen independently with repetitions allowed, and one refinement when required. Concatenate in a fixed order of the factors. For a prescribed allowance $b$ we impose the single length constraint
+\begin{equation*}
+    2\sum_{\nu=1}^t r_\nu+e\Le b,
+\end{equation*}
+where $e$ counts the factors requiring a refinement. Lengths and types are retained. The two projective alphabets and all refinement choices carry their actual matrix actions. These actions descend modulo scalars, since the center in the even symplectic case is trivial.
+
+For each such list $F$ use its full stabilizer $Q_F$ in $Q$. The support selected by $F$ and the resulting row space are
+\begin{equation}\label{eq:marked-rows}
+    J_F=\{y\in I:Q_F^\infty\text{ fixes }T^+y\},\qquad
+    D_+=\sum_F D'[J_F].
+\end{equation}
+Here $T^+y$ is a class in $\Lambda$ and $Q_F^\infty$ is the stable derived group of $Q_F$. Thus two positions in the same class are selected together. The split refinement used above is one available label among all refinements in the list construction.
+\end{definition}
+\fi
+
+\section{Combining invariant rows at different positions}\label{sec:marks-sum}
+\ifoutline\else
+
+Fix one factor. The measurement at $i$ uses a Hall subgroup $A_i$ that may have to change at $j$. The point of taking $L_i$ inside one original $L$ is that all the groups $A_i$ are contained in the same group of order prime to $p$. We shall use one projection commuting with that group.
+
+% PP Pseudo-Proofs/11_return/6_marked.md#11_return/6_marked::lem::sum
+\begin{lemma}\label{lem:return-marked-sum}
+Fix a factor $\nu$ and its original near-full block inside $Q$. Suppose every marked measurement there satisfies Definition~\ref{def:return-measured-query} with allowance at most $a_\nu$. Write $w_\nu$ for $w$ at that factor. Assume $a_\nu+w_\nu=o(h_\nu)$ and $D_0=o(h_\nu)$.
+
+Let $Y$ be a union of $T^+$-classes invariant under this factor on $\Lambda$. For any one marked measurement at each $i\in Y$ using the same $L$, with Hall subgroup $A_i$, we have
+\begin{equation}\label{eq:invariant-rows}
+     D'[Y]=\sum_{i\in Y}D'[Y]^{A_i}.
+\end{equation}
+Moreover $D'[Y]$ is spanned by rows each of whose occupied classes is fixed by one common supported field scalar off at most $a_\nu+O_A(w_\nu)$ paired axes in the near-full block. The scalar may depend on the row.
+\end{lemma}
+
+\begin{proof}
+\emph{One measurement.} Fix the lift $L$ and Hall subgroup $R'$ of Definition~\ref{def:return-measured-plane} for this factor. For $i\in Y$ use $L_i$ and $A_i=R'\cap L_i$ there. By Lemma~\ref{lem:return-measured-restriction}, $L_i$ fixes $i$ and acts trivially on its coefficient. Hence $A_i$ fixes every row supported at $i$ and preserves the complementary sum.
+
+The group $A_i$ preserves $Y$ since $A_i\Le T$. With $C=C_\Pi(A_i)$ the group $C L_i$ also preserves $Y$ because $C\Le T$ and the image of $L_i$ in $Q$ belongs to the chosen factor. Use Lemma~\ref{lem:return-measured-measure} at $i$ to identify
+\begin{equation*}
+    E[Y/A_i]\ \cong\ D'[Y]^{A_i}.
+\end{equation*}
+Apply the row requirement on the whole measured scalar with this support constraint. The rank is admissible since the initial omission is $O_A(w_\nu)$ and $D_0=o(h_\nu)$. The input is still the full original family.
+
+For one generating term the row requirement supplies a perfect subgroup fixing each occupied $A_i$-orbit. Its lifts act on $\Lambda$ by the specified scalar because $L_i$ maps to this embedded block in $Q$ and $A_i,C$ act trivially there. Extending by the averaging map of Lemma~\ref{lem:return-measured-measure} only spreads the term inside each such orbit, hence inside its $T^+$-class. The omitted axes consist of the initial point frame and the new frame inside its complement. They cost at most $a_\nu+O_A(w_\nu)$ in total.
+
+\emph{Combining the measurements.} On $V_Y=\bigoplus_{i\in Y}\cM_i^*$ choose any linear projection $\Phi_0$ onto $D'[Y]$. Each element of $R'\Le T$ preserves $Y$, and the dual action preserves $D'$ by Lemma~\ref{lem:return-system-public}. Thus $R'$ preserves both $V_Y$ and $D'[Y]$. Since its order is prime to $p$ we may put
+\begin{equation*}
+    \Phi=|R'|^{-1}\sum_{u\in R'} u\Phi_0 u^{-1}.
+\end{equation*}
+Every conjugate maps $V_Y$ into $D'[Y]$ and is identity on $D'[Y]$, so $\Phi$ is a projection with this image. Conjugation permutes the summands, so $\Phi$ commutes with $R'$. For $\lambda\in D'[Y]$ write $\lambda_i$ for its $i$-component extended by zero. The group $A_i\Le R'$ fixes $\lambda_i$, so $\Phi(\lambda_i)\in D'[Y]^{A_i}$. This gives
+\begin{equation*}
+    \lambda=\Phi(\lambda)=\sum_{i\in Y}\Phi(\lambda_i).
+\end{equation*}
+This proves \eqref{eq:invariant-rows}, since each invariant subspace is already contained in the left hand side. The projection may spread a row within $Y$. Apply the individual spanning result \emph{after} this projection to each invariant summand. No compatibility among the choices of $L_i$ is required.
+\end{proof}
+
+The ideal argument of \citet[Appendix~O.1]{HJSub26} gives a span by translates under $R'$ of the invariant subspaces. In \eqref{eq:invariant-rows} we can use the subspaces themselves. The average in the proof serves only to prove the span. Its calculation is not a step of the algorithm.
+\fi
+
+\section{The supported groups in a space with a form}\label{sec:marks-forms}
+\ifoutline\else
+
+A field block acts on one hyperbolic half, with its action on the other half prescribed. The stabilizer of a list of labels can contain elements mixing the two halves, even after we pass to the stable term of its derived series. We must show that these elements also fix the class in question. Here we can use the whole field on the two parts of a linked rectangle.
+
+% PP Pseudo-Proofs/11_return/6_marked.md#11_return/6_marked::lem::forms
+\begin{lemma}\label{lem:return-marked-forms}
+Consider a class $\lambda=T^+y$ fixed by the field scalar on a remaining space or hyperbolic half of dimension $j\Ge h_\nu/2$ as above. Then the class stabilizer in $G_\nu$ contains the full supported perfect group on that residual space. In even symplectic type take the derived orthogonal group of the indicated split refinement.
+\end{lemma}
+
+\begin{proof}
+In the linear case the stated group is already the given field scalar. In a form space write $K_\lambda$ for the inverse image of the class stabilizer in $G_\nu$. The index has logarithm $O_A(k)$ by Lemma~\ref{lem:literal-field-rank}, since its orbit size is bounded by the orbit of the single original bare position. Choose bases on the residual halves which are paired for the original form. In even symplectic type the refinement on them is still split, since changing one half by a matrix and the other by its inverse transpose preserves $u^{\mathsf T}v$.
+
+Split the residual half into dimensions $a=\lfloor j/2\rfloor$ and $b'=j-a$. Consider one of the upper and lower groups of shears of Definition~\ref{def:basics-classical-packets}, supported on the residual pair of halves. Use the linked rectangle with additive parameter $M\in\Mat_{a,b'}(\F_{q_\nu})$. The partner is forced by the form, with the orthogonal choice in the even symplectic case. The shears lie in the ambient natural group, in orthogonal type by the commutator argument of Lemma~\ref{lem:basics-classical-linked}.
+
+Intersect the group of shears just chosen with $K_\lambda$. The intersection is nontrivial. Otherwise the index is at least the order $q_\nu^{ab'}$ of the packet. But
+\begin{equation*}
+    ab'\log q_\nu\gg h_\nu^2\log q_\nu\gg_A k^2/x,
+\end{equation*}
+by Lemma~\ref{lem:return-sizes-margins}, contradicting the single-position bound.
+
+The additive group of parameters in the intersection is invariant under $M\mapsto A M B$ for arbitrary independent $A\in\SL_a(q_\nu)$ and $B\in\SL_{b'}(q_\nu)$. Indeed let $H=\diag(H_1,H_2)$ with independent special linear entries. The Levi element $L(H)$ belongs to $K_\lambda$ by hypothesis. With the adjoint of Definition~\ref{def:basics-classical-packets}, the upper and lower shears have their free blocks transported, respectively, by
+\begin{equation*}
+     M\longmapsto H_1 M H_2^*,\qquad
+     M\longmapsto H_1^{-*}M H_2^{-1}.
+\end{equation*}
+Transpose, inversion and field conjugation all preserve the set of special linear matrices of each size.
+
+Take a member with $M_{i\ell}\ne0$. Subtract the original matrix from the result of left multiplication by $1+cE_{ri}$. On the difference do the corresponding subtraction on the right with $1+E_{\ell s}$. For $r\ne i$, $s\ne\ell$ and any $c\in\F_{q_\nu}$ this gives the following element of the intersection.
+\begin{equation*}
+    (cE_{ri}) M E_{\ell s}=cM_{i\ell} E_{rs}.
+\end{equation*}
+Signed permutations of determinant one transport that cell anywhere. Adding these single entries gives the whole rectangle. Thus both packets lie in $K_\lambda$. They and the Levi generate the claimed supported group by Lemma~\ref{lem:basics-classical-linked}.
+\end{proof}
+\fi
+
+\section{The equations found by the lists}\label{sec:marks-marked}
+\ifoutline\else
+
+The next step combines the different factors. After fixing the omissions for the first factor we have to treat the \emph{entire} set of classes fixed by its remaining scalar. The support of an individual row need not be invariant under a second factor. The set of fixed classes is invariant because the two factors commute on $\Lambda$.
+
+% PP Pseudo-Proofs/11_return/6_marked.md#11_return/6_marked::thm::marked
+\begin{proposition}\label{thm:return-marked-marked}
+In the moving case suppose the row conclusions on all marked measurements hold with the bounds of Lemma~\ref{lem:return-marked-sum}. A sufficient length $b$ is at most
+\begin{equation*}
+    C_A\sum_{\nu=1}^t (1+w_\nu+a_\nu),
+\end{equation*}
+for a constant $C_A$ depending only on the original presentation constants. With this length or a larger one,
+\begin{equation*}
+    D_+=D'.
+\end{equation*}
+All selections are equivariant in each outer branch. For $b\Ge t$ the number of ordered lists and their prefixes is at most $2^{O_A(k(1+b))}$. The subsets are computable from the original group presentations and the classical models in polynomial time per list in these sizes, the length and $2^{O_A(k)}$. The conclusion is separate on both homogeneous sides.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Obtain simultaneous supports.} Start with the sum in \eqref{eq:marked-rows} as our target. Begin with all classes. After processing several factors, work with a subspace $D'[Y]$ where $Y$ is the whole union of classes satisfying their particular residual scalar fixations. This is invariant under the next factor because the factor images commute on $\Lambda$. Apply Lemma~\ref{lem:return-marked-sum} for that factor.
+For each scalar $S$ supplied for a generator let $Y_S$ be the union of classes in $Y$ fixed by $S$. We obtain
+\begin{equation*}
+    D'[Y]=\sum_S D'[Y_S].
+\end{equation*}
+Indeed each generator lies in the corresponding summand, while $Y_S\subseteq Y$ gives the reverse inclusion. Again the next factor preserves each $Y_S$ by commutation on $\Lambda$, even if the physical lifts do not commute. Iterate. Each final row has one choice of omitted paired axes per factor sufficing for all its occupied classes.
+
+\textup{(2)}\enspace \emph{Record the omissions.} For a linear factor take a basis of all omitted axes including the spare axis. In a form factor take both halves of every omitted pair, the spare pair and a basis of the bounded remainder. In both cases take the matching dual coordinates vanishing on the residual space. Include the chosen split refinement in even symplectic type. Thus $r_\nu\Le 2a_\nu+O_A(1+w_\nu)$ in either case. The projective points and dual points give an allowed $F$ within the asserted total length.
+
+Each remaining rank exceeds half the corresponding near-full rank. By Lemma~\ref{lem:return-marked-forms}, every occupied class has a stabilizer containing the supported perfect group of each factor.
+
+To check the literal criterion, take the full preimage $J$ of $Q_F$ in $\prod_\nu G_\nu$. Then $J^\infty$ maps onto $Q_F^\infty$ by Lemma~\ref{lem:return-sizes-minimal}. On each specified projective line or dual line $J$ acts by a character. Thus $J^\infty$ fixes the corresponding vectors and covectors pointwise.
+In the decomposition into omitted and residual spaces, fixing the vectors and covectors forces each matrix to have the form $\diag(1,g)$, since these are respectively its omitted columns and rows. Indeed the marked vectors force the first block column to be $(1,0)^{\mathsf T}$, and the marked covectors force the first block row to be $(1,0)$. Here the identity blocks have the omitted dimension. The image of $J^\infty$ on each residual space is perfect. It has determinant one when needed, and in orthogonal type or on the specified refinement it belongs to the derived orthogonal group. It lies in the supported group of Lemma~\ref{lem:return-marked-forms}. Since the image of each of these supported groups in $Q$ fixes the class, any product of elements from them does so as well.
+
+It follows that each final row has support in $J_F$. The original space is spanned by such rows. The reverse inclusion holds by the definition of $D_+$. Zero rows require no list.
+
+\textup{(3)}\enspace \emph{Transport and enumeration.} Under the allowed inner action the pointwise labels are transported by the true matrices. The stabilizer and its stable derived group go to the corresponding groups of the transported list. Thus $J_F$ goes to the corresponding subset at the destination. An element of the shared kernel $B$ acts trivially on every marker because each is read through the compact coordinate. These are therefore eligible selections for Lemma~\ref{lem:interfaces-products-eliminate}, over the whole shared exterior.
+
+At one factor each projective alphabet has at most $q_\nu^{d_\nu}$ entries. In the refinement case two quadratic forms with the same polar form differ by an additive function $u$ with $u(cv)=c^2u(v)$. Its values on a basis determine it and can be chosen freely. Thus at most $q_\nu^{d_\nu}$ refinements occur, with explicit coordinates. The counts per letter are $2^{O_A(k)}$. One may encode factor boundaries by at most $t$ separators. Taking prefixes including partial pairs preserves the asserted count since $t\Le b$ and the type and factor index use $O_A(\log(2+x))$ bits.
+
+On the disjoint alphabets take successive point stabilizers to compute $Q_F$ on its original cover, then its stable term by Proposition~\ref{thm:basics-groups-operations}. Compute $T^+$-orbits and use the generators of that stable term on them, by lifting to $\cR$, to identify $J_F$. The actual subgroup preimages and witnesses are those of the branch being solved. Neither a special Hall lift nor an exhibited decomposition into spanning rows is used in this computation. The calculation applies at the other end with its own attained groups.
+\end{proof}
+
+In particular, a count of the possible subspaces in the proof of \eqref{eq:invariant-rows} does not enter the cost. We only enumerate the lists in the original alphabet. A later aligned calculation may choose a new field, but the equality $D_+=D'$ already holds on the original positions.
+\fi
+
+\section{The original star of a position}\label{sec:return-decorated}
+\ifoutline\else
+
+We turn to the case where $Q$ fixes every class in $\Lambda$. Here and in the star calculations below, $x$ in a subscript such as $J_x^+$ denotes a position of $I$. We retain $x$ in asymptotic estimates as the parameter of Chapter~\ref{ch:groups}.
+
+Recall the distinction between an original pin and a refinement used in a proof. Shrinking a stabilizer by adding an observation can shrink an orbit of $y$, which can put $y$ into a star that did not previously contain it. We must use the original star in the argument for coverage.
+
+% PP Pseudo-Proofs/11_return/7_decorated.md#11_return/7_decorated::def::pin
+\begin{definition}\label{def:return-decorated-pin}
+Use the stationary case of a translation comparison with its original $\cR,T^+,Q,I$ as in Definition~\ref{def:return-system-side}. A pin $\xi$ over $x\in I$ is the one of Definition~\ref{def:literal-field-augmented}. It retains the path with its designated children, the prescribed stationary whole maps and the linear part at each affine step in characteristic different from $p$. In characteristic $p$ the pin retains the child without an extra linear mark. Throughout, a stationary alphabet or whole map refers to the section bound in Definition~\ref{def:interfaces-model-cut}.
+
+Concretely one can take the marked maps to be transports to the indicated alphabets from specified source copies, retaining the source and its incidences as fixed names. Use all attained transports of the identity pins at all positions. Further motion acts by left composition at the destination. A map stabilizing $\xi$ fixes $x$ and has identity at each marked whole map or marked linear part at the destination. This last condition does not depend on the source identifications. For the algorithm the available maps are kept in their original groups. No enumeration of all these transports is necessary.
+
+Write
+\begin{equation}\label{eq:original-stars}
+    U_x=(T^+)_{\xi},\qquad J_x^+=\{y\in I: |T^+y|/|U_xy|\Ge 2^{\epsilon k}\},\qquad D_+=\sum_{x\in I}D'[J_x^+],
+\end{equation}
+where we now put $\epsilon k=e_k=\lfloor c_A\alpha^2 k\rfloor$, with the fixed rational $c^\star_a=c_A$ sufficiently small as in Lemma~\ref{lem:return-sizes-margins}. This preserves the strict margin there and makes the orbit test an integer comparison after clearing the denominator. The star at $\xi$ is $J_x^+$.
+
+A \emph{refined pin} includes every whole stationary map needed to determine a qualifier or to read the current coefficient. Include each such map at its fixed parent with its predecessors. In the scalar evaluation case the actual covector belongs to the bare data. The pairing determines the coefficient transport. A refined stabilizer can be strictly smaller. In the star ratio use only $U_x$ for the original pin. No extra observation is imposed on $B$ or added to the literal equations.
+\end{definition}
+
+Here is an example of the orbit calculation in \eqref{eq:original-stars}. Take three disjoint copies of a space $V$ over $\F_p$ of dimension at least three. Let $\cR=(V\oplus V)\rtimes\SL(V)$ act on them by
+\begin{equation*}
+       x\longmapsto gx+u,\qquad
+       y\longmapsto gy+v,\qquad
+       z\longmapsto gz+u+v.
+\end{equation*}
+Use the translations for $T^+$ and take a bare point for its own pin. Each copy is one class. Fixing a point of the first copy sets $u=0$ in the translation group. This leaves every orbit in the other two copies unchanged and makes every point of the first copy fixed. For $1<2^{\epsilon k}\Le|V|$ the star is the entire first copy.
+
+For a pin $x$ in the first copy and a point $y$ in the second, the joint stabilizer still covers every $g\in\SL(V)$. Use $u=x-gx$ and $v=y-gy$. The same holds for every pair in different copies. The stabilizer of a triple $(x,y,z)$ projects to exactly the stabilizer of $z-x-y$ in $\SL(V)$. We will use a correction argument valid for any tuple \emph{provided} its stabilizer covers the quotient. For pairs outside the indicated stars we will verify this hypothesis by counting.
+\fi
+
+\section{The stabilizers of successive readings}\label{sec:marks-prefix}
+\ifoutline\else
+
+We shall need two facts for an ordered sequence of readings. With the earlier ones fixed, every attainable value of the next one must be obtainable in the vertical group. Also, intersecting the stabilizer so far with a chosen Sylow subgroup of the vertical group must give a Sylow subgroup of that stabilizer in the vertical group. We will ensure the second assertion by subnormality.
+
+% PP Pseudo-Proofs/11_return/7_decorated.md#11_return/7_decorated::lem::prefix
+\begin{lemma}\label{lem:return-decorated-prefix}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The stars are equivariant under the original envelope. Every original pin is fixed by $B$ and $D_+$ is invariant in $D'$.
+\item The stabilizer in $\cR$ of any one refined pin maps onto all of $Q$. So do the stabilizers of its prefixes in the order below.
+\item Take any finite ordered tuple of refined pins whose \emph{joint} stabilizer in $\cR$ maps onto $Q$. The observations admit an order, one pin at a time, in which every prefix $t$ has $(T^+)_t$ subnormal in $T^+$. If a whole-map observation $\theta$ comes next, then $\theta(\cR_t)=\theta((T^+)_t)$. If a bare point $y$ comes next, then $\cR_t y=(T^+)_t y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The actual star.} The original joint narrowing on an addressed path gives a true image of that path with all its stated maps by Proposition~\ref{prop:literal-field-representation}. Before an opposite-characteristic child the linear map is determined by the higher and earlier path data. Thus the pin is carried by the shared action, which is identity on $B$, as checked in Lemma~\ref{lem:literal-field-pins}. Further, $gU_xg^{-1}=U_{gx}$ under a simultaneous transport $g$.
+This follows also in the model with fixed source names since left composition is free on bijections. Normality of $T^+$ in Lemma~\ref{lem:return-system-public} gives invariance of the ratio for $(gx,gy)$. The action on rows carries the corresponding supported spaces to each other, proving the sum assertion. This uses the original $T^+$ and all its original incidences.
+
+\textup{(2)}\enspace \emph{Full quotient before selecting a scalar.} Stationarity says $\cR x=T^+x$. Thus for each $g\in\cR$ a left correction in $T^+$ puts $g$ in $\cR_x$ without changing its value in $Q$. In particular $\pi_b(\cR_x)=Q$.
+
+In $\cR_x$ impose the identity on the marked maps in parent order. A whole stationary map has the original stationary bound. At a linear map in a different characteristic use the retained dimension and Lemma~\ref{lem:return-sizes-valuation}. Both bounds exclude every heavy factor of this original $Q$ by Lemma~\ref{lem:return-sizes-margins}, since each contains its field block. This exclusion persists on further stabilizers. An extra coefficient map uses a stationary action by Lemma~\ref{lem:literal-state-coefficients}.
+
+Every nontrivial quotient of $Q$ contains a heavy section by Lemma~\ref{lem:return-sizes-retained}. Thus each identity kernel still covers $Q$ by Lemma~\ref{lem:return-sizes-minimal}. The bare data together with these maps give the full refined pin. Every prefix stabilizer contains this final stabilizer and therefore still maps onto $Q$.
+
+\textup{(3)}\enspace \emph{Prefix order in the vertical group.} Concatenate the orders for the individual pins. Within each pin take parents before children, with any copied attachment and its preceding maps first. For the current pin we are already in the stabilizer of the completed pins. Every new observation restricts to this subgroup, also when the paths meet. By the original Definition~\ref{def:interfaces-model-roles} and part 3 of Lemma~\ref{lem:literal-state-coefficients}, the following list exhausts the steps.
+\begin{itemize}[leftmargin=1.8em]
+\item A stationary alphabet uses the \emph{whole} map at the fixed parent. Include the map determining a stationary qualifier before the qualifier itself. Its identity condition is a kernel. Any prescribed child or label then determined by this map has no additional condition.
+\item At a top qualifier the vertical action is trivial on the prefix part of $T$ and hence is a $p$-group image of the prefix part of $T^+$. At a child of characteristic $p$ the prefix part of $T$ acts by translations. The extra quotient is still a $p$-group. The point stabilizer in either vertical image is subnormal since every subgroup of a finite $p$-group is subnormal. For the latter fact, in a finite $p$-group each proper subgroup is strictly contained in its normalizer, by counting its fixed cosets modulo $p$. Iterate the normalizer.
+\item Before any other affine child fix its prescribed linear map by a kernel. The remaining action on that child is by translations. A point stabilizer is now the kernel of the displacement. This use of the linear map is essential for the subnormality assertion.
+\end{itemize}
+Taking inverse images and concatenating the resulting chains gives subnormality in $T^+$. The stabilizer of every prefix contains the joint stabilizer and so maps onto $Q$. For two consecutive prefixes $t,t'$ this gives
+\begin{equation}\label{eq:next-observation}
+    \pi_b(\cR_{t'})=Q,\qquad
+    \cR_t=(T^+)_t\cR_{t'}.
+\end{equation}
+At a whole-map step $\cR_{t'}$ is the kernel of the new observation, giving equality of images. At a bare step it is a point stabilizer, giving equality of orbits at that point.
+\end{proof}
+
+Now choose the field lift $L$ normalizing $\Pi^+$ as in the augmented case of Definition~\ref{def:return-measured-plane}. Given $g\in\Pi^+L$ we want the effect of $g$ on all readings of our tuple to be attained by one element of $\Pi^+$. We will apply \eqref{eq:next-observation} at each step of the \emph{joint} sequence and correct the next image while fixing all the earlier ones.
+
+% PP Pseudo-Proofs/11_return/7_decorated.md#11_return/7_decorated::lem::singleton
+\begin{lemma}\label{lem:return-decorated-singleton}
+Use the augmented choice in the measured action over any specified $L_q^0\Le Q$ of Lemma~\ref{lem:return-system-compatible}. Put $G^\sharp=\Pi^+L$ in the original preimage. Then
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item For any ordered tuple as in part 3 of Lemma~\ref{lem:return-decorated-prefix}, $G^\sharp$ preserves its simultaneous $\Pi^+$-orbit and the orbit of each prefix. This includes every single refined pin by part 2 of that lemma.
+\item The Hall subgroup $A$ fixes all these pins, their original positions and their current coefficient spaces pointwise.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One correction at each step.} Take the concatenated list for the tuple. Induct from its empty prefix. For the current joint prefix $t$ put
+\begin{equation*}
+    J=(G^\sharp)_t,\qquad P_t=J\cap\Pi^+,\qquad V_t=(T^+)_t.
+\end{equation*}
+By induction each $g\in G^\sharp$ has the same effect on $t$ as some element of $\Pi^+$. Indeed after left multiplication by the inverse of such an element the resulting map belongs to $J$. Thus $G^\sharp=\Pi^+J$ and
+\begin{equation*}
+    J/P_t\cong G^\sharp/\Pi^+\cong L/(L\cap\Pi^+).
+\end{equation*}
+Every nontrivial quotient of $J/P_t$ therefore has the field simple group as a section by Lemma~\ref{lem:return-sizes-minimal}, so has order divisible by $p$. Also $P_t\in\operatorname{Syl}_p(V_t)$. Indeed $V_t$ is subnormal in $T^+$ by Lemma~\ref{lem:return-decorated-prefix} and one can intersect a Sylow subgroup successively down the chain, using the index formula at each normal step.
+
+Consider the next entry. At a whole-map reading $\theta$, including the prescribed linear part before an affine child of different characteristic, we have
+\begin{equation*}
+    \theta(P_t)\triangleleft\theta(J)\Le\theta(V_t),
+\end{equation*}
+by normality of $\Pi^+$ in $G^\sharp$ and part 3 of Lemma~\ref{lem:return-decorated-prefix}. The image $\theta(P_t)$ is Sylow in $\theta(V_t)$. Thus $\theta(J)/\theta(P_t)$ has order prime to $p$ and is a quotient of $J/P_t$, so is trivial. This gives every needed whole-map correction in $P_t$. As $\theta$ is defined on the actual fixed parents, agreement under $\theta$ gives agreement on the entire newly marked map.
+
+For a top qualifier or a child of characteristic $p$, the image of $V_t$ on the next operand is a $p$-group. Hence $P_t$ realizes that full image and its orbit contains the $J$-orbit by Lemma~\ref{lem:return-decorated-prefix}. For an affine child of different characteristic the preceding linear mark leaves only translations. These have order prime to $p$, so the translation image of $J$ is a $p'$-quotient of $J/P_t$ and is trivial. In every case left correction within $P_t$ fixes the next operand while keeping $t$ fixed. This proves the induction.
+
+\textup{(2)}\enspace \emph{The Hall subgroup.} Starting at the empty prefix of a single pin, assume $A\Le J$. At a whole-map step $\theta(A)\Le\theta(P_t)$, hence $\theta(A)=1$. At a top qualifier or a defining-characteristic child use $A\Le T$ and the vertical $p$-image. At another child use the trivial translation image from part 1. Thus $A$ fixes every refined pin, including any additional stationary map used to read the coefficient.
+The action on the elementary local coefficient, including its designated central or isotypic subquotient, factors through that map. For an evaluation of a difference of shifts against a covector the value is fixed under the linear and contragredient transports together. These are precisely the possibilities in Lemma~\ref{lem:literal-state-coefficients}.
+\end{proof}
+\fi
+
+\section{Coverage outside a star}\label{sec:marks-pair}
+\ifoutline\else
+
+We can now use a numerical orbit ratio to obtain a joint stabilizer. We first count with one original pin and one bare position. We then add the maps of both refined pins. This is the only point at which we infer joint coverage from the definition of the star.
+
+% PP Pseudo-Proofs/11_return/7_decorated.md#11_return/7_decorated::lem::pair
+\begin{lemma}\label{lem:return-decorated-pair}
+Use $G^\sharp=\Pi^+L$ as in Lemma~\ref{lem:return-decorated-singleton}. Let $\xi$ lie over $x$. For $y\notin J_x^+$ choose actual refined pins $\widehat\xi,\widehat\eta$ extending $\xi$ and a pin at $y$, respectively.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The stabilizer in $\cR$ of this entire pair maps onto $Q$.
+\item The simultaneous $\Pi^+$-orbit of $(\widehat\xi,\widehat\eta)$ is preserved by $G^\sharp$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Density on the original pair.} For $(\xi,y)$ with the original pin, \eqref{eq:original-stars} gives
+\begin{equation*}
+    \frac{|T^+\cdot(\xi,y)|}{|T^+\xi|\,|T^+ y|}
+    =\frac{|U_xy|}{|T^+y|}
+    >2^{-\epsilon k}.
+\end{equation*}
+Here the equality is orbit and stabilizer counting, and the inequality is exactly $y\notin J_x^+$. The two marginal orbits are $\cR$-invariant by Lemma~\ref{lem:return-decorated-prefix} and stationarity. Since $T^+\triangleleft\cR$, the translates of this orbit are equal or disjoint inside the same product. There are fewer than $2^{\epsilon k}$ distinct translates. The action on this set of translates factors through $Q=\cR/T^+$ because each translate is itself a $T^+$-orbit.
+
+A field block of rank at least a quarter of the natural dimension in each original heavy factor acts trivially there by Lemma~\ref{lem:return-sizes-margins}. Its image in that perfect natural factor is noncentral, so its normal closure is the whole factor, also after central projection. These factors together generate $Q$. Thus the pair orbit is invariant. For any lift in $\cR$ of a given element of $Q$ there is a member of $T^+$ with the same effect on $(\xi,y)$. Correcting on the left gives the desired element of the pair stabilizer. Add the remaining whole maps on $\xi,y$ in their actual order. The exclusions of Lemma~\ref{lem:return-decorated-prefix} apply at each step, proving full coverage for the refined pair. The ratio used only $U_x$ of the actual pin. It was not recalculated after adding a map.
+
+\textup{(2)}\enspace \emph{Simultaneous Sylow correction.} By part 1 we may apply Lemma~\ref{lem:return-decorated-singleton} to the tuple $(\widehat\xi,\widehat\eta)$. Read the first pin completely and then the second. Every correction used for the second lies in the stabilizer of the first. For $g\in G^\sharp$ this yields $u\in\Pi^+$ such that $ug$ fixes both refined pins. Thus $u^{-1}$ gives their prescribed images together.
+\end{proof}
+
+% PP Pseudo-Proofs/11_return/7_decorated.md#11_return/7_decorated::rem::subnormal
+\begin{remark}\label{rem:return-decorated-subnormal}
+In Lemma~\ref{lem:return-decorated-singleton} the Sylow intersection can fail for an arbitrary bare point stabilizer. In $\Sym(3)$ acting on three letters the Sylow $2$-subgroup $\langle(12)\rangle$ has trivial intersection with the stabilizer $\langle(23)\rangle$ of the first letter. In Lemma~\ref{lem:return-decorated-pair} one can add the necessary whole maps \emph{after} the density calculation, since their kernels still cover $Q$ even at the pair.
+\end{remark}
+
+The correction so far belongs to $\Pi^+$. Our measured group uses $C^+=C_{\Pi^+}(A)$, and our displacement uses the still smaller group $C\cap B$. We verify what remains of the action when we impose these two conditions.
+
+% PP Pseudo-Proofs/11_return/7_decorated.md#11_return/7_decorated::lem::coefficients
+\begin{lemma}\label{lem:return-decorated-coefficients}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The simultaneous action of $C^+$ on the measured positions, their refined pins and their current coefficient spaces is the same as that of $\Pi^+$. All these actions descend to $\bar G=C^+L/A$ on restriction to $C^+L$. Moreover $\cN=\cM$, $d(K_0)=d(B)$ and $E=D'$.
+\item The stabilizer of a refined pin in $\bar G$ covers $S_q$, and the stabilizer of a bare point has a $p$-group image on its coefficient. In particular its perfect terminal acts trivially there and on the dual.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Joint action.} Let $\beta$ be the joint action on the disjoint union of positions, pins and the underlying sets of the coefficient spaces, using the \emph{linear} coefficient transports. By Lemma~\ref{lem:return-decorated-singleton}, $A$ acts trivially here. Put $N=\ker(\beta|_{\Pi^+})$. For $a\in A$ and $u\in\Pi^+$ we have
+\begin{equation*}
+    (aua^{-1})N=uN.
+\end{equation*}
+Indeed $\beta(a)=1$, and $a$ normalizes $\Pi^+$. In particular $N$ is $A$-invariant and every coset in $\Pi^+/N$ is $A$-fixed. By Lemma~\ref{lem:interfaces-hall-fixed} each has a representative in $C^+$, giving $\beta(\Pi^+)=\beta(C^+)$ on all these data together. The actions descend modulo $A$. Since $\cM^A=\cM$, Lemma~\ref{lem:return-measured-measure} gives $d(K_0)=d(B)$ and $E=D'$. The action of $A$ on the whole shared motion may still be nontrivial, so the intersection with $B$ was taken in the original group.
+
+\textup{(2)}\enspace \emph{Bare stabilizer.} An arbitrary scalar can be represented by $l\in L$. Use Lemma~\ref{lem:return-decorated-singleton} and part 1 to take $c\in C^+$ with the same effect as $l$ on the chosen refined pin. Then $c^{-1}l$ still represents the scalar, because $C^+\Le T^+$. This fixes the refined pin. Its stabilizer has trivial coefficient action by the included readings and the scalar pairing. For every element of the bare stabilizer choose one in the refined stabilizer with the same scalar. Their quotient lies in the intersection of the bare stabilizer with $P$, a $p$-group. Thus the whole coefficient image of the bare stabilizer is a $p$-group. A perfect subgroup has trivial image in a finite $p$-group.
+\end{proof}
+
+We emphasize the choice of rank for the next assertion. A later test can project a field group different from any of those used to define the numerical orbit ratio. We use that later group to measure the moving count. We test the density only once, with the full original $Q$.
+
+% PP Pseudo-Proofs/11_return/7_decorated.md#11_return/7_decorated::thm::coverage
+\begin{proposition}\label{thm:return-decorated-coverage}
+Use the stationary case and the \emph{entire} augmented measured group over the specified $L_q^0$. Then $I$ with row coefficients $\cM_y^*$ satisfies Definition~\ref{def:flags-private-stationary} with moving count $m=O_A(M)$. The original pins and stars satisfy Definition~\ref{def:flags-pairs-coverage}. In particular
+\begin{equation*}
+    \pi(\bar G_\xi)=S_q,\qquad
+    \pi(\bar G_\xi\cap\bar G_y)=S_q\quad(y\notin J_x^+,\ \xi\text{ over }x).
+\end{equation*}
+This holds also when the measured action was requested at an earlier comparison over the projected image of a later field block from the same compact coordinate. Use the original comparison's stars and the requested field's rank and field size.
+\end{proposition}
+
+\begin{proof}
+At each $y$ the stabilizer covers by Lemma~\ref{lem:return-decorated-coefficients}. In particular $\bar G y=Py$. The coefficient assertion there gives the fixed, hence thin, action on the perfect terminal. The moving count bound follows by Lemma~\ref{lem:return-labels-broad} applied at this high rank with no omission, using the original bare bounds of Lemma~\ref{lem:literal-field-rank}. The grades use the full kernel $P$ over $S_q$, including the scalar kernel contributed by $L$.
+
+The pins project equivariantly onto $I$ by Lemma~\ref{lem:return-decorated-prefix}. Each stabilizer covers by the refined singleton assertion. For a prescribed pair as in the statement, represent a scalar by $l\in L$. By Lemma~\ref{lem:return-decorated-pair} choose one element of $\Pi^+$ giving the two images of $l$ on the refined pins. Use the joint image of Lemma~\ref{lem:return-decorated-coefficients} to replace that element by a member $c\in C^+$. The image of $c^{-1}l$ in $\bar G$ proves the second surjection.
+
+The argument for the full old $Q$ in Lemma~\ref{lem:return-decorated-pair} took place before any choice of a later block. Its covering assertions restrict by inverse image to the entire original preimage over $L_q^0$, by Lemma~\ref{lem:return-system-public} and Lemma~\ref{lem:return-system-compatible}. From there the Sylow and Hall choices can be made for this field. No assertion on an arbitrary subgroup of the measured action in place of the entire action is required.
+\end{proof}
+\fi
+
+\section{The width left by the original stars}\label{sec:return-stars}
+\ifoutline\else
+
+In the stationary case we can now use all the hypotheses of Proposition~\ref{thm:flags-pairs-star-width} except the support bound. That bound will follow from the row condition in exactly the measured group for which we have just proved coverage. The second step is to return to a prescribed prime lift in the original comparison, using Proposition~\ref{thm:return-lift-change}.
+
+% PP Pseudo-Proofs/11_return/8_stars.md#11_return/8_stars::thm::augmented
+\begin{proposition}\label{thm:return-stars-augmented}
+Suppose the hereditary row conclusion holds on the augmented measured action at the requested high field, with paired allowance $a$ and floor $D_0$. With $m=O_A(M)$ as in Proposition~\ref{thm:return-decorated-coverage}, there is a factor $F\Ge1$ with
+\begin{equation*}
+    \log F=O_A((m+1)\log(2q(m+2)))=O_A(x^{3/2}),
+\end{equation*}
+with the following property. Put
+\begin{equation*}
+    V_{\mathrm{aug}}=D'/D_+.
+\end{equation*}
+The measured module $V_{\mathrm{aug}}$ has disjoint cycle width at most $F(1+a)$ when $h\Ge F(1+a+D_0)$. The rank condition holds at the common floor for installed allowances and $D_0$ as in Definition~\ref{def:return-measured-query}. The conclusion also holds at a later compatible measurement of this exact quotient.
+\end{proposition}
+
+\begin{proof}
+The original envelope preserves $D_+$ from \eqref{eq:original-stars} by Lemma~\ref{lem:return-decorated-prefix} and $D'$ by Lemma~\ref{lem:return-system-public}. On the augmented group Lemma~\ref{lem:return-decorated-coefficients} gives $E=D'$. Each position has a pin and all its pins give the same star. Thus the quotient tested in Proposition~\ref{thm:flags-pairs-star-width} is exactly
+\begin{equation*}
+    E\bigg/\sum_\xi E[J_{x(\xi)}^+]
+          = D'\bigg/\sum_{x\in I} D'[J_x^+]=D'/D_+,
+\end{equation*}
+where $x(\xi)$ is the underlying bare position.
+
+For any supported subgroup and invariant support in Definition~\ref{def:flags-private-heredity}, impose zeros off this support in Definition~\ref{def:return-measured-query}. The fixing subgroup for each term works at all its occupied positions. A paired frame of rank $a$ has total signed size $2a$, so we obtain the required signed allowance $2a$ with unchanged relative floor $D_0$.
+
+The full augmented group and these pins satisfy the hypotheses on positions and pairs by Proposition~\ref{thm:return-decorated-coverage}. Apply Proposition~\ref{thm:flags-pairs-star-width}, absorbing the constant in the signed allowance in $F$. Its logarithm has the stated size by Lemma~\ref{lem:return-sizes-margins}. Increase the common floor constant until $F(1+a)\Le k^{1/10}$. Since $D_0\Le k^{3/4}$ we have $FD_0\Le k^{1/10+3/4}=o(h)$, giving the rank condition.
+
+For a later compatible calculation, as in Figure~\ref{fig:reference}, take its projected $L_q^0$ in the old $Q$. Use the full earlier preimage over $L_q^0$ to make the new augmented measurement, with the row conclusion for this group. The coverage statement applies with the new field parameters and original stars. This gives the same proof even if the field of the scalar changes.
+\end{proof}
+
+For the transfer to the later prime lift we follow \citet[Appendix~O.5]{HJSub26}. We use the same prime cycles at every occurrence of the given field block. In the measured action we can choose their simultaneous lift. In the comparison requesting the width bound we have to use the lift chosen \emph{there}. To relate them we need a subgroup of the original group representing the measured linear action on the quotient.
+
+% PP Pseudo-Proofs/11_return/8_stars.md#11_return/8_stars::lem::width
+\begin{lemma}\label{lem:return-stars-width}
+Assume the conclusion of Proposition~\ref{thm:return-stars-augmented} for the projected field block of an aligned test, with width bound $b$ of installed size. Take $m_c=\lfloor h/r\rfloor$ disjoint cycles in the chosen prime block, $r=3$ if $p\ne3$ and $r=5$ otherwise. With width measured as in Definition~\ref{def:return-lift-width}, the actual prime lift $U_*$ from Lemma~\ref{lem:return-system-compatible} has width at most $b$ with $p$-kernel on $V_{\mathrm{aug}}$, also when paired with its current compact cover. In the original group it suffices to assume
+\begin{equation*}
+    \log(2+\dim V_{\mathrm{aug}})=o(h^2).
+\end{equation*}
+The original unreplicated translation spaces satisfy this bound.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A preferred paired image.} Write $S_0\Le L_q^0\Le Q$ for the images in the old quotient and $S_p\Le S_q$ for their scalars. The field lift $L$ of Definition~\ref{def:return-measured-plane} covers $L_q^0$. Take $L_p$ minimal inside $L$ over $S_0$. It is minimal over $S_p$ since $S_0$ is. On $L_p$ consider the pair of maps to
+\begin{equation*}
+    S_0\times\GL(V_{\mathrm{aug}}).
+\end{equation*}
+This pair factors through the image of $L_p$ in the measured group. Indeed the normal Hall subgroup $A$ lies in $T$, so it is in the kernel of $\pi_b$, and acts trivially on the current coefficients by Lemma~\ref{lem:return-decorated-coefficients}. The measured group has $p$-kernel over $S_q$, so the paired image has $p$-kernel over $S_p$.
+
+The cycles are the same permutation matrices in $S_p$ and $S_q$. On a linked half the inverse transpose and field conjugation both preserve these permutation matrices. Take a Sylow $r$-subgroup over their elementary abelian group in the measured image of $L_p$. This gives a simultaneous lift there to which the field width bound applies. Its image in the pair still maps isomorphically to the cycles. All such lifts in the pair are conjugate over the cycles by Lemma~\ref{lem:return-lift-flags}. Thus the preferred paired image has width at most $b$.
+
+\textup{(2)}\enspace \emph{Return to the original domain.} In the original $\Gamma^\circ$ before the new equations put $X=\pi_b^{-1}(S_0)$, the group $E_p$ in Figure~\ref{fig:reference}. With $\rho_{\mathrm{aug}}$ denoting its action on $V_{\mathrm{aug}}$, take
+\begin{equation*}
+    \psi:X\longrightarrow S_0\times\GL(V_{\mathrm{aug}}),
+    \qquad
+    \psi(g)=(\pi_b(g),\rho_{\mathrm{aug}}(g)).
+\end{equation*}
+Even when $L_p$ was chosen on a presentation exposing private witnesses, its paired image $J$ in part 1 is contained in $\psi(X)$. Indeed the two coordinates are determined together by the top, the original slot action and the transported star sum, whose joint image is preserved by Lemma~\ref{lem:return-system-public}.
+
+Take a minimal lift of $S_0$ inside $\psi^{-1}(J)$. Its paired image is a subgroup of $J$ covering $S_0$. Hence Lemma~\ref{lem:return-lift-flags} gives this actual lift width at most $b$ with $p$-kernel. The lift is taken before any later affine point condition.
+
+\textup{(3)}\enspace \emph{Compare with the prescribed lift.} For Proposition~\ref{thm:return-lift-change} use $X\to S_0$, the preferred lift of part 2 and the projection of the actual $U_*$. Both lifts cover $S_0$. The kernel $T^+$ excludes $\PSL_h(p)$ by Lemma~\ref{lem:return-system-compatible}. Every nontrivial quotient of the projected $U_*$ has this section by Lemma~\ref{lem:return-sizes-minimal}, so none is a section of $T^+$.
+
+To check \eqref{eq:lift-margins}, $m_c>12b$ by Lemma~\ref{lem:return-sizes-margins}, and with $u=\lceil\log(2+\dim V_{\mathrm{aug}})\rceil$ we have
+\begin{equation*}
+    4u=o(h^2),\qquad 4u<\binom h2\log p.
+\end{equation*}
+For the original spaces $u=O_A(k)$ by the coefficient and slot bounds in Lemma~\ref{lem:literal-field-rank}. Now Proposition~\ref{thm:return-lift-change} gives width with $p$-kernel on the projection of $U_*$. Adding the current cover on $\widehat S_0$ preserves both conclusions by Lemma~\ref{lem:return-lift-flags}, since this cover has the same map to $S_p$.
+\end{proof}
+\fi
+
+\section{The subsets used in the algorithm}\label{sec:marks-ranks}
+\ifoutline\else
+
+We return from the measured action to the original group. A pin may specify a map on an entire alphabet. We will count the number of possible bare anchors, using a stabilizer calculation on the actual group to determine the subset at each anchor.
+
+% PP Pseudo-Proofs/11_return/8_stars.md#11_return/8_stars::lem::ranks
+\begin{lemma}\label{lem:return-stars-ranks}
+At a stationary entrance the subsets $J_x^+$ are computable in polynomial time in the original explicit group presentations and their displayed readings. There is at most one subset per bare position. At a specified anchor and its destination the augmented child can use the whole stationary maps as additional higher readings, with the required opposite linear maps determined from its data. Over the full original shared motion the resulting selections give exactly the tests of $D_+$.
+\end{lemma}
+
+\begin{proof}
+For each $x$ take its point stabilizer in $T^+$. Impose the kernel on each specified stationary alphabet in turn and the kernel on each fixed-parent linear action of different characteristic. The required actions are known on the actual preceding group by Lemma~\ref{lem:literal-field-pins}. Use Proposition~\ref{thm:basics-groups-operations} for these kernels including the linear ones, and compute the two orbit sizes at each $y$. The criterion \eqref{eq:original-stars} uses just these integers. There is no loop over possible values of an alphabet map.
+
+For a prescribed bare transport keep the stationary map at each indicated fixed pair of parents as a whole higher map. The higher motion and preceding actual path determine each affine linear map there. The prescribed child image determines any required translation. Iterate along the original path. This checks the entire required decoration without adding an opposite linear group to the list of stationary groups.
+
+For a fixed shared value the pin is already determined by Lemma~\ref{lem:return-decorated-prefix}. Writing $x$ for the destination anchor, a lift with displacement $v$ passes its projected test exactly when
+\begin{equation*}
+    \operatorname{pr}_{J_x^+}v\in \operatorname{pr}_{J_x^+}d(B).
+\end{equation*}
+The correction by $B$ is on the left, so its displacement is added at the destination. This gives the criterion in Lemma~\ref{lem:interfaces-products-eliminate} for one correction on that whole family. By Lemma~\ref{lem:return-system-public} the condition is vanishing against $D'[J_x^+]$. The conjunction of all these projected tests is precisely vanishing against $D_+$.
+\end{proof}
+
+We finish by counting successive subset comparisons at the same grade, as in \citet[Appendix~O.2]{HJSub26}. Each is made with the old shared motion retained. In the augmented case we add the stationary readings on the specified path to the second top coordinate. In the marked case the constraint is through the compact coordinate. At the next call we recompute the groups used to choose subsets. Thus we must compare the orbits for two different vertical groups.
+
+We count by the sizes of $T^+$-orbits. On each retained position the $T^+$-orbit shrinks at every augmented step and never grows at a marked step. The larger $\cR$-orbits rule out consecutive marked steps.
+
+% PP Pseudo-Proofs/11_return/8_stars.md#11_return/8_stars::lem::progress
+\begin{lemma}\label{lem:return-stars-progress}
+Follow one translation at a fixed height and grade through its actual subset calls. Compare the homogeneous groups \emph{before} each new zero test. Write $R,Z,\cR,T^+$ for the groups of Definition~\ref{def:return-system-side} at any entrance, with subscript $1$ for its child. For a retained bare position put
+\begin{equation*}
+    v(y)=\log|\cR y|,\qquad w_o(y)=\log|T^+y|.
+\end{equation*}
+Here $w_o$ is an orbit logarithm, independent of the parameter $w$ of the scalar rank estimate. One has $v\Ge w_o$ and $v$ is nonincreasing along these calls.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item At a marked child, $v_1=w_{o,1}\Le w_o$ on every retained position.
+\item At an augmented child, $v=w_o$ at entrance and $w_{o,1}\Le w_o-\epsilon k$ on every retained position.
+\item Thus along a branch there are $O_A(\alpha^{-2})$ nontrivial subset continuations in this run. This count does not prescribe an extra solve for each scalar or orbit.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The child retains every earlier top coordinate. Its projection to the same compact coordinate is a subgroup of the previous projection. By Lemma~\ref{lem:return-sizes-retained},
+\begin{equation*}
+    R_1\Le R,\qquad R_1\cap Z\Le Z_1.
+\end{equation*}
+The child preimage $\cR_1$ projects into $\cR$, giving $v_1(y)\Le v(y)$ on the same old addresses. The displayed inclusions alone give no bound on $w_{o,1}$, so we compare the $p$-cores separately for the two kinds of selection.
+
+\textup{(1)}\enspace \emph{Fix a top list.} After the split of Lemma~\ref{lem:return-marked-outer}, the list $F$ is prescribed through the compact top. The preimage of $Z\times1$ fixes it since $Z$ is trivial in $Q$. Thus the literal child keeps this whole preimage, including $T$. The image of $R_1$ in $Q$ lies in $Q_F$ and hence in $Q_F^\infty$ by perfection. For $y\in J_F$ this image preserves the old class $T^+y$. In the child put
+\begin{equation*}
+    U=\nu^{-1}((R_1\cap Z)\times1).
+\end{equation*}
+This group contains $T$ and is normal in $T^+$ and $\cR_1$. Indeed $R_1$ is normal in the new compact projection, which contains $Z$, and $Z$ is normal in the old projection. Thus $[R_1,Z]\Le R_1\cap Z$.
+
+On the $U$-orbits in $T^+y$, the $T^+$-action is transitive and is a $p$-group action, since $T\Le U$. The $\cR_1$-action on the same set of orbits factors through $R_1$ since $T\Le U$. By the commutator inclusion it centralizes the $T^+$-action. A permutation group centralizing a transitive group acts semiregularly, since fixing one point forces fixation of all its translates. Its order therefore divides the degree, here a power of $p$. The image of the perfect $R_1$ in this group must be trivial. Consequently
+\begin{equation*}
+    \cR_1 y=Uy=T_1^+y\subseteq T^+y,
+\end{equation*}
+where $U\Le T_1^+\Le\cR_1$ by the intersection inclusion above.
+
+\textup{(2)}\enspace \emph{Fix a decorated position.} Here stationarity gives $v=w_o$. Choose $\xi$ over $x$. By Lemma~\ref{lem:literal-field-pins}, the entering child uses the original permitted preimage over the bare transport, with the indicated stationary maps kept on top. Before imposing any of its new zeros this compact projection contains the projection $R_b$ of $(\cR)_\xi$. By Lemma~\ref{lem:return-decorated-prefix}, $R_b$ maps onto $Q$ with kernel in $Z$.
+Its stable derived group maps onto $Q$ with $p$-group kernel. Every nontrivial quotient of this perfect group contains an old heavy simple section. Indeed after factoring out the image of the solvable kernel one obtains a quotient of $Q$, and a solvable perfect group is trivial. Apply part 2 of Lemma~\ref{lem:return-sizes-retained} inside the child's compact projection to obtain $R_b^\infty\Le R_1$. Hence $R_1$ maps onto $Q$. The image of $Z_1$ is normal in $Q$ and is a $p$-group, so it is trivial since $O_p(Q)=1$. Together with $R_1\cap Z\Le Z_1$ this gives
+\begin{equation*}
+    Z_1=R_1\cap Z.
+\end{equation*}
+We check $T_1^+\Le U_x$ on the original observations. First $\cR_1$ fixes the bare anchor and its stationary maps, the latter because they are included on the child top outside the compact coordinate. For a required opposite linear action at a fixed parent, the linear map is determined by the top and preceding designated data as in Lemma~\ref{lem:return-stars-ranks}. Its homomorphism on $\cR_1$ is trivial on the child top kernel, since there the old top is identity and the designated parent is fixed.
+It therefore factors through $R_1$. Its image cannot contain any defining heavy factor of $R_1$ by Lemma~\ref{lem:return-sizes-valuation} and Lemma~\ref{lem:return-sizes-margins}. Hence this linear image is trivial by Lemma~\ref{lem:return-sizes-retained}. Apply this in parent order. Thus $\cR_1$ fixes the actual decoration, and $T_1^+$ also lies over $Z$ in the old top by the equality for $Z_1$. This proves the inclusion. For each retained $y$ the star condition in \eqref{eq:original-stars} now gives
+\begin{equation*}
+    |T_1^+y|\Le |U_x y|\Le 2^{-\epsilon k}|T^+y|.
+\end{equation*}
+
+\textup{(3)}\enspace \emph{Count.} Follow a surviving position $y$ through any finite segment ending in a nonempty selection. Write $w_{\mathrm{start}}$ for its initial $w_o(y)$. Count the augmented and marked steps by $n_a$ and $n_m$. By parts 1 and 2 the logarithm $w_o(y)$ never increases and drops by at least $\epsilon k$ at each augmented step. A marked step gives $v_1=w_{o,1}$ on \emph{all} retained positions, so no two marked steps are consecutive. Therefore
+\begin{equation*}
+    n_m\Le n_a+1,\qquad
+    n_a+n_m\Le 1+2\Bigl\lfloor\frac{w_{\mathrm{start}}}{\epsilon k}\Bigr\rfloor.
+\end{equation*}
+This is $O_A(\alpha^{-2})$ since $w_{\mathrm{start}}=O_A(k)$ by Lemma~\ref{lem:literal-field-rank} and $\epsilon\asymp_A\alpha^2$. The bound applies to every such segment, proving termination. Empty or final calls add at most a constant.
+\end{proof}
+
+For both choices of subsets we have accounted for $D'/D_+$. The new calls are on the original maps, and all the widths refer to actual prime lifts there. The next chapter treats the quotient $D/D'$ left by the earlier affine conditions. For this we must keep the groups on which each condition was first imposed.
+\fi

@@ -1,0 +1,421 @@
+\chapter{Completing a partial abelian operation}\label{ch:operation}
+\ifoutline\else
+Suppose we choose two sites $X,Y$ independently. The transition $K(X,Y;\cdot)$ of Chapter~\ref{ch:sites} tells us how to draw a third site $Z$. When we vary the order and parentheses we have seen that short expressions have nearly the same distributions of the inputs and total. This still allows many choices for $Z$ at the same $X,Y$.
+
+The weighted site argument of \citet[Appendix~D]{HJSub26} adds one position $R$ shared by the expressions. Alongside $X$ keep the predicted subtotal $U$ of $R,X$. Do the same for $Y$. We will show that the two resulting pairs usually determine the corresponding pair for the product. Our rule will be a partial function, with no choice at all on a tie. This lets us move directly from a probability measure to partial permutations.
+
+The partial function will satisfy associativity and commutativity on most inputs. We want an exact abelian group for use in a comparison. We will keep many of the pairs, complete a table of permutations on a slightly larger set and use short products of these permutations to construct the group. An isomorphism respecting the original data and our marks will induce an isomorphism of the resulting groups.
+
+At the end of the chapter we state the full weighted site reduction and give an explicit algorithm to generate all isomorphisms of the abelian tables before testing their site labels.
+\fi
+
+\section{A shared position}\label{sec:alternating-decoration}
+\ifoutline\else
+
+Continue with the site probabilities $p$ and the patterns of Definition~\ref{def:alternating-patterns-pattern}. With one position held in common, the new pairs share a source of randomness even after we condition on the label there. They use predictions from the \emph{same} tree data. We begin by showing that these predictions can be replaced, with small error, by independent draws conditional on that label.
+
+% PP Pseudo-Proofs/2_alternating/16_decoration.md#2_alternating/16_decoration::def::labels
+\begin{definition}\label{def:alternating-decoration-labels}
+Use a good choice of $A,j$ as in Definition~\ref{def:alternating-exchange-coarse} for the estimates through Proposition~\ref{prop:alternating-decoration-orient}. In a pattern take one position with site label $R$ and up to three other positions, with labels $X_i$. In subset subscripts we use the names of positions even if their realized values coincide. Put
+\begin{equation*}
+    H_J=(P_J,P_{\{R\}\cup J}),\qquad
+    p_R(X,U)=p(X)K(R,X;U),\qquad S_R=\supp p_R,
+\end{equation*}
+for nonempty sets $J$ of other positions. Thus $H_J$ records the predicted subtotal of $J$ and the one obtained when $R$ is also included. A pair label is \emph{valid} if it belongs to $S_R$. Write $H_i$ for the pair at position $i$, which we call the \emph{decorated input}. It is $(X_i,P_{\{R,i\}})$. All estimates with $R$ random use $R\sim p$. In particular a bound on joint laws including $R$ gives a mean conditional bound, and does not by itself give a bound for every fixed $R$.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/16_decoration.md#2_alternating/16_decoration::lem::independent
+\begin{lemma}\label{lem:alternating-decoration-independent}
+For $1\Le d\Le3$ the joint law of $R,H_1,\ldots,H_d$ is within $\eta_4$ of the law of $R$ and $d$ independent draws from $p_R$ conditional on $R$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Compare a chain of projections.} Draw $x_1,\ldots,x_d$ independently from $\mu$ and take $X_i=[x_i]$. Start at $W_0=R$ independent of these points. Let $W_i$ be obtained by the transition $K(W_{i-1},X_i;\cdot)$. For each $i$ let $\pi_{-i}$ denote the projection after adjoining all $x_k$ with $k\ne i$. The empty list gives the identity. Apply Lemma~\ref{lem:alternating-exchange-chain} with $R$ as the starting site. Retaining $R,x_1,\ldots,x_d$, we obtain the comparison
+\begin{equation*}
+       (\pi_{-i}W_d)_{i=1}^d
+         \quad\text{with}\quad
+       (\pi_{-i}U_i)_{i=1}^d,
+           \qquad U_i\sim K(R,X_i;\cdot),
+\end{equation*}
+with error at most $2(d-1)\eta_0$. On the right the $U_i$ are independent given the retained inputs. Every step except possibly step $i$ preserves $\pi_{-i}$. The coupling compares the projected draw at that step with the one from $R$, in the mean over the inputs.
+
+\textup{(2)}\enspace \emph{Decode the projected tuple in a pattern.} For the actual pattern add fresh representatives $x_i$ independently given the leaf sites, and write $W$ for its total. The law of the leaves and total differs by at most $\eta_1$ from the chain law by Lemma~\ref{lem:alternating-patterns-trees}, also with these representatives. For each $i$, take the list of possible outputs of $K(R,X_i;\cdot)$.
+Use the decoder of Definition~\ref{def:alternating-exchange-budget} from this list, the representatives other than $x_i$ and the projection $\pi_{-i}W$.
+
+Consider a tree which first combines $(R,X_i)$ in that order and then appends the remaining leaves successively. Its first subtotal has law $p$. That subtotal and its list are independent of the other representatives. Its projection is exactly $\pi_{-i}W$ in this tree. The decoder therefore succeeds with error at most $\eta_0$ by Lemma~\ref{lem:alternating-exchange-recover}.
+On this same tree $P_{\{R,i\}}$ agrees with the actual subtotal except with probability at most $\eta_2$ by Lemma~\ref{lem:alternating-patterns-predict}. The event that these two decoders disagree depends only on the data and appended representatives, so the bound transfers to the actual pattern at additional cost $\eta_1$.
+
+\textup{(3)}\enspace \emph{All the inputs together.} In the independent experiment of the first step the same projection decoders return $U_i$ from $\pi_{-i}U_i$ with error at most $\eta_0$ each, by the same list argument. The data for applying all decoders simultaneously consist of $R$, the representatives and their tuple of projections. Replace the pattern projections by the chain projections, then use the first step.
+The total error from these replacements and from all the decoders is at most
+\begin{equation*}
+    \eta_1+2(d-1)\eta_0+d(2\eta_0+\eta_2+\eta_1)<\eta_4.
+\end{equation*}
+On the independent side, averaging each draw over its own representative $x_i$ gives independent pairs $(X_i,U_i)$ of law $p_R$ conditional on $R$.
+\end{proof}
+\fi
+
+\section{Predicting the product of two pairs}\label{sec:operation-product}
+\ifoutline\else
+
+Return to a single pattern with positions $R,X,Y$. We will know $R$ and the two decorated inputs. If we knew also the total $W$, then the leaves and total would give the whole pattern, including the label of $XY$. To predict $W$ we will use two different projections. The one which erases the effect of $Y$ can be read from the decoration of $X$, and conversely.
+
+% PP Pseudo-Proofs/2_alternating/16_decoration.md#2_alternating/16_decoration::def::product
+\begin{definition}\label{def:alternating-decoration-product}
+In subscripts use concatenation for union of position names. In the three-position pattern with labels $R,X,Y$ write
+\begin{equation*}
+    U=P_{RX},\quad V'=P_{RY},\quad O=P_{XY},\quad W=P_{RXY},\quad H_X=(X,U),\quad H_Y=(Y,V'),\quad H_{XY}=(O,W).
+\end{equation*}
+Given $R,H_X=a,H_Y=b$ with $a,b\in S_R$, let $F_R(a,b)$ be the unique most probable \emph{valid} value of $H_{XY}$. If the conditioning event is null, there is no valid value of positive probability, or the maximum among valid values is tied, the product is undefined. Use $\bot$ in this case and whenever an operand is invalid.
+The operation is commutative, including its domain of definition, by symmetry of the pattern in $X,Y$.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/16_decoration.md#2_alternating/16_decoration::lem::product
+\begin{lemma}\label{lem:alternating-decoration-product}
+Except with probability at most $\eta_5$ in the three-position pattern, $H_X,H_Y,H_{XY}$ are valid and $F_R(H_X,H_Y)=H_{XY}$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Predicting $W$.} Attach fresh representatives $x,y$ independently given $X,Y$. In the tree beginning with $(R,X)$ and appending $Y$, the projection $\pi_y$ is unchanged at the last step. The decoder for $U$ agrees with the actual first subtotal except with probability at most $\eta_2$ by Lemma~\ref{lem:alternating-patterns-predict}.
+Since $U$ is computed from the data, the event $U\ne\bot,\ \pi_y U=\pi_y W$ transfers to the pattern with loss at most $\eta_1$ by Lemma~\ref{lem:alternating-patterns-trees}. The analogous assertion holds for $\pi_x V'$.
+
+In that same tree $W$ has law $p$ conditional on $x,y$, since it starts with an independent $R$ of law $p$ and uses the two stationary transitions. Thus $W$ and its $\pi_x$-fiber list are independent of $y$.
+The decoder from $\pi_x W,\pi_y W$ given $x,y$ has error at most $\eta_0$ by Lemma~\ref{lem:alternating-exchange-recover}, and at most $\eta_0+\eta_1$ in the pattern, by retaining the representatives when comparing tree data. Substituting $\pi_x V',\pi_y U$, with failure if either argument is $\bot$, gives a predictor for $W$ given $R,H_X,H_Y$ with failure at most $2\eta_2+3\eta_1+\eta_0$. The representatives can be sampled from those inputs alone, since they were appended independently given the two sites.
+From a correct $W$ the full pattern data $(R,X,Y,W)$ are available. Apply the deterministic decoder for $XY$ to get $O$. This predicts both coordinates of $H_{XY}$.
+
+\textup{(2)}\enspace \emph{Validity and ties.} The two decorated inputs are both valid except with probability at most $\eta_4$ by Lemma~\ref{lem:alternating-decoration-independent}. For the output use the tree making $(X,Y)$ first and then applying $K(R,\cdot\,;\cdot)$. Its first subtotal has law $p$ independent of $R$, and its pair of subtotal and total has law $p_R$ conditional on $R$.
+By the decoder and data comparisons, the pattern output is invalid with probability at most $\eta_2+\eta_1$.
+
+Thus a randomized guess from the two inputs and $R$ succeeds with a valid output and valid inputs outside error at most $\eta_4+3\eta_2+4\eta_1+\eta_0$. Conditional on the inputs the best success probability is the highest probability among valid outputs, or zero for invalid inputs. Requiring a unique maximum costs at most a factor two in the error since at a tie each largest probability is at most $1/2$.
+We have $2(\eta_4+3\eta_2+4\eta_1+\eta_0)<\eta_5$.
+\end{proof}
+
+The operation we recover should behave like addition. For two independent uniform elements of a finite abelian group each input is independent of the sum. We need a similar assertion for the input $H_X$ and the output $H_{XY}$, and hence by symmetry for the other input.
+
+Interchange the leaf $Y$ and the total $W$ in the data. The pair $(O,W)$ then corresponds to the decoration of the new leaf $W$, with its two entries in reverse order. We will verify this by using two different trees, arranging both trees so that only exact reversals of the first and last entries of a gate are needed. The two trees first give two separate marginal comparisons. It is important that the labels in the pattern are deterministic functions of the data. This permits us to pass from the two comparisons to a single one.
+
+% PP Pseudo-Proofs/2_alternating/16_decoration.md#2_alternating/16_decoration::lem::reverse
+\begin{lemma}\label{lem:alternating-decoration-reverse}
+Each of $(R,H_X,H_{XY})$ and $(R,H_Y,H_{XY})$ has law within $\eta_5$ of $R$ with two independent $p_R$-draws.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Reversing while keeping $U$.} Compare the original pattern with one having leaves $R,X,W$ and total $Y$, and labels $U'=P_{RX}$ and $O'=P_{RW}$. In both experiments use the same order of displayed data $(R,X,Y,W)$. We first compare the distributions of these data and just the label $U$ or $U'$. For this use the actual tree with first gate $K(R,X;U)$ and last gate $K(Y,U;W)$. Its joint mass is
+\begin{equation*}
+    p(R)p(X)K(R,X;U)\,p(Y)K(Y,U;W).
+\end{equation*}
+By exact interchange of the first and last entries in Lemma~\ref{lem:alternating-partitions-transition}, $p(Y)K(Y,U;W)=p(W)K(W,U;Y)$. This is exactly the reversed tree with the same value at its $RX$ gate.
+Each pattern with this single decoded label differs from its corresponding tree by at most $\eta_1+\eta_2$, by Lemma~\ref{lem:alternating-patterns-trees} and Lemma~\ref{lem:alternating-patterns-predict}.
+
+\textup{(2)}\enspace \emph{Reversing while keeping $O$.} With the order of inputs again chosen to use exact interchange, the mass on the old tree is
+\begin{equation*}
+    \begin{aligned}
+        p(R)p(X)p(Y)K(Y,X;O)K(O,R;W)&=p(R)p(X)p(O)K(O,X;Y)K(O,R;W)\\
+        &=p(R)p(X)p(W)K(W,R;O)K(O,X;Y).
+    \end{aligned}
+\end{equation*}
+The last tree has $O$ at the $RW$ gate. The same marginal bound $2(\eta_1+\eta_2)$ holds for the data and label.
+
+\textup{(3)}\enspace \emph{The two labels together.} In the new pattern write the two labels as $U'=f(d),O'=g(d)$ for $d=(R,X,Y,W)$ in the displayed order. The events $U'\ne f(d)$ and $O'\ne g(d)$ have probability zero. The two bounds on the laws with each single label therefore imply in the old experiment
+\begin{equation*}
+    \Pr\{U\ne f(d)\text{ or }O\ne g(d)\}
+                        \Le 4(\eta_1+\eta_2).
+\end{equation*}
+Replace them simultaneously by the new functions and compare the data, at cost at most another $2(\eta_1+\eta_2)$. This proves the joint comparison on $R,X,Y,W,U,O$.
+
+In the reversed experiment $(X,U')$ and $(W,O')$ are independent $p_R$-draws up to joint error $\eta_4$ with $R$, by Lemma~\ref{lem:alternating-decoration-independent}. Switching $(W,O')$ to $(O',W)$ in the independent law costs at most $\epsilon_0$ in the mean. Indeed $p(R)p_R(W,O')=p(R)p(W)K(R,W;O')$, and the swap exchanges the second and third positions in the permutation estimate of Lemma~\ref{lem:alternating-partitions-transition}.
+Given $R$, one can append the first pair by the same independent draw in this comparison. The sum $6(\eta_1+\eta_2)+\eta_4+\epsilon_0$ is less than $\eta_5$. Exchangeability of the original $X,Y$ gives the other assertion.
+\end{proof}
+\fi
+
+\section{Choosing the shared site}\label{sec:operation-errors}
+\ifoutline\else
+
+For a fixed value of $R$ we now have a partial operation on $S_R$. We will evaluate it under independent inputs with law $p_R$. In the mean over $R$ we obtained estimates for the input and output laws. To estimate associativity we use a pattern with four leaves, one of them the shared position.
+
+% PP Pseudo-Proofs/2_alternating/16_decoration.md#2_alternating/16_decoration::def::errors
+\begin{definition}\label{def:alternating-decoration-errors}
+For a commutative partial operation $F$ on a finite set of positive law $\nu$, use independent $a,b,c\sim\nu$ and put $z=F(a,b)$, allowing $\bot$. We use the following four errors, extending $\nu$ to give $\bot$ zero mass and declaring products involving $\bot$ undefined.
+\begin{itemize}[leftmargin=1.8em]
+\item The probability $z=\bot$.
+\item The two distances of $(a,z)$ and $(b,z)$ from $\nu\otimes\nu$.
+\item The probability that $F(F(a,b),c)$ and $F(a,F(b,c))$ are not both defined and equal.
+\end{itemize}
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/16_decoration.md#2_alternating/16_decoration::prop::orient
+\begin{proposition}\label{prop:alternating-decoration-orient}
+For some $R$, the sum of the errors of $F_R$ on $S_R$ with law $p_R$ is at most $\eta_6$. One can mark this site by a single actual point of it. All operations after choosing the site use only rational probabilities on bounded trees and are transported by any map respecting the marks.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Pairs.} In the mean over $R$ the first error is at most $\eta_4+\eta_5$ by Lemma~\ref{lem:alternating-decoration-independent} and Lemma~\ref{lem:alternating-decoration-product}. Each pair distance is at most $\eta_4+2\eta_5$ by the same replacement and Lemma~\ref{lem:alternating-decoration-reverse}.
+
+\textup{(2)}\enspace \emph{Three inputs.} Take a pattern on $R$ and three other positions. For any two disjoint nonempty subsets $J,J'$ of the three positions, the law of $(R,H_J,H_{J'},H_{J\cup J'})$ differs from the corresponding three-position law by at most $2\eta_3$. Indeed discard any unused position by the marginal part of Lemma~\ref{lem:alternating-patterns-graft}, then apply the block comparison to $\{R\},J,J'$. Each required label is indexed by a union of these blocks. In the experiment on blocks, the totals on $\{R\},J,J'$ are independent with law $p$. Hence the upper pattern has exactly the required three-position law. Thus the indicated product equation, with validity, holds except on error $\eta_5+2\eta_3$.
+
+Apply this assertion with $(J,J')$ equal to $(1,2),(12,3),(2,3),(1,23)$, using concatenation for union of position names. On their common success event,
+\begin{equation*}
+    F_R(F_R(H_1,H_2),H_3)=F_R(H_{12},H_3)=H_{123},\qquad F_R(H_1,F_R(H_2,H_3))=F_R(H_1,H_{23})=H_{123}.
+\end{equation*}
+The two final labels are the same because all four equations hold on this one pattern, with a single value of $H_{123}$. Hence the fourth error on independent decorated inputs, in the mean over $R$, is at most $\eta_4+4(\eta_5+2\eta_3)$ by the union bound and Lemma~\ref{lem:alternating-decoration-independent}.
+
+\textup{(3)}\enspace \emph{Choice and computation.} The sum of the mean bounds is less than $\eta_6$. Thus some $R$ has the required error bound. The site is nonempty, so an actual point specifies it. Every distribution used in the definitions comes from at most four leaf positions and at most three transition draws at a time. One can enumerate all assignments, average over the bounded tree families, and compare conditional probabilities by integer operations on rationals.
+The products and errors can then be read from the finite tables. These rules use no order on site names.
+\end{proof}
+\fi
+
+\section{Concentration of the weights}\label{sec:alternating-completion}
+\ifoutline\else
+
+We now work with a partial operation on an arbitrary finite set. The goal of the completion argument of \citet[Appendix~D]{HJSub26} is to construct an abelian group, keeping a large fraction of the input letters and respecting all isomorphisms of the data. For a genuine group, write $R_a b=ab$ for the permutation given by the row at $a$. We have
+\begin{equation*}
+               R_aR_b=R_{ab},\qquad
+               w=R_{wb}R_b^{-1},
+\end{equation*}
+for every product $w$ of translations and their inverses and every $b$. The second identity expresses any such product by just two rows. We shall use approximate versions of both identities.
+
+There are two different measures involved. Our estimates concern independent letters under the given probability. The permutations we will use preserve the uniform measure on a subset of the letters. We first show that most of the given probability is carried by points with nearly equal weights.
+
+% PP Pseudo-Proofs/2_alternating/17_completion.md#2_alternating/17_completion::def::near
+\begin{definition}\label{def:alternating-completion-near}
+Let $F$ be a commutative partial operation on a finite set $S$ with strictly positive rational probability $\nu$. For the completion suppose the sum of the four errors of Definition~\ref{def:alternating-decoration-errors} is at most $e=\eta_6=2^{-360}$. Write $\nu_a=\nu(a)$ and $\nu_\bot=0$. A map of these data means a bijection preserving the weights and the partial operation, including its domain of definition in both directions.
+\end{definition}
+
+Suppose a product of two independent letters has the same law as each input, independently of that input. If $F(a,b)=c$, the event of seeing $a,c$ together has mass at least $\nu_a\nu_b$. Independence would give this event mass $\nu_a\nu_c$. Thus $\nu_c\Ge\nu_b$, and likewise $\nu_c\Ge\nu_a$. Since all three weights have the same distribution, this is possible only when the weights are constant.
+
+Here is a quantitative form of this observation. We truncate the weights at twice a median. A drop of the truncated weight from an input to the output is paid for by the excess mass on the pair consisting of the \emph{other} input and the output. This gives a direct bound for both tails.
+
+% PP Pseudo-Proofs/2_alternating/17_completion.md#2_alternating/17_completion::lem::core
+\begin{lemma}\label{lem:alternating-completion-core}
+Let $F$ be any deterministic partial operation on a finite probability space $(S,\nu)$ with positive weights. For independent $a,b$ of law $\nu$ put $c=F(a,b)$ with $c=\bot$ when the product is undefined. Let $\epsilon$ be the sum of the two distances of the laws of $(a,c)$ and $(b,c)$ from $\nu\otimes\nu$. Let $m$ be the least weight with cumulative mass at least $1/2$ from below. For $0<\rho\Le1$ we have
+\begin{equation*}
+           \nu\{a:|\nu_a-m|>\rho m\}\Le 12\epsilon/\rho.
+\end{equation*}
+In particular under Definition~\ref{def:alternating-completion-near} the following set has mass greater than $1-2^{-90}$.
+\begin{equation*}
+             S_0=\{a:0.99m\Le\nu_a\Le1.01m\}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $h(a)=\min\{\nu_a/(2m),1\}$, including $h(\bot)=0$. For $\nu_b>\nu_c$ we have
+\begin{equation*}
+              \nu_b\bigl(h(b)-h(c)\bigr)\Le \nu_b-\nu_c.
+\end{equation*}
+Indeed $h(c)\Ge (\nu_c/\nu_b)h(b)$ and $h(b)\Le1$. For fixed $a,c$ let $B_{ac}$ be the set of $b$ with $F(a,b)=c$, including the undefined case at $c=\bot$. Writing $u_+=\max\{u,0\}$, we obtain
+\begin{equation*}
+    \sum_{b\in B_{ac}}\nu_a\nu_b\bigl(h(b)-h(c)\bigr)_+
+        \Le \biggl(\sum_{b\in B_{ac}}\nu_a\nu_b-\nu_a\nu_c\biggr)_+.
+\end{equation*}
+If there is any positive term, the preceding inequality subtracts $\nu_a\nu_c$ at least once. The right hand side is the positive excess of the joint law of $(a,c)$ over the product law at this pair. Summing and then using the analogous argument with $a,b$ interchanged gives
+\begin{equation*}
+     \mathbb E\bigl[(h(b)-h(c))_+ + (h(a)-h(c))_+\bigr]\Le\epsilon.
+\end{equation*}
+The law of $c$ has distance at most $\epsilon/2$ from $\nu$, by projecting the closer of the two pair laws. Since $h$ takes values in $[0,1]$, its expectation changes by at most this distance. Consequently
+\begin{equation*}
+    \tfrac12\mathbb E |h(a)-h(b)|=\mathbb E\max\{h(a),h(b)\}-\mathbb E h(a)
+    \Le\mathbb E h(c)+\epsilon-\mathbb E h(a)\Le 3\epsilon/2.
+\end{equation*}
+For a fixed $a$ outside the stated interval, the independent weight $\nu_b$ is on the opposite side of $m$, including equality, with probability at least $1/2$. Then $|h(a)-h(b)|\Ge\rho/2$ since $0<\rho\Le1$. Thus the left side is at least $\rho/8$ times the exceptional mass, proving the bound. With $\rho=0.01$ and $\epsilon\Le e$ we have $1200e<2^{-90}$.
+\end{proof}
+\fi
+
+\section{Completing the rows to permutations}\label{sec:operation-permutations}
+\ifoutline\else
+
+In each row of a group table every output occurs exactly once, and the same holds for columns. We will enforce injectivity in both directions by a simultaneous deletion. It is important to do this before completing any of the rows to permutations.
+
+% PP Pseudo-Proofs/2_alternating/17_completion.md#2_alternating/17_completion::def::permutations
+\begin{definition}\label{def:alternating-completion-permutations}
+Use $S_0$ of Lemma~\ref{lem:alternating-completion-core}. Keep the triples $(a,b,c)$ with $F(a,b)=c\ne\bot$ with all entries in $S_0$. Among these triples mark a pair $(a,c)$ whenever it occurs with at least two $b$'s, and likewise $(b,c)$ with at least two $a$'s. Remove all triples involving either kind of mark, simultaneously. We call the triples left at this stage \emph{retained}.
+
+For fixed $a\in S_0$ the retained arrows $b\to c$ form a partial injection on $S_0$. Complete it to a permutation $R_a$ by closing each directed path from its last vertex to its first, preserving cycles and fixing isolated vertices. Use $d$ for normalized Hamming distance of permutations on $S_0$, the fraction of disagreements. In particular $d$ is a metric invariant under multiplication on either side.
+Write $\sigma$ for the uniform law on $S_0$.
+\end{definition}
+
+To illustrate the path rule alone, consider the partial injection on $\{1,\dots,6\}$ with arrows
+\begin{equation*}
+                 1\longmapsto 3\longmapsto 4,\qquad
+                 2\longmapsto 5\longmapsto 2.
+\end{equation*}
+We get $(1\,3\,4)(2\,5)$, fixing $6$. Both missing images were chosen using only the retained partial injection. The commutativity of $F$ implies that $R_a b=R_b a$ at every retained entry. We do not require this equality at the added entries.
+
+% PP Pseudo-Proofs/2_alternating/17_completion.md#2_alternating/17_completion::lem::keep
+\begin{lemma}\label{lem:alternating-completion-keep}
+Put $\zeta=10^{-5}$. Keep as $G$ the letters $a\in S_0$ for which each of the following four quantities is at most $\zeta$, with $b$ uniform on $S_0$.
+\begin{itemize}[leftmargin=1.8em]
+\item The probability that the pair $(a,b)$ has no retained triple.
+\item The probability $R_a b\ne R_b a$.
+\item $\mathbb E_b d(R_a R_b,R_{R_a b})$.
+\item $\mathbb E_b d(R_a R_b,R_b R_a)$.
+\end{itemize}
+Then $\sigma(G)\Ge1-\zeta$ and $\nu(G)>3/4$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Deleted mass.} For $a,b$ independent of law $\nu$, the missing mass after imposing the three core memberships is at most $3\cdot2^{-90}+e$ by Lemma~\ref{lem:alternating-completion-core} and the output law. At a marked $(a,c)$ the original joint mass is at least $1.98m\nu_a$, while the comparison product mass is at most $1.01m\nu_a$. The excess therefore pays more than one third of the actual mass.
+The distance bound gives loss at most $3e$ on these marks and at most $3e$ on the others. Thus the missing probability after all deletions is at most $3\cdot 2^{-90}+7e<2^{-88}$.
+
+\textup{(2)}\enspace \emph{Changing to uniform inputs.} For three independent $\nu$-inputs the original two bracketings agree with all their four gates retained, except with probability at most
+\begin{equation*}
+    e+2\cdot2^{-88}+2(2^{-88}+e)<2^{-85}.
+\end{equation*}
+Indeed the two first gates have independent input pairs of the required law in their separate marginal calculations. At each last gate the unused leaf is independent of the other input, which has law within $e$ of $\nu$. This also handles undefined products.
+
+For $a\in S_0$ the ratio $\sigma(a)/\nu_a$ is at most $1.01/(0.99\nu(S_0))<2$. Thus under uniform pairs the probability of a missing entry is at most $2^{-86}$. In particular the mean of the second quantity is bounded by the same number, by commutativity at retained entries. Under uniform triples the probability of failure of the two retained bracketings to agree is at most $2^{-82}$. Whenever they agree with all gates retained,
+\begin{equation*}
+    R_a R_b c=R_{R_a b}c.
+\end{equation*}
+This uses $R_a b=F(a,b)$ and $R_b c=F(b,c)$ at the two first gates. Averaging proves the bound $2^{-82}$ for the mean of the third quantity. The fourth has mean at most $2\cdot 2^{-82}+2^{-86}$ by the triangle inequality through $R_{R_a b}$ and $R_{R_b a}$.
+
+\textup{(3)}\enspace \emph{The kept set.} The sum of the four means is less than $2^{-78}$. Hence at most $2^{-78}/\zeta<\zeta$ of the letters fail a threshold. The lost $\nu$-mass within $S_0$ is at most $(1.01/0.99)\zeta$ by comparability of the weights. This gives the claim.
+\end{proof}
+\fi
+
+\section{A group on classes of short words}\label{sec:operation-table}
+\ifoutline\else
+
+The rows are now permutations, but their products can generate a very large group. We need only the words of length at most two as representatives of group elements. To define the product we will approximate a word of length at most four by a word of length two. An equality of classes will follow from agreement of representatives on half the points. The main observation is that such agreement already gives agreement on almost all points.
+
+% PP Pseudo-Proofs/2_alternating/17_completion.md#2_alternating/17_completion::thm::table
+\begin{proposition}\label{thm:alternating-completion-table}
+One can construct the full table of a finite abelian group $E$ of order at most $2|S|$ and an injection of the kept letters $G$ into $E$. Every map of the partial operation and weights induces a group isomorphism carrying those injections. The construction takes time polynomial in the explicit data.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Witnesses.} Use words in the permutations $R_a$, $a\in G$, and their inverses. For any word $w$ of length at most four,
+\begin{equation*}
+    \mathbb E_{b\sim\sigma}d(wR_b,R_{wb})\Le |w|\zeta.
+\end{equation*}
+For $R_a$ this is the third condition of Lemma~\ref{lem:alternating-completion-keep}. For $R_a^{-1}$ substitute $b=R_a u$ and use left invariance of the distance. For a product $w=uv$ use
+\begin{equation*}
+       d(uvR_b,R_{uvb})\Le d(vR_b,R_{vb})+d(uR_{vb},R_{u(vb)}).
+\end{equation*}
+The letter $vb$ is again uniform, which proves the bound by induction.
+
+Call $(b,wb)$ a \emph{witness} for $w$ if both letters are in $G$ and
+\begin{equation*}
+                         d(w,R_{wb}R_b^{-1})\Le0.005.
+\end{equation*}
+By right invariance this distance is $d(wR_b,R_{wb})$. Also $w$ is a permutation, so $b$ or $wb$ is outside $G$ with probability at most $2\zeta$. The fraction of witnesses is at least $1-2\zeta-4\zeta/0.005>0.98$.
+
+\textup{(2)}\enspace \emph{The classes.} Form the set of words of length at most two, including the empty word. Declare two such words equivalent if their distance is at most $1/2$. Indeed, if $u,v$ have this distance bound, at least half of all $b$ have $ub=vb$. Some such $b$ gives a witness for both words. They are then both within $0.005$ of $R_{ub}R_b^{-1}$, so
+\begin{equation*}
+                         d(u,v)\Le 0.01.
+\end{equation*}
+Transitivity follows from this stronger bound and the triangle inequality. We write $E$ for the set of classes.
+
+No two different classes can use the same witness pair, since the pair supplies the same two-letter word. Counting the pairs for one representative in each class gives
+\begin{equation*}
+                     0.98|S_0||E|\Le |S_0|^2.
+\end{equation*}
+For $a,a'\in G$ distinct, $R_a$ and $R_{a'}$ differ at every $b$ for which both entries were retained, by the deletion of collisions at $(b,c)$. The fraction of these $b$ is at least $1-2\zeta>1/2$. Thus $a\mapsto[R_a]$ is an injection into $E$.
+
+\textup{(3)}\enspace \emph{The group law.} To multiply $[u],[v]$, take a witness for the word $uv$ of length at most four. Use as product the class of the resulting two-letter word, at distance at most $0.005$ from $uv$. Changing the representatives changes $uv$ by distance at most $0.02$ by invariance on both sides. Hence any two choices of product representatives are within $0.005+0.02+0.005<1/2$, giving the same class.
+
+For three representatives $u,v,w$ consider their actual composite permutation $uvw$. If $t$ is the two-letter word supplied for $uv$, then $d(tw,uvw)\Le0.005$. Applying the rule once more produces a word at distance at most $0.01$ from $uvw$. The other bracketing gives the same bound and therefore the same class. This proves associativity. We used no witness for $uvw$. The empty word gives the identity and reversal with signs changed gives inverses, since in each case the unreduced product already acts as the desired representative.
+
+\textup{(4)}\enspace \emph{Commutativity and computation.} Fix $a\in G$. By the fourth condition of Lemma~\ref{lem:alternating-completion-keep} at least a fraction $1-3\zeta$ of the $b\in S_0$ belong to $G$ and satisfy
+\begin{equation*}
+                      d(R_aR_b,R_bR_a)\Le1/2.
+\end{equation*}
+Each such $[R_b]$ commutes with $[R_a]$, since the two products of length two belong to the same class and the multiplication rule preserves that class. By injectivity and the count of witness pairs we have
+\begin{equation*}
+         |C_E([R_a])|\Ge(1-3\zeta)|S_0|
+                    \Ge0.98(1-3\zeta)|E|>|E|/2.
+\end{equation*}
+A subgroup of index less than two is the full group. Thus $[R_a]$ is central. The classes of these rows generate $E$ by the multiplication rule on words of length at most two, so $E$ is abelian.
+
+Every map of the original data respects the median, the simultaneous deletions and the path completion. It conjugates the rows to the corresponding rows, so it preserves all four tests, the distances of words and the witness condition. The induced bijection of classes is a group isomorphism respecting the injection. All the sets of words, scans for witnesses and tests of rational weights have polynomial cost in the explicit data.
+\end{proof}
+\fi
+
+\section{The weighted site theorem}\label{sec:alternating-sites}
+\ifoutline\else
+
+We will label elements of the group table by sites. There are two reasons why information can be lost at this step. A site might have no kept pair, and several kept pairs can have the same first component. We keep all the group elements, even if the map we are ultimately interested in concerns just the sites.
+
+% PP Pseudo-Proofs/2_alternating/18_sites.md#2_alternating/18_sites::def::output
+\begin{definition}\label{def:alternating-sites-output}
+A \emph{table choice} on $I$ is a partition into sites and a finite abelian group table $E$. There is a set of \emph{occupied elements} of $E$ with a surjection onto a collection of \emph{visible sites}. These sites have total $\mu$-mass greater than $3/4$. A \emph{transport} of such tables and sites must be a group isomorphism on $E$ sending occupied elements to occupied elements and carrying the surjection to the target one.
+The unoccupied elements and possible kernel on site names remain part of this description. For example, if two distinct occupied elements carry the same site name, a table automorphism interchanging them may fix that name. We keep the two elements distinct.
+\end{definition}
+
+Recall from Definition~\ref{def:alternating-partitions-weights} that a growth choice with $r$ marks specifies a set containing them with more than $D^r$ members. This and the table choice are the two outcomes of the weighted site argument of \citet[Appendix~D]{HJSub26}.
+
+% PP Pseudo-Proofs/2_alternating/18_sites.md#2_alternating/18_sites::thm::sites
+\begin{theorem}\label{thm:alternating-sites-sites}
+On the input of Definition~\ref{def:alternating-partitions-weights} one can choose $O((1+\log D)^3)$ actual point marks giving either a growth choice or a table choice. The size of the growth set and of each individual site is at most
+\begin{equation*}
+    2^{O((1+\log D)^4+\log(L_*+2))}.
+\end{equation*}
+With $s$ sites the table has order at most $2s^2$. After specifying the marks and numerical choices on the source, the construction on the target with their tried images retains every actual map of the data compatible with those choices. In the table case each such map of the data induces a table transport. For the source computation and each reproduction the cost is at most a fixed polynomial in the input length times
+\begin{equation*}
+    (|I|+2)^{O((1+\log D)^3)}.
+\end{equation*}
+\end{theorem}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Existence.} Apply Lemma~\ref{lem:alternating-partitions-hierarchy}. In the case of a growth choice this proves all assertions, using the indicated level, saturation round and last mark to reproduce the set. Otherwise by Lemma~\ref{lem:alternating-exchange-coarse} there are a level $j<j_*$ and a list $A$ of length at most $S$ giving a good comparison. The sites of $P_j(A)$ have size at most $D^{|A|+1}$.
+Proposition~\ref{prop:alternating-decoration-orient} supplies one more actual mark determining $R$. The finite set supporting the partial operation $F_R$ consists of ordered pairs of sites, so has size at most $s^2$.
+
+Apply Proposition~\ref{thm:alternating-completion-table} to this operation and the probability $p_R$. If $\iota:G\hookrightarrow E$ is the resulting injection of kept pairs, mark $\iota(G)$ as occupied. Use the map
+\begin{equation*}
+    \iota(G)\longrightarrow\{\text{visible sites}\},
+              \qquad \iota(X,U)\longmapsto X,
+\end{equation*}
+with image defining the visible sites. It is well defined by injectivity. The first marginal of $p_R$ is exactly $p$, the original distribution on the sites.
+The kept letters have mass greater than $3/4$ by Lemma~\ref{lem:alternating-completion-keep}, so the visible sites have at least this much mass. The table order bound follows from the bound on the number of pairs.
+
+\textup{(2)}\enspace \emph{Finding a choice without computing entropies.} In a completed hierarchy enumerate $j,A$ within the ranges just given and one further point for $R$. For each compute the patterns, the partial operation and its errors by their finite formulas. Accept a choice with the four errors summing to at most $\eta_6$. This uses only rational comparisons. Existence follows from the good choice, and the completion proof needs only these checked errors.
+In particular the accepted list itself need not satisfy a separately tested entropy bound. For every list the mixture of trees is symmetric in the leaf positions and therefore the partial product is commutative. The four rational errors give the remaining hypotheses for completion.
+
+The target uses the indicated list images and numerical choices. Recompute the corresponding partitions and formulas, requiring the stated tests to hold there. No target-preferred order of lists is used. All prescriptions before passing to the table are transported by every map of the original data supplying those images.
+The computation of Proposition~\ref{thm:alternating-completion-table} then gives the required induced table map. In the growth case it suffices to compute the prescribed graph stage and ball and check the size and marks. A failure in reproducing the source construction excludes that trial.
+
+\textup{(3)}\enspace \emph{Cost.} The list enumeration and partition computation have the stated bound by Lemma~\ref{lem:alternating-partitions-hierarchy}. For a given list the site and pattern calculations use at most four leaf positions and a bounded number of transitions on at most $|I|$ site values. Conditional masses are obtained by summing finite tables before division, and only a fixed number of rational arithmetic stages are needed.
+At each stage the product of all denominators in a sum suffices for exact addition. The bit length of the product is polynomial since the table contains polynomially many entries of polynomial bit length. A fixed number of stages preserves this bound. The remaining table construction is polynomial.
+\end{proof}
+\fi
+
+\section{All maps of an abelian table}\label{sec:operation-abelian}
+\ifoutline\else
+
+Suppose we have obtained a table choice. Given a map of the weighted data which respects the chosen marks, we know that the visible sites move as prescribed by a table isomorphism. To turn this statement into a restriction on the allowed maps we first want \emph{all} isomorphisms of the group tables, ignoring the site labels. The tables are explicit. In particular we can afford polynomial work in the order of the group, even if its automorphism group is much larger.
+
+% PP Pseudo-Proofs/2_alternating/18_sites.md#2_alternating/18_sites::lem::abelian
+\begin{lemma}\label{lem:alternating-sites-abelian}
+For an abelian group $E$ of order $m$ given by its table one can compute generators of its full automorphism group, and all isomorphisms to a second such table as a coset or the empty set, in deterministic polynomial time in the table sizes. The logarithm of the automorphism group order is at most $(\log m)^2$. The ternary graph of addition presents exactly that group.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Cyclic bases.} Use trial division of $m$ and compute element orders by iterating the table. For each prime $p$ dividing $m$ take the subgroup of elements of $p$-power order, including the identity. These primary subgroups form a direct sum equal to the whole group. Indeed the projections to prime powers are integer multiples of each element obtained by the Chinese remainder theorem on the order, and different primary subgroups have trivial intersection with the sum of the others.
+
+On a nontrivial primary subgroup $B$ of exponent $p^e$ form the elementary abelian groups $W_i=p^i B/p^{i+1}B$ for $0\Le i\Le e$, with $W_e=0$. For each $i$ multiplication by $p^i$ gives a surjection $W_0\to W_i$, since it sends $pB$ into $p^{i+1}B$. Its kernel grows with $i$. Compute this flag of kernels. Choose a basis of $W_0$ adapted to this flag by extending successively. All these groups and subspaces are in the explicit table, so one can also extend a basis by listing each current span.
+
+For a basis vector first killed at $i$ take any lift $x\in B$. Then $p^i x=p^{i+1}y$ for a table element $y$. Use $x-py$, killed by $p^i$ and of order exactly $p^i$ by the definition of the first kernel containing that vector. The chosen lifts generate $B$ because their span $C$ satisfies $C+pB=B$ and iteration gives $C+p^eB=B$.
+Let $i_r$ be the first index killing basis vector $r$. At each $j$ the number of $r$ with $i_r>j$ equals $\dim W_j$. Thus
+\begin{equation*}
+    \prod_r p^{i_r}
+      =p^{\sum_{j=0}^{e-1}\dim W_j}=|B|.
+\end{equation*}
+The lifts therefore give a direct sum of cyclic groups, and coordinates of every element can be tabulated. The multiset of cyclic orders is intrinsic by the dimensions, so it decides isomorphism and gives one matching by the chosen bases.
+
+\textup{(2)}\enspace \emph{Generating the full group.} In these coordinates take unit scalings of individual cyclic factors, pairwise swaps of factors of equal order and additions from one distinct factor to another by any homomorphism between them. For example, adding from a cyclic group of order $p^i$ to one of order $p^j$ permits as coefficient any multiple of $p^{\max\{0,j-i\}}$ modulo $p^j$. All these maps are invertible. There are at most $\log m$ factors, each homomorphism is determined by a single image and the swaps generate all permutations of equal factors. This gives a polynomial list.
+To reduce an arbitrary automorphism of $B$, split off the factors of largest order $p^e$.
+Its diagonal block on them is invertible modulo $p$ by the action on $p^{e-1}B$. It is invertible over $\Z/p^e\Z$ by successive unit pivots, and Gaussian elimination uses only the displayed moves.
+
+After turning this block into the identity, write $C,F$ for the two off-diagonal blocks and $D$ for the remaining block. Use row and column operations in the following order.
+\begin{equation*}
+    \begin{pmatrix}I&0\\-F&I\end{pmatrix}
+    \begin{pmatrix}I&C\\ F&D\end{pmatrix}
+    \begin{pmatrix}I&-C\\0&I\end{pmatrix}
+       =\begin{pmatrix}I&0\\0&D-FC\end{pmatrix}.
+\end{equation*}
+These are permitted homomorphisms between the direct summands, since $F,C$ arise from the automorphism itself. Both operations are products of the displayed generators.
+The remaining smaller block is invertible, so induction applies. Taking the product over the intrinsic primary groups proves generation. A single isomorphism and this group give the complete isomorphism coset. If the two tables fail to match, compute the automorphism groups on both sides independently.
+
+\textup{(3)}\enspace \emph{Bounds.} The cyclic basis has at most $\log m$ elements, each with at most $m$ images. The empty basis covers $m=1$. This proves the order bound. A bijection preserving the graph of addition respects the group law and hence is a group automorphism, and conversely.
+\end{proof}
+
+In the next chapter we return to actual letters and their possible images. The points of $I$ will represent the set of letters already reached and certain disjoint sets connected to it by triples. We need to show that a growth choice gives enough new letters to pay for trying its marks, and that in the table case the visible sites suffice to extend to every letter.
+\fi

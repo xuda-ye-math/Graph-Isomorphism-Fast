@@ -1,0 +1,17 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+   parent/.style={draw=Accent!80,rounded corners=2.5pt,fill=Accent!9,
+                 minimum width=10mm,minimum height=6.3mm,inner sep=1pt},
+   gate/.style={draw=Ink!75,rounded corners=2.5pt,minimum width=10mm,
+                 minimum height=6.3mm,inner sep=1pt},
+   branch/.style={draw=Ink!70,line width=.55pt}]
+   \foreach \a/\b/\c/\off in {1/2/3/0,1/3/2/4.65,2/3/1/9.3}{
+     \begin{scope}[xshift=\off cm]
+       \node (a) at (0,0) {$X_{\a}$};
+       \node (b) at (1.45,0) {$X_{\b}$};
+       \node (c) at (2.9,0) {$X_{\c}$};
+       \node[parent] (p) at (.725,1.03) {$Z_{\a\b}$};
+       \node[gate] (w) at (1.81,2.15) {$W$};
+       \draw[branch] (a)--(p)--(b) (p)--(w)--(c);
+     \end{scope}}
+\end{tikzpicture}
+

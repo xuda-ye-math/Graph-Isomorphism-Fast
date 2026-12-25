@@ -1,0 +1,547 @@
+\chapter{Relations after fixing affine coordinates}\label{ch:activation}
+\ifoutline\else
+Suppose we impose two affine conditions at once and one of them already belongs to the first list of a position. How much movement remains at this position? The answer depends on the intersection of the imposed list and the first list. We compute the exact change in the number of moving constituents. For each nonzero intersection this lets us use the width bound of Chapter~\ref{ch:coinvariants} at a smaller count.
+
+The argument follows \citet[Appendix~V.4]{HJSub26}. At a fixed frame the first lists give a cochain complex with a copy of the coefficient of a position on each of many flags. We can group all the conditions on those copies at the position itself. This gives a row group whose quotient kills any row supported on positions sharing a nonzero name. First we establish the consequences of this vanishing for arbitrary such quotients.
+
+We then return to the two hypotheses of Definition~\ref{def:horizontal-ordinary-bounds}. In the notation of Chapter~\ref{ch:flags} we need the image of the cohomology on active entries in that on the literal positions. The estimate at a fixed frame will control all images coming from it. For the group at a receiving frame we will instead count the columns specifying a single position and its predecessors.
+\fi
+
+\section{The count after imposing some of the names}\label{sec:horizontal-zero}
+\ifoutline\else
+
+For now the scalar acts on a space $V$ over $E=\F_q$ with $q$ a power of $p$. In the application $V$ will be the complementary space at a frame and $F$ will be the perfect group acting on that space. Use $N(F)$ and $X(T)$ from Definition~\ref{def:flags-names-name}. A dimension of a signed list is the sum of the dimensions in the two signs.
+
+% PP Pseudo-Proofs/10_horizontal/6_zero.md#10_horizontal/6_zero::def::joint
+\begin{definition}\label{def:horizontal-zero-joint}
+Use a finite perfect $p$-cover $\pi:F\to S=\SL_E(V)$ with kernel $P$ and a stationary system of positions $I$ of count at most $j$ as in Definition~\ref{def:flags-private-stationary}, with coefficients $R_y$. Use the dimension bound $n_*$ of Section~\ref{sec:flags-names} on the scalar and at ordinary restrictions. For $y\in I$ put
+\begin{equation*}
+    P_y=P\cap F_y,\qquad L_y=(F_y)^\infty,\qquad
+    A_y=\ker\bigl(N(F)\to N(L_y)\bigr).
+\end{equation*}
+Here $F_y$ is the point stabilizer. The index $y$ always denotes a position in this calculation, so $A_y$ here is a list of names. We will write $x$ for a decorated vertex when we need the terminal $A_x$. Use one linear choice of representatives $\lambda$ on a basis of both signed name spaces and extend linearly. For a signed list $T$ write $\lambda_T$ for its joint reading in $X(T)$ and set
+\begin{equation*}
+    G_T=\{g\in F:\lambda_T(g)=0\},\qquad
+    P_T=G_T\cap P,\qquad F(T)=G_T^\infty.
+\end{equation*}
+Here $G_T$ is the entire stabilizer of the chosen zero and $P_T$ is its actual kernel over the scalar. We keep these separate from the perfect terminal $F(T)$. The origins of all these conditions are compatible. We call $A_y$ the first list of $y$. Denote the unique origin in $X(A_y)$ fixed by $L_y$ by $w_y$. It exists since all those classes vanish on $L_y$ and is unique by Lemma~\ref{lem:flags-names-translations}.
+\end{definition}
+
+For example, take $F=V^3\rtimes S$ with diagonal scalar action and let $\lambda_i$ read translation in the $i$-th copy of $V$. These names form a basis of $N^+(F)$ by Lemmas~\ref{lem:flags-names-translations} and~\ref{lem:chart-thin-signed-maps}, and $N^-(F)=0$. The group is perfect since $S$ is perfect and its differences span each copy of $V$. Let it act on $V^2$ using the first two translations, with trivial coefficients. Every position $y=(u,v)$ has count two, and we have
+\begin{equation*}
+       A_y=\langle\lambda_1,\lambda_2\rangle,\qquad
+       w_y(\lambda_1)=u,\qquad w_y(\lambda_2)=v.
+\end{equation*}
+
+Indeed $P_y$ is the third copy of $V$, and a name vanishes on $L_y$ precisely when its translation vanishes on $P_y$ by Lemma~\ref{lem:flags-names-cut}. If we impose $T=\langle\lambda_2,\lambda_3\rangle$, only the first translation remains. On the complement of a paired frame containing $v$ in its primal space, the new count is one. We lost just the dimension of $T\cap A_y$.
+
+% PP Pseudo-Proofs/10_horizontal/6_zero.md#10_horizontal/6_zero::lem::readings
+\begin{lemma}\label{lem:horizontal-zero-readings}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The list $A_y$ is constant on each $F$-orbit, of dimension at most the count of $y$, and is nonzero at every position of positive count. The readings satisfy
+\begin{equation*}
+    w_{gy}=\pi(g)w_y+\lambda_{A_y}(g).
+\end{equation*}
+\item For every signed list $T$, $G_T$ covers $S$ and
+\begin{equation*}
+    \lambda_T(P)=X(T),\qquad
+    \lambda_T(P_y)=\{u\in X(T):u|_{T\cap A_y}=0\}.
+\end{equation*}
+Within one $F$-orbit, the $P_T$-orbits are exactly the fibers of $w_y|_{T\cap A_y}$. Every scalar fixing this restricted reading pointwise has a lift in $(G_T)_y$.
+\item Put $J=T\cap A_y$. Suppose the values of $w_y|_J$ lie in the respective lists of a full frame $C$ with at least $n_*$ axes outside it. Then $y$ is stationary for $B=G_T\cap\pi^{-1}S_C$, with count $j_y-\dim J$ if its old count was $j_y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Fixed origins.} By Lemma~\ref{lem:flags-names-cut} the terminal $L_y$ is an occurrence whose rank is its count, and a first cut exists at positive rank.
+The list $A_y$ can be imposed at the origin fixed by $L_y$. Its simultaneous terminal contains $L_y$ and has rank $\dim A_y$, giving the bound. A name lies in $A_y$ exactly when it vanishes on $P_y$ in its translation map.
+This is part 3 of Lemma~\ref{lem:flags-names-cut}. Since conjugation on the translations restricted to $P$ acts by the scalar, this description makes $A_y$ invariant along the orbit.
+The displayed formula follows by applying $g$ to the fixed origin and using uniqueness at $gL_yg^{-1}$. In particular $F_y$ fixes $w_y$ in the affine action.
+
+\textup{(2)}\enspace \emph{One kernel correction.} Surjectivity of the joint translations and coverage by $G_T$ follow from Lemma~\ref{lem:flags-names-translations}. The image of $P_y$ is stable under all of $S$, since $F_y$ covers $S$ and normalizes $P_y$.
+In the semisimple sum $X(T)$ a submodule is determined by the scalar maps to the two signed simples vanishing on it. Indeed the quotient is semisimple and its simple projections separate points.
+These maps are precisely evaluations on the signed elements of $T$ by Lemma~\ref{lem:chart-thin-signed-maps}. Namely, on choosing a basis of $T^\epsilon$, each scalar map to $V^\epsilon$ is an $E$-linear combination of the corresponding coordinate projections and is zero on the other sign. The vanishing evaluations are exactly those at $T\cap A_y$ by part 1. This proves the second image formula.
+
+For two positions of the same old orbit and with equal restricted readings, choose $b\in P$ taking the first to the second by stationarity. Its displacement on $T$ vanishes on $T\cap A_y$.
+Right multiplication by one element of $P_y$ cancels the full displacement by the image formula. The corrected element is in $P_T$. Conversely this group preserves the readings in question.
+If $s\in S$ fixes the specified reading, take a lift $g\in F_y$ with scalar $s$. Its displacement $\lambda_T(g)$ vanishes on $T\cap A_y$ by the fixed-origin formula.
+Correct on the left by an element of $P_y$ with translation $-\lambda_T(g)$. This gives a lift in $(G_T)_y$.
+
+\textup{(3)}\enspace \emph{The count on one fiber.} Part 2 gives $\pi(B_y)=S_C$, so stationarity passes by Lemma~\ref{lem:flags-private-stationary-restriction}. The key identity is
+\begin{equation}\label{eq:first-kernels}
+                       P_J=P_T P_y .
+\end{equation}
+Indeed $P_y\Le P_J$ and a member of $P_J$ has translation on $T$ vanishing on $J$. Part 2 realizes that translation in $P_y$, so the two elements differ by a member of $P_T$.
+Insert $P_J$ between $P$ and $P_y$ and let $B_y$ act. The first quotient is $X(J)$ via translations on $J$. Its action is linear by the scalar and each signed coordinate contributes one moving copy on the complementary scalar. By Lemma~\ref{lem:chart-orbits-refinement} the interval from $P_J$ to $P_y$ contributes the remaining $j_y-\dim J$ moving copies, since restriction to this scalar preserves the old multiplicities.
+
+Use the $B_y$-invariant series $(P_J\cap P_i)P_y$ of Definition~\ref{def:chart-orbits-grades}, with the original characteristic series $(P_i)$ of $P$. Intersect it with $P_T$. At each step $K\Ge K'$ of the series before intersection, \eqref{eq:first-kernels} gives $K=(K\cap P_T)P_y$ and $P_y\Le K'$, so inclusion gives an equivariant isomorphism
+\begin{equation*}
+    (K\cap P_T)/(K'\cap P_T)\simeq K/K'.
+\end{equation*}
+These are the multiplicities for the orbit under $B$ by the same refinement lemma, since the new endpoints are $P_T$ and $P_T\cap P_y$.
+\end{proof}
+
+Comparing elementary sections individually avoids any normality assumption on $P_y$ in $P_J$. We have computed the count for the actual zero stabilizer, including every element of $P_T$. It is this group that is used to take coinvariants.
+\fi
+
+\section{New names after imposing all the first lists}\label{sec:activation-intersection}
+\ifoutline\else
+
+To argue inductively on the count we shall also work with a perfect terminal. This introduces a second question. If a number of positions have no common nonzero name vanishing on their terminals, could one appear after imposing the joint conditions? A new name need not come from the starting group. We first prove an intersection formula for the images of the restriction maps.
+
+% PP Pseudo-Proofs/10_horizontal/6_zero.md#10_horizontal/6_zero::lem::intersection
+\begin{lemma}\label{lem:horizontal-zero-intersection}
+Let $A_i$ be any nonempty finite family of signed sublists of one list $R\Le N(F)$. All restrictions in the formula below take values in $N(F(R))$. Then
+\begin{equation*}
+    \bigcap_i\im\bigl(N(F(A_i))\to N(F(R))\bigr)
+      =
+    \im\Bigl(N\Bigl(F\bigl({\textstyle\bigcap_i A_i}\bigr)\Bigr)\to N(F(R))\Bigr).
+\end{equation*}
+This formula concerns only the groups and names, with no hypothesis on any positions.
+\end{lemma}
+
+\begin{proof}
+A name on $F(\bigcap_i A_i)$ gives compatible restrictions to all the $F(A_i)$, proving one inclusion. For the converse start with two lists $A,B$. Suppose $f_A,f_B$ on $F(A),F(B)$ agree on $F(R)$. Then
+\begin{equation*}
+    f_A|_{F(A+B)}-f_B|_{F(A+B)}
+    \in \ker\bigl(N(F(A+B))\to N(F(R))\bigr).
+\end{equation*}
+The group $F(R)$ is the simultaneous terminal in $F(A+B)$ for the residual list $R/(A+B)$.
+More precisely take an arbitrary complement of $A+B$ in $R$ in each sign and restrict it. The restriction is injective on this complement by Lemma~\ref{lem:flags-names-cut}, and the origins use the same representatives throughout.
+By the restriction-kernel formula there, the discrepancy is the restriction of a member of $R$. Subtract its restriction from the first name, without changing its image on $F(R)$.
+
+The adjusted names now agree on $F(A+B)$. Apply Lemma~\ref{lem:flags-names-affine} to paste them to $F(A\cap B)$. The resulting name restricts on $F(R)$ to the given common image. Iterating the two-list result proves the assertion.
+\end{proof}
+
+Fix a common set of zero conditions. We retain just those positions whose forced origins are supported on a chosen full paired frame. Ordinary restriction to that frame then makes all those origins zero at once.
+
+% PP Pseudo-Proofs/10_horizontal/6_zero.md#10_horizontal/6_zero::lem::activation
+\begin{lemma}\label{lem:horizontal-zero-activation}
+Select a union of $F$-orbits and take $R\Le N(F)$ containing all their first lists. Impose a full frame $C$ with at least $n_*+2$ axes outside it. Let $I_C$ consist of the selected positions for which all values of $w_y$ lie on the corresponding signed spaces of $C$. Write
+\begin{equation*}
+    F^c=F[C],\qquad R^c=R|_{F^c},\qquad
+    F_*=(G_R\cap\pi^{-1}S_C)^\infty.
+\end{equation*}
+Restriction of names uses the projection off $C$. For $y\in I_C$ set $A_y^c=A_y|_{F^c}$, $L^c_y=L_y[C]$, and let
+\begin{equation*}
+    L_{*,y}=((F_*)_y)^\infty,\qquad
+    A_{*,y}=\ker(N(F_*)\to N(L_{*,y})).
+\end{equation*}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The group $F_*$ is $F^c(R^c)$. It preserves $I_C$, and every retained point is stationary for it. If its old count is $j_y$, the new count is exactly $j_y-\dim A_y$.
+\item One has
+\begin{equation*}
+    A_{*,y}\subseteq
+      \im\bigl(N(F^c(A_y^c))\to N(F_*)\bigr).
+\end{equation*}
+For any nonempty finite set of retained points $y_i$ with $\bigcap_i A_{y_i}=0$, one has $\bigcap_i A_{*,y_i}=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Exchanging the cuts.} The subgroup $G_R\cap\pi^{-1}S_C$ preserves every imposed reading in $C$ and covers $S_C$, by Lemma~\ref{lem:horizontal-zero-readings}.
+Its terminal is $F^c(R^c)$ by Lemma~\ref{lem:flags-names-ordinary-restriction} and terminal maximality. The same ordinary restriction gives $L_y^c$ as an occurrence of rank $j_y$ in $F^c$.
+The kernel of the map of name spaces from $F^c$ to $L_y^c$ equals $A_y^c$ by Lemma~\ref{lem:horizontal-germs-predecessors}. Their prescribed origins there are zero because $w_y$ was supported in $C$.
+Thus $L_y^c\Le F^c(A_y^c)$, with relative rank $j_y-\dim A_y$ by Lemma~\ref{lem:flags-names-cut}.
+
+Choose a signed complement $T_y$ of $A_y^c$ in $R^c$. Thus $R^c=A_y^c\oplus T_y$. The residual list $T_y$ restricts injectively to $L_y^c$ since the whole restriction kernel is $A_y^c$. Apply Lemma~\ref{lem:flags-names-exchange} in $F^c(A_y^c)$ with occurrence $L_y^c$ and this residual list. The two zero terminals after imposing the residual list are
+\begin{equation*}
+    F^c(A_y^c)\bigl(T_y|_{F^c(A_y^c)}\bigr)=F^c(R^c)=F_*,\qquad L_y^c(T_y|_{L_y^c})=(L_y^c\cap F_*)^\infty
+    = L_{*,y}.
+\end{equation*}
+Indeed any perfect subgroup of $F_*$ fixing $y$ lies in $L_y$ by perfection and then in $L_y^c$ by its scalar image. The reverse inclusion is immediate. The exchange shows that $L_{*,y}$ covers $S_C$ and has the unchanged relative rank $j_y-\dim A_y$ in $F_*$.
+The stationary hypotheses on the actual point pass by Lemma~\ref{lem:flags-private-stationary-restriction}. Its count equals this terminal rank by the point calculation of Lemma~\ref{lem:flags-names-cut}.
+
+\textup{(2)}\enspace \emph{No common new line.} The restriction-kernel identity of Lemma~\ref{lem:flags-names-exchange} gives the first inclusion, in fact with lifts vanishing on $L_y^c$.
+For the family, $\bigcap_i A_{y_i}^c=0$ by ordinary injectivity. Apply Lemma~\ref{lem:horizontal-zero-intersection} in $F^c$ using $R^c$. A common new vanishing name lifts to some $z\in N(F^c)$.
+
+Choose one represented position $y$. The restriction of $z$ to $L_y^c$ dies on $L_{*,y}$. The latter is the simultaneous terminal on $L_y^c$ for the residual list just used.
+The kernel formula in Lemma~\ref{lem:flags-names-cut} therefore gives $r\in R^c$ whose restriction to $L_y^c$ equals that of $z$. Now $z-r\in A_y^c\Le R^c$.
+Thus $z\in R^c$ and its restriction to $F_*$ is zero by Lemma~\ref{lem:flags-names-cut}. In particular we needed the isomorphism under ordinary restriction only on the kernel of a name map, as supplied by Lemma~\ref{lem:horizontal-germs-predecessors}.
+\end{proof}
+\fi
+
+\section{A quotient that kills rows on each line}\label{sec:horizontal-activation}
+\ifoutline\else
+
+We will apply the following argument to cocycles modulo coboundaries. At present we need only one property of the quotient. A row supported on positions whose first lists contain a common nonzero name must have zero image. Notice the two separate inductions below. On the given scalar we change the list of imposed names in steps and bound the width of coinvariants. Then we pass to a smaller scalar and lower the moving count to bound the width of the quotient itself.
+
+% PP Pseudo-Proofs/10_horizontal/7_activation.md#10_horizontal/7_activation::def::line
+\begin{definition}\label{def:horizontal-activation-line}
+Use the stationary system $I$ of Definition~\ref{def:horizontal-zero-joint} with the perfect group $F$ over $S$, kernel $P$, count bound $j$, and $n=\dim_E V$. Suppose $D\Le\bigoplus_{y\in I}R_y$ is an invariant row group with the hereditary support bound of Definition~\ref{def:flags-private-heredity}, with \emph{signed size} $a\Ge1$ and relative floor $D_0\Ge n_*$.
+Recall that $A_y=\ker(N(F)\to N(L_y))$ is the first list of $y$. For a signed line $\ell$ in $N(F)$, meaning a one-dimensional $E$-subspace in just one sign, put
+\begin{equation*}
+    Z_\ell=\{y\in I:\ell\Le A_y\}.
+\end{equation*}
+A quotient $M$ of $D$ used here is $F$-equivariant and sends every $D[Z_\ell]$ to zero. In particular a row with nonzero image in $M$ has zero intersection of the first lists of its occupied positions.
+
+Use $d_j,N_j$ from \eqref{eq:coinvariant-width} at the same $q,a,D_0$. Write $c_p$ for the cycle length in Definition~\ref{def:flags-cycles-width}. At each count $j\Ge1$ define
+\begin{equation}\label{eq:activation-width}
+    \begin{gathered}
+        b_{j,0}=b_{j,1}=d_j,\qquad b_{j,l+1}=b_{j,l}+a+d_{j-l}\quad(1\Le l\Le j),\qquad b_j=b_{j,j+1}=ja+\sum_{s=0}^j d_s,\\
+        c'_j=a+b_j,\qquad \omega_0=1,\qquad \theta_0=D_0+2,\qquad \omega_j=\omega_{j-1}+c'_j,\\
+        \theta_j=\max\{c'_j+\theta_{j-1},\, c'_j+N_j,\,a+c_p(b_j+1)\}.
+    \end{gathered}
+\end{equation}
+The dimension required at count $j$ will be $n\Ge\theta_j$. The index $l$ bounds the number of imposed names, truncated at $j+1$. The outer index $j$ controls the width $\omega_j$ before taking coinvariants.
+\end{definition}
+
+We start with a stronger condition on a quotient $Q$. Every row with nonzero image must meet every orbit. This allows us to project the group of rows to a single orbit and still recover $Q$. The choice of orbit will depend on the list of names at which the zero conditions are imposed.
+
+% PP Pseudo-Proofs/10_horizontal/7_activation.md#10_horizontal/7_activation::lem::partial
+\begin{lemma}\label{lem:horizontal-activation-partial}
+Assume $j\Ge1$ and $n\Ge\theta_j$. Suppose $I$ consists of a nonempty collection of $F$-orbits $I_i$, called the old orbits, with constant first lists $A_i$ on them and $\bigcap_i A_i=0$. Let $Q$ be an equivariant quotient of $D$ killing every row missing any one of the $I_i$. Put $R=\sum_i A_i$. For every signed $T\Le R$ one has
+\begin{equation*}
+    \operatorname{width}\bigl(Q_{P_T}\ \text{for the scalar of }G_T\bigr)
+          \Le b_{j,\min\{\dim T,j+1\}}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Recall the actual zero stabilizers $G_T$ and their kernels $P_T$ from Definition~\ref{def:horizontal-zero-joint}. A larger list may leave a smaller kernel, hence larger coinvariants. At $T=0$ the group is $F$ and the assertion follows from Proposition~\ref{thm:flags-private-private-width}, since $Q_P$ is an image of $D_P$. Use induction on $\dim T$. For nonzero $T$ choose $i$ with
+\begin{equation*}
+    J=T\cap A_i<T.
+\end{equation*}
+Such an $i$ exists since $T$ is nonzero and the intersection of the $A_i$ is zero. By Lemma~\ref{lem:horizontal-zero-readings} one has $\dim J\Le j$, even when $\dim T$ is much larger. Put $l=\dim J$. Write $b=b_{j,l}$ for the bound already proved for $Q_{P_J}$. We will use it for generation of $Q$ and then test the larger quotient $Q_{P_T}$.
+
+\emph{One old orbit.} Under $G_J$ all readings $w_y|_J$ for $y\in I_i$ transform by the scalar alone. For each mark $U$ of signed size at most $a$ allow the positions in $I_i$ whose indicated readings lie in $U$ in their respective signs.
+Leave every other old orbit unrestricted. Write $D_U$ for the rows supported in the resulting set and $Q_U$ for their image in $Q$. This assignment is equivariant under $G_J$.
+The groups $Q_U$ sum to $Q$ by the hereditary bound applied to $G_J$ on the whole scalar, since each term has a common subgroup fixing the occupied positions and therefore these readings, on a complement losing at most $a/2$ paired axes.
+
+Fix a basis of $V$ for a cycle test on $Q_{P_T}$. If $l=0$, take only $U=C=0$. There is no restriction and $Q_U=Q$. If $l>0$, apply Lemma~\ref{lem:flags-private-alignment} with the group $G_J$ and module $Q$. In this case its hypothesis holds on $Q_{P_J}$ and $n\Ge a+c_p(b+1)$.
+We obtain generation of $Q$ itself by the $Q_U$ with $U$ contained in a coordinate frame $C$ of rank at most $a+b$. This step uses coinvariants for $P_J$ and then lifts generation in $Q$.
+Thus the images of the resulting groups generate $Q_{P_T}$ as well. We cannot use the quotient $Q_{P_J}$ to generate $Q_{P_T}$ directly, since $P_T\Le P_J$ gives the map in the other direction.
+
+\emph{The scalar off the chosen axes.} For one $U$ take
+\begin{equation*}
+    B=G_T\cap\pi^{-1}S_C.
+\end{equation*}
+Its kernel is $P_T$. It preserves $D_U$ and its projection to the allowed positions of $I_i$, since $J\Le T$ and $S_C$ fixes $U$. The kernel of that projection consists of rows missing $I_i$ and so maps to zero in $Q$.
+Writing $I_i(U)$ for these allowed positions in $I_i$, we obtain a surjection of modules for the scalar off $C$,
+\begin{equation*}
+    \bigl(\operatorname{pr}_{I_i(U)}D_U\bigr)_{P_T}
+       \longrightarrow \im(Q_U\to Q_{P_T}).
+\end{equation*}
+Indeed one lifts the projection to $D_U$, maps the lift to $Q$, and passes to coinvariants. The kernel condition makes this independent of the lift.
+
+Every retained position on this projection is stationary for $B$ with count at most $j-l$, by part 3 of Lemma~\ref{lem:horizontal-zero-readings} since $w_y|_{T\cap A_i}$ lies on $C$.
+Heredity on the projection passes by Lemma~\ref{lem:flags-private-projection}, retaining all original operands outside orbit $i$ in the lifts.
+The remaining scalar rank is at least $N_j\Ge N_{j-l}$. Thus Proposition~\ref{thm:flags-private-private-width} bounds the width of this image on that complementary scalar by $d_{j-l}$.
+
+Among disjoint coordinate cycles at most $\rank C$ meet $C$. On the image of $Q_U$ apply the differences of untouched cycles first. They act through the supported scalar just tested and preserve this image.
+The remaining cycle differences commute with them on $Q_{P_T}$. For $l=0$ we get width at most $d_j$ on the whole scalar. For $l>0$ the bound is $a+b+d_{j-l}=b_{j,l+1}$. This proves the recurrence step, since
+\begin{equation*}
+    \dim J+1\Le \min\{\dim T,j+1\}.
+\end{equation*}
+The earlier bound on $Q_{P_J}$ was on this same scalar. Thus each application of the width bound on a smaller scalar uses only the rank cost of the current coordinate frame.
+\end{proof}
+
+For $j=1$ the two first lists can be distinct lines, both contained in $T$. For either choice of orbit we then have $l=1$. In passing to that single line as the imposed list we can use the other orbit to get intersection zero. Thus we use $d_1$ at the starting step and pay $a+d_0$ in the next one. In general the positive intersection dimensions decrease strictly as we go back through the argument, so any one $d_s$ occurs at most once in $b_j$.
+\fi
+
+\section{Decreasing the count on every orbit}\label{sec:activation-support}
+\ifoutline\else
+
+We now have all the coinvariant bounds. We will first separate the sets of orbits on which a row can be supported. Then we will use one subgroup imposing the conditions of all these orbits. This second step takes us from coinvariants back to the rows themselves.
+
+% PP Pseudo-Proofs/10_horizontal/7_activation.md#10_horizontal/7_activation::thm::support
+\begin{proposition}\label{thm:horizontal-activation-support}
+For $n\Ge\theta_j$, every quotient $M$ of Definition~\ref{def:horizontal-activation-line} has width at most $\omega_j$ for $F$. For one absolute constant $c$,
+\begin{equation*}
+    \omega_j\Le(2q(j+2))^{c(j+1)}(1+a),\qquad
+    \theta_j\Le(2q(j+2))^{c(j+1)}(1+a+D_0).
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Induct on $j$. At count zero all positions are fixed by $F$ by Lemma~\ref{lem:flags-private-stationary-restriction}. Their coefficients are thin through the scalar and have width at most one, since two disjoint differences have zero product on the natural and dual spaces and single differences vanish on fixed groups.
+The assertion passes to subquotients by Lemma~\ref{lem:flags-cycles-exact}. Now let $j\Ge1$.
+
+\textup{(1)}\enspace \emph{A set of old orbits.} Each $P$-orbit is $F$-invariant by stationarity. Let $f:D\to M$ be the quotient and use the increasing filtration
+\begin{equation*}
+   M_v=\sum_{|U|\Le v} f\biggl(D\biggl[\bigcup_{i\in U}I_i\biggr]\biggr),
+\end{equation*}
+where $(I_i)$ are the orbits. Thus $M_0=0$, and the last term is all of $M$.
+Each $M_v/M_{v-1}$ is a sum of images $Q$ of the groups supported on particular choices of $v$ orbits. Each $Q$ is a quotient killing rows missing one of the chosen orbits.
+All the groups in this comparison are invariant. It suffices to prove the uniform width bound on these $Q$ by Lemma~\ref{lem:flags-cycles-exact}.
+
+Rename the union of chosen orbits $I$, its row subgroup $D$, and its first lists $A_i$. Heredity passes by Lemma~\ref{lem:flags-private-projection}.
+If $\bigcap_i A_i$ contains a line, the entire supported group dies in $M$. We may assume a nonempty collection with zero intersection. For $R=\sum_i A_i$, Lemma~\ref{lem:horizontal-activation-partial} gives width at most $b_j$ on $Q_{P_R}$ for $G_R$.
+
+\textup{(2)}\enspace \emph{Alignment across all orbits.} In $G_R$ every one of the readings $w_y$ transforms linearly by the scalar. For a signed mark of size at most $a$ impose containment of these readings on \emph{all} occupied positions, across all orbits, using the same mark. We have the bound $b_j$ on the coinvariants for the kernel $P_R$ of this same group.
+The images of the corresponding supported row groups generate $Q$ by heredity for $G_R$. By Lemma~\ref{lem:flags-private-alignment} and $n\Ge a+c_p(b_j+1)$, for any chosen basis we obtain generation of $Q$ by
+\begin{equation*}
+    Q_C=\im(D[I_C]\to Q),
+\end{equation*}
+with coordinate frames $C$ of rank at most $c'_j$. Here $I_C$ is precisely the position set of Lemma~\ref{lem:horizontal-zero-activation}. Replacing the smaller mark by its entire containing coordinate frame only enlarges the available groups.
+
+\textup{(3)}\enspace \emph{Strict count reduction.} Fix one such $C$. The group $B=G_R\cap\pi^{-1}S_C$ preserves $D[I_C]$ and $Q_C$. In its perfect terminal $F_*$ every retained position is stationary with count at most $j-1$ by Lemma~\ref{lem:horizontal-zero-activation}.
+Indeed each positive old count loses at least one by Lemma~\ref{lem:horizontal-zero-readings}, and zero counts stay zero. Since $\rank C\Le c^\prime_j$, the remaining dimension is at least $\theta_{j-1}\Ge D_0+2\Ge n_*+2$, as needed for activation.
+
+The quotient $D[I_C]\to Q_C$ kills the row group on each line of the \emph{new} names. Indeed, suppose a row $z$ here has nonzero image. It must meet every old orbit, since $Q_C\Le Q$ and a row missing an old orbit maps to zero in $Q$. Choose one occupied $y_i$ in each.
+Their old lists still have zero intersection, so Lemma~\ref{lem:horizontal-zero-activation} gives
+\begin{equation*}
+    \bigcap_{y\in\supp z} A_{*,y}
+     \ \Le\ \bigcap_i A_{*,y_i}=0.
+\end{equation*}
+Thus the row is supported on no set $Z_\ell$ for a new line $\ell$. The set $I_C$ is $F_*$-invariant. Heredity for all further subgroups of $F_*$ follows with unchanged $a,D_0$ by applying Lemma~\ref{lem:flags-private-projection} to the support restriction.
+We may apply induction to obtain width at most $\omega_{j-1}$ for $Q_C$ over $F_*$. By Lemma~\ref{lem:flags-cycles-exact} the bound holds for $B$, testing on its subgroup $F_*$ over the same scalar.
+
+\textup{(4)}\enspace \emph{Returning to the original cover.} Take $\omega_j+1$ disjoint cycles in the chosen basis. Test them with simultaneous lifts in $G_R$, sufficient by Lemma~\ref{lem:flags-cycles-exact}.
+The basis was arbitrary. For each $C$ as above, at most $c'_j$ cycles meet $C$. The chosen lifts of all remaining cycles already lie in $B=G_R\cap\pi^{-1}S_C$, and at least $\omega_{j-1}+1$ such cycles remain. Their product of differences kills $Q_C$. Since the chosen lifts commute, the full product kills each generating $Q_C$ and thus $Q$.
+This uses the conjugacy of coprime lifts in actual preimages, without any need to split the entire cover.
+
+\textup{(5)}\enspace \emph{Size.} The recurrence \eqref{eq:activation-width} gives $b_j=ja+\sum_{s=0}^j d_s$. By Proposition~\ref{thm:flags-private-private-width} the bounds on coinvariants $d_j,N_j$ already have the displayed form, with $D_0$ needed only in the second.
+Summing the increments of $\omega_j,\theta_j$ through $j$ adds at most a factor $j+1$ times the largest upper bound. The factors $j+2$ and $j+1$ are absorbed by increasing the absolute $c$.
+The dimension charges from successive strict count reductions are additive.
+\end{proof}
+\fi
+
+\section{The rows of a cocycle}\label{sec:activation-diagram}
+\ifoutline\else
+
+To apply the preceding proposition to cohomology we will change the coefficient complex twice. The first step brings in the groups of projected rows. The second makes the maps between row groups inclusions. With inclusions the cocycle equations can be written independently at each position, exactly as required by the row condition of Definition~\ref{def:flags-rows-row-condition}.
+
+We return to the paired rank convention for $a$. One full frame of rank $a$ has signed size $2a$.
+
+% PP Pseudo-Proofs/10_horizontal/7_activation.md#10_horizontal/7_activation::def::diagram
+\begin{definition}\label{def:horizontal-activation-diagram}
+Write $I$ for a stationary family at a fixed $F$ as in Definition~\ref{def:horizontal-zero-joint}, using count bound $m$, and $D'\Le\bigoplus_{y\in I}R_y$ for an invariant subgroup satisfying the row condition with \emph{paired rank} $a$ and relative floor $D_0\Ge n_*$. Put $R=\sum_{y\in I}A_y$. For any signed sublist $T\Le R$ set
+\begin{equation*}
+    \begin{gathered}
+        Z_T=\{y\in I:T\Le A_y\},\qquad \cR(T)=\bigoplus_{y\in Z_T}R_y,\qquad \cC(T)=\operatorname{pr}_{Z_T}D',\\
+        B(T)=\cR(T)/\cC(T),\qquad \cK(T)=D'[I\setminus Z_T].
+    \end{gathered}
+\end{equation*}
+Use the fixed-first cochains beginning at $0$ on this list order, with the entry at the last list. At a flag $0=T_0<\cdots<T_v=T$, $\cC(T)$ records what a row can read on the carriers of $T$ and $\cK(T)$ records the rows reading zero there. Passing to a larger list shrinks the carrying set. Thus the maps are projections for $\cR,\cC,B$ and inclusions for $\cK$. Write $H^v(B)$ and similarly for their cohomologies. Inner transport by $F$ fixes the indices of all these lists. Indeed on a cocycle $\lambda$ it gives
+\begin{equation*}
+    \pi(g)\lambda(g^{-1}hg)=\lambda(h)+(\pi(h)-1)\lambda(g),
+\end{equation*}
+so it fixes its class.
+
+This includes the literal diagram of Definition~\ref{def:horizontal-germs-literal} in the anchored source, taking $F=H_X$ and $I=J_X$. In that application $D'$ is the prescribed support restriction \emph{after} projection.
+Using all $T\Le R$ here adds no nonzero $B$ entries to that diagram, since a flag with nonzero last coefficient already lies below some $A_y$. This extension of the list order is used only at the single frame.
+\end{definition}
+
+For instance, suppose $R$ is nonzero. In degree one a cochain in $\cK$ is a family of rows $d_T$ indexed by $0<T\Le R$, each zero on $Z_T$. At $0<T<U$ its coboundary is $d_T-d_U$, viewed in the common group $D'$. Thus any such cocycle has all its rows equal to $d_R$. In higher degree we have more terms, but still only additions in $D'$.
+
+% PP Pseudo-Proofs/10_horizontal/7_activation.md#10_horizontal/7_activation::lem::cocycle
+\begin{lemma}\label{lem:horizontal-activation-cocycle}
+At each $v\Ge0$ the cocycles of $\cK$ are an invariant row group on the same positions with fixed copies of their thin coefficients. They have hereditary support bound of signed size $\max(1,2a)$ and floor $D_0$.
+Their quotient $H^v(\cK)$ kills every subgroup of these rows supported on $Z_\ell$ for a signed line $\ell$ in $N(F)$.
+\end{lemma}
+
+\begin{proof}
+Use a fixed copy of $D'$ for each degree-$v$ flag $\sigma$ and require zero on $Z_{T_\sigma}$ for its last list $T_\sigma$. These copies now describe precisely the degree-$v$ cochains of $\cK$.
+To impose the cocycle condition, for each flag $\tau=(0=T_0<\cdots<T_{v+1})$ and each position $y$ require
+\begin{equation*}
+    \sum_{i=1}^{v+1} (-1)^i d_{\tau\setminus T_i}(y)=0,
+\end{equation*}
+where $d_\sigma$ is the row in the copy indexed by $\sigma$. There is no term deleting $T_0$ and no extra projection on the last deletion. All incidences here are inclusions of subgroups of $D'$. These equations thus constrain only entries at the same position. A position counts as occupied if any of its flag entries is nonzero.
+The flag indices are fixed by $F$ and each supporting set is invariant. By Lemma~\ref{lem:flags-rows-derived}, arbitrary further invariant support restrictions on the output give the hereditary support assertion. The omitted full frame costs paired rank at most $a$.
+We use $\max(1,2a)$ uniformly. Thinness of the coefficient copies follows by direct sum.
+
+When $D'$ was obtained from the anchored source, the same description is available on the unprojected rows. In the copy ending at $T$ require zero on
+\begin{equation*}
+    (Y_X(\gamma)\setminus J_X)\ \cup\ Z_T,
+\end{equation*}
+and impose the cocycle equations only at positions of $J_X$. Entries outside $Y_X(\gamma)$ are free in the lifts. Thus these constraints give the entire group of projected cocycles, keeping all hidden entries needed for lifting.
+
+If a cocycle is supported on $Z_\ell$, it belongs to the coefficient subcomplex with groups
+\begin{equation*}
+    \cK^\ell(T)=D'[Z_\ell\setminus Z_T].
+\end{equation*}
+If $\ell$ is not contained in $R$ this is zero. Otherwise for the map $T\mapsto T+\ell$ one has $Z_{T+\ell}=Z_T\cap Z_\ell$, so $\cK^\ell(T)=\cK^\ell(T+\ell)$ with identity comparison.
+By Lemma~\ref{lem:flags-chains-join-contraction} at $0$ and $\ell$ this whole fixed-first cochain complex is exact. Equivalently it retracts to the strict upper labels containing $\ell$, where $\ell$ is initial and the augmentation and initial value are both zero.
+Hence the supported cocycle dies in cohomology.
+\end{proof}
+
+We now return to the literal complex $B$. The following estimate is for all its cohomology at one frame. The group in this estimate acts on the complementary space. It will give the second hypothesis of Definition~\ref{def:horizontal-ordinary-bounds} when we pass from the complementary space to a block of added axes.
+
+% PP Pseudo-Proofs/10_horizontal/7_activation.md#10_horizontal/7_activation::thm::cohomology
+\begin{proposition}\label{thm:horizontal-activation-cohomology}
+There is an absolute $C$ such that with
+\begin{equation*}
+    L_1=2^{C(m+1)\log_2(2q(m+2))}(1+a+D_0),
+\end{equation*}
+and $n\Ge L_1$, the entire $H^v(B)$ has pure degree at most $L_1$ for $F$ on the supported scalar, for every $v$. We do not assume the coverage of joint stabilizers in Definition~\ref{def:flags-pairs-coverage}.
+\end{proposition}
+
+\begin{proof}
+Use the width bound $\omega_m$ and dimension $\theta_m$ of Proposition~\ref{thm:horizontal-activation-support} at signed allowance $\max(1,2a)$. By Lemma~\ref{lem:horizontal-activation-cocycle} the width holds for every $H^v(\cK)$ when $n\Ge\theta_m$.
+The positions counted here are the actual output positions of these cocycles. Their support preimages in the original rows retain all original constraints, as recorded in that lemma.
+
+For $\cR$ split the cochains by position. The component at $y$ is constant in value $R_y$ on the flags ending below or at $A_y$ and zero elsewhere, with projections out of the interval equal to zero.
+For $A_y\ne0$ its augmented complex on the strict upper order through $A_y$ contracts by the terminal list $A_y$, using the constant coefficient there. Indeed append $A_y$ to each strict flag, using the sign of the last face and interpreting repetitions as zero. Taking the ordinary coboundary before and after this operation cancels every deletion other than the last, and we negate the homotopy for our fixed-first signs.
+For $A_y=0$ its only term is in degree zero. Such a position has count zero and is fixed by $F$ by Lemma~\ref{lem:horizontal-zero-readings} and Lemma~\ref{lem:flags-private-stationary-restriction}.
+Thus every $H^v(\cR)$ has width at most one.
+
+If $R=0$, the same fixed-position argument applies to $B(0)$ as a quotient, and there are no positive terms. Otherwise the constant system with value $D'$ has exact fixed-first cochains by coning at the terminal list $R$ of the strict upper order. Use the termwise exact sequences
+\begin{equation*}
+    0\longrightarrow\cK\longrightarrow D'
+         \longrightarrow\cC\longrightarrow0,\qquad
+    0\longrightarrow\cC\longrightarrow\cR
+         \longrightarrow B\longrightarrow0.
+\end{equation*}
+In the first, every $H^v(\cC)$ is isomorphic to $H^{v+1}(\cK)$. Using this identification at $v+1$, the second gives an exact segment
+\begin{equation*}
+    H^v(\cR)\longrightarrow H^v(B)
+      \longrightarrow H^{v+2}(\cK).
+\end{equation*}
+The connecting maps respect $F$ since the sequences are equivariant. Thus $H^v(B)$ has width at most $\max(1,\omega_m)=\omega_m$ by Lemma~\ref{lem:flags-cycles-exact}.
+
+Take $n\Ge c_p(\omega_m+1)$. By Corollary~\ref{cor:flags-promotion-width-degree} the whole cohomology has pure degree at most $\omega_m$. Both $\theta_m$ and $c_p(\omega_m+1)$ fit in $L_1$ after increasing the absolute $C$.
+\end{proof}
+\fi
+
+\section{How the two systems vary with the frame}\label{sec:horizontal-systems}
+\ifoutline\else
+
+Return to the active system on the unrestricted source in Definition~\ref{def:horizontal-obstruction-active}. Use working rank at least $r$ and the exterior conditions of Definition~\ref{def:horizontal-germs-germ} on the whole range. Recall that $r$ bounds the rank of a completion of one position mark and $m$ bounds the moving count of one position. We use $x=(X,A_x)$ for a decorated vertex and $\eta$ for a position.
+
+The quotient $F(x)=M(x)/D(x)$ is the system for the first-homology test in Proposition~\ref{thm:horizontal-obstruction-compatibility}. We now establish the two estimates needed for the comparison of \citet[Appendix~S.5]{HJSub26}.
+
+% PP Pseudo-Proofs/10_horizontal/8_systems.md#10_horizontal/8_systems::def::projected
+\begin{definition}\label{def:horizontal-systems-projected}
+For each first germ $\gamma$ in the active order of Definition~\ref{def:horizontal-germs-literal} use the full set of positions carrying it,
+\begin{equation*}
+    \widehat J_\gamma=\{\eta:\gamma\Le\gamma_\eta\},\qquad
+    Y_X(\gamma)=Y_X\cap\widehat J_\gamma.
+\end{equation*}
+Thus the last coefficient $F(\gamma,x)$ is the image of $M(x)$ after projection to $Y_X(\gamma)$ and reduction modulo $\operatorname{pr}_{Y_X(\gamma)}D_X$, including the inactive coordinates. For the cohomology with first germ fixed write
+\begin{equation*}
+                 \cH^v_\gamma=H^v(J_\gamma^\bullet),
+\end{equation*}
+using zero when the germ is absent.
+\end{definition}
+
+% PP Pseudo-Proofs/10_horizontal/8_systems.md#10_horizontal/8_systems::lem::initial
+\begin{lemma}\label{lem:horizontal-systems-initial}
+The germ projections form a last-label system with initial coefficient $F(x)=M(x)/D(x)$, of size bound $m$ in Definition~\ref{def:flags-chains-vertical}.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:horizontal-obstruction-pointing} all point terminals are occurrences of rank at most $m$. Their predecessor intervals are preserved by restriction as in Lemma~\ref{lem:horizontal-germs-order}, and their ranks increase under strict comparison by Lemma~\ref{lem:flags-names-cut}. The chosen position germs and all predecessors of an old active position persist, since activity persists. In particular a flag with nonzero last coefficient lies entirely in the predecessor interval of a point germ of rank at most $m$.
+
+Increasing the germ shrinks the projected set and gives the indicated coefficient map by projection of the same denominator. Along ordinary incidence the projections of old rows extend by zero and the active sums include into the new ones. These operations commute. A new final germ cannot be carried by any old active position, so its projection of an old active array is zero. Finally $Y_X(0)=Y_X$ and the kernel of the defining map on $M(x)$ at $0$ is exactly $D(x)$.
+\end{proof}
+
+% PP Pseudo-Proofs/10_horizontal/8_systems.md#10_horizontal/8_systems::def::literal
+\begin{definition}\label{def:horizontal-systems-literal}
+Fix a representative $H$ of $\gamma$ at a frame $C$. Choose a minimal subgroup of $H$ covering $S_C$. By part 2 of Proposition~\ref{thm:flags-lifts-retention} in the unrestricted source, the terminal retaining this subgroup at $C$ belongs to the occurrence $H$ of rank at most $m$. Thus the relative source $\cY(H,C)$ is defined. By part 1 every $x$ in it satisfies $C\Le X$ and $A_x\Le H_X=H[X]$.
+
+Use the literal positions $J_X$, supported group $D'_X$ and first lists of Definition~\ref{def:horizontal-germs-literal}. To compare different frames write $W_\eta(X)$ for the first list at $\eta\in J_X$ and $Z_{X,T}$ for the positions of $J_X$ whose lists contain $T$. Write $B_X^\bullet$ and $(B_x^\circ)^\bullet$ for the resulting complexes of Proposition~\ref{thm:horizontal-germs-first-lists}, and put
+\begin{equation*}
+    I^v(x)=\im\bigl(H^v(B_x^\circ)\longrightarrow H^v(B_X)\bigr).
+\end{equation*}
+The entries of $B_x^\circ$ are images of the active coefficients. The image $I^v$ is taken after the cocycle and coboundary tests.
+\end{definition}
+
+% PP Pseudo-Proofs/10_horizontal/8_systems.md#10_horizontal/8_systems::lem::first_diagrams
+\begin{lemma}\label{lem:horizontal-systems-first-diagrams}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Use the three cochain maps of Proposition~\ref{thm:horizontal-germs-first-lists} on the anchored source. Every active position carrying $\gamma$ lies in $J_X$. For $d'\in D'_X$ the projection at a last list $T$ agrees after extension by zero with the projection of any lift $d\in D_X$ to the carriers of $\gamma(T)$.
+\item The literal diagram $B_X^\bullet$ and its incidence maps depend only on the ordinary frame and the fixed anchor. All diagrams are equivariant for $H$. At a fixed frame $H_X$ fixes every first-list flag as an index. The whole terminal $A_x$ acts trivially on $I^v(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Comparison.} The cochain maps and their properties are those of Proposition~\ref{thm:horizontal-germs-first-lists}. In particular an active position $\eta$ carrying $\gamma$ satisfies $L_\eta(X)\Le H_X$ by Lemma~\ref{lem:horizontal-germs-order} since both groups contain $A_x$. Recall the direction of the implication between the denominators. For $d'\in D'_X$ with a lift $d\in D_X$ we have
+\begin{equation*}
+    \operatorname{pr}_{Y_X(\gamma(T))}d
+     =\operatorname{ext}_{Z_{X,T}}\operatorname{pr}_{Z_{X,T}}d',
+\end{equation*}
+where the extension inserts zeros inside $Y_X(\gamma(T))$. This follows because the lift must vanish on $Y_X(\gamma)\setminus J_X$. A row representing zero at $\gamma(T)$ need pass the test only on $Y_X(\gamma(T))$, so its other entries could prevent using it to define $d'$.
+
+\textup{(2)}\enspace \emph{Transport.} All the maps on the literal complex use ordinary restriction, extension by zero and the quotient formula for rows. They depend only on the frames and the fixed representative. They and the maps involving active entries are equivariant for $H$, which normalizes its germ and transports all its restrictions. Inner transport by $H_X$ fixes name classes as in Definition~\ref{def:horizontal-activation-diagram}, so it fixes the first-list flags as indices. In particular $A_x$ fixes these flags. It also fixes each active position and the entries used at that position, hence acts trivially on $I^v(x)$.
+\end{proof}
+\fi
+
+\section{Two actions on the cohomology image}\label{sec:activation-whole-type}
+\ifoutline\else
+
+At a receiving frame $X$ we have an action on $X\ominus C$, where $C$ is the frame of the chosen representative. To estimate the type of $I^v(x)$ for this action, we must include the motion of the first lists themselves. We shall bound its cost by inducing first from the terminal of one position. We can do this without knowing which positions will be literal at $X$.
+
+For a contribution arriving from an earlier frame we will need a bound for the smaller scalar on the added axes. Then we can work with the cohomology at the earlier frame, under the action on its whole complementary space.
+
+% PP Pseudo-Proofs/10_horizontal/8_systems.md#10_horizontal/8_systems::lem::whole_type
+\begin{lemma}\label{lem:horizontal-systems-whole-type}
+At every $x$ in the admitted range, the system $I^v(x)$ has type $(2r+m,1)$ under the full preimage of $\SL(X\ominus C)$ inside $H\cap N_G(A_x)$, where $N_G$ denotes the group normalizer. The column bound is independent of the number and lengths of the flags.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{An array before choosing the receiving frame.} Over the original group $G$ form a direct sum of values $R_\eta$ indexed as follows. Use all positions $\eta$, every full completion $U$ of $\mu_\eta$ of rank at most $r$, and all strict flags of $v+1$ occurrences in the predecessor interval of $L_\eta(U)$ in $G[U]$. Endpoints of the interval are allowed. This is a finite transported array. The genuine terminal $L_\eta(U)$ fixes $\eta$, both lists of $U$ and each occurrence in any such flag, since it is contained in every one of those subgroups.
+
+On this terminal the value has type $(0,1)$ by the thin point action, with the additive signed simples giving the Frobenius twists on scalar extension. By Lemma~\ref{lem:horizontal-obstruction-pointing} the terminal is reached by at most $m$ cuts from $G[U]$. One cut has the subgroup chain
+\begin{equation*}
+    F\ \Ge\ B\ \Ge\ B^\infty ,
+\end{equation*}
+where $B$ stabilizes the chosen origin. The coset space $F/B$ is the entire signed affine space by Lemma~\ref{lem:flags-names-translations}, with natural or dual linear action. The group $B^\infty$ is normal in $B$ and still covers that scalar.
+
+We induce successively up the chain. For one cut, induction from $B^\infty$ to $B$ has cost zero because this is a normal subgroup covering the same scalar. Induction from $B$ to the parent costs one column for the affine space. After all cuts, passing from $G[U]$ to the whole preimage of $S_U$ again costs zero by normality. Finally undo the paired placement of $U$. By Lemma~\ref{lem:flags-type-affine-induction}, this costs at most $m$ columns for the cuts and $2r$ for the placement. Induction from this terminal maps onto the sum on each orbit of indices, so the entire original array has type $(2r+m,1)$.
+
+\textup{(2)}\enspace \emph{Passing to the upper frame.} Restrict to
+\begin{equation*}
+    H\cap N_G(A_x)\cap\pi^{-1}\SL(X\ominus C).
+\end{equation*}
+This group covers the indicated scalar by part 4 of Proposition~\ref{thm:flags-lifts-retention}, so Lemma~\ref{lem:flags-type-type-rules} applies. It preserves $X$ and normalizes $H_X$. Keep the subarray with $U\Le X$. Map each flag to its restriction at $X$ and each value identically to the corresponding $R_\eta$, summing over repeated images. This gives an equivariant surjection onto the array on all $\eta\in Y_X$ with all predecessor flags of $L_\eta(X)$ in $G[X]$.
+
+Indeed there is a completion $U\Le X$ of rank at most $r$ by Lemma~\ref{lem:chart-frames-completion}, and $L_\eta(U)[X]=L_\eta(X)$ by Lemma~\ref{lem:flags-rows-point-terminal}. Restriction identifies the full predecessor intervals by Lemma~\ref{lem:horizontal-germs-predecessors}. This use of all small completions avoids choosing an equivariant system of mates and incurs no cost for the rank of $X$.
+
+\textup{(3)}\enspace \emph{Identifying the literal entries.} At $\eta\in J_X$ every flag $0=T_0<\cdots<T_v\Le W_\eta(X)$ determines a flag of genuine predecessor occurrences of $L_\eta(X)$. Use the simultaneous origin for each $T_i$ fixed by $L_\eta(X)$. The classes vanish on that terminal, so an origin exists. It is unique since the linear action fixes only zero. These choices restrict consistently. Their zero terminals contain $L_\eta(X)$ and are nested. They are occurrences in $G[X]$ since $H_X$ is an ordinary restriction of the anchor occurrence (see Lemma~\ref{lem:flags-names-ordinary-restriction}).
+
+The kernel of restriction of the names of $H_X$ to each zero terminal is exactly $T_i$ by Lemma~\ref{lem:flags-names-cut}, so the flag assignment is injective. It is equivariant since the origins were forced by the \emph{literal position}, even at an inactive position. Thus the unquotiented literal array for degree $v$ embeds in the array of part 2. Quotienting to $B_X^v$, taking cocycles modulo coboundaries, and taking the image $I^v(x)$ preserve the type by Lemma~\ref{lem:flags-type-type-rules}.
+\end{proof}
+
+The scalar on the added axes fixes the earlier frame pointwise. An element above this scalar can nevertheless move the earlier decoration. The literal cohomology at the earlier frame, in which $I^v(x)$ is embedded, allows us to retain the entire preimage in the upper normalizer.
+
+% PP Pseudo-Proofs/10_horizontal/8_systems.md#10_horizontal/8_systems::lem::whole_span
+\begin{lemma}\label{lem:horizontal-systems-whole-span}
+Suppose $H^v(B_X)$ has pure degree at most $d_1$ under $H_X$ on its full complementary scalar. For $x\Le y$ with frames $X\Le Y'$ in the anchored source, the image of $I^v(x)$ in $I^v(y)$ spans a group of pure degree at most $d_1$ under
+\begin{equation*}
+    U=H\cap N_G(A_y)\cap \pi^{-1}\SL(Y'\ominus X).
+\end{equation*}
+This is the full preimage used by part 2 of Definition~\ref{def:horizontal-ordinary-bounds}.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{An intersection covering the same scalar.} Set $N=U\cap H_X$. Since $U$ is in the preimage of $S_X$ inside $H$, the characteristic stable derived subgroup $H_X$ of that preimage is normalized by $U$. Thus $N$ is normal in $U$.
+
+By part 4 of Proposition~\ref{thm:flags-lifts-retention} applied to $x\Le y$, the normalizer of $A_y$ in $A_x$ covers the setwise stabilizer of $Y'$ in $S_X$. Its preimage of $\SL(Y'\ominus X)$ lies in $N$, since $A_x\Le H_X$. Hence $N$ covers the required scalar.
+
+\textup{(2)}\enspace \emph{The literal image.} By Lemma~\ref{lem:horizontal-systems-first-diagrams} the following square commutes.
+\begin{equation*}
+    \begin{matrix}
+      I^v(x)&\longrightarrow&I^v(y)\\
+      \big\downarrow &&\big\downarrow\\
+      H^v(B_X)&\longrightarrow&H^v(B_{Y'})
+    \end{matrix}.
+\end{equation*}
+The vertical maps are inclusions. The bottom arrow is $N$-equivariant because it depends only on the ordinary frames and the fixed representative. Indeed $N$ lies in $H_X$ and preserves $Y^\prime$, so it acts on the bottom row. An element of $N$ may move $A_x$ without changing either frame. The bottom image has the required degree on $N$ by restriction from $H_X$, and it contains the $N$-span of the top image. Since $N$ is normal and covers the same scalar as $U$, part 2 of Lemma~\ref{lem:flags-type-type-rules} gives the bound on the full $U$-span.
+\end{proof}
+
+It remains to apply the estimate for the literal rows. For the first type bound we can use the full receiving frame with no further restriction. For the second we need a large scalar off the earlier frame. The rank difference in the hypothesis will already ensure this.
+
+% PP Pseudo-Proofs/10_horizontal/8_systems.md#10_horizontal/8_systems::cor::both_bounds
+\begin{corollary}\label{cor:horizontal-systems-both-bounds}
+Let the row condition hold with paired rank $a$ and relative floor $D_0$. There is an absolute $C_1$ such that in the admitted range the systems $I^v$ satisfy Definition~\ref{def:horizontal-ordinary-bounds} with
+\begin{equation}\label{eq:literal-bounds}
+    \rho=2r+m,\qquad d=1,\qquad L_1=2^{C_1(m+1)\log_2(2q(m+2))}(1+a+D_0),\qquad b_0=d_1=L_1.
+\end{equation}
+The required exterior dimensions are those for the point actions, the row condition and comparison of germs.
+\end{corollary}
+
+\begin{proof}
+The terminal action and whole type in \eqref{eq:literal-bounds} follow from Lemma~\ref{lem:horizontal-systems-first-diagrams} and Lemma~\ref{lem:horizontal-systems-whole-type}. The whole type uses restriction to a supported scalar, which needs no lower bound on its dimension.
+
+For the arriving image consider $x\Le y$ with frame ranks differing by at least $b_0$. At the lower frame $X$ there are at least $b_0$ complementary axes, since these include the added axes. The group $H_X$ is perfect and covers $S_X$. For $\eta\in J_X$ its point terminal in $H_X$ is $L_\eta(X)$ because this terminal lies inside $H_X$ by definition and is the largest perfect subgroup in the original point stabilizer over that scalar. Its point grades inherit thinness and count at most $m$ by Lemma~\ref{lem:chart-orbits-inheritance}. The coefficients retain their original thin point actions.
+
+All local equations on fixed copies of $D'_X$ lift to fixed copies of $D_X$ with the zero requirements on $Y_X(\gamma)\setminus J_X$. Any further supported subgroup request in $H_X$ is a request on the same block in the complement of $X$ for the original $G$. Thus Lemma~\ref{lem:flags-rows-derived} gives the full row condition on $D'_X$ with paired cost $a$ and floor $D_0$.
+
+In the notation of Definition~\ref{def:horizontal-activation-diagram} take $F=H_X$, $I=J_X$, $A_\eta=W_\eta(X)$ and $D'=D'_X$. Using all sublists of $\sum_{\eta\in J_X}W_\eta(X)$ at this frame adds only flags with zero last coefficient to $B_X^\bullet$. The cocycles in the support kernel of that diagram therefore have the signed support bound $\max(1,2a)$ of Lemma~\ref{lem:horizontal-activation-cocycle}. The hidden coordinates in $D_X$ remain available throughout the lifts.
+
+Apply Proposition~\ref{thm:horizontal-activation-cohomology} at this lower frame to the literal lists. Its sufficient exterior dimension and pure degree for the \emph{whole} $H^v(B_X)$ are bounded by $L_1$ after increasing $C_1$. Now Lemma~\ref{lem:horizontal-systems-whole-span} supplies the second bound for the active images.
+\end{proof}
+
+We have thus obtained a system to which Proposition~\ref{thm:horizontal-ordinary-ordinary-transfer} applies. Two maps still separate this system from $\cH^v_\gamma$. The map on cochains from the active lists to the restricted germ complex can have a kernel. The inclusion into the literal complex can also have a kernel after taking cohomology. The next chapter deals with both losses.
+\fi

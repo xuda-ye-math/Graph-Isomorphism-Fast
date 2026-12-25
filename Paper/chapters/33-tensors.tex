@@ -1,0 +1,516 @@
+\chapter{The two actions on a tensor factor}\label{ch:tensors}
+\ifoutline\else
+We return to a single aligned position. Its current direction $V$ is simple over $\F_p$, and $\cA=V^*$ is the simple dual. In this chapter we compare vectors under the linear action. We will use the result for affine transport after accounting for the offsets separately.
+
+For $v\in V$ and a subspace $B$ of the extended dual, write $v|_B$ for the form $f\mapsto f(v)$ on $B$. The central object of the comparison is
+\begin{equation*}
+                   (v|_B)^{\otimes4}\big|_{Y},
+                   \qquad Y\Le B^{\otimes4}.
+\end{equation*}
+We need two spanning assertions. The spaces $B$ must span the extended dual, and for each $B$ separately the test spaces $Y$ must span $B^{\otimes4}$. We can then recover $v$ up to small scalar choices and reconcile them.
+
+We use the fourth tensor power construction of \citet[Appendices~L.1--L.3]{HJSub26}. The two kinds of large factors enter the construction at different places. A factor with defining prime different from $p$ helps choose $B$ by the weight calculation in Chapter~\ref{ch:weights}. For the large factors in characteristic $p$ we use the transported support hypothesis to find enough fixed vectors on the multiplicity space. We keep track of the group acting on each resulting test. In particular the factors between our two order thresholds have yet to be dealt with at a fixed test.
+\fi
+
+\section{Vectors fixed off a short list of axes}\label{sec:coefficients-heavy}
+\ifoutline\else
+
+Use the alignment of Definition~\ref{def:coefficients-residual-aligned}, the group $J$ of Lemma~\ref{lem:coefficients-residual-effective} and the notation in Definition~\ref{def:coefficients-residual-parts}. We begin by giving the sizes of the natural spaces at the two thresholds.
+
+% PP Pseudo-Proofs/7_coefficients/7_heavy.md#7_coefficients/7_heavy::lem::profile
+\begin{lemma}\label{lem:coefficients-heavy-profile}
+In the current alignment all simple factors of $T_p$ and $T_o$ have natural dimensions $n_i$ and matrix field sizes $q_i$ with
+\begin{equation*}
+    n_i\log q_i=O_A(k),\qquad n_i\Ge c_A k/x^2,\qquad
+    \log q_i=O_A(x^2).
+\end{equation*}
+There are $O_A((1+C_0)x^2)$ such factors. For $T_{\mathrm{h}}$ one can replace $x^2$ by $x$ in the dimension and field bounds. For $T_{\mathrm{m}}$ the order of each natural perfect matrix group has logarithm $O_A(k^2/x)$. For each fixed polynomial $P$ we may choose the polynomial floor in $U$ so all natural ranks exceed $P(U)$.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:basics-residual-large} to the retained projection with log order at most $(C_0+O_A(1))k^2$, at normalized cutoffs $\Theta_A(x^{-2})$ and $\Theta_A(x^{-1})$. In fact, put $\theta=D_{\mathrm{cut}}\gamma^2$ or $C_{\mathrm{test}}\alpha^2$ for the two normalized cutoffs. A factor above this cutoff satisfies $n_i^2\log q_i>\theta k^2$. Combining this with $n_i\log q_i=O_A(k)$ gives $n_i=\Omega_A(\theta k)$ and $\log q_i=O_A(\theta^{-1})$. Dividing the compact log-order bound by the smaller cutoff gives the count.
+
+On a medium factor the natural group has only a scalar kernel over its simple quotient.
+This kernel has size at most $q_i$, while the simple quotient has log order at most $C_{\mathrm{test}}\alpha^2 k^2$. This gives the last order bound at the polynomial floor. The natural ranks are at least $(n_i-2)/2$ for these large groups, giving the final assertion since $x\Le U$.
+\end{proof}
+
+We first consider the heavy part in characteristic $p$. The following argument of \citet[Appendix~L.3]{HJSub26} turns a bound on the supports of characters into a statement about ordinary fixed vectors. At the simple quotient in hand, the fixed spaces will already span.
+
+% PP Pseudo-Proofs/7_coefficients/7_heavy.md#7_coefficients/7_heavy::lem::generation
+\begin{lemma}\label{lem:coefficients-heavy-generation}
+Use the effective group $J$ on the simple dual $\cA$ and the parts of its retained compact coordinate. The images $S$ in $T_{\mathrm{h}}$ of products of full supported groups, each with the ambient type and omission at most $10 b_*$, satisfy
+\begin{equation*}
+    \cA=\sum_S \cA^{\pi_p^{-1}(S)}.
+\end{equation*}
+Here $\pi_p^{-1}(S)$ is taken in $R_p$, including $P_p$. For any four of the indicated stabilizing groups their intersection contains one with omission at most $80 b_*$ per factor.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Restriction to the heavy product.} By Lemma~\ref{lem:coefficients-residual-weights} the action descends through $P_p$ and each heavy factor has its stated support bound. The preimage of $T_{\mathrm{h}}$ is normal in $J$, since the set of its simple factors is invariant under conjugation on the compact group. The restriction of $\cA$ to this preimage is semisimple. Indeed a simple submodule for this normal subgroup exists, and its $J$-translates are simple submodules whose sum is all of $\cA$ by irreducibility.
+It suffices to treat each simple $T_{\mathrm{h}}$-submodule over $\F_p$.
+
+\textup{(2)}\enspace \emph{A character of maximum support.} On such a submodule extend scalars to split the cycle families. They commute across factors in the natural central product. The product action on the module therefore admits simultaneous weights, even when different factors use different cycle lengths. These are statements on $T_{\mathrm{h}}$ itself. Separately chosen lifts to the original group need not commute. Write $c_{ij}$ for the $j$th cycle in factor $i$ and $\chi$ for an occurring simultaneous character. Maximize
+\begin{equation*}
+             \sum_i |I_i|,\qquad I_i=\{j:\chi(c_{ij})\ne1\}.
+\end{equation*}
+The maximum is over occurring characters on this one simple submodule. In every factor at most $b_*$ entries of this weight are nontrivial.
+Remove their axes and the matching partners, at most $10 b_*$ dimensions. In the linear model use the corresponding direct complement, and in the form models the orthogonal complement of the removed pairs.
+
+On the extended submodule take
+\begin{equation*}
+        D=\bigcap_i\bigcap_{j\in I_i}\ker\bigl(c_{ij}-\chi(c_{ij})I\bigr).
+\end{equation*}
+Only the selected nontrivial eigenvalues have been imposed. In particular $D$ is nonzero. All other listed cycles act trivially on $D$. Indeed the remaining operators diagonalize there and a nontrivial eigenvalue of any one of them would increase the chosen support.
+
+\textup{(3)}\enspace \emph{The complementary groups.} For each factor the full perfect group on its remaining summand commutes with the selected cycles and therefore preserves $D$. It contains an unused cycle because the original list in that factor has more than $b_*$ cycles. The cycle has noncentral natural image, so its normal closure in the full perfect group is the whole group by simplicity modulo the center. The kernel of the action of the complementary group on $D$ contains this normal closure, so the group fixes $D$ pointwise.
+
+\textup{(4)}\enspace \emph{Descent and span.} A nonzero common fixed space remains nonzero over the original field by linear equations. Translate a nonzero rational fixed vector by $T_{\mathrm{h}}$. These translates span the chosen simple submodule and are fixed by the corresponding conjugate supports. Only inner conjugations of the actual natural groups have been used to obtain this span.
+The final assertion is Lemma~\ref{lem:coefficients-frames-intersection} on each natural space before projection. The trivial heavy product uses the identity support and $P_p$ already acts trivially.
+\end{proof}
+
+For instance, when $b_*=0$ all tested cycles have only the eigenvalue one. They act trivially since their orders are prime to $p$. Conjugating a single one in its natural group gives triviality of that whole factor. The lemma makes the corresponding assertion after deleting the few occupied cycles when $b_*>0$.
+
+% PP Pseudo-Proofs/7_coefficients/7_heavy.md#7_coefficients/7_heavy::cor::coefficients
+\begin{corollary}\label{cor:coefficients-heavy-coefficients}
+Suppose a projection on a scalar extension of $\cA$ commutes with $R_p$ and has image $H_0\otimes D_0$ over an algebraic closure, with $H_0\ne0$ and $R_p$ acting on $D_0$ alone. The fourth power $D_0^{\otimes4}$ is spanned by tensors fixed by preimages of full heavy supports omitting at most $80 b_*$ dimensions per heavy factor.
+\end{corollary}
+
+\begin{proof}
+Let $e$ denote the specified projection. Choose a nonzero $\lambda\in H_0^*$. Consider the map
+\begin{equation*}
+    a\longmapsto (\lambda\otimes 1)e(a).
+\end{equation*}
+It is $R_p$-equivariant because $R_p$ acts on the second tensor factor alone. It is onto $D_0$ since for any $d\in D_0$ we may use $e(a)=h\otimes d$ with $\lambda(h)=1$. Apply this map to spanning vectors from Lemma~\ref{lem:coefficients-heavy-generation} after scalar extension. Each resulting coefficient is fixed by the same supporting group as its source.
+The pure tensors of four coefficients span the fourth tensor power and the intersection assertion in Lemma~\ref{lem:coefficients-heavy-generation} supplies a common support.
+\end{proof}
+\fi
+
+\section{A letter in a permutation representation}\label{sec:coefficients-opposite}
+\ifoutline\else
+
+We adapt the opposite-characteristic argument of \citet[Appendices~L.2 and~L.6]{HJSub26} to the effective image of a single simple quotient. To use the natural groups in $T_o=R_o/N$, we first need a nonzero space on which the relevant kernel acts trivially. Taking the fixed space of all of $N$ could give zero. Instead we take the image of a letter stabilizer on the original permutation witness. Its intersection with $N$ fixes a nonzero vector, and the index bound from the letter leaves large supported groups in $T_o$.
+
+% PP Pseudo-Proofs/7_coefficients/8_opposite.md#7_coefficients/8_opposite::lem::point
+\begin{lemma}\label{lem:coefficients-opposite-point}
+On the simple dual $\cA$ and effective group $J$ there exist a subgroup $J_a$ of index at most $2^{O_A(k)}$ and subgroups
+\begin{equation*}
+    H_a=J_a\cap R_o,\qquad N_a=J_a\cap N,
+\end{equation*}
+with $\cA^{N_a}\ne0$. They can be found in polynomial time given the effective image and residual. The group $H_a$ acts on the fixed space through $\pi_o H_a\Le T_o$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A nilpotent preimage.} Use the map $\varphi:\widehat H\to J$ of Lemma~\ref{lem:coefficients-residual-effective}. The group $N$ is nilpotent of order prime to $p$, being the product of commuting groups of distinct prime-power orders. It is normal in $J$. Take $D_0\Le\widehat H$ minimal among the subgroups mapping onto $J$. This costs polynomial time by Lemma~\ref{lem:basics-groups-minimal}. Set
+\begin{equation*}
+        K=\ker(\varphi|_{D_0}),\qquad W=D_0\cap\varphi^{-1}(N).
+\end{equation*}
+We claim that $W$ is nilpotent. Let $P$ be any Sylow subgroup of $W$. Its image is a Sylow subgroup of $N$, hence characteristic in $N$ and normal in $J$. Thus $PK$ is normal in $D_0$. For $g\in D_0$, both $P$ and $gPg^{-1}$ are Sylow in $PK\Le W$. Conjugacy within $PK$ gives
+\begin{equation*}
+             D_0=N_{D_0}(P)PK=N_{D_0}(P)K.
+\end{equation*}
+Thus $N_{D_0}(P)$ still maps onto $J$. Minimality gives $N_{D_0}(P)=D_0$. This holds for every Sylow subgroup of $W$ and proves the claim.
+
+\textup{(2)}\enspace \emph{A nonzero image of a letter.} By Lemma~\ref{lem:interfaces-cover-inherit} the module $\cA$ comes from a specific original permutation alphabet $\Omega$ as a subquotient, since it is simple. Restrict that witness to the product $W_{p'}$ of the Sylow subgroups of $W$ away from $p$. The permutation module is completely reducible for this group by averaging projections.
+Thus the quotient map from the specified submodule onto $\cA$ extends equivariantly to the whole permutation module, by taking it to be zero on a $W_{p'}$-invariant complement. Indeed, given any projection onto the submodule, the average of its conjugates by $W_{p'}$ is an equivariant projection, since each conjugate maps into the submodule and is the identity there. Some basis letter $a$ has nonzero image under the extended quotient map, fixed by $(W_{p'})_a$.
+
+\textup{(3)}\enspace \emph{The stabilizer image.} Set $J_a=\varphi((D_0)_a)$. This denotes the \emph{image} of a stabilizer. We need no action of the quotient $J$ on $\Omega$. Its index satisfies
+\begin{equation*}
+       [J:J_a]=[D_0:(D_0)_a K]\Le [D_0:(D_0)_a]\Le|\Omega|.
+\end{equation*}
+We have
+\begin{equation*}
+    N_a=\varphi(W_a)=\varphi((W_{p'})_a).
+\end{equation*}
+The first equality follows by taking preimages. For the second, the $p$-part of a member of $W_a$ maps trivially to $N$, while its prime-to-$p$ part is a power of that member and also fixes $a$. Thus $\cA^{N_a}\ne0$. For each letter compute the image of its stabilizer and then the intersection with $N$ by Proposition~\ref{thm:basics-groups-operations}. Solve linear equations for its fixed space. This finds a suitable letter without computing the average. Both $H_a$ and $N_a$ are normal in $J_a$ and $H_a\cap\ker\pi_o=N_a$.
+This proves the action assertion.
+\end{proof}
+
+In particular no action of $J$ on all letters was constructed in this argument. Different lifts in $D_0$ may permute the letters differently. The small index of $J_a$ comes solely from the action before taking the image.
+
+% PP Pseudo-Proofs/7_coefficients/8_opposite.md#7_coefficients/8_opposite::lem::supported
+\begin{lemma}\label{lem:coefficients-opposite-supported}
+There is a product of full supported groups in the natural factors of $T_o$ whose image $T_{\mathrm{s}}$ lies in $\pi_o H_a$. The omissions are $U^{O_A(1)}$ per factor. One can construct it and evaluate its elements on $\cA^{N_a}$ in $2^{U^{O_A(1)}k}$ times polynomial work in the original data.
+\end{lemma}
+
+\begin{proof}
+Use Lemma~\ref{lem:coefficients-opposite-point} and
+\begin{equation*}
+    [T_o:\pi_o H_a]\Le [R_o:H_a]\Le [J:J_a]\Le 2^{O_A(k)}.
+\end{equation*}
+The natural product maps onto $T_o$ with central kernel by Proposition~\ref{thm:basics-residual-residual}. In more detail, the product of the prime parts maps onto $R_o$ with central kernel since they commute with one another. Factoring out their prime cores in the source and $N$ in the target leaves a central kernel, since a tuple mapping into $N$ can be multiplied by a tuple of prime-core elements to enter the old kernel.
+
+Take one natural factor at a time, embedded as the identity on all the other factors. For each such factor pull $\pi_o H_a$ back to that factor. The index is at most the same bound. Apply Lemma~\ref{lem:basics-classical-single-frame}. In dimension $n_i$ over the field of size $q_i$ the omission is at most
+\begin{equation*}
+    O_A\bigl(k/(n_i\log q_i)\bigr)=U^{O_A(1)},
+\end{equation*}
+by Lemma~\ref{lem:coefficients-heavy-profile}. The perfect groups supported on the resulting summands are of the indicated kind, allowing the orthogonal choice in an even symplectic group. For example, $k/(n_i\log q_i)=O_A(x^2)$ and $n_i=\Omega_A(k/x^2)$, so at the stated floor the upper bound on the omission is smaller than $n_i/2$. This excludes the full-basis option with zero remaining dimension. The images of the individual supports all belong to $\pi_o H_a$, hence so does their product.
+
+For construction use Lemma~\ref{lem:coefficients-frames-enumerate}, testing the generators of each candidate by membership in the specified image. The natural maps from Proposition~\ref{thm:basics-residual-residual} are used on their actual matrix groups.
+Lift an image element through $H_a\to\pi_o H_a$ by Proposition~\ref{thm:basics-groups-operations}, and use that lift on the fixed space. Two lifts differ by $N_a$ and agree there. This uses no intersection algorithm for arbitrary subgroups. The number of trials has logarithm $U^{O_A(1)}k$ by the field, degree and count estimates of Lemma~\ref{lem:coefficients-heavy-profile}.
+\end{proof}
+\fi
+
+\section{Two groups at a tensor position}\label{sec:tensors-tag}
+\ifoutline\else
+
+We have used two different ways to find a large group preserving a nonzero space. On the heavy defining factors we have a sum of fixed spaces. On the other primes we have a single fixed space from the letter stabilizer, on which a full product of large natural groups acts. We take a weight space for this latter product first, then apply the two fixed-vector arguments on the two tensor factors inside it.
+
+% PP Pseudo-Proofs/7_coefficients/8_opposite.md#7_coefficients/8_opposite::def::tag
+\begin{definition}\label{def:coefficients-opposite-tag}
+Pull the action of $T_{\mathrm{s}}$ on $\cA^{N_a}$ back to the natural product giving $T_{\mathrm{s}}$ in Lemma~\ref{lem:coefficients-opposite-supported}. Apply Proposition~\ref{thm:coefficients-symbols-symbol} to this product on that full fixed space. The result is a field $E$ and a nonzero full weight subspace $B\Le \cA_E=E\otimes_{\F_p}\cA$. Let $L_o\Le T_{\mathrm{s}}$ run over the images of the further supported groups in that proposition. Use the selected complementary space in each factor and the form inherited there, with the orthogonal form kept when it was chosen inside a symplectic factor. We may list all further supports in these complements within the given bounds.
+These lie in the product of the complementary groups preserving $B$. Let $L_{\mathrm{h}}\Le T_{\mathrm{h}}$ run over the images of the products of full supports of the ambient type omitting at most $80 b_*$ dimensions in each heavy factor. Put
+\begin{equation*}
+    K_o=(\pi_o|_{H_a})^{-1}(L_o),\qquad
+    K_{\mathrm{h}}=\pi_p^{-1}(L_{\mathrm{h}})\Le R_p,\qquad
+    \widetilde M=\pi_p^{-1}(T_{\mathrm{m}})\Le R_p.
+\end{equation*}
+The group $K_o$ preserves $B$ through its supported action and $K_{\mathrm{h}}$ preserves $B$ by commutation with the opposite part. The groups commute. The initial tags are the actual triples $\tau=(B,K_o,K_{\mathrm{h}})$. Close these triples under $J$ by transport of subspaces and conjugation of subgroups, and under the $p$-power Frobenius on $E$ by conjugating the subspace. Use equality of subspaces and of the specified subgroups, with no extra choices of lifts or bases. For a transported tag use the same letters for its entries. Write
+\begin{equation*}
+    J_\tau=\Stab_J(\tau),\qquad
+    Y_\tau=(B^{\otimes4})^{K_oK_{\mathrm{h}}}.
+\end{equation*}
+An empty product on either side uses the trivial supported image. The associated preimage still includes the specified kernel.
+\end{definition}
+
+The fourth tensor test on this tag takes four entries $f_1,\ldots,f_4$ from $B$ and uses the linear form on $B^{\otimes4}$ determined by
+\begin{equation*}
+        f_1\otimes f_2\otimes f_3\otimes f_4
+                 \longmapsto \prod_{i=1}^4 f_i(v).
+\end{equation*}
+Its restriction to $Y_\tau$ is taken by linear algebra. The group at the tag may move every one of the four entries. It acts by one and the same map on all four.
+
+% PP Pseudo-Proofs/7_coefficients/8_opposite.md#7_coefficients/8_opposite::lem::span
+\begin{lemma}\label{lem:coefficients-opposite-span}
+Write $\sum_B$ for the sum over first entries in the tag set, counting a given subspace just once. The tag set has cardinality at most $2^{U^{O_A(1)}k}$ and can be constructed within that bound times a polynomial in the original input. It has the following properties.
+\begin{equation}\label{eq:tensors-spans}
+    \cA_E=\sum_B B,\qquad
+    B^{\otimes4}=\sum_{\tau\text{ with first entry }B}Y_\tau.
+\end{equation}
+Each $Y_\tau$ is carried to $Y_{j\tau}$ by $j\in J$. The second identity holds separately for each $B$. We require no claim that the fourth powers of the individual subspaces span the fourth power of their sum.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Existence and the first span.} By part \textup{(2)} of the proof of Lemma~\ref{lem:coefficients-opposite-point}, $\cA$ is a subquotient of a permutation module on a retained alphabet, so its dimension is at most the alphabet size. The field and natural parameters meet Proposition~\ref{thm:coefficients-symbols-symbol} with $P=U^{O_A(1)}$ by Lemma~\ref{lem:coefficients-heavy-profile} and the bounded omissions.
+In particular the extension degree is at most $2^{U^{O_A(1)}}$. The sum of the $J$-translates and Frobenius conjugates of the chosen $B$ is a nonzero $J$-submodule defined over $\F_p$. Indeed, in an original rational basis, Frobenius takes the reduced row echelon matrix of a subspace to that of its conjugate. For the invariant sum this matrix has all entries in $\F_p$. It therefore equals $\cA_E$ by simplicity.
+
+\textup{(2)}\enspace \emph{Fixed tensors.} The group $R_p$ commutes with $R_o$. It preserves $\cA^{N_a}$ and its projection by averaging over $N_a$, whose order is prime to $p$. It also commutes with the projections selecting $B$ there. The composition is a projection commuting with $R_p$. This averaging is used only for the existence of the projection. The fixed space itself is obtained from generators.
+
+Use the decomposition $B=H_0\otimes D_0$ of Proposition~\ref{thm:coefficients-symbols-symbol} over the algebraic closure. The groups $K_o$ act through the indicated supported groups on $H_0$ alone. As $R_p$ commutes with the entire action of the natural product on the fixed space, it acts on $D_0$ alone.
+Thus $H_0^{\otimes4}$ is spanned by vectors fixed by the indicated choices of $K_o$, and $D_0^{\otimes4}$ is spanned by vectors fixed by the choices of $K_{\mathrm{h}}$ by Corollary~\ref{cor:coefficients-heavy-coefficients}. Taking their tensor products and reordering the four pairs proves the second span over the algebraic closure for the original $B$.
+Fixed spaces and the rank of their sum commute with field extension by linear equations. This proves the same assertion over $E$. Transport and Frobenius give it for every $B$. The formula for $Y_\tau$ gives the stated equivariance since the subgroups in the tag are conjugated along with the first entry.
+
+\textup{(3)}\enspace \emph{Orbit bounds.} Before closure the product of the two list sizes is $2^{U^{O_A(1)}k}$ by Lemma~\ref{lem:coefficients-frames-product}. For one initial triple restrict first to $J_a$, of index at most $2^{O_A(k)}$. Its members preserve $H_a$ and $N_a$. The subgroup acting on $T_o$ by conjugation by some element of $L_o$ has index in $J_a$ at most
+\begin{equation*}
+    |\Out(T_o)|\,[T_o:L_o].
+\end{equation*}
+To see the index bound, intersect the automorphism image first with $\Inn(T_o)$ and then with the image of $L_o$ in $\Inn(T_o)$. The latter image has index at most $[T_o:L_o]$ in $\Inn(T_o)$.
+
+Any such member $j$ preserves both $K_o$ and $B$. Indeed the assertion for the subgroup follows from the preimage definition. For the subspace, lift the inducing element of $L_o$ to $u\in K_o$. On $\cA^{N_a}$ the element $u^{-1}j$ commutes with the action of every $h\in H_a$, since the commutator belongs to $N_a$. Hence it preserves the full selected weight space.
+The element $u$ preserves it by the supporting choice itself. In this argument keeping the entire weight space matters. A map centralizing the operators defining a weight preserves the simultaneous eigenspace but could move a chosen line inside that space.
+
+The displayed index has logarithm $U^{O_A(1)}k$ by the index and outer bounds in Lemma~\ref{lem:coefficients-frames-product}. The number of conjugates of $K_{\mathrm{h}}$ is bounded by the number of automorphic images of $L_{\mathrm{h}}$ there, since $P_p$ and the heavy subproduct are invariant. Multiply these bounds and the field degree. Traverse each resulting orbit on the actual triples.
+Subgroup equality is mutual membership of generators in the supplied section by Proposition~\ref{thm:basics-groups-operations}. All powers of vector spaces used in a triple have fixed arity. This proves the construction bound.
+\end{proof}
+
+As an illustration of the two spans, take two lines $B_1=Ee_1$ and $B_2=Ee_2$ in $E^2$. Their fourth powers together have dimension two, whereas $(E^2)^{\otimes4}$ has dimension sixteen. For the tests above we will recover the form on each individual $B$ after allowing a scalar there. It is only at this point that spanning the original dual becomes useful.
+\fi
+
+\section{Comparing the values on the list}\label{sec:coefficients-sweeps}
+\ifoutline\else
+
+The occupied-label argument of \citet[Appendix~A.5]{HJSub26} lets us compare lists without enumerating an entire space of possible values. A large orbit pays for prescribing one target, through the index of the resulting stabilizer. Once all occupied labels have small orbits, we compare strings on the union of those orbits. The polynomial floor in the compact string theorem lets us use the permutation image on this union as the compact group.
+
+% PP Pseudo-Proofs/7_coefficients/9_sweeps.md#7_coefficients/9_sweeps::lem::lists
+\begin{lemma}\label{lem:coefficients-sweeps-lists}
+Consider a specified action of a permutation cover on labels. Let $b,c$ be nonnegative bounds, rounded up if needed. Suppose the action factors through an image of log order at most $c k^2$ and each list has at most $2^{bk}$ occupied labels with positive multiplicities. Assume $b,c\Le U^{O_A(1)}$. Labels have length at most $2^{U^{O_A(1)}k}$ times a fixed polynomial in the input, and images and equality have polynomial cost in these bounds.
+For each pair of listed labels and each inherited subcoset suppose complete single-label transport is available with the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+
+Then one can compare the two lists at the same cost and a polynomial floor in $U$. This is valid through a bounded absolute number of nested applications. All kernels are retained.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:basics-groups-occupied} with $D=\lceil(1+b)(1+c)x\rceil$. Along a branch each prescription at an orbit of size $>2^{Dk}$ reduces the log order of the acting image by more than $Dk$. There are at most $2^{bk}$ candidate destinations at a step. The branching contribution to the logarithm is therefore bounded by
+\begin{equation*}
+    (ck^2/(Dk))\,bk=bc k^2/D\Le k^2/x.
+\end{equation*}
+In the remaining case take the union of the orbits of the occupied source labels. Its size is at most $2^{(b+D)k}$. If any target label is outside the union the comparison fails. Otherwise compute the permutations induced on this whole set. The current subgroup maps into the bounded-order image, and the kernel fixes every label including its tag. Thus the induced group has log order at most $ck^2$.
+
+The induced group acts faithfully on the union. Use Proposition~\ref{thm:core-retained-ordinary} for the two strings of multiplicities, including zeros. We keep the scale $k$. The four parameters in Definition~\ref{def:core-retained-budget} can be taken to be
+\begin{equation*}
+        A'=B'=b+D,\qquad C'=\max(1,c),
+        \qquad s=\lceil x\rceil .
+\end{equation*}
+All are polynomially bounded in $U$. The floor for this application is therefore allowed, and $k^2/s\Le k^2/x$. Lift the answer by Proposition~\ref{thm:basics-groups-operations}. The cost of the lists, traversals and generator operations adds $U^{O_A(1)}k$ to the log cost, absorbed by a polynomial floor.
+The displayed orbit cutoff only applies to a traversed auxiliary list. It changes no width or original witness degree.
+
+In a bounded nesting choose cutoffs in order from the outside. A bounded composition of fixed polynomials is polynomial and the number of log charges on a path is bounded. The use of Lemma~\ref{lem:basics-groups-occupied} includes merging the branches and the two homogeneous computations.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/9_sweeps.md#7_coefficients/9_sweeps::cor::tagged
+\begin{corollary}\label{cor:coefficients-sweeps-tagged}
+Under the same size and order assumptions, suppose a transported set of tags is explicit, with one value at each tag. The values are carried by specified bijections between value spaces, satisfying the composition law. For simultaneous comparison it suffices to have complete transport for any prescribed pair of values after aligning their tags, under every subsequent restriction to a subcoset.
+\end{corollary}
+
+\begin{proof}
+Use Lemma~\ref{lem:coefficients-sweeps-lists} on the pairs consisting of the tag and the value. A single tag alignment is an orbit and stabilizer computation on the explicit set by Proposition~\ref{thm:basics-groups-operations}. Pull the target value back by a successful representative. The resulting test is the stipulated one. The tag in every label forces equality at the required position.
+\end{proof}
+
+For the list of tensor tests the tag is the triple $\tau$ and the value is the restriction of the fourth tensor of a form to $Y_\tau$. For each pair of aligned triples we need the value comparison under any subgroup of the stabilizer left from earlier comparisons. We next give that comparison.
+\fi
+
+\section{A kernel acting by scalars}\label{sec:coefficients-centralizer}
+\ifoutline\else
+
+In the projective step of \citet[Appendix~L.5]{HJSub26} a medium defining group acts together with a fine group. Once the conjugation action is inner, the two commuting pieces can overlap in the center. On a suitable slot a change of decomposition affects the centralizer matrix only by a scalar. We therefore keep its projective class as the one extra coordinate of Theorem~\ref{thm:coefficients-products-product}.
+
+The affine equation still has to be solved for actual vectors and actual offsets. We start with the correction needed after discarding that scalar.
+
+% PP Pseudo-Proofs/7_coefficients/10_centralizer.md#7_coefficients/10_centralizer::lem::scalar
+\begin{lemma}\label{lem:coefficients-centralizer-scalar}
+On an actual group $J$ use the coordinate data and all their size and presentation hypotheses from Definition~\ref{def:coefficients-products-coordinates}, including the matrix covers, width bounds and traversal with lifts. Replace the condition on the action through the joint image by the scalar condition below. If this group is given as a section, use its permutation cover and pull all maps back to the cover. Write $\nu$ for their joint map. On an $E$-vector space $V$ over a finite field of characteristic $p$ let $J$ act by
+\begin{equation*}
+    v\longmapsto \rho(j)v+d(j),
+\end{equation*}
+with $E$-linear invertible $\rho(j)$. Suppose the linear image of $K=\ker\nu$ consists of scalars. The offsets need not vanish on $K$. The complete affine transport has the cost of Theorem~\ref{thm:coefficients-products-product}.
+\end{lemma}
+
+\begin{proof}
+Work throughout in the group left after aligning by a representative of the allowed coset. Write $J$ for this subgroup from now on. Restrict the coordinate maps to this group, so their joint kernel $K$ is now the original kernel intersected with this group.
+
+To compute $K$, put each coordinate image on its own regular domain and take the kernel on their disjoint union. The sum of the sizes is at most $(B+1)2^{Ak^2/x}$. Compute $K_0=K\cap\ker\rho$ by Proposition~\ref{thm:basics-groups-operations}. Remove $U_0=d(K_0)$ by Lemma~\ref{lem:interfaces-cover-translations}. If the quotient space vanishes all quotient labels are allowed. If $\rho(K)=1$, the quotient affine action descends through $\nu$ in prime coordinates. Use Theorem~\ref{thm:coefficients-products-product} there.
+
+In the remaining case take
+\begin{equation*}
+    F=\Span_{\F_p}\{a\in E^\times:a\,1_V\in\rho(K)\}.
+\end{equation*}
+This is closed under products and contains $1$. A nonzero member acts injectively by multiplication and thus surjectively on this finite ring. Hence $F$ is a field, computable by closure under multiplication by the scalar generators. Indeed $U_0$ is stable under every scalar in $\rho(K)$ by conjugation of translations, and hence under their prime span $F$. Thus $V/U_0$ is an $F$-space on which the induced linear parts are $F$-linear, even when $U_0$ is not an $E$-subspace.
+
+On that quotient $K$ acts through $K/K_0$, an abelian group since it embeds in $E^\times$ by its original linear part. Choose $j_0\in K$ of scalar $a\ne1$. Its unique fixed point is
+\begin{equation*}
+    o=(1-a)^{-1}\overline{d(j_0)}.
+\end{equation*}
+By commutativity $K$ fixes $o$, and normality of $K$ in $J$ makes this unique common fixed point fixed by $J$. Shift the origin to $o$. Compare zeros directly. Otherwise compare the two $F$-lines of the vectors by Theorem~\ref{thm:coefficients-products-product}. The projective action on these lines factors through $\nu$. Pull the answer back to the actual group.
+All the required matrix operations over $F$ use an $\F_p$-basis, including the choice of a quotient basis over $F$.
+
+After one alignment write the pulled-back target as $\lambda v$ with $v$ the shifted source vector. The stabilizer of $Fv$ in the actual group acts on that line by a genuine subgroup of $F^\times$. Impose $v\mapsto\lambda v$ by Lemma~\ref{lem:basics-groups-affine} on that solvable image. This use of the one-dimensional linear action requires no enumeration of $F^\times$. Imposing the scalar on the projective labels alone could lose valid adjustments in $K$.
+
+Finally use the correction in $K_0$ from Lemma~\ref{lem:interfaces-cover-translations}. Restore the original representative and perform the homogeneous calculations separately if the cross fails.
+\end{proof}
+
+Here is a case where it matters which scalar field is used. For $p$ odd let $V=E=\F_{p^2}$ and take all maps
+\begin{equation*}
+                  v\longmapsto \pm v+b,\qquad b\in\F_p.
+\end{equation*}
+Let the label map be trivial. Then $K=J$ and $K_0$ is the translation subgroup. Its displacement space $U_0=\F_p$ is not an $E$-subspace. The span of the two scalars is $F=\F_p$, and the quotient is a line over $F$. For a nonzero vector there the projective test allows the whole group. The subsequent linear test on the line decides the sign, after which the translations recover the original point.
+\fi
+
+\section{Inner actions on a perfect central product}\label{sec:tensors-section}
+\ifoutline\else
+
+We now give the setting in which the extra coordinate can be made small. In the following definition $J$ denotes the group at one comparison. It will be a subgroup of the preceding effective group in our application.
+
+% PP Pseudo-Proofs/7_coefficients/10_centralizer.md#7_coefficients/10_centralizer::def::section
+\begin{definition}\label{def:coefficients-centralizer-section}
+Let $J$ be a permutation section of log order at most $U^{O_A(1)}k^2$ with a retained permutation cover $D\to J$. Its supplied linear action on a direction $V$ factors through a specified quotient $Q$ of $J$. The direction has a witness flag on $D$ with retained alphabets. Here the kernel of $D\to J$ need not be fine. We are given a genuine affine action on a subgroup of $J$ with this linear part. We allow every choice of offsets satisfying the affine action law.
+
+Suppose $Q$ has a specified perfect normal subgroup $M$ such that
+\begin{equation*}
+    M/Z(M)=\prod_{i=1}^t S_i,\qquad Q/M\text{ is fine}.
+\end{equation*}
+The $S_i$ are nonabelian simple and have the matrix covers and order bounds of Definition~\ref{def:coefficients-products-coordinates}, in characteristic $p$ and with $t\Le U^{O_A(1)}$. The maps and the preimages of $M$, its center and its simple coordinates are given on the cover. On each simple factor the cover in the matrix description is supplied as in Definition~\ref{def:coefficients-products-coordinates}. The case $M=1$ is allowed.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/10_centralizer.md#7_coefficients/10_centralizer::lem::inner
+\begin{lemma}\label{lem:coefficients-centralizer-inner}
+With the given section, one may pass to the normal subgroup $Q_0$ acting on $M$ by inner automorphisms. The log number of cases is at most $U^{O_A(1)}\log(2+k)$. Write $Z=C_Q(M)$. Then
+\begin{equation*}
+    Q_0=M Z,\qquad Z\text{ is fine}.
+\end{equation*}
+The homomorphisms $\iota_i:Q_0\to S_i$ giving conjugation on the respective factors have joint kernel $Z$. They can be computed on generators, as can a decomposition $q=m z$ for each required $q\in Q_0$.
+\end{lemma}
+
+\begin{proof}
+An automorphism of $M$ inducing the identity on $M/Z(M)$ differs from the identity by a homomorphism into $Z(M)$. It is the identity by perfection. Thus the automorphism action embeds in that on the product of simple groups. Its outer part has order at most
+\begin{equation*}
+    t!\prod_i|\Out(S_i)|.
+\end{equation*}
+By Lemma~\ref{lem:basics-classical-outer} each outer order is at most $3\log\mu(S_i)\Le 3\log|S_i|=O_A(k^2/x)$. With $t\Le U^{O_A(1)}$ the log of the displayed product satisfies the stated bound. Identify $Z$ as the kernel on $M$ by Lemma~\ref{lem:basics-groups-kernels}. The preimage of the inner automorphisms is $MZ$ since every inner automorphism is afforded by an element of $M$. The kernel of $Z\to Q/M$ is the abelian group $Z(M)$, so $Z$ is fine by the section rule for extensions.
+
+For actual computation form $Q_0$ using the two generating lists and take preimages on $D$. Express an element of $Q_0$ in these lists by Proposition~\ref{thm:basics-groups-operations}, including the denominator in the presentation. The two groups commute in $Q$, so evaluating the $M$-letters gives $m$, and the $Z$-letters give $z$.
+Two decompositions differ on these factors by inverse elements of $M\cap Z=Z(M)$. The images of $m$ on the simple coordinates give the required homomorphisms. These homomorphisms together kill precisely the elements with $m\in Z(M)$, hence precisely $Z$.
+
+For a subgroup on which the offsets are supplied, take the kernel of its action modulo $Q_0$, then traverse the image with lifts in that subgroup.
+\end{proof}
+
+The element $z$ in such a decomposition can be ambiguous even for a very small center. For example, in the quotient
+\begin{equation*}
+         (M\times Z)/\langle(c,c^{-1})\rangle,
+\end{equation*}
+where $c$ is a common central element, $(m,z)$ and $(mc,c^{-1}z)$ give the same action. We pass to a subspace on which every such $c$ acts by a scalar. This will account for all the ambiguity.
+
+% PP Pseudo-Proofs/7_coefficients/10_centralizer.md#7_coefficients/10_centralizer::lem::geometry
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:coefficients-centralizer-geometry}
+Work with $Q_0=MZ$ from Lemma~\ref{lem:coefficients-centralizer-inner}. Take slots for its fine normal subgroup $Z$ by Lemma~\ref{lem:coefficients-slots-prepare} on a supplement over $Q_0$ with nilpotent kernel. The preimage of $Z$ is then fine by the section rule. For an aligned tag let $Q'\Le Q_0$ be its stabilizer and $Y$ its slot in the extended dual. For $q=mz\in Q'$ put
+\begin{equation*}
+    \nu(q)=\bigl((\iota_i(q))_{i=1}^t,\;[z|_Y]\bigr).
+\end{equation*}
+This defines a homomorphism to the listed factors and a projective group of order $2^{O_A(k^2/x)}$. Its kernel acts linearly by scalars on $Y$ and its dual.
+\end{lemma}
+
+\begin{proof}
+Since $M$ centralizes $Z$, Lemma~\ref{lem:coefficients-slots-prepare} shows that $m$ preserves $Y$, whether or not it preserves the tag. Recall that $Y$ has the form $S'\otimes W$ inside the corresponding absolute $Z$-isotype $S\otimes W$, and $Z$ acts on the first factor alone.
+Since $q$ also preserves $Y$, so does $z=m^{-1}q$.
+
+If $mz=m'z'$ then $z'z^{-1}=m'^{-1}m\in M\cap Z=Z(M)$. This element lies in $Z$ and commutes with $Z$. Its action on the absolute simple $S$ is scalar, so the $Z$-action on $S\otimes W$ is by that same scalar for this element. Thus $[z|_Y]$ is independent of the choice in Lemma~\ref{lem:coefficients-centralizer-inner}. Since $M,Z$ commute it is multiplicative. A member in the joint kernel of the $\iota_i$ belongs to $Z$ itself, so if the last coordinate is trivial too it acts by a scalar.
+
+A factor $z$ of $q=mz$ need not preserve the tag. Use $Z_Y$, the setwise stabilizer of $Y$ in $Z$. Indeed
+\begin{equation*}
+    [Z_Y:Z\cap Q']\Le [Q_0:Q']\Le 2^{O_A(k)}.
+\end{equation*}
+By Lemma~\ref{lem:coefficients-slots-prepare} the image of $Z\cap Q'$ on $Y$ has log order $O_A(k^2/x)$. Multiplying by the index bounds the whole image of $Z_Y$, hence also the projective coordinate. A generator of this last coordinate is computed using the decomposition above and a matrix on the extended slot.
+It may be represented by conjugation on $\End(Y)$, whose kernel on $\GL(Y)$ consists exactly of scalars. This also allows kernel computation by Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/10_centralizer.md#7_coefficients/10_centralizer::thm::terminal
+\begin{proposition}\label{thm:coefficients-centralizer-terminal}
+Under the section assumptions there is complete affine point transport in any allowed subcoset at the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Choosing the slots.} Apply Lemma~\ref{lem:coefficients-centralizer-inner}. For each resulting case twist the target by its actual representative. On the preimage in $D$ of $Q_0$ take a supplement over $Q_0$ by Lemma~\ref{lem:basics-groups-supplement}. Write $D_1$ for this supplement. Its preimage of $Z$ is fine. Restrict the witness flag to $D_1$, which is still a permutation group on the original domain.
+This operation prepares the \emph{linear} slots only. The affine comparison still takes place in the original allowed subcoset of $J$.
+
+Apply Lemma~\ref{lem:coefficients-slots-prepare} with acting section $Q_0$ and normal subgroup $Z$. Use its invariant grades in the order of Lemma~\ref{lem:interfaces-cover-successive}. At a grade impose the evaluation on every slot, with offsets from the attained affine action at that grade. These labels are pairs consisting of the actual quotient tag and its evaluation.
+The tag is transported through $Q_0$, and the affine value through the current subgroup of $J$. For this second action use the evaluation formula of Definition~\ref{def:coefficients-slots-slot} with the displacement in the current fiber. Hence the action on the whole list factors through a group of log order at most $\log|J|$, also for values used during orbit traversal.
+
+\textup{(2)}\enspace \emph{Comparing a pair.} Use Corollary~\ref{cor:coefficients-sweeps-tagged}. For a prescribed pair the current subgroup after alignment maps into $Q'$. The maps of Lemma~\ref{lem:coefficients-centralizer-geometry} pulled back to this subgroup give the coordinate test on the slot. The evaluation lies in the dual over the field of the slot. The linear action there is inverse transpose, so the coordinate kernel is still scalar. The displacement is a form over the same field, obtained by evaluation at the displacement of the grade. Even when the original direction was described over $\F_p$, this test uses that whole slot field for the linear maps.
+Apply Lemma~\ref{lem:coefficients-centralizer-scalar}, including the actual affine corrections. The listed simple matrix covers can be used on their full regular domains at this leaf. The final projective image can be enumerated by its conjugation matrices with lifts in the same order bound. The order constant here is fixed by the retained degree convention, so one fixed increase of $A$ in the product theorem suffices. No enumeration of the product of the simple factors is required.
+
+\textup{(3)}\enspace \emph{Reassembly.} The slots separate the rational values, so these comparisons give the complete grade maps. Recompress on the initial domains between grades. The number of grades is bounded by the original dimension. The number of outer cases has the log bound from Lemma~\ref{lem:coefficients-centralizer-inner}. They are merged by Proposition~\ref{thm:basics-model-answer}.
+This adds polynomial overhead in the stated explicit sizes and a term $U^{O_A(1)}\log(2+k)$ in the exponent. The single occupied comparison encloses completed product calls, each with the same $O_A(k^2/x)$ log charge. This proves the bound.
+\end{proof}
+
+In the special case $M=1$ the only label coordinate in the second comparison is the small projective group coming from the slot stabilizer. At the other extreme, when $Q=M$ the centralizer is $Z(M)$ and its projective action is trivial. The same scalar test treats both cases.
+\fi
+
+\section{Returning from fourth powers}\label{sec:coefficients-tensors}
+\ifoutline\else
+
+The fourth-power test of \citet[Appendix~L.2]{HJSub26} is used only on genuine linear values. For a vector $v$ in a simple direction $V$, view $v$ as an evaluation form on its dual $\cA$. There are two spans in Lemma~\ref{lem:coefficients-opposite-span}. First we compare the restrictions of the fourth tensor power of an evaluation to the fixed spaces $Y_\tau$. This determines the fourth powers on each selected weight space $B$. Then one string comparison resolves the remaining scalar choices on \emph{all} the $B$ at once. Their sum spans the dual and recovers $v$.
+
+Return to $J$ acting on the simple direction $V$, and fix a tag $\tau=(B,K_o,K_{\mathrm{h}})$ of Definition~\ref{def:coefficients-opposite-tag}. The two supported subgroups were chosen to ensure spanning. Their normalizers will control the quotient acting on the fixed tensors. We use here the small normalizer argument of \citet[Appendix~L.1]{HJSub26} in the form of Lemma~\ref{lem:coefficients-frames-product}.
+
+% PP Pseudo-Proofs/7_coefficients/11_tensors.md#7_coefficients/11_tensors::lem::quotient
+\begin{lemma}\label{lem:coefficients-tensors-quotient}
+Write $Q=J_\tau/(K_o K_{\mathrm{h}})$. Then $\widetilde M\Le J_\tau$ and its image $M$ in $Q$ is perfect. The quotient of $M$ by its center is the product of simple groups occurring in the central product $T_{\mathrm{m}}$. The quotient $Q/M$ is fine. On the dual of $Y_\tau$ in prime coordinates the centralizer comparison is applicable with acting group $J_\tau$, quotient $Q$ and subgroup $M$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Stabilizing the tag.} Take first an initial tag $\tau=(B,K_o,K_{\mathrm{h}})$ as in Definition~\ref{def:coefficients-opposite-tag}. Its two subgroups $K_o,K_{\mathrm{h}}$ commute. Each preserves $B$, normalizes the other and is therefore contained in $J_\tau$. Both are normal in $J_\tau$ by the literal subgroup entries of the tag. The group $\widetilde M$ is normal in $J$, since the selected medium part in defining characteristic $p$ is invariant.
+It commutes with $R_o$, preserves the selected weight space and normalizes $K_{\mathrm{h}}$ since $T_{\mathrm{m}}$ centralizes $T_{\mathrm{h}}$. This gives $\widetilde M\Le J_\tau$. Transport gives these assertions on every tag, including Frobenius conjugates since the initial group matrices are over the prime field.
+
+\textup{(2)}\enspace \emph{The medium subgroup.} The intersection of $\widetilde M$ with $K_o K_{\mathrm{h}}$ contains $P_p$. Any element there is $u v$ with $u\in K_o$ and $v\in K_{\mathrm{h}}$. Then $u\in R_o\cap R_p$, central in $R_p$.
+Hence $\pi_p(u)$ commutes with $T_{\mathrm{m}}$. Also $\pi_p(v)\in T_{\mathrm{h}}$, which commutes with $T_{\mathrm{m}}$. Thus $\pi_p(u v)$ belongs to $Z(T_{\mathrm{m}})$. We obtain the natural epimorphism
+\begin{equation*}
+    T_{\mathrm{m}}\cong\widetilde M/P_p
+    \longrightarrow \widetilde M/(\widetilde M\cap K_o K_{\mathrm{h}})\cong M.
+\end{equation*}
+Its kernel is therefore central. In particular $M$ is perfect and has the same product of simple quotients.
+Indeed if $t\in T_{\mathrm{m}}$ has central image in $M$, all its commutators in $T_{\mathrm{m}}$ lie in the central kernel. Therefore $tZ(T_{\mathrm{m}})$ is central in a product of nonabelian simple groups, hence trivial.
+
+\textup{(3)}\enspace \emph{The remaining quotient.} The image of $J_\tau$ modulo $J_\tau\cap R$ is fine by Lemma~\ref{lem:coefficients-residual-effective}. Since $R_o$ and $R_p$ commute, factoring an element of $J_\tau\cap R$ into its two parts gives
+\begin{equation*}
+    J_\tau\cap R
+    \ \Le\ N_{R_o}(K_o)\,N_{R_p}(K_{\mathrm{h}}).
+\end{equation*}
+Indeed for $r_o r_p\in J_\tau\cap R$, the element $r_p$ centralizes $K_o$ while $r_o r_p$ normalizes it. So $r_o$ normalizes $K_o$. The other normalization follows in the same way. The product $K_o K_{\mathrm{h}}\widetilde M$ lies in $J_\tau\cap R$ and is normal even in the displayed product of normalizers.
+The quotient of the right hand side by $K_o K_{\mathrm{h}}\widetilde M$ is an image of the product
+\begin{equation*}
+    \bigl(N_{R_o}(K_o)/K_o\bigr)
+        \times\bigl(N_{R_p}(K_{\mathrm{h}})/(K_{\mathrm{h}}\widetilde M)\bigr).
+\end{equation*}
+For the first group use $\pi_o$ and the fact that $\pi_o(K_o)=L_o$ to map into $N_{T_o}(L_o)/L_o$. The kernel of this last map is an image of $N\cap N_{R_o}(K_o)$ since a normalizer element projecting into $L_o$ can be corrected by a lift in $K_o$. This kernel is nilpotent. The second group is an image of $N_{T_{\mathrm{h}}}(L_{\mathrm{h}})/L_{\mathrm{h}}$. Indeed first divide by $P_p$ and then write each element of $T_p$ as a product in $T_{\mathrm{h}}T_{\mathrm{m}}$, whose second part commutes with $L_{\mathrm{h}}$. In formulas,
+\begin{equation*}
+ N_{T_p}(L_{\mathrm{h}})
+       =N_{T_{\mathrm{h}}}(L_{\mathrm{h}})T_{\mathrm{m}},
+ \qquad
+ \pi_p(K_{\mathrm{h}}\widetilde M)=L_{\mathrm{h}}T_{\mathrm{m}}.
+\end{equation*}
+There is no requirement that the two subproducts of $T_p$ be disjoint.
+
+For initial tags both natural normalizer quotients are fine by Lemma~\ref{lem:coefficients-frames-product} with the polynomial omissions in Definition~\ref{def:coefficients-opposite-tag}. For the other tags their quotients are isomorphic to those already considered. The section rule for extensions, subgroups and quotients proves that $Q/M$ is fine.
+
+\textup{(4)}\enspace \emph{Actions and maps.} The linear action of $J_\tau$ on $Y_\tau$ factors through $Q$ by the fixed-space definition. The same is true for the dual and for restriction of scalars. In prime coordinates the $E$-dual is identified with the prime dual by composing forms with the field trace, since the trace pairing is nondegenerate. Its permutation witness flag is obtained from the flag on the actual preimage of $J_\tau$ by Lemma~\ref{lem:interfaces-cover-inherit}, using four copies of the original witness alphabet in a Cartesian product.
+More explicitly, extend the fourth tensor of $\cA$ by $E$ and take the $J_\tau$-invariant subspace $Y_\tau$ there. Upon restriction of scalars a basis of $E$ gives copies of the rational tensor module. Refine the flag on these copies, intersect with $Y_\tau$, then use the dual flag. In particular the alphabet for one grade is a product of four original alphabets, independent of the degree of $E$. The cover here is the actual preimage of $J_\tau$ in $\widehat H$. Its kernel is unrestricted in Definition~\ref{def:coefficients-centralizer-section}.
+
+The log bound on $J_\tau$ follows from Lemma~\ref{lem:coefficients-residual-effective}, and the natural widths, orders and count for the simple product follow from Lemma~\ref{lem:coefficients-heavy-profile}. The maps on $M$ are induced by those of $T_{\mathrm{m}}$ on the simple factors.
+Extend the maps from $\widetilde M$ to $\widetilde M K_o K_{\mathrm{h}}$ by sending each generator of $K_o K_{\mathrm{h}}$ to the identity in every simple factor. Both subgroups are normal in the group they generate, and their intersection maps trivially in each factor. Thus the extensions respect products and give the required maps on $M$. Pull back the joint kernel for the center. These constructions are the normalized operations of Proposition~\ref{thm:basics-groups-operations}. This checks all the hypotheses of the centralizer comparison.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/11_tensors.md#7_coefficients/11_tensors::lem::readout
+\begin{lemma}\label{lem:coefficients-tensors-readout}
+For $v\in V$ write $f_v:\cA_E\to E$ for its scalar-extended evaluation form. Put
+\begin{equation*}
+    m_\tau(v)=f_v^{\otimes4}|_{Y_\tau}.
+\end{equation*}
+Suppose the complete simultaneous transport of these values for $v,w$ is given in a subcoset of $J$. At the cost in Definition~\ref{def:interfaces-contracts-sizes} one can recover the complete linear transport of $v,w$ there.
+\end{lemma}
+
+\begin{proof}
+The condition in every tensor tag is necessary for a linear transporter. If it succeeds pull back $w$ by the returned representative and work in the stabilizer $J_1$ of the list of tensor values at $v$ inside the allowed subgroup. Write $w'$ for the pulled-back vector. By Lemma~\ref{lem:coefficients-opposite-span},
+\begin{equation*}
+    (f_v|_B)^{\otimes4}=(f_{w'}|_B)^{\otimes4},
+\end{equation*}
+for every first entry $B$ of a tag. Indeed the two fourth powers are equal on each $Y_\tau$ with that first entry. The set of fourth-power tests is $J_1$-invariant with these prescribed values.
+
+At a given $B$ use the set of linear forms with this fourth tensor power. If $f_v|_B=0$ the set consists of zero only, by evaluation at four copies of a vector. Otherwise choose $z\in B$ with $f_v(z)\ne0$. For a root form $f$, evaluation at $(z,z,z,z)$ gives $\lambda^4=1$ for $\lambda=f(z)/f_v(z)$. Evaluating at $(z,z,z,y)$ now gives
+\begin{equation*}
+    f(z)^3 f(y)=f_v(z)^3 f_v(y),\qquad
+    f(y)=\lambda^{-3} f_v(y)=\lambda f_v(y).
+\end{equation*}
+Conversely each such multiple is a root.
+Thus at most four forms can occur at this subspace. In characteristic two only one can occur, since $X^4-1=(X-1)^4$.
+
+We can use the bound without finding any fourth roots in $E$. Let $\cB$ be the set of distinct first entries of the tags. Begin with the following two sets of pairs.
+\begin{equation*}
+           \cX=\{(B,f_v|_B):B\in\cB\},\qquad
+           \cX'=\{(B,f_{w'}|_B):B\in\cB\}.
+\end{equation*}
+Traverse their union under the action of $J_1$ given by
+\begin{equation*}
+          j(B,f)=(jB,f\circ j^{-1}).
+\end{equation*}
+For $j\in J_1$ the fourth tensor of a form in the list at $B$ is carried to the prescribed fourth tensor at $jB$, by the second equality in \eqref{eq:tensors-spans} and the definition of $J_1$. This holds at every step of the traversal. Write the resulting invariant set as follows.
+\begin{equation*}
+                  \Omega_1=J_1(\cX\cup\cX').
+\end{equation*}
+We have $|\Omega_1|\Le 4|\cB|$. We compare the indicator strings of $\cX$ and $\cX'$ on $\Omega_1$.
+
+A color transporter sends the required forms to one another on every $B$.
+By the first equality in \eqref{eq:tensors-spans} it sends $v$ to $w'$. The converse follows by evaluation. No independent scalar acts on the entries.
+
+The set $\Omega_1$ has size at most $2^{U^{O_A(1)}k}$, and the permutation image on it has log order at most $\log|J|$ from Lemma~\ref{lem:coefficients-residual-effective}. Apply Proposition~\ref{thm:core-retained-ordinary} to this image on its faithful action with $s=\lceil x\rceil$ and both degree coefficients bounded by a polynomial in $U$, as in Lemma~\ref{lem:coefficients-sweeps-lists}.
+Pull back the answer and restore the representative. The homogeneous computations start from their respective tensor groups, also in case of failure of the cross.
+\end{proof}
+
+Even a single pair can require all four values in this traversal. For example, consider a line $B$ over $\F_5$ and let multiplication by $2$ act on $B$. The induced action fixes the fourth power of every form, while the orbit of each nonzero form consists of all four nonzero forms. The initial root can be the same on both sides.
+
+% PP Pseudo-Proofs/7_coefficients/11_tensors.md#7_coefficients/11_tensors::thm::linear
+\begin{proposition}\label{thm:coefficients-tensors-linear}
+Keep the simple direction $V$ for the effective group $J$ fixed. Given vectors $v,w$ one can find their complete linear transporter in \emph{any} allowed subcoset of $J$, with actual preimages, at the cost in Definition~\ref{def:interfaces-contracts-sizes}.
+\end{proposition}
+
+\begin{proof}
+Construct the tag set for the full $J$ and $\cA$ by Lemma~\ref{lem:coefficients-opposite-span}. Use Corollary~\ref{cor:coefficients-sweeps-tagged} to compare the values $m_\tau$ from Lemma~\ref{lem:coefficients-tensors-readout}. The action from the space of forms at $\tau$ to that at $j\tau$ is composition with the inverse of $j^{\otimes4}:Y_\tau\to Y_{j\tau}$. Thus
+\begin{equation*}
+               m_{j\tau}(jv)=m_\tau(v)\circ(j^{\otimes4})^{-1}.
+\end{equation*}
+This action is defined on every form at every tag and factors through $J$.
+At an aligned entry the permitted maps form a subcoset of the corresponding $J_\tau$ after choosing a representative. Use Proposition~\ref{thm:coefficients-centralizer-terminal} there with zero offsets. Its hypotheses are checked in Lemma~\ref{lem:coefficients-tensors-quotient}.
+
+Finish by Lemma~\ref{lem:coefficients-tensors-readout}. At each search node preparing the lists and traversing the tags costs $2^{U^{O_A(1)}k}I^{O(1)}$. Branching and the compact string comparisons in Lemma~\ref{lem:coefficients-sweeps-lists} contribute $O_A(k^2/x)$ to the log cost at each level of the bounded nesting. All permitted subcosets use the same ambient irreducible direction and original tag system. Simplicity for a further subgroup is never required.
+\end{proof}
+
+This proves a linear comparison even inside a small part of the initial group. We need this freedom because the next chapter will make many linear comparisons after fixing the image of a group element under conjugation. The vectors in those comparisons will be differences between two points of an affine space.
+\fi

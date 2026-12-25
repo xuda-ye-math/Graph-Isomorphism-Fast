@@ -1,0 +1,22 @@
+\begin{tikzpicture}[gi label,x=1cm,y=1cm,
+    site/.style={circle,draw=Ink,inner sep=1pt,minimum size=.7cm,fill=white},
+    move/.style={gi arrow,draw=Ink}, datum/.style={gi arrow,line width=.9pt},
+    head/.style={font=\small\bfseries}]
+  \node[head] at (2,3.22) {Transport of one edge};
+  \node[site] (v)  at (0,2) {$v$};
+  \node[site] (w)  at (4,2) {$w$};
+  \node[site] (xv) at (0,0) {$xv$};
+  \node[site] (xw) at (4,0) {$xw$};
+  \draw[datum] (v)--node[above,text=Accent] {$F_e$} (w);
+  \draw[datum] (xv)--node[below,text=Accent] {$F_{xe}$} (xw);
+  \draw[move] (v)--node[right] {$\theta_v(x)$} (xv);
+  \draw[move] (w)--node[left] {$\theta_w(x)$} (xw);
+  \draw[Ink!23] (5.55,-.59)--(5.55,3.44);
+  \node[head] at (9.22,3.22) {Two edges on the same frames};
+  \node[site] (a) at (7.17,1) {$v$};
+  \node[site] (b) at (11.27,1) {$w$};
+  \draw[datum] (a) to[bend left=44] node[above,text=Accent] {$F_e=\id$} (b);
+  \draw[datum] (a) to[bend right=44] node[below,text=Accent] {$F_f=\operatorname{Int}(d)$} (b);
+  \node at (9.22,1) {$\theta_v(x)=\theta_w(x)$};
+\end{tikzpicture}
+

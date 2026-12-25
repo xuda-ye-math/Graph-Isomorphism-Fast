@@ -1,0 +1,590 @@
+\chapter{Weighted sites and triples}\label{ch:sites}
+\ifoutline\else
+A symmetric relation on triples may look like an addition table. For example, take $I=\F_2^a$ and give weight $1/|I|^2$ to each triple
+\begin{equation*}
+                    (u,y,u+y).
+\end{equation*}
+The weight sums to $1/|I|^2$ on each ordered pair and determines the third entry. Fixing one letter $y$ gives the permutation $u\mapsto u+y$, and passing to the cosets of $\langle y\rangle$ makes this permutation trivial. We would like to use these features of an addition table without having a group, or even a unique output at an input pair.
+
+There are two sources of triples in the comparison. The weight in Proposition~\ref{prop:alternating-palette-stable}, on division by $v^2$, already gives the same pair sums as in the example. The uniform law on the triples retained at an anchor in Lemma~\ref{lem:alternating-anchor-prune} can have very different pair sums. We change this law so we can prescribe a probability $\mu$ on the letters so that every pair mass is at most $\mu(i)\mu(j)$ and the sum of the masses is close to one.
+
+We then study an abstract problem about such measures, following the weighted site lemma of \citet[Appendix~D]{HJSub26}. We mark points and partition the given set into parts called \emph{sites}. The guiding example is again the vector space, with the sites the cosets of the span of the marked points. If a large part forms we can enlarge a partial correspondence. In the other case we will have a random operation on small parts, with a rule for recovering certain sites from their images in coarser partitions.
+
+The main estimate of this chapter compares performing several transitions in order with performing each one separately from the starting site. We give a joint coupling after taking suitable projections. It lets us change the order and parentheses in a short expression of the operation, with a small error in the joint distribution of its inputs and output. In Chapter~\ref{ch:operation} we will use the same coupling to pass to a single-valued operation, and from there to an abelian group.
+\fi
+
+\section{Reducing excess pair masses}\label{sec:alternating-smoothing}
+\ifoutline\else
+
+Consider a probability on triples whose marginal at any one position is $\mu$. If each pair mass is at most the product of the individual masses, equality must hold everywhere, by summation. We want to allow a small error. We keep the upper bound on every pair but allow the total mass to fall below one. For the first construction we will bound the deficit at each point separately.
+
+% PP Pseudo-Proofs/2_alternating/12_smoothing.md#2_alternating/12_smoothing::def::law
+\begin{definition}\label{def:alternating-smoothing-law}
+On a finite set $I$ with a strictly positive probability $\mu$, let $T$ be a symmetric nonnegative measure on ordered triples, including repetitions. We say it satisfies the \emph{pair bounds} with \emph{row deficit} at most $e$ if
+\begin{equation*}
+    T(i,j,I)\Le\mu(i)\mu(j),\qquad
+    T(i,I,I)\Ge(1-e)\mu(i).
+\end{equation*}
+The pair bound implies $T(i,I,I)\Le\mu(i)$ by summing over $j$. Thus the total mass of $T$ is between $1-e$ and $1$, and it need not be one. In the algorithms these numbers are rational. A \emph{projected law} on a partition sums each measure over the corresponding parts in all coordinates.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/12_smoothing.md#2_alternating/12_smoothing::lem::delete
+\begin{lemma}\label{lem:alternating-smoothing-delete}
+If $T$ satisfies Definition~\ref{def:alternating-smoothing-law} with deficit at most $e$, so does each projected law. On deleting points of total $\mu$-mass $d<1$ and dividing both restricted measures by $1-d$, the bounds still hold with deficit at most $e+2d$.
+
+For any nonnegative measure $U$ on triples with prescribed positive probability $\mu$, possibly without symmetry, one can \emph{clip} the entries to enforce all three pair bounds by dividing each entry by the maximum of one and its three pair densities relative to $\mu\otimes\mu$. The lost mass is at most the sum of the positive excesses of the three pair marginals above $\mu\otimes\mu$. This operation preserves symmetry when present.
+\end{lemma}
+
+\begin{proof}
+Summation gives the first assertion. For a retained point $i$, deletion from the two other positions loses at most $2d\mu(i)$ by the pair bounds. Divide by $1-d$. For instance, writing $\nu$ for the new probability on the retained set $J$, the pair bound becomes
+\begin{equation*}
+           \frac{T(i,j,J)}{1-d}\Le\frac{\mu(i)\mu(j)}{1-d}
+                    =(1-d)\nu(i)\nu(j).
+\end{equation*}
+The lower row bound becomes $(1-e-2d)\nu(i)$.
+
+For clipping, the maximum divisor for every entry of a given pair is at least the density of that pair. Its new marginal is therefore at most the target product.
+If the maximum is a density $a>1$, charge the loss to that pair. Even charging all its entries a fraction $1-1/a$ costs just its positive excess. Sum over the three pairs.
+\end{proof}
+\fi
+
+\section{Smoothing with a list of marked vertices}\label{sec:sites-move}
+\ifoutline\else
+
+The initial pair masses can exceed the products of the marginals by a large factor $G_0$. Clipping at once might lose most of the mass. Instead we use the averaging argument of \citet[Appendix~D]{HJSub26}. One marked vertex gives a move on the other vertices. If we often move between two vertices with different transition probabilities, applying this move can reduce the sum of squared densities. Eventually we find a set on which the transition probabilities are close to one common distribution. We can then restrict to this set and clip.
+
+% PP Pseudo-Proofs/2_alternating/12_smoothing.md#2_alternating/12_smoothing::def::move
+\begin{definition}\label{def:alternating-smoothing-move}
+Start with the uniform probability on $\cR$ from Lemma~\ref{lem:alternating-anchor-prune}. At any step let $R$ be the current symmetric probability on $V_0^3$, with marginal $\pi$ and pair density bounded by $G_0$. Use the pair transition and its row density
+\begin{equation*}
+    Q(i,j)=R(i,j,V_0)/\pi(i),\qquad r_i(j)=Q(i,j)/\pi(j).
+\end{equation*}
+We use $Q$ locally for this transition and $I$ for the identity operator when acting on functions on $V_0$. For a specified $c\in V_0$ define a transition $M_c$ by
+\begin{equation*}
+    M_c(i,j)=\frac{R(i,c,j)}{2G_0\pi(i)\pi(c)}
+                    \quad(i\ne j),
+    \qquad M_c(i,i)=1-\sum_{j\ne i}M_c(i,j).
+\end{equation*}
+Apply $M_c$ independently in all three positions of the current law. In particular the new law is
+\begin{equation*}
+    R'(u_1,u_2,u_3)=\sum_{i,j,l} R(i,j,l)M_c(i,u_1)M_c(j,u_2)M_c(l,u_3).
+\end{equation*}
+Record $c$ as a \emph{marker}, an actual vertex whose image we will prescribe. An off-diagonal change from $i$ to $u_1$ can occur only if $R(i,c,u_1)>0$. The support condition refers to the law just before this move.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/12_smoothing.md#2_alternating/12_smoothing::lem::energy
+\begin{lemma}\label{lem:alternating-smoothing-energy}
+Every move preserves the marginal and the bound $G_0$ on pair density. For a fixed rational $0<\epsilon<1$ one can choose at most $4G_0^2/\epsilon^3$ moves so that
+\begin{equation*}
+    \sum_{i,j}\pi(i)Q(i,j)
+        \|r_i-r_j\|_{L^2(\pi)}^2\Le\epsilon^3.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The transition.} The off-diagonal row sum of $M_c$ is at most $1/2$ by pair domination with factor $G_0$. The matrix $2M_c-I$ is stochastic and reversible for $\pi$ by symmetry of $R$. It is therefore a self-adjoint contraction on $L^2(\pi)$, by averaging squares and stationarity. Hence $0\Le M_c\Le I$ as an operator. The move preserves symmetry and $\pi$.
+In fact, dividing the new pair mass at $i,j$ by $\pi(i)\pi(j)$ gives
+\begin{equation*}
+    \sum_{s,t}\frac{\pi(s)M_c(s,i)}{\pi(i)}
+             \frac{\pi(t)M_c(t,j)}{\pi(j)}r_s(t)
+          =\sum_{s,t} M_c(i,s)M_c(j,t)r_s(t).
+\end{equation*}
+Thus the new transition is $M_c Q M_c$ and each new density is an average of old densities. This preserves the upper bound.
+
+\textup{(2)}\enspace \emph{Averaging the decrease.} The squared Hilbert--Schmidt norm of $Q$ on $L^2(\pi)$ is
+\begin{equation*}
+    \sum_{i,j}\pi(i)\pi(j)r_i(j)^2\Le G_0,
+\end{equation*}
+since $r_i(j)\Le G_0$ and the first power has average one. In the norm formula one may use the orthonormal basis $\mathbf 1_{\{i\}}/\sqrt{\pi(i)}$. Put $D_{ij}=\|r_i-r_j\|_{L^2(\pi)}^2$. Right multiplication by $M_c$ is a contraction and $M_c^2\Le M_c$. Thus
+\begin{equation*}
+    \|M_c Q M_c\|_{\mathrm{HS}}^2
+       \Le\|M_c Q\|_{\mathrm{HS}}^2
+       =\langle Q,M_c^2 Q\rangle_{\mathrm{HS}}
+       \Le\langle Q,M_c Q\rangle_{\mathrm{HS}}.
+\end{equation*}
+The decrease in squared norm is therefore at least
+\begin{equation*}
+    \langle Q,(I-M_c)Q\rangle_{\mathrm{HS}}=\tfrac12\sum_{i,j}\pi(i)M_c(i,j)D_{ij}
+    =\frac1{4G_0\pi(c)}\sum_{i,j} R(i,c,j)D_{ij}.
+\end{equation*}
+The first equality follows by expanding the squared differences and using stationarity. The second uses $D_{ii}=0$. Averaging over $c$ with law $\pi$ gives the target sum divided by $4G_0$. Whenever the target sum exceeds $\epsilon^3$, choose a marker maximizing the displayed score. The decrease is greater than $\epsilon^3/(4G_0)$, giving the claimed count.
+\end{proof}
+
+In particular $Q(i,\cdot)$ and $Q(j,\cdot)$ are close for most $(i,j)$ drawn from the pair law. We need this conclusion only on one set of sufficiently large marginal mass. The choice of its center will cost us one more marker.
+
+% PP Pseudo-Proofs/2_alternating/12_smoothing.md#2_alternating/12_smoothing::lem::smooth
+\begin{lemma}\label{lem:alternating-smoothing-smooth}
+For each fixed $e>0$, we can choose $2^{O(x^4)}$ actual source markers in $V_0$, a subset $L_0\subseteq V_0$ and measures $\nu,T$ on it satisfying the pair bounds with deficit at most $e$. They satisfy
+\begin{equation*}
+    \frac1{12v}\Le \nu(i)\Le \frac{8b G_0}{v}
+                      \qquad (i\in L_0).
+\end{equation*}
+The support of $T$ is obtained by deleting triples from the support after the specified moves. All choices after the markers are supplied are transported by every map of the original relation respecting the ordered markers. The computations have polynomial bit cost in $q$ for a specified marker list or for finding the source list.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Concentrate near one row.} Choose fixed positive rationals $\epsilon_1,\epsilon$ such that $\epsilon_1+26\epsilon/\epsilon_1\Le\min(e,1/4)$ and $\epsilon<1/4$. Use Lemma~\ref{lem:alternating-smoothing-energy}. For an edge $(i,j)$ of law $\pi(i)Q(i,j)$, the probability of $\|r_i-r_j\|_{L^1(\pi)}>\epsilon$ is at most $\epsilon$, by Cauchy--Schwarz and the energy bound. Thus there is a center $a$ with
+\begin{equation*}
+    Q(a,I)\Ge1-\epsilon,\qquad
+    I=\{i:\|r_i-r_a\|_{L^1(\pi)}\Le\epsilon\}.
+\end{equation*}
+Record $a$ as a marker. The density bound gives $\pi(I)\Ge(1-\epsilon)/G_0$. Every row in $I$ leaves $I$ with probability at most $2\epsilon$. Averaging the transition rows on $I$ with weights $\pi(i)/\pi(I)$ gives the distribution $\pi(j)Q(j,I)/\pi(I)$ by reversibility. Its distance in the sum of absolute values from $\mu=\pi(\cdot\mid I)$ is at most $4\epsilon$.
+Indeed the inside deficit equals the outside mass, at most $2\epsilon$. Each row in $I$ is within $2\epsilon$ of the average, hence within $6\epsilon$ of $\mu$.
+
+\textup{(2)}\enspace \emph{Enforce the pair bounds.} First restrict the current triple law in its first position to $I$ and divide by $\pi(I)$. Its first two positions now have distribution $\mu(i)Q(i,j)$ on $i\in I$, $j\in V_0$. Extend $\mu$ by zero off $I$. Restricting both remaining positions to $I$ loses at most $4\epsilon$ mass, since each lies outside with probability at most $2\epsilon$.
+Before these last two restrictions the positive excess of $\mu(i)Q(i,j)$ above $\mu(i)\mu(j)$ is at most $3\epsilon$ by the row distance bound and equality of the two total masses. Further restrictions cannot increase this excess. By symmetry the same estimate holds for all pairs. Clip by Lemma~\ref{lem:alternating-smoothing-delete}, losing at most another $9\epsilon$.
+
+The total missing row mass is now at most $13\epsilon$, with no row above $\mu$. Delete the vertices with row mass below $(1-\epsilon_1)\mu(i)$. Their total $\mu$-mass $d$ is at most $13\epsilon/\epsilon_1<1/2$. On each retained row the further loss is at most $2d\mu(i)$ by the deletion argument. Write $L_0$ for the remaining set. Divide the restrictions of $\mu$ and the clipped measure by $1-d$ to get $\nu,T$. This gives deficit at most $\epsilon_1+2d\Le e$.
+The lower bound on $\nu$ follows from $\nu(i)\Ge\pi(i)$. The upper bound follows from $\pi(i)\Le2b/v$, $\pi(I)\Ge(1-\epsilon)/G_0$ and $1-d\Ge1/2$.
+
+\textup{(3)}\enspace \emph{Transport and cost.} Each move is defined by the current rational data and the actual marker. The center and all transition markers are chosen on the source and their images prescribed in a comparison. The target need only reproduce the formulas and pass the indicated tests. No maximization tie is part of the object. The operation count is polynomial in $q$ since $G_0=2^{O(x^4)}$ and Lemma~\ref{lem:alternating-ports-sizes} applies.
+
+For bit length use a common denominator of the entries of $R$. The fixed marginals $\pi(i)$ come from integer counts of polynomial size in $q$. The parameter $G_0=576bb'$ is an integer of polynomial size in $q$ by Lemma~\ref{lem:alternating-ports-sizes}. If the denominator uses $s$ bits, all entries of the move can have common denominator of bit length at most $s+q^{O(1)}$, by taking a product over the fixed divisors. The new law multiplies one old entry and three move entries before summing.
+Its denominator therefore uses at most $4s+q^{O(1)}$ bits. For $f=2^{O(x^4)}$ moves we have $4^f\Le q$ since $f=o(k_q)$ by Lemma~\ref{lem:alternating-ports-sizes}. Clipping and deletion take a fixed number of stages of rational arithmetic on polynomially many entries. In each stage the product of the denominators gives a common denominator of polynomial bit length for each sum. Clipping and deletion introduce no new positive entries.
+\end{proof}
+
+The support of the smoothed law can have much longer completion lists than the original relation $\cR$. We will keep both. The comparison uses the lists from $\cR$, and all the markers used in the moves will be present when we make it. We will use the support statement of Definition~\ref{def:alternating-smoothing-move} to explain in Chapter~\ref{ch:dense} how to pass between the two at a partition defined by the original relation.
+\fi
+
+\section{Partitions from marked points}\label{sec:alternating-partitions}
+\ifoutline\else
+
+We begin the abstract problem. In the application the points of our new set $I$ will themselves stand for sets of vertices. We want either a large set determined by a few marked points or a partition into small parts. In the latter case we use a collection of these parts, of total mass greater than $3/4$, to label elements of an abelian group table. Every map we seek must induce an isomorphism of these labeled tables. The precise conclusion will be Theorem~\ref{thm:alternating-sites-sites}.
+
+We use only the pair bounds and a bound on the \emph{total} deficit. The error tolerances in this argument will be absolute constants. We write $x,y,z$ for actual points when there is no risk of confusion. Lists of marks are ordered, can have repetitions and are transported to the target. Numerical choices such as a level or a round remain unchanged.
+
+% PP Pseudo-Proofs/2_alternating/13_partitions.md#2_alternating/13_partitions::def::weights
+\begin{definition}\label{def:alternating-partitions-weights}
+On a finite nonempty $I$ let $\mu$ be a strictly positive rational probability and $T$ a symmetric nonnegative rational measure on $I^3$ satisfying
+\begin{equation*}
+    T(i,j,I)\Le\mu(i)\mu(j),\qquad
+    T(I,I,I)\Ge1-\epsilon_0,\qquad \epsilon_0=2^{-500}.
+\end{equation*}
+Let $L_*$ bound the number of positive completions of a pair, and let $D\Ge2$ be a power of two. A map of the data is a bijection preserving both measures and the indicated marks. Write
+\begin{equation*}
+    \xi=2^{-1000},\qquad
+    \eta_i=2^{-480+20i}\quad(0\Le i\Le6).
+\end{equation*}
+These are local error bounds, independent of the cuts used in group algorithms. The successive $\eta_i$ allow room for a bounded number of probability comparisons at each step.
+
+A \emph{growth choice} consists of $r\Ge1$ marks and a set containing them, of size greater than $D^r$. The set must be recovered in each copy by a common rule from the data, numerical choices and actual marks.
+\end{definition}
+
+Here is the partition rule at the first level. Put all marked points in a single part, the neutral part. Whenever $y$ is neutral, identify $x$ with $z$ if $T(x,y,z)>0$. If this brings additional points into the neutral part, use them as well. In our example on $\F_2^a$, the neutral points for a nonempty list of marks are closed under addition, so they contain the span. All these identifications stay within its cosets. Each coset becomes a part, since we can add any point of the span.
+
+At higher levels we also anticipate identifications which occur frequently after adding a few more marks. We need this rule when adding the marks makes two possible outputs indistinguishable. If anticipating the identification has cost little information, we can usually still recover the correct output.
+
+% PP Pseudo-Proofs/2_alternating/13_partitions.md#2_alternating/13_partitions::def::hierarchy
+\begin{definition}\label{def:alternating-partitions-hierarchy}
+Set
+\begin{equation*}
+    S=64(1+\log D)/\xi,\quad M=D^{S+8},\quad \tau=\xi/(2M\log M),\quad j_*=\lfloor 2(S+3)\log M/\xi\rfloor+1.
+\end{equation*}
+The integer $S$ bounds the lengths of the lists on which we will finally seek a good partition. The construction uses some longer lists at the earlier levels.
+
+At level $0\Le j\Le j_*$ take every list $A$ of length at most $S+6+3(j_*-j)$ in $I$. Use the following simple undirected graph on $I\cup\{*\}$ with one extra point. The component of $*$ is called \emph{neutral}. Count only points of $I$ when specifying its actual size.
+\begin{itemize}[leftmargin=1.8em]
+\item Start with edges from $*$ to all entries of $A$.
+\item If $j>0$, include all pairs equivalent at level $j-1$ for $A$. For each $\ell\in\{1,2,3\}$ also include all pairs whose probability of equivalence at level $j-1$ for the concatenation $(A,B)$ is at least $\tau$, where $B$ consists of $\ell$ independent $\mu$-points. Here equivalence uses the completed components, including $*$.
+\item Starting with these initial edges, add edges between distinct $x,z$ whenever $T(x,y,z)>0$ for a currently neutral $y\in I$. Use parallel rounds, recomputing the neutral component before the next round. Continue until no edge is added.
+\end{itemize}
+At every stage check if a component has more than $D^{|A|+1}$ actual points, including the check just after the initial edges. In constructing the hierarchy we may stop on such a violation. Without a violation write $P_j(A)$ for the partition of $I$ given by the components, removing $*$ and deleting its part if empty.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/13_partitions.md#2_alternating/13_partitions::lem::hierarchy
+\begin{lemma}\label{lem:alternating-partitions-hierarchy}
+The construction either gives a growth choice with $r=O((1+\log D)^3)$ and set size at most
+\begin{equation*}
+    2^{O((1+\log D)^4+\log(L_*+2))},
+\end{equation*}
+or completes the hierarchy. In a completed hierarchy the partitions coarsen as $j$ increases or marks are added, whenever the relevant lists are in range. Reordering a list does not change its partition. The corresponding claims hold before removing $*$.
+
+The finite computation uses at most $(|I|+2)^{O((1+\log D)^3)}$ operations times a fixed polynomial in the input bit length. With the marks and numerical parameters supplied, the reproduction of each designated graph stage and growth set is invariant under maps carrying those data.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A growth choice.} Take the first violation, completing earlier levels first. The maximum degree of its graph is at most
+\begin{equation*}
+    D^{|A|+1}
+    +3(D^{|A|+4}+1)/\tau
+    +|A|+L_*D^{|A|+1}.
+\end{equation*}
+The preceding equivalence contributes at most the first term, since the point itself is excluded when counting its neighbors. For each random extension the expected size of the earlier component of a specified point, including a possible $*$, is at most $D^{|A|+4}+1$. Each neighbor from the probability rule contributes at least $\tau$ to that expectation. The direct mark links contribute at most $|A|$.
+The edges added in the parallel rounds of saturation have their middle point in one of the preceding neutral components, nested up to this round. These contribute the last term by the completion bound.
+
+Mark the list $A$ followed by one actual point in the offending component. Take the first ball around that point in the graph of this stage with more than $D^{|A|+1}$ actual members. It exists by connectedness. Keep its actual members and the marks. Counting $*$ if present, the preceding ball had at most $D^{|A|+1}+1$ members. Multiplication by one plus the degree bound and addition of the marks bound the returned size.
+Since $S=O(1+\log D)$, $\log M=O((1+\log D)^2)$ and $j_*=O((1+\log D)^3)$, these choices have the stated bounds. The last mark determines the ball by the common rule, with the indicated level and round. The target does not have to select this violation first.
+
+\textup{(2)}\enspace \emph{Monotonicity.} Adding marks retains the direct edges. By induction it preserves all previous-level equivalences including those after adding the same random list. Thus it preserves probability edges as well. If one neutral component contains the other before a saturation round, each triple supplying an edge for the smaller one also supplies that edge for the larger one. Inducting over the rounds proves monotonicity for adding marks. The explicit preceding-level edges give monotonicity in $j$.
+These arguments depend only on which points the list contains, subject to the length range, and give order independence.
+
+\textup{(3)}\enspace \emph{Computation.} All probabilities in an edge test use at most three sampled points and can be summed exactly. If a round of saturation does not enlarge the neutral component then the next round adds no further edge. There are at most $|I|+2$ rounds. Store the completed component tables for all lists in range, using a common denominator for the input probabilities when needed. Its cube works for all the probability comparisons. The total number of lists is bounded by the asserted expression.
+The integers in the thresholds have bit lengths polynomial in $1+\log D$. The remaining work per list is polynomial in the input bit length. The operations are transported by all maps of the data with the given choices.
+\end{proof}
+\fi
+
+\section{A random operation on sites}\label{sec:sites-transition}
+\ifoutline\else
+
+Suppose we have completed the hierarchy. The triple measure defines a transition with two inputs on each partition, except for a small amount of missing mass. We can complete the transition by using the first input as output whenever the measure gives no answer. This breaks the symmetry between the inputs but keeps an exact symmetry between the first input and the output. We shall use the exact symmetry to keep one distribution fixed throughout a whole sequence of transitions.
+
+% PP Pseudo-Proofs/2_alternating/13_partitions.md#2_alternating/13_partitions::def::transition
+\begin{definition}\label{def:alternating-partitions-transition}
+Assume there was no violation. At a fixed $A,j$, call the parts of $P_j(A)$ \emph{sites}. Write $[x]$ for the site of an actual point $x$, $p(X)=\mu(X)$ for site mass, and $T_A$ for the projection of $T$ to the sites. The level is implicit. Define the probability kernel $K$ by
+\begin{equation*}
+    p(X)p(Y)K(X,Y;Z)
+      = T_A(X,Y,Z)
+         +\mathbf 1_{Z=X}\big(p(X)p(Y)-T_A(X,Y,I)\big).
+\end{equation*}
+Here $I$ in a projected marginal means all sites. We fill the missing pair mass by returning the first input. With this choice the total mass conditional on $X,Y$ is exactly one, and the added mass is unchanged by exchanging first input and output. The symbol $K$ in this argument denotes a transition on sites.
+
+For a list of extra marks $B$ write $\pi_B$ for the map to the coarser sites at $(A,B)$ on the same level, when defined. A subscript $y$ alone means the one-point list. A random representative of a site $Y$ is an actual point of law $\mu$ conditioned on $Y$.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/13_partitions.md#2_alternating/13_partitions::lem::transition
+\begin{lemma}\label{lem:alternating-partitions-transition}
+At $|A|\Le S+2$ the following properties hold.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item For independent site inputs $X,Y$ of law $p$ and $Z$ drawn by $K$, the law of $(X,Y,Z)$ is invariant under interchange of $X$ and $Z$, and within $\epsilon_0$ in total variation of every permutation of the three positions. For every fixed $Y$ the transition $K(\cdot,Y;\cdot)$ preserves $p$.
+\item Projecting the joint law to coarser sites gives exactly the law built there by the same rule. Every transition with second input $[y]$ preserves the projection $\pi_y$ on its input and output, for every representative $y$. It preserves every further coarsening as well.
+\item For $|B|\Le3$ each fiber of $\pi_B$ has size at most $M$. Consider a binary tree with at most four leaves carrying fixed input sites and a draw by $K$ at each internal node. The list of possible output sites has size at most $M$, even taking the union over all orders and bracketings of those inputs.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Symmetries.} The added measure is nonnegative by the pair bound, is supported on $Z=X$ and has total mass at most $\epsilon_0$. The measure before that addition was fully symmetric. With total variation defined as half the sum of absolute differences of probabilities, the per-permutation discrepancy is thus at most $\epsilon_0$.
+The first two inputs have joint law $p\otimes p$. Therefore exact interchange of first and last gives
+\begin{equation*}
+    p(X)K(X,Y;Z)=p(Z)K(Z,Y;X).
+\end{equation*}
+Summing over $X$ gives stationarity for every fixed second input $Y$.
+
+\textup{(2)}\enspace \emph{Coarsening.} Summing the displayed law of Definition~\ref{def:alternating-partitions-transition} over parts gives exactly the coarse formula. All missing mass placed at the first input still projects to that input. If $K(X,[y];Z)>0$, either $Z=X$ or there are representatives of $X,[y],Z$ with positive triple. In the partition for $(A,y)$ every member of $[y]$ is neutral. Saturation therefore gives $\pi_y X=\pi_y Z$.
+Use Lemma~\ref{lem:alternating-partitions-hierarchy} for further coarsening. In particular, the equality of projected \emph{joint laws} compares experiments with random site inputs. It need not say that a transition at any fixed pair of fine inputs projects to the coarse transition there.
+
+\textup{(3)}\enspace \emph{Sizes.} A fiber is bounded by the actual size of one coarser part, at most $D^{|A|+|B|+1}\Le M$. For the tree add one representative per leaf as an extra list, of permitted length. Every input site becomes neutral, and then so does every possible output of a gate with neutral inputs. Indeed a positive triple at a pair of neutral points joins the output to the first of them, and the added mass simply returns that first input. The final neutral part has at most $D^{|A|+5}\Le M$ actual points.
+This argument works simultaneously for all choices of tree and all possible draws of the gates.
+\end{proof}
+
+For an actual point $y$ define
+\begin{equation}\label{eq:sites-kernel}
+                      M_y(X,Z)=K(X,[y];Z).
+\end{equation}
+Thus $y$ has two uses. Its \emph{site} determines the transition and its own identity determines the coarsening $\pi_y$. In particular $M_y$ uses an average over the whole second site even when $y$ itself has been specified. A step from $X$ to $Z$ under $M_y$ gives $\pi_y Z=\pi_y X$. We will say that the projection \emph{erases} this step.
+\fi
+
+\section{Recovering a site from a coarser partition}\label{sec:alternating-exchange}
+\ifoutline\else
+
+We will compare two ways of drawing an output from two inputs. In one we draw on the sites for $A$ and project the output to the sites for $(A,B)$. In the other we project the inputs and use the transition there. We have exact agreement when we average over the fine inputs within each coarse pair. We would like to retain the individual fine inputs as well.
+
+There is also a question of recovery. Having projected the output of a transition, we might still want to know the actual site. We will have a short list of possibilities before the extra marks $B$ are chosen. The rule for adding edges according to their probabilities will limit the ambiguity within this list.
+
+The entropy estimates of \citet[Appendix~D]{HJSub26} give one choice of level and marks which works for both questions. The entropy argument proves existence. The algorithm will check a finite set of rational inequalities in Chapter~\ref{ch:operation}. We recall the probability estimates we need, including a coupling rule used in the comparison of several transitions.
+
+% PP Pseudo-Proofs/2_alternating/14_exchange.md#2_alternating/14_exchange::def::distance
+\begin{definition}\label{def:alternating-exchange-distance}
+On finite sets write $d(P,Q)=\frac12\sum_i|P_i-Q_i|$ for total variation of two probabilities. Use the following entropy and relative entropy in bits.
+\begin{equation*}
+    H(P)=\sum_i P_i\log(1/P_i),\qquad
+    D_{\mathrm{KL}}(P\Vert Q)=\sum_i P_i\log(P_i/Q_i).
+\end{equation*}
+Terms at $P_i=0$ are zero and a positive mass over a zero denominator gives $+\infty$. Conditional entropy is the expectation of the entropies of the conditional laws. A \emph{coupling} is a joint distribution realizing given marginal laws. An error in joint law means a bound on $d$ on all the displayed variables together. A failure of a decoder means that its output differs from the specified value. A decoder can use a symbol $\bot$ for failure.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/14_exchange.md#2_alternating/14_exchange::lem::calculus
+\begin{lemma}\label{lem:alternating-exchange-calculus}
+The total variation bounds all event discrepancies and contracts under a randomized rule common to both laws. When a retained variable has the same law in two experiments, the distance of the joint laws equals the mean distance of the conditional laws given that variable. Replacing a variable by a prediction with error probability at most $a$ changes its joint law with any retained variables by at most $a$.
+
+The least possible disagreement probability in a coupling of $P,Q$ is $d(P,Q)$. For specified projections of the two variables to a common set we can couple the variables so that their projections disagree with probability exactly the distance of their projected laws.
+
+Relative entropy is nonnegative, and $2d(P,Q)^2\Le D_{\mathrm{KL}}(P\Vert Q)$. The entropy of a law supported on $m$ values is at most $\log m$. For a coarsening $U$ of a random variable $W$ and any $Z$,
+\begin{equation*}
+    H(Z\mid U)-H(Z\mid W)
+          =\mathbb E D_{\mathrm{KL}}(\operatorname{Law}(Z\mid W)\Vert\operatorname{Law}(Z\mid U)).
+\end{equation*}
+Here $\operatorname{Law}$ denotes conditional law evaluated at the actual conditioning value.
+\end{lemma}
+
+\begin{proof}
+Total variation is the sum of positive differences and also the largest absolute event difference. Applying a common transition contracts the sum of absolute differences by the triangle inequality. Factoring out a common marginal proves the conditional formula. On replacing a variable the indicator of any event can change only on a prediction error.
+
+In any coupling the probability of agreement at $i$ is at most $\min(P_i,Q_i)$. Give agreement exactly this mass at every $i$. If there is mass left over, the two residual measures have equal mass and disjoint supports. Use independent draws from their normalizations on this remaining event. This gives the coupling assertion since $\sum_i\min(P_i,Q_i)=1-d(P,Q)$. For projections, couple the projected variables first and draw from the conditional laws within the two fibers.
+
+Nonnegativity of relative entropy follows from $\ln z\Le z-1$ applied to $Q_i/P_i$. This proves the entropy bound on comparison with the uniform distribution. Group the positive differences of $P-Q$ and their complement into two cells. Expanding the logarithms shows that relative entropy equals the relative entropy on the two cells plus the average conditional relative entropy, hence is at least the first term.
+For binary laws with fixed second parameter $b\in(0,1)$ the relative entropy as a function of the first parameter $a$ has its minimum zero at $a=b$ and second derivative $1/(a(1-a)\ln 2)\Ge4$. It is at least $2(a-b)^2$, with endpoints by limits. The cell mass difference here is $d(P,Q)$. The displayed conditional identity follows by writing out the two logarithms and averaging.
+In particular conditioning on more data can only reduce entropy. We also use the entropy chain rule, obtained by factoring a joint probability into a marginal and a conditional probability inside its logarithm.
+\end{proof}
+
+There are two ways of passing to coarser sites. The first keeps the marks $A$ and increases the level. The second keeps the level and adds marks $B$. Suppose we wish to recover a site from its image under the second coarsening, using a list of at most $M$ candidates. If a competitor on the list has an appreciable chance of projecting to the same site after the addition, the two already agree under the \emph{first} coarsening. We will pay for this ambiguity by a conditional entropy.
+
+% PP Pseudo-Proofs/2_alternating/14_exchange.md#2_alternating/14_exchange::def::budget
+\begin{definition}\label{def:alternating-exchange-budget}
+For $j<j_*$, $|A|\Le S+2$ and a site $Z$ of law $p$ write $Z^+$ for its image at level $j+1$ with the same marks. With $A,j$ fixed set
+\begin{equation*}
+    c_j(A)=H(Z\mid Z^+)+M\tau\log M.
+\end{equation*}
+For a list of sites and a coarsened image use the following \emph{decoder}. Take the unique site of highest mass $p$ in the list with that image. On a tie for the highest mass or an empty choice, output $\bot$. The list is treated as a set.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/14_exchange.md#2_alternating/14_exchange::lem::recover
+\begin{lemma}\label{lem:alternating-exchange-recover}
+Fix $A,j$ as in Definition~\ref{def:alternating-exchange-budget}. Let $Z$ have law $p$, and let $\cL$ be a random set of at most $M$ sites containing $Z$, with arbitrary joint law with $Z$. Take a list $B$ of at most three independent $\mu$-points, of fixed length, independent of $(Z,\cL)$. Then
+\begin{equation*}
+    H(Z\mid\cL,B,\pi_B Z)\Le c_j(A).
+\end{equation*}
+The decoder of Definition~\ref{def:alternating-exchange-budget} from the same data has failure probability at most $c_j(A)$. There is a level $j<j_*$ with $\mathbb E_A c_j(A)\Le\xi$ for every length $s=0,\ldots,S+2$ of an independent $\mu$-list $A$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The ambiguity event.} For fixed $Z,\cL$, a site in the list outside the next-level class $Z^+$ has probability less than $\tau$ of having the same $\pi_B$-image. Otherwise its representatives would have been joined at level $j+1$ by the probability rule in Definition~\ref{def:alternating-partitions-hierarchy}. For the empty $B$ this probability is zero. The probability of ambiguity between different $Z^+$-classes is at most $M\tau$.
+The event is known from the displayed data. Indeed one forms the set of candidates in $\cL$ projecting to $\pi_B Z$ and tests whether they meet more than one next-level class. Outside this event $Z^+$ is determined, and on it there are at most $M$ choices. Thus the remaining entropy of $Z^+$ is at most $M\tau\log M$. After $Z^+$ is supplied, the remaining entropy of $Z$ is at most $H(Z\mid Z^+)$ by Lemma~\ref{lem:alternating-exchange-calculus}.
+
+Outside that event the decoder succeeds whenever the realized $Z$ has more than half the mass of its whole $Z^+$-class. The complementary probability is at most $H(Z\mid Z^+)$ since its conditional information $-\log\Pr(Z\mid Z^+)$ is at least one. Thus the error is at most $H(Z\mid Z^+)+M\tau\Le c_j(A)$, including possible ties.
+
+\textup{(2)}\enspace \emph{Selecting a level.} At fixed $A$, take one point $z\sim\mu$ and denote its site at level $j$ by $Z_j$. Each $Z_{j+1}$ is a function of $Z_j$ by Lemma~\ref{lem:alternating-partitions-hierarchy}. The chain rule gives
+\begin{equation*}
+    \sum_{j<j_*}H(Z_j\mid Z_{j+1})
+     =\sum_{j<j_*}\big(H(Z_j)-H(Z_{j+1})\big)
+     =H(Z_0\mid Z_{j_*})\Le\log M,
+\end{equation*}
+since a final part contains at most $M$ initial parts. Sum the expectations over the $S+3$ list lengths. At some level every expected entropy is at most $(S+3)\log M/j_*\Le\xi/2$. Add $M\tau\log M=\xi/2$.
+\end{proof}
+\fi
+
+\section{Comparing two transitions after projection}\label{sec:sites-coarse}
+\ifoutline\else
+
+The recovery estimate used a sum over levels for each length of the list $A$. We now hold the level fixed and vary this length. When we add a random mark $y$, each transition with second input $[y]$ stays in one of the new sites. A large uncertainty in the output is therefore possible only when this addition has increased the uncertainty of a point inside its site. We use this relation to find a length at which the uncertainty in a transition cannot increase much on adding one or two further marks.
+
+% PP Pseudo-Proofs/2_alternating/14_exchange.md#2_alternating/14_exchange::def::coarse
+\begin{definition}\label{def:alternating-exchange-coarse}
+For $j<j_*$ and a list $A$ of length at most $S$, let $B$ consist of $\ell=1$ or $2$ independent fresh $\mu$-points. With $X,Y$ independent of $B$ and of each other, of law $p$, set
+\begin{equation*}
+    e_\ell(A)=
+    \mathbb E_{B,X,Y}d\big((\pi_B)_*K(X,Y;\cdot),
+               K_{A,B}(\pi_B X,\pi_B Y;\cdot)\big).
+\end{equation*}
+Here $K_{A,B}$ is the actual coarse site transition at $(A,B)$ on this level, and $(\pi_B)_*$ projects a distribution. Call a choice of $A,j$ \emph{good} if $|A|\Le S$ and
+\begin{equation*}
+    c_j(A)+e_1(A)+e_2(A)\Le\eta_0.
+\end{equation*}
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/14_exchange.md#2_alternating/14_exchange::lem::coarse
+\begin{lemma}\label{lem:alternating-exchange-coarse}
+If the hierarchy is completed without a growth choice, there is a good choice of $A,j$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Entropy as marks are added.} Use the level of Lemma~\ref{lem:alternating-exchange-recover}. For a length $s\Le S+3$ let $A$ consist of independent $\mu$-points. Define
+\begin{equation*}
+    f_s=H(x\mid A,[x]_A),\qquad
+    h_s=H(Z\mid A,X,Y),
+\end{equation*}
+where $x$ is another independent $\mu$-point and $X,Y$ are independent $p$-sites conditional on $A$, with $Z$ drawn from $K(X,Y;\cdot)$. The site laws and kernels here depend on $A$. We have $f_s\Le(s+1)\log D$ by the part sizes, and for $s\Le S+2$,
+\begin{equation*}
+    h_s\Le f_{s+1}-f_s.
+\end{equation*}
+Indeed, choose an actual representative $y$ of $Y$ independently of the transition given $A,X,Y$. Then $\pi_y Z=\pi_y X$ by Lemma~\ref{lem:alternating-partitions-transition}. Given $A,y$, the site $X$ has law $p$ and the transition to $Z$ is $M_y$ of \eqref{eq:sites-kernel}. By stationarity $Z$ also has law $p$ given $A,y$. Hence
+\begin{equation*}
+    h_s=H(Z\mid A,X,Y,y)
+       \Le H(Z\mid A,y,\pi_y Z)=f_{s+1}-f_s.
+\end{equation*}
+To see the last equality explicitly, put $Z_0=[x]_A$ for a fresh point $x$, independent of $A,y$. The pair $(Z_0,\pi_y Z_0)$ has the same conditional law as $(Z,\pi_y Z)$ given $A,y$. Also
+\begin{equation*}
+    H(x\mid A,y,\pi_y Z_0)=H(Z_0\mid A,y,\pi_y Z_0)+H(x\mid A,y,Z_0)=H(Z\mid A,y,\pi_y Z)+f_s.
+\end{equation*}
+The left side is $f_{s+1}$, since the marginal list $(A,y)$ consists of $s+1$ independent $\mu$-points.
+
+\textup{(2)}\enspace \emph{A plateau for two increments.} There is an $s\Le S$ with $h_{s+1},h_{s+2}\Le h_s+\xi$. Otherwise, starting at zero, take jumps of one or two that increase $h$ by more than $\xi$ until first exceeding $S$. This makes at least $(S+1)/2$ jumps, stopping by $S+2$. The sum of the terms $h_0,\ldots,h_{S+2}$ would be greater than $\xi(S+1)^2/8$.
+This exceeds $(S+4)\log D$ by the choice of $S$, contradicting the telescoping bound by $f_{S+3}$.
+
+\textup{(3)}\enspace \emph{Conditioning on coarse inputs.} For this $s$, use a fresh $B$ of length $\ell=1,2$. The conditional law of $\pi_B Z$ given $A,B,\pi_B X,\pi_B Y$ is exactly the coarse transition by Lemma~\ref{lem:alternating-partitions-transition}, of mean entropy $h_{s+\ell}$. Given instead $A,B,X,Y$ its conditional entropy is at least $h_s-\xi$.
+Indeed before projection the entropy is $h_s$ and the lost entropy is at most $\xi$ by Lemma~\ref{lem:alternating-exchange-recover} averaged over $A$, using the support of the transition from $X,Y$ as a list. This list is independent of $B$ and of size at most $M$, and $Z$ has marginal $p$ conditional on $A$.
+
+More explicitly, for the list $\cL$ of possible outputs we have
+\begin{equation*}
+    H(Z\mid A,B,X,Y,\pi_B Z)
+      \Le H(Z\mid A,B,\cL,\pi_B Z)\Le \mathbb E_A c_j(A)\Le\xi.
+\end{equation*}
+Subtracting this from $h_s=H(Z\mid A,B,X,Y)$ gives the desired lower bound.
+
+Write $P=(\pi_B)_*K(X,Y;\cdot)$ and $Q=K_{A,B}(\pi_B X,\pi_B Y;\cdot)$. Apply Lemma~\ref{lem:alternating-exchange-calculus} with fine information $(A,B,X,Y)$ and coarse information $(A,B,\pi_B X,\pi_B Y)$. This gives
+\begin{equation*}
+    \mathbb E D_{\mathrm{KL}}(P\Vert Q)= h_{s+\ell}-H(\pi_B Z\mid A,B,X,Y)\Le2\xi,
+    \qquad (\mathbb E_A e_\ell(A))^2=(\mathbb E d(P,Q))^2\Le\mathbb E d(P,Q)^2\Le\xi.
+\end{equation*}
+Therefore some actual list satisfies $c_j(A)+e_1(A)+e_2(A)\Le\xi+2\sqrt{\xi}<\eta_0$.
+\end{proof}
+\fi
+
+\section{Successive and independent draws}\label{sec:sites-exchange}
+\ifoutline\else
+
+Fix a good $A,j$ and recall the transition $M_y$ in \eqref{eq:sites-kernel}. For $y_1,y_2,y_3$ we can start from a site $X$ and make three successive moves. Or we can use each of the three transitions from $X$ separately. At level zero in the example on $\F_2^a$ the two computations would give, in additive notation,
+\begin{equation*}
+   X+Y_1+Y_2+Y_3,\qquad (X+Y_1,\ X+Y_2,\ X+Y_3),
+\end{equation*}
+where $Y_i=[y_i]$. Modulo the span of $Y_2,Y_3$, the first answer agrees with the first entry of the second answer, and there are two more such agreements.
+
+We compare the three projections jointly. At each step we will couple a draw from the current state to a draw from the original state. We include all the points $y_i$ in the conditioning before the first step. This argument will give both an exchange of two successive inputs and the independence estimate needed in Chapter~\ref{ch:operation}.
+
+% PP Pseudo-Proofs/2_alternating/14_exchange.md#2_alternating/14_exchange::lem::chain
+\Needspace{13\baselineskip}
+\begin{lemma}\label{lem:alternating-exchange-chain}
+For a good $A,j$, take $1\Le r\Le3$, independent $\mu$-points $y_1,\ldots,y_r$ and an independent site $X$ of law $p$. Let $\pi_{-i}$ be projection after adding all $y_k$ with $k\ne i$. On these inputs compare
+\begin{equation*}
+     W_0=X,\quad W_i\sim M_{y_i}(W_{i-1},\cdot),
+     \qquad U_i\sim M_{y_i}(X,\cdot)
+             \quad(1\Le i\Le r),
+\end{equation*}
+with fresh draws in the chain and conditionally independent draws $U_i$ in the second experiment. There is a coupling, using common inputs, such that
+\begin{equation*}
+  \Pr\bigl\{(\pi_{-i}W_r)_{i=1}^r\ne(\pi_{-i}U_i)_{i=1}^r\bigr\}
+            \Le 2(r-1)\eta_0.
+\end{equation*}
+This bounds the distance of the two joint laws including $X,y_1,\ldots,y_r$. The probability in the bound averages over these inputs.
+\end{lemma}
+
+\begin{proof}
+Sample the inputs first. Every move except the $i$-th is erased by $\pi_{-i}$, since that projection includes the mark for the move. Thus in the chain
+\begin{equation*}
+       \pi_{-i}W_{i-1}=\pi_{-i}X,\qquad
+       \pi_{-i}W_r=\pi_{-i}W_i.
+\end{equation*}
+Set $U_1=W_1$. For $i>1$, condition on all the inputs and all earlier draws in both experiments. By Lemma~\ref{lem:alternating-exchange-calculus} we can draw $W_i,U_i$ with the two specified laws so that their $\pi_{-i}$-images disagree with probability exactly the distance between the two projected transition laws. Each marginal at this step is the one prescribed even given the joint past. In particular the $U_i$ are independent given the inputs.
+
+Put $B=(y_k:k\ne i)$. Compare both projected transitions with
+\begin{equation*}
+          K_{A,B}(\pi_{-i}X,\pi_{-i}[y_i];\cdot).
+\end{equation*}
+This is the same transition for both, by the first projection equality. The mean cost of each comparison is $e_{r-1}(A)$. Indeed, given the points $y_1,\ldots,y_r$, the starting site $X$ has law $p$, and so does $W_{i-1}$ by stationarity of each earlier step. Thus, conditional on $B$, each of the pairs $(X,[y_i])$ and $(W_{i-1},[y_i])$ has law $p\otimes p$. The conditional distances just used depend only on $B$, the argument and $[y_i]$. Integrating over the whole history therefore gives the required mean distances.
+
+The probability of disagreement at any one step after the first is at most $2e_{r-1}(A)\Le2\eta_0$. The union bound and the second projection equality give the result.
+\end{proof}
+
+With two points $y,z$ the independent experiment has the same projected answers in either order if we keep their names. We can then recover the unprojected answer to either ordered experiment by using the other projection to give a list.
+
+% PP Pseudo-Proofs/2_alternating/14_exchange.md#2_alternating/14_exchange::lem::exchange
+\begin{lemma}\label{lem:alternating-exchange-exchange}
+Fix a good $A,j$. Let $X$ be of law $p$ and $y,z$ independent $\mu$-points, all independent. Starting with $X$, draw by $K$ with second inputs $[y]$ and then $[z]$, or with $[z]$ and then $[y]$.
+The two final laws, jointly with $X,y,z$, are within $6\eta_0$ in total variation.
+\end{lemma}
+
+\begin{proof}
+Write $W,W'$ for the endpoints in the orders $y,z$ and $z,y$. Let $U,V$ be independent draws from $M_y(X,\cdot),M_z(X,\cdot)$ given $X,y,z$. Retain $X,y,z$ and compare the following two pairs of projections.
+\begin{equation*}
+                     (\pi_y W,\pi_z W),\qquad
+                     (\pi_y W',\pi_z W').
+\end{equation*}
+By Lemma~\ref{lem:alternating-exchange-chain} each law is within $2\eta_0$ of the law of $(\pi_y V,\pi_z U)$, so they differ by at most $4\eta_0$.
+
+In both orders the endpoint has law $p$ conditional on $y,z$ by stationarity. It and the list consisting of its whole fiber under $\pi_z$ are therefore jointly independent of $y$. The list has size at most $M$ and is determined by $z$ and the second projection. Apply Lemma~\ref{lem:alternating-exchange-recover} to it with the fresh mark $y$. The same decoder from the two projections and $y,z$ recovers the endpoint except with probability at most $\eta_0$ in either experiment. These two errors and the distance of the projections give $6\eta_0$, including the retained inputs.
+\end{proof}
+\fi
+
+\section{Subtotals on a binary tree}\label{sec:alternating-patterns}
+\ifoutline\else
+
+A binary tree of transitions gives a random total for its leaf values. For three leaves $X_1,X_2,X_3$ we would like to assign values to all three pair subtotals in one experiment. Each tree in Figure~\ref{fig:subtotals} explicitly draws only one of them. We will predict the other two from the leaves and the total alone.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/subtotals}
+    \caption{Three orders of the leaves, with the intermediate gate shaded. The subscript $ij$ stands for the set $\{i,j\}$.}
+    \label{fig:subtotals}
+\end{figure}
+
+We use the joint decoding argument of \citet[Appendix~D]{HJSub26}. For symmetry in the positions we mix over trees before each prediction. Trees with up to four leaves suffice.
+
+% PP Pseudo-Proofs/2_alternating/15_patterns.md#2_alternating/15_patterns::def::tree
+\begin{definition}\label{def:alternating-patterns-tree}
+Use $A,j$ with $|A|\Le S$, $j<j_*$ in the completed hierarchy, with their site measure $p$ and transition $K$. The probability estimates in this section and the beginning of Chapter~\ref{ch:operation} assume a good $A,j$. All formulas defining the experiments, decoders and partial operations are available without this extra assumption. For a set $\Lambda$ of one to four distinct positions assign independent site labels of law $p$.
+Coincidences of their values are allowed. Use an ordered full binary tree with each position at one leaf, in any order. At each gate draw the output from $K$ on the two inputs in that order, with independent randomness per gate. Call the root value the \emph{total}.
+The children of a gate may themselves be whole subtrees. Write $Z_J$ for the actual \emph{subtotal} on any nonempty subset $J\subseteq\Lambda$ occurring as the leaves of a subtree. The leaves and total together will be called the \emph{data} of that tree draw. The leaf values are indexed by $\Lambda$. We do not include the choice of tree in the data.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/15_patterns.md#2_alternating/15_patterns::lem::trees
+\begin{lemma}\label{lem:alternating-patterns-trees}
+For a good choice the total has law $p$, and the data laws for any two trees on the same positions differ by at most $\eta_1$. For two trees containing the same subset $J$ as a subtree, the laws of the data together with $Z_J$ differ by at most $2\eta_1$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Changing one gate arrangement.} Every subtree has total of law $p$ by Lemma~\ref{lem:alternating-partitions-transition} and independent leaf sets give independent subtrees. Interchanging the inputs of one gate costs at most $\epsilon_0$ on the joint law of its inputs and output.
+For three independent inputs $X,Y,Z$, replacing $((X Y) Z)$ by $((X Z) Y)$ costs at most $6\eta_0$ by Lemma~\ref{lem:alternating-exchange-exchange}, after forgetting the extra representatives. Parentheses indicate transition draws.
+
+These comparisons retain the actual input labels. Thus for subtrees as inputs one may append the conditional laws of their interior leaves given these labels, identical in both experiments. Independent outside subtrees and all computations above the change then use common probability rules. This preserves the bound by Lemma~\ref{lem:alternating-exchange-calculus}.
+
+\textup{(2)}\enspace \emph{Reaching all trees.} The two moves give the following rotation.
+\begin{equation*}
+         ((X Y) Z)\longrightarrow ((Y X) Z)\longrightarrow
+              ((Y Z) X)\longrightarrow (X (Y Z)).
+\end{equation*}
+Rotations can make a single chain, for instance by shortening each left subtree at the root and proceeding on the remaining right subtree. To swap adjacent leaves, rotate until they are siblings, interchange them and undo the rotations.
+Hence these moves connect all ordered labeled trees. There are five ordered binary tree shapes on four leaves, two with a single leaf on the left, two with a single leaf on the right and one balanced. Thus there are at most $4!\cdot5=120$ such trees on a fixed set of at most four leaves. A path of at most $119$ single moves therefore suffices and the error is at most $119\cdot 6\eta_0<\eta_1$.
+
+\textup{(3)}\enspace \emph{A specified subtotal.} Change the tree within $J$ first, retaining its leaves and total. Next use $Z_J$ as one input to the upper tree and change the upper tree. Its law is $p$ and the conditional data inside $J$ can be retained as in the first step. Each change costs at most $\eta_1$.
+\end{proof}
+
+For a given $J$ we will predict the subtotal on $J$ even on trees which did not draw it. In computing the prediction we use only trees which do draw it. When two trees give different probabilities to the specified data, the more likely one will have more weight after conditioning.
+
+% PP Pseudo-Proofs/2_alternating/15_patterns.md#2_alternating/15_patterns::def::pattern
+\begin{definition}\label{def:alternating-patterns-pattern}
+For $J\subseteq\Lambda$ with $2\Le |J|<|\Lambda|$, choose uniformly among the ordered labeled trees having $J$ as a subtree, then run the tree experiment. For specified data $d$ of leaves and total, use the conditional distribution of its subtotal $Z_J$ given those data. Set $D_J(d)$ to the unique most probable value, or $\bot$ if the conditioning event is null or the maximum is tied.
+In particular the mixture of trees is taken \emph{before} conditioning on the data. For the whole set and the singletons read the total and leaves themselves.
+
+A \emph{pattern} on $\Lambda$ uses a uniformly chosen ordered labeled tree on $\Lambda$, draws its data, and assigns the deterministic labels
+\begin{equation*}
+           P_J=D_J(\text{data})
+    \qquad (\varnothing\ne J\subseteq\Lambda).
+\end{equation*}
+The decoder for each subset uses the specified restricted family of trees regardless of how the data were drawn. These rules are invariant under relabeling the sites by a map of the input and under any permutation of the leaf positions.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/15_patterns.md#2_alternating/15_patterns::lem::predict
+\begin{lemma}\label{lem:alternating-patterns-predict}
+For a good choice, on any actual tree containing $J$ the probability that $D_J$ differs from $Z_J$ is at most $\eta_2$.
+\end{lemma}
+
+\begin{proof}
+For singletons and the whole set the prediction is exact. Otherwise take a tree built first on $J$ and append the remaining leaves one at a time as second inputs. Give the outside leaves independent actual representatives conditional on their sites. Their list $B$ has at most three entries and consists unconditionally of independent $\mu$-points. Given the leaves in $J$, use the list of possible values of the subtotal on the chosen subtree.
+This list has size at most $M$ by Lemma~\ref{lem:alternating-partitions-transition}. The subtotal has marginal $p$ and both it and its list are independent of $B$. Each later gate preserves the projection $\pi_B$ on its running total. The data with $B$ therefore give the projection of the subtotal.
+
+Concretely, if the total is $W$, then $\pi_B W=\pi_B Z_J$. The decoder in Lemma~\ref{lem:alternating-exchange-recover} uses the candidate list, $B$ and $\pi_B W$, with error at most $\eta_0$. This is a randomized prediction from the data alone since the auxiliary representatives are sampled conditional only on their leaf sites, independently of the gate draws.
+The prediction rule, using the same possible-value list construction, has mean error at most $\eta_0+2\eta_1$ under the mixture of trees containing $J$ by Lemma~\ref{lem:alternating-patterns-trees}. A most probable value minimizes error, since conditional success of any randomized guess is at most the largest conditional atom.
+On a tie the minimum error is at least $1/2$, so returning $\bot$ at ties costs at most twice that minimum. On every actual tree containing $J$ transfer the bound back by the same lemma. The result is at most $2(\eta_0+2\eta_1)+2\eta_1<\eta_2$. 
+\end{proof}
+\fi
+
+\section{Combining patterns}\label{sec:sites-graft}
+\ifoutline\else
+
+Take four positions, grouped into the two blocks $\{1,2\}$ and $\{3,4\}$. We can construct a pattern within each block, then combine the two totals. This gives labels for the singletons, the two blocks and their union. We compare these labels jointly with those of a pattern on all four positions.
+
+% PP Pseudo-Proofs/2_alternating/15_patterns.md#2_alternating/15_patterns::def::graft
+\begin{definition}\label{def:alternating-patterns-graft}
+For a partition of $\Lambda$ into nonempty blocks take independent patterns on its blocks. On the block totals form another pattern using these totals as its input leaves, with fresh tree choices and gate draws. Its inputs are independent with law $p$. The resulting data consist of the original leaves and the last total.
+Labels are available within a single block from the lower patterns, and on unions of whole blocks from the upper pattern. The label of a whole block agrees under both rules. We call this the \emph{experiment on blocks}.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/15_patterns.md#2_alternating/15_patterns::lem::graft
+\begin{lemma}\label{lem:alternating-patterns-graft}
+For a good choice the experiment on blocks and a single pattern on all positions have joint laws within $\eta_3$ on their data and all the available labels at once. In particular, keeping a nonempty subset of the positions of a pattern and just the labels on those positions gives the ordinary pattern on those positions within $\eta_3$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{One available label.} Fix $J$ inside one block. For this comparison replace the tree in that block by one containing $J$. Its data law changes by at most $\eta_1$ by Lemma~\ref{lem:alternating-patterns-trees}. The decoded label within the block uses only those data, and the operations above the block depend on it only through its total.
+In this modified experiment the block label agrees with the actual subtotal with error at most $\eta_2$ by Lemma~\ref{lem:alternating-patterns-predict}. Every combined tree now contains $J$ as a subtree, so the global $D_J$ from the original leaves and the last total also agrees with that same subtotal with error at most $\eta_2$.
+Consequently the available label in the original experiment on blocks differs from that global decoder with probability at most $\eta_1+2\eta_2$.
+
+For a union of blocks make the change to the upper tree instead. The block totals are independent $p$-inputs and the conditional laws of the block interiors given their totals can be appended without increasing the distance. The same two decoder estimates apply to the upper and the combined tree. This gives the same bound.
+
+\textup{(2)}\enspace \emph{Common data.} The modified tree in the preceding argument can depend on $J$. The comparison it proves is an error bound for the same original experiment on blocks in every case. There are at most $15$ nonempty subsets. Replace all the available labels in that experiment by their global deterministic decoders on the \emph{same} data. The joint error is at most $15(\eta_1+2\eta_2)$ by the union bound. The original leaves and last total have the data law of a mixture of ordered labeled trees. It differs from the data law of a single pattern by at most $\eta_1$.
+Appending all deterministic decoders cannot increase the distance. The sum is less than $\eta_3$.
+
+For the marginal assertion take the retained set as one of the blocks and forget all labels except those within that block. Their block experiment is an ordinary pattern there.
+\end{proof}
+
+The bound here is joint for labels that can be computed within a block or on a union of whole blocks. In our example it says nothing directly about the label of $\{1,3\}$. In the next chapter we will need to compare several labels with one position in common. For these overlapping sets we will return to the projections of Lemma~\ref{lem:alternating-exchange-chain}.
+\fi

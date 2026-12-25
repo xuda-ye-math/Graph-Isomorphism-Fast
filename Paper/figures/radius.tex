@@ -1,0 +1,23 @@
+\begin{tikzpicture}[gi label,x=1cm,y=1cm,
+  state/.style={draw=Ink!58,rounded corners=2pt,fill=Ink!2,
+    minimum width=1.05cm,minimum height=.60cm},
+  along/.style={gi arrow,draw=Ink!80},
+  belowcount/.style={gi arrow,draw=Accent,densely dashed}]
+  \node[state,minimum width=1.84cm] (after) at (0,1.28) {$b_{\mathrm{after}}$};
+  \foreach \i in {1,2,3}{
+    \foreach \j in {0,1,2}{
+      \pgfmathtruncatemacro{\expo}{\i+\j}
+      \node[state] (p\i\j) at ({0.85+2.04*\i},{1.28*\j}) {$F^{\expo}$};
+    }
+    \node at ({0.85+2.04*\i},-.70) {$\nu=\i$};
+    \draw[belowcount] (p\i2)--(p\i1);
+    \draw[belowcount] (p\i1)--(p\i0);
+  }
+  \foreach \j in {0,1,2}{
+    \node[anchor=west] at (7.78,{1.28*\j}) {$u=\j$};
+    \draw[along] (p3\j)--(p2\j);
+    \draw[along] (p2\j)--(p1\j);
+    \draw[along] (p1\j)--(after);
+  }
+\end{tikzpicture}
+

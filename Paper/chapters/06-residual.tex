@@ -1,0 +1,416 @@
+\chapter{Residual subgroups and lists of cosets}\label{ch:residual}
+\ifoutline\else
+Definition~\ref{def:basics-model-compact} gives two size bounds for a group in $\mathfrak C(k;A,C)$. We may inspect a faithful permutation domain with at most $2^{Ak}$ points, but listing the group could take as many as $2^{Ck^2}$ steps. For instance $\GL_k(2)$ acts on $2^k$ vectors and has order $\prod_{i=0}^{k-1}(2^k-2^i)$. The elementary matrices adding one coordinate to another have at most $2^{2k}$ conjugates, by writing their differences from the identity as matrices of rank one. We can hope to work with such elements even when the whole group is too large.
+
+Following \citet[Appendix~B]{HJSub26}, we isolate a normal subgroup with all the large nonalternating factors and bound the sizes of conjugacy classes generating this subgroup. We track both $A$ and $C$ and the dependence on the cutoff. We also give a shorter argument for transferring large simple sections between groups with the same tuple orbits. It uses tuples of length $18$ in place of $36$.
+
+The last sections deal with the quotient left over after the large factors have been removed. An action of this quotient can involve a list of cosets, specified by their representatives, in a space of very large index. We give the algorithm of \citet[Appendix~A]{HJSub26} which compares the occupied cosets in time depending on the size of the list.
+\fi
+
+\section{The residual for a class of simple groups}\label{sec:basics-residual}
+\ifoutline\else
+
+We shall usually test a simple group by its order, except that we permit all alternating groups regardless of order. We start with the general definition, since we will also use other tests.
+
+% PP Pseudo-Proofs/1_basics/10_residual.md#1_basics/10_residual::def::cut
+\begin{definition}\label{def:basics-residual-cut}
+Let $G\in\mathfrak C(k;A,C)$ and $0<\theta\Le1$. For this chapter call a simple group \emph{high} if it is nonabelian, nonalternating and has log order $>\theta k^2$. All other simple groups are \emph{permitted}. A group is permitted if all its composition factors are. Put $D=2+A+C+\theta^{-1}$. In the assertions about this cutoff we assume $k\Ge D^{c_0}$ for a sufficiently large absolute exponent $c_0$.
+In a supplied cover of $G$ we use the specified faithful action of $G$ to measure its degree. In algorithmic statements require that the comparison with $\theta k^2$ be computable in polynomial time on the supplied orders. For example, for $\theta k^2=a/b$ with positive integers $a,b$ polynomially bounded in $k$, let $s$ be the bit length of the order $|T|$ of the simple group $T$ being tested. If $a\Ge bs$, the log order is below the cutoff. Otherwise $k\Le\theta k^2<s$ by the assumed floor, so comparing $|T|^b$ with $2^a$ uses only polynomially many bits in $s$.
+\end{definition}
+
+% PP Pseudo-Proofs/1_basics/10_residual.md#1_basics/10_residual::lem::least
+\begin{lemma}\label{lem:basics-residual-least}
+Fix any isomorphism-invariant test for permitted simple groups, including all abelian simple groups. Each finite group $G$ has a least normal subgroup $R(G)$ with permitted quotient, called its \emph{residual} for the test. It is characteristic, perfect, and has no nontrivial permitted quotient. Residuals map onto residuals of quotients. They are computable in polynomial time on permutation sections with a polynomial test on the simple factors.
+\end{lemma}
+
+\begin{proof}
+Permitted groups are closed under extensions, normal subgroups and quotients by concatenating composition series. They are closed also under subdirect products. For two factors, the kernel on one factor identifies with a normal subgroup of the other. Induct by adding factors. Thus the intersection of all the indicated normal subgroups has permitted quotient. It is characteristic. If $U$ were proper normal in $R(G)$ with permitted quotient, let $U_0$ be the intersection of the $G$-conjugates of $U$. Then $R(G)/U_0$ would be permitted by the subdirect product assertion and $G/U_0$ by the extension assertion, contradicting minimality. Taking the abelianization proves perfection.
+
+For a surjection $G\to H$, the preimage of $R(H)$ has permitted quotient, and $H$ modulo the image of $R(G)$ is a quotient of a permitted group. These two inclusions give equality.
+
+Compute by descending a chief series, starting with the residual of the trivial quotient. In one step write $\bar G$ for the new quotient group, $M$ for the chief layer and $L$ for the preimage of the old residual in $\bar G$. By the projection assertion the new residual $R$ satisfies $RM=L$. If $M$ is not permitted then its image in $\bar G/R$ is trivial. Indeed that image is a permitted normal subgroup and is either trivial or isomorphic to $M$ by minimal normality. Thus $M\Le R$ and $R=L$ in this case.
+
+Suppose $M$ is permitted and abelian. We have
+\begin{equation*}
+                  [L,M]=[RM,M]=[R,M]\Le R\cap M.
+\end{equation*}
+If the commutator is nontrivial then $M\Le R$ by minimal normality, giving $R=L$. If it is trivial then $M$ is central in $L$ and $L'=R'=R$ by perfection.
+
+For permitted nonabelian $M$ we need the \emph{outer} action.
+In this case $M$ is centerless and $C_L(M)\cap M=1$. If $C_L(M)M<L$, then $R$ cannot centralize $M$, so again $M\Le R$. If $C_L(M)M=L$, then $C_L(M)$ is normal in $\bar G$ with permitted quotient, since the extra factor is $M$. Thus $R\Le C_L(M)$. Since $RM=L$ and $C_L(M)$ intersects $M$ trivially, $R=C_L(M)$.
+
+Each step uses only series, products, commutators and centralizers from Proposition~\ref{thm:basics-groups-operations} and Lemma~\ref{lem:basics-groups-kernels}.
+\end{proof}
+
+For example, consider the test which permits every simple group except one nonabelian simple group $T$. In $\Aut(T)$ the residual is the inner group $T$. Indeed the outer group is solvable, and every normal subgroup with permitted quotient must contain $T$. In a perfect central cover of $T$ the residual is the whole cover. Its image must contain $T$, and a subgroup surjecting onto $T$ in this cover contains the derived group. Central layers may therefore be retained even though they are permitted.
+
+% PP Pseudo-Proofs/1_basics/10_residual.md#1_basics/10_residual::lem::large
+\begin{lemma}\label{lem:basics-residual-large}
+Suppose $G\in\mathfrak C(k;A,C)$ and use the cutoff of Definition~\ref{def:basics-residual-cut}. Write $R=R(G)$. Then $G/R$ has hereditary mixed width
+\begin{equation*}
+    O(\sqrt\theta\, k+\log(2+Ck)).
+\end{equation*}
+There are at most $C/\theta$ high composition factors. Each high simple section $T$ has a classical model of dimension $n$ over a matrix field of size $Q=p^f$, satisfying
+\begin{equation*}
+    n\log Q=O(Ak),\qquad
+    n=\Omega(\theta k/A),\qquad
+    \log Q=O(A^2/\theta),\qquad
+    \log\mu(T)\Ge \sqrt{\theta/128}\, k.
+\end{equation*}
+All homomorphisms from $R$ to a symmetric group of degree at most $(2+Ck^2)^4$ are trivial. For each high factor the defining prime is the same in all the indicated classical models.
+\end{lemma}
+
+\begin{proof}
+The test is effective by Proposition~\ref{thm:basics-groups-operations}. Alternating composition factors have degree $O(1+Ck^2)$ by order, and nonalternating nonabelian permitted factors have order at most $2^{\theta k^2}$. Apply Lemma~\ref{lem:basics-primitive-heredity}, using these bounds in the first two alternatives and taking the matrix parameter to be one. The number of high factors follows from log order additivity.
+
+A high section has a faithful action of degree at most $2^{Ak}$ by Proposition~\ref{thm:basics-groups-operations}. The order test in Lemma~\ref{lem:basics-classical-replacement} cannot stop there, as $\theta k^2>128Ak$ under the lower bound on $k$. We obtain $n\log Q\Le2Ak$ and $n^2\log Q>\theta k^2$. These give the dimension and field bounds. The minimum-index estimate follows from Lemma~\ref{lem:basics-classical-minimum}. That last estimate holds even for a high simple group which is just specified abstractly. For $k\Ge D^{c_0}$ the lower bound on $\mu(T)$ exceeds $(2+Ck^2)^4$. No such group can occur as a section on $(2+Ck^2)^4$ letters by the degree bound. Thus the image of any indicated homomorphism is permitted, and is trivial by Lemma~\ref{lem:basics-residual-least}.
+
+To see the intrinsic prime in these dimensions, a large classical group of characteristic $p$ has $p$-part of log order $\Omega(n^2\log Q)$ by upper unitriangular matrices on the first axes. As in Lemma~\ref{lem:basics-classical-minimum}, take $\SL_j(q_0)$ on $j=\Omega(n)$ axes with $q_0\Ge\sqrt Q$, using the paired action on their partners when present. Its upper unitriangular group has order $q_0^{j(j-1)/2}$ and meets the scalar group trivially. At any other prime $r$ its log $r$-part is at most $O(n\log Q)$ from $\GL_n(Q)$. For odd $r$ set $d=\operatorname{ord}_r(Q)$ and sum over multiples $di\Le n$.
+The contributions are $(v_r(Q^d-1)+v_r(i))\log r$ by the binomial expansion. Their sum is at most $n\log Q+(n/d)\log r/(r-1)$. At $r=2$, so that $Q$ is odd, we have $v_2(Q^{2i}-1)=v_2(Q^2-1)+v_2(i)$ since $Q^2\equiv1\bmod 8$. Each odd exponent contributes only $v_2(Q-1)\Le\log Q$. Thus only the defining prime can account for a fixed positive fraction of $\log|T|$ in the stated range.
+\end{proof}
+\fi
+
+\section{The groups for the different characteristics}\label{sec:residual-radical}
+\ifoutline\else
+
+We determine how the residual acts on its solvable radical. The absence of small permutation quotients is crucial. We will use it once on the list of simple factors and again on a list of simultaneous eigenspaces.
+
+% PP Pseudo-Proofs/1_basics/10_residual.md#1_basics/10_residual::lem::radical
+\begin{lemma}\label{lem:basics-residual-radical}
+Use the hypotheses of Lemma~\ref{lem:basics-residual-large}. For $R=R(G)$ let $F$ be its solvable radical, the largest solvable normal subgroup, and $P$ its Fitting subgroup, the largest nilpotent normal subgroup. Then $R/F$ is a direct product of high simple groups and
+\begin{equation*}
+    [R,F]\Le P.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The socle of $R/F$ is a product of nonabelian simple groups, with at most $Ck^2$ simple factors. Its centralizer is trivial since otherwise it contains a minimal normal subgroup and the socle has trivial center. The factor permutation is trivial by Lemma~\ref{lem:basics-residual-large}. The conjugation actions on the factors are inner because $R$ is perfect and the outer groups are solvable by Lemma~\ref{lem:basics-classical-outer}. Hence $R/F$ equals this socle. Each factor is a quotient of $R$ and must be high by Lemma~\ref{lem:basics-residual-least}.
+
+Take a chief series of $R$ passing through $F$. Its layers inside $F$ are elementary abelian. Consider an absolutely simple constituent $V$ of one such layer, in characteristic $r$. The layer becomes semisimple over the closure by splitting its finite endomorphism field, as in the proof of Lemma~\ref{lem:basics-linear-span}. Its dimension is at most $\log|G|\Le Ck^2$.
+For this argument use $R,F$ also for their images on $V$, so $R$ acts faithfully. Suppose $R$ fails to centralize $F$. Let $D_1$ be the last member of the derived series of $F$ not centralized by $R$. Such a last member exists since $F$ is solvable. Then $M=[R,D_1]\ne1$ satisfies
+\begin{equation*}
+    M'\Le D_1'\Le Z(R),\qquad M=[R,M].
+\end{equation*}
+For the second equality work modulo $[R,M]$. Each commutator with a fixed member of $D_1$ now gives a homomorphism from the perfect group to a central subgroup, hence vanishes.
+
+In particular $M$ is nilpotent of class at most two. Its Sylow $r$-subgroup is normal in $R$ and must act trivially by the fixed-vector argument. On $\End(V)$ the conjugation image of $M$ is abelian of order prime to $r$, since central elements act by scalars. Its simultaneous weight spaces are permuted by $R$.
+Their number is at most $(Ck^2)^2$, so each is invariant by Lemma~\ref{lem:basics-residual-large}. On each such space the action of $M$ is scalar, so $R$ commutes with that action on $\End(V)$. It follows that $[R,M]=M$ acts trivially by conjugation on $\End(V)$, so $M$ acts by scalars on $V$. But then $[R,M]=1$ in this faithful action, a contradiction.
+
+Returning to the original groups, $[R,F]$ centralizes every chief layer in $F$ and also the layers above $F$ since it lies inside $F$. Intersecting the series with this normal subgroup gives a central series there. Hence the subgroup lies in $P$ by Lemma~\ref{lem:basics-groups-kernels}.
+\end{proof}
+
+In particular $R/P$ is a perfect central cover of $R/F$. In the next argument we lift its commuting factors through $P$, grouping the factors of the same characteristic together. This grouping is intrinsic by the prime estimate of Lemma~\ref{lem:basics-residual-large}.
+
+% PP Pseudo-Proofs/1_basics/10_residual.md#1_basics/10_residual::lem::primes
+\begin{lemma}\label{lem:basics-residual-primes}
+Use $R,F,P$ of Lemma~\ref{lem:basics-residual-radical}. For each defining prime $p$ take the product of the simple factors of $R/F$ of characteristic $p$. Let $R_p$ be the stable derived group of its preimage in $R$. The $R_p$ are commuting perfect characteristic subgroups with product $R$. If $P_p=O_p(R_p)$, then $T_p=R_p/P_p$ is a perfect central cover of that defining-$p$ simple product, and $Z(T_p)$ has order prime to $p$.
+\end{lemma}
+
+\begin{proof}
+Each subgroup $R_p$ is characteristic in $R$ by Lemma~\ref{lem:basics-residual-large}. It still maps onto the indicated product by perfection of the latter. Thus the product of the $R_p$ projects onto $R/F$. Its quotient in $R$ is solvable and perfect, hence trivial. By Lemma~\ref{lem:basics-residual-radical}, $R/P$ is a perfect central cover of $R/F$.
+
+For $r\ne p$ let $U=O_r(R)$ and $V=U/\Phi(U)$, with $\Phi(U)=U'U^r$ the Frattini subgroup. Indeed a maximal subgroup of a finite $r$-group is normal of index $r$ by the normalizer condition, which follows by induction through the center. The formula follows by intersecting the hyperplanes of the elementary quotient. Every lift of a basis of $V$ generates $U$, since otherwise it lies in a maximal subgroup. Thus the automorphisms trivial on $V$ form an $r$-group by their free action on the set of basis lifts of $r$-power cardinality.
+
+The entire nilpotent group $P$ acts trivially on $V$, since $U$ acts by inner automorphisms and the other Sylow subgroups commute with it. The image of $R_p$ modulo its intersection with $P$ is a perfect central cover in characteristic $p$. In each factor the large special linear group on the first axes lifts by Lemma~\ref{lem:basics-cycles-covers}. It cannot act nontrivially on $V$, since a nontrivial action in characteristic $r$ requires at least $Q^{c n}-1$ dimensions for an absolute $c>0$ by the translation character argument of Lemma~\ref{lem:basics-classical-minimum}. The row translations normally generate this special linear group, by elementary matrices. The required dimension exceeds $Ck^2$ by Lemma~\ref{lem:basics-residual-large}.
+
+The lifted groups normally generate the perfect central cover. Indeed the normal closure surjects onto the simple product, so the remaining quotient is both an image of the center and perfect. Thus $R_p$ acts trivially on $V$ and by perfection also on $U$, by the automorphism kernel argument. This proves that $R_p$ centralizes every other Sylow subgroup of $P$.
+
+Different $R_p$ commute modulo $P$ by centrality of $F/P$ and perfection. For each prime $r$ at least one of a given pair centralizes $O_r(R)$. Fix an element of the other group. Write $y$ for that element and $\xi_r$ for the projection of $P$ to $O_r(R)$. For $a,b$ in the first group we have
+\begin{equation*}
+          \xi_r([ab,y])=\xi_r(a[b,y]a^{-1}[a,y])
+                        =\xi_r([b,y])\,\xi_r([a,y]).
+\end{equation*}
+Here $a$ centralizes $O_r(R)$ and preserves every Sylow subgroup of $P$. This gives an antihomomorphism from a perfect group to an $r$-group. The image is trivial. This holds at every $r$, proving commutation in $R$.
+
+Likewise, fixing $y\in R_p\cap F$ we have $[R_p,y]\Le P$ and all components of this commutator group away from $p$ are trivial by the same identity. Thus $[R_p,y]\Le R_p\cap O_p(R)\Le P_p$. Conversely $P_p$ lies in $F$ by characteristic normality and solvability. This gives the central cover $T_p$. It is a quotient over the simple product of the universal product of Lemma~\ref{lem:basics-cycles-covers}, whose center has order prime to $p$. The preimage of $Z(T_p)$ there is precisely that center since the simple product is centerless.
+\end{proof}
+
+At an odd defining prime the universal orthogonal cover might retain a central involution beyond the natural matrix group. We rule this out using two different actions. The action on a section of the normal $p$-subgroup permits us to lift such an involution centrally. The faithful permutation action then shows that the lift would have to fix every point.
+
+% PP Pseudo-Proofs/1_basics/10_residual.md#1_basics/10_residual::lem::natural
+\begin{lemma}\label{lem:basics-residual-natural}
+In the setting of Lemma~\ref{lem:basics-residual-primes}, the product of the natural perfect groups in characteristic $p$ maps onto $T_p$ over its simple product.
+\end{lemma}
+
+\begin{proof}
+Pull back to the product of universal perfect central covers, with its surjection onto $T_p$ by Lemma~\ref{lem:basics-cycles-covers}. Each factor admits the cycles of Definition~\ref{def:basics-cycles-cycles} with $a_i\Ge k/D^{O(1)}$ by Lemma~\ref{lem:basics-residual-large}. The only kernel to check is a spin involution in odd characteristic. Write $z$ for its image in $T_p$, and suppose $z\ne1$.
+
+The action of $R_p$ on $P_p/\Phi(P_p)$ factors through $T_p$ and this space has dimension at most $Ck^2$. The spin element acts trivially on this space. For a nonzero space apply Lemma~\ref{lem:basics-cycles-spin} to the action pulled back to the universal product, using a fixed polynomial in $D$ as the parameter there. Choose an involution $\hat z$ above $z$ in $R_p$ by taking a Sylow $2$-subgroup of the preimage of $\langle z\rangle$.
+It centralizes $P_p$, since its action lies in the $p$-group kernel on the Frattini quotient used in Lemma~\ref{lem:basics-residual-primes}. Thus it is the unique involution above $z$. Any other lift equals $\hat z u$ with $u\in P_p$, and $(\hat z u)^2=u^2$. The element $\hat z$ is central in $R_p$ by uniqueness.
+
+Take any point stabilizer $H$ of $R_p$ in the given faithful action. Its projection to $T_p$ has index at most $2^{Ak}$. Pull it back to the universal product, intersect with the given universal factor, and project to its natural group $C_i$. Neither intersection nor projection increases the index. By Lemma~\ref{lem:basics-classical-single-frame} the resulting subgroup contains a full supported perfect orthogonal group on a nondegenerate space of dimension at least
+\begin{equation*}
+    n_i-O\big(Ak/(n_i\log Q_i)\big)>10.
+\end{equation*}
+Indeed $Ak/(n_i^2\log Q_i)<A/(\theta k)$ is smaller than any required fixed constant under our polynomial restriction. This excludes the full-basis alternative. The pulled-back intersection contains the derived preimage of this supported group. Indeed choose lifts inside that intersection, and all further choices differ by the central kernel over $C_i$. Its commutators thus contain the entire derived group of the preimage. By Lemma~\ref{lem:basics-cycles-covers} this includes the spin involution. Consequently the image of $H$ in $T_p$ contains $z$.
+
+If $h\in H$ maps to $z$, its square lies in $P_p$. Thus $h^{|P_p|}$ is an involution over $z$, necessarily $\hat z$. This holds for every point, contradicting faithfulness. Hence the extra kernels vanish as claimed.
+\end{proof}
+\fi
+
+\section{Small conjugacy classes in the residual}\label{sec:residual-residual}
+\ifoutline\else
+
+We collect the structure assertions and make the choices that yield short conjugacy lists. A \emph{compact coordinate} is a group with the specified action in Definition~\ref{def:basics-model-compact}. A conjugacy class here is a class in that group. If the coordinate is itself given as an image of a larger group, we can choose a preimage of every listed element without listing its conjugates in the larger group.
+
+% PP Pseudo-Proofs/1_basics/10_residual.md#1_basics/10_residual::thm::residual
+\begin{proposition}\label{thm:basics-residual-residual}
+For a compact coordinate $G$ use Definition~\ref{def:basics-residual-cut} and take the least normal subgroup $R$ with permitted quotient. Then the following hold.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The quotient has hereditary mixed width $O(\sqrt\theta\, k+\log(2+Ck))$. Every nontrivial quotient of $R$ has a high composition factor. The high factors are the simple factors of $R$ modulo its solvable radical, with count at most $C/\theta$ and sizes as in Lemma~\ref{lem:basics-residual-large}.
+\item We have $R=\prod_p R_p$ with commuting perfect characteristic subgroups, without requiring directness. With $P_p=O_p(R_p)$, the perfect central cover $T_p=R_p/P_p$ of the high simple product at $p$ has center of order prime to $p$ and is covered by the corresponding natural product.
+\item For each $p$ the disjoint cycle families of Definition~\ref{def:basics-cycles-cycles} in that product lift simultaneously in $R_p$ as an elementary abelian group of the same exponent $\ell$, where $\ell=3$ for $p\ne3$ and $\ell=5$ for $p=3$. Each family has $a_i\Ge k/D^{O(1)}$ cycles. On every elementary abelian section of $P_p$ invariant under the lifted cycles each simultaneous weight has support at most two in total. If the section is invariant also under the normalizer in $R_p$ of the group of lifted cycles, the codimension of the fixed space of any one cycle in family $i$ is at most $2/a_i$ times the dimension of the section.
+\item For each $p$, every order-$\ell$ lift in $R_p$ of an individual cycle in these families has at most $2^{D^{O(1)}k}$ conjugates in $G$. The union of the $G$-classes of one cycle lift from each high factor generates $R$. The groups, charts, epimorphisms, selected lifts, conjugacy lists and centralizers of bounded tuples of these lifts can be computed in $2^{D^{O(1)}k}$ times a polynomial in the input. The computation includes preimages and representatives on a supplied cover.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The quotient.} Apply Lemma~\ref{lem:basics-residual-least}, Lemma~\ref{lem:basics-residual-large} and Lemma~\ref{lem:basics-residual-radical}. The only other factors of $G$ are permitted, since the radical is solvable and $G/R$ is permitted.
+
+\textup{(2)}\enspace \emph{Prime subgroups.} Apply Lemma~\ref{lem:basics-residual-primes} and Lemma~\ref{lem:basics-residual-natural}. The faithful small-degree action in the latter proof is the one on the original compact coordinate.
+
+\textup{(3)}\enspace \emph{Lifting the cycles.} Map the product of the cycle groups in characteristic $p$ into $T_p$. It is elementary abelian of prime exponent $\ell\ne p$ and injects into the simple product. A Sylow $\ell$-subgroup in its preimage in $R_p$ maps isomorphically onto it, since the kernel is a $p$-group. Use this subgroup for all the lifts.
+Every prescribed family permutation and inversion in Lemma~\ref{lem:basics-cycles-count} is induced by conjugation in $T_p$ and hence, after lifting, up to conjugacy of the Sylow subgroup in the preimage. The correcting conjugator can be chosen in $P_p$, since the preimage is the product of $P_p$ and the chosen Sylow subgroup. Indeed we may multiply a conjugator on the side of the chosen subgroup by an element of that subgroup to remove its image. This does not change the action induced on the cycle product, since that product is abelian. Thus these symmetries all occur in the actual normalizer.
+
+On each elementary abelian chief layer inside $P_p$ for the $R_p$-action use Lemma~\ref{lem:basics-cycles-count} with dimension at most $Ck^2$. The conjugation action factors through $T_p$, since the normal $p$-subgroup $P_p$ fixes every simple module in characteristic $p$. The dimension parameter of the cycle lemma can be chosen polynomial in $D$. A general invariant elementary section has an induced filtration by intersecting its numerator with the chief series and projecting to the section. The graded pieces are subquotients of these layers. The coprime cycle group acts semisimply, so no further characters occur. The same count on a normalizer-invariant section gives the moved fraction by symmetry.
+
+\textup{(4)}\enspace \emph{Conjugacy and computation.} Take a selected lift $s$ and write $t$ for its image in $T_p$. Write the portion of an $R_p$-chief series inside $P_p$ as $1=U_0<U_1<\cdots<U_m=P_p$. For a coset on a layer $U_j/U_{j-1}$ fixed by $s$, the action of $\langle s\rangle$ on its representatives has a fixed point since their number is a power of $p$ and $\ell\ne p$. Thus $C_{U_j}(s)$ maps onto the fixed space on that layer with kernel $C_{U_{j-1}}(s)$. By multiplication and \textup{(3)},
+\begin{equation*}
+    \log[P_p:C_{P_p}(s)]\Le (2/a_i)\log|P_p|
+              \Le 2Ck^2/a_i.
+\end{equation*}
+The conjugates of $t$ within $T_p$ are images of conjugates in the natural product. Only one component is used. There the difference of the cycle from the identity has rank at most $2(\ell-1)$ also after conjugation. Factoring a rank-$r$ difference as a product of an $n_i$-by-$r$ matrix and an $r$-by-$n_i$ matrix bounds the count by $Q_i^{O(n_i)}$.
+
+Since $R_p$ is characteristic, conjugation by $G$ acts on $T_p$. Automorphisms of $T_p$ inject into those of its quotient by the center, the simple product. An automorphism trivial on that product differs from identity by a central-valued homomorphism from a perfect group. Hence the number of these inner classes in the full $G$-orbit is at most the product of the simple outer orders times the factorial of the number of factors. Its logarithm is $D^{O(1)}\log(k+2)$ by Lemma~\ref{lem:basics-classical-outer}.
+
+Above a fixed conjugate of $t$ all order-$\ell$ lifts are $P_p$-conjugate, by Sylow conjugacy in the preimage of the cyclic group, with a unique element above the given generator in each Sylow subgroup. The $P_p$-orbit of each conjugate of $s$ has the same size since $P_p$ is normal in $G$. The projection count multiplied by the preceding centralizer index thus bounds the entire $G$-orbit. This count is made in $G$. It gives no assertion about the number of conjugates of an arbitrary further lift through a separate denominator.
+
+The group generated by the specified classes is normal in $R$ and surjective modulo $F$ because the images hit every pure factor nontrivially. Its quotient in $R$ is solvable and perfect, so trivial. Use Proposition~\ref{thm:basics-groups-operations} for all series and group computations and Lemma~\ref{lem:basics-classical-replacement} for the charts. For each map from a natural product compute the derived graph over the simple product as in Lemma~\ref{lem:basics-cycles-spin}, using the existence just proved. The required vector actions have degree at most $2^{O(Ak)}$ per factor.
+
+Construct simultaneous lifts by Sylow operations and traverse the actual conjugacy orbits with generator words. The orbit of a bounded tuple is bounded by the product of the corresponding orbit bounds. Use the stabilizer of the tuple for its centralizer. For quotient input evaluate on the faithful domain and return full preimages by the given homomorphism. This proves the stated bit bound.
+\end{proof}
+\fi
+
+\section{Transferring simple sections using ordered 18-tuples}\label{sec:residual-transfer}
+\ifoutline\else
+
+Let $P\Le H$ be groups of permutations of the same set $Z$. We may know that every move by $H$ on a short tuple is realized by some element of $P$, with that element allowed to depend on the tuple. We ask which simple sections of $H$ must then be sections of $P$.
+
+The transfer argument of \citet[Appendix~B]{HJSub26} uses a pair of triples to indicate one coordinate of a chief factor and a subgroup in it. Six such indications require $36$ letters. We can use six triples in total. By choosing the representatives of all six at once we can read the coordinate from the collection itself. We work directly with the kernel orbits of triples, so the argument also applies when their stabilizers in the simple factor are trivial.
+
+% PP Pseudo-Proofs/1_basics/10_residual.md#1_basics/10_residual::lem::transfer
+\begin{lemma}\label{lem:basics-residual-transfer}
+Suppose two permutation groups on a finite set $Z$ have the same orbits on $Z^{18}$, allowing repetitions. Then they have the same nonabelian simple section types $T$ with $\mu(T)>\mu_*$, for $\mu_*$ of Definition~\ref{def:basics-triples-factor}.
+
+In particular for $|Z|\Le2^{Ak}$ this holds for all simple section types of log order greater than $\theta k^2$ whenever $\theta k^2>\max\{Ak,\log(\mu_*!)\}$.
+\end{lemma}
+
+\Needspace{7\baselineskip}
+\begin{proof}
+First suppose $P\Le H$ have the stated equality of orbits. Consider a nonabelian chief factor of $H$ and write it as
+\begin{equation*}
+                A/B=\prod_{j\in I} T_j.
+\end{equation*}
+Let $B_j$ be the kernel in $A$ of the projection onto $T_j$. The group $H$ permutes the indices by conjugation, with $hB_j h^{-1}=B_{hj}$. Its normal subgroup $A$ fixes all indices. We show that if $\mu(T_i)>\mu_*$ then $T_i$ is a section of $P$.
+
+By Corollary~\ref{cor:basics-triples-single} the group $T_i=A/B_i$ has a nontrivial orbit $\Omega$ on the $B_i$-orbits of ordered triples from $Z$. It acts faithfully there by simplicity. The stabilizer $P_i$ of $i$ acts on the full set of $B_i$-orbits and normalizes the action of $T_i$. Let $J$ be the group induced on $\Omega$ by the set stabilizer of $\Omega$ in $P_i$. It normalizes $T_i$ on $\Omega$.
+
+We claim that $J$ and $JT_i$ have the same orbits on $\Omega^6$. First take a nonconstant tuple $(\omega_1,\ldots,\omega_6)$ there. Choose a triple $v_1\in\omega_1$. For each $\omega_a$ choose an element of $T_i$ sending $\omega_1$ to $\omega_a$ and lift it to $A$ with identity on all the other factors. Use the identity for $a=1$. Applying those lifts to $v_1$ gives triples $v_a$ such that
+\begin{equation}\label{eq:pin-factor}
+       B_i v_a=\omega_a,\qquad
+       B_j v_a=B_j v_1\quad(j\ne i,\ 1\Le a\Le6).
+\end{equation}
+Thus $i$ is the unique index for which the six orbit labels are not all equal.
+
+Lift any desired element of $T_i$ to $g\in A$. By equality of the ordered $18$-orbits, one $h\in P$ satisfies $hv_a=gv_a$ for all six triples. For the six triples $gv_a$ the unique index in \eqref{eq:pin-factor} is still $i$, since $g$ normalizes every $B_j$. For the six triples $hv_a$ it is $hi$. Consequently $hi=i$. Also $h$ sends $\Omega$ to a $T_i$-orbit meeting $\Omega$, hence to $\Omega$. Its induced element of $J$ realizes the desired move on the six points.
+
+For a constant tuple replace the last entry by another point of $\Omega$. Matching this new tuple matches the original point, hence the constant tuple too. We have proved the claim, since $J$ and $T_i$ generate $JT_i$.
+
+Take a maximal proper invariant partition of $\Omega$ for $JT_i$, allowing singletons. On the parts the larger group is primitive, and $T_i$ still has a faithful image, being simple and transitive with more than one part. The two induced groups have the same six-orbits by lifting representatives. The smaller is primitive too. Indeed it is transitive and has the same pair orbits by repetition, and every invariant equivalence relation is a union of pair orbits. By Lemma~\ref{lem:basics-primitive-closure} the induced groups have the same socle. The image of $T_i$ is simple and normal in the larger induced group. It belongs to that socle and therefore to the smaller induced group. This exhibits $T_i$ as a section of $P$.
+
+For two arbitrary groups with the same $18$-orbits let $H$ be the group they generate. Each common orbit is invariant under both, so $H$ has the same orbits. A nonabelian simple section $T$ of the first group is a section of a simple constituent $T_i$ of a chief factor of $H$. Indeed intersect a chief series with the numerator of the section and take images in $T$. At the step from $T$ to $1$ we have the required section of a chief factor. Projecting successively to its coordinates gives the assertion by Lemma~\ref{lem:basics-triples-projection}.
+
+A faithful permutation representation of $T_i$ of degree $\mu(T_i)$ witnesses a section isomorphic to $T$, so $\mu(T_i)\Ge\mu(T)$ by the same lemma. If $\mu(T)>\mu_*$ apply the first part with $P$ the second group and take the section $T$ again. Interchanging the two groups gives equality.
+
+Finally, $\mu(T)\Le\mu_*$ for a nonabelian simple group implies $|T|\Le\mu_*!$ by the least-index action. An abelian simple section has prime order at most $|Z|$. The two inequalities on the cutoff therefore give the last assertion.
+\end{proof}
+\fi
+
+\section{Occupied cosets and simultaneous conditions}\label{sec:basics-implicit}
+\ifoutline\else
+
+Consider the group generated by $b/2$ disjoint transpositions on $b$ letters, for even $b$. On subsets taking one letter from each pair it acts regularly. A list of $m$ of these subsets specifies a function with at most $m$ nonzero values on a domain of size $2^{b/2}$. Even for $m=2$ the domain could be much too large to write down.
+
+More generally, on a transitive domain with a point of stabilizer $L$ a label can be written as a coset $xL$. We shall compare lists using just the cosets which occur. At intermediate steps we will also need to test many conditions at once on a prescribed set of positions.
+
+% PP Pseudo-Proofs/1_basics/11_implicit.md#1_basics/11_implicit::def::data
+\begin{definition}\label{def:basics-implicit-data}
+Let $H\Le\Sym(\Omega)$ be given on $b=|\Omega|$ points and $N\trianglelefteq H$. Each type $i$ specifies $N\Le L_i\Le H$. A \emph{label} is $(i,xL_i)$ with $x\in H$. The group $H$ acts by left multiplication on the second entry. A list gives positive multiplicities in binary on the \emph{occupied} labels, and zero elsewhere. We add multiplicities at equal labels before using the list. Allowed maps are in a supplied coset $\tau J$ with $\tau\in H$ and $J\Le H$.
+
+A \emph{positioned table} has an explicit action on tags and one object per tag on each side. For all pairs of these occurrences, on either or both sides, we have complete map cosets in $H$, possibly empty. A map in a pair coset carries the corresponding tags. The map sets contain the identities at the individual objects and respect inverses and composition, as in Definition~\ref{def:basics-model-transport}. The denominator $N$ fixes all tags and belongs to every object's automorphism group. The problem is to impose all the pair requirements simultaneously on the actual tag moves of one allowed element.
+\end{definition}
+
+First we justify the use of an algorithm on $H/N$ even when a small faithful permutation domain has only been specified for $H$.
+
+% PP Pseudo-Proofs/1_basics/11_implicit.md#1_basics/11_implicit::lem::denominator
+\begin{lemma}\label{lem:basics-implicit-denominator}
+Both problems reduce to the case $N=1$ with an acting group on the same faithful domain, by polynomial operations. When $H/N$ has mixed width $h$, the resulting group has that width bound. The reduction also works for an indicated class of groups closed under extensions by nilpotent kernels.
+\end{lemma}
+
+\begin{proof}
+Take a supplement $D\Le H$ as in Lemma~\ref{lem:basics-groups-supplement}. Thus $DN=H$ and $D\cap N$ is nilpotent. By Lemma~\ref{lem:basics-primitive-heredity} the width assertion follows. The original $H$-actions on the labels and the tags factor through $H/N$. Indeed $N$ is normal and lies in each $L_i$, and fixes every tag by assumption. Each nonempty object map coset is a union of $N$-cosets since $N$ lies in every object stabilizer. For lists the cosets $xL_i$ have representatives in $D$, obtained by lifting $xN$ through $D$. The new subgroups are $D\cap L_i$, obtained by lifting the generators of $L_i/N$ and including $D\cap N$.
+
+For tables replace each nonempty map coset by its intersection with $D$, likewise using the quotient and the full inverse image. For the allowance lift $\tau N$ and use the preimage in $D$ of $JN/N$. This need not be $D\cap J$. For example take $H=C_2\times C_2$, $N$ the second factor, $D$ the first and $J$ the diagonal. Then $JN/N=H/N$, so the new group is $D$ even though $D\cap J=1$.
+
+After comparing in $D$, project the answer to $H/N$. Pull it back inside the original allowance. For the source group this means using $J\to JN/N$, with kernel $J\cap N$, and for the target group the corresponding conjugate. For a cross witness with image $zN$, lift $\tau^{-1}zN$ in $J$ and multiply on the left by $\tau$. All steps use Proposition~\ref{thm:basics-groups-operations} for actual quotient maps. No arbitrary coset intersections were required.
+\end{proof}
+
+For a positioned table the image of each tag determines the comparison to be imposed there. We now encode these conditions as equality of two permutations on a product domain.
+
+% PP Pseudo-Proofs/1_basics/11_implicit.md#1_basics/11_implicit::lem::diagonal
+\begin{lemma}\label{lem:basics-implicit-diagonal}
+Suppose the structural groups belong to an isomorphism-invariant class closed under sections, direct products and extensions and containing nilpotent groups. A positioned table with $H/N$ in this class reduces to polynomially many ordinary string comparisons in the class, on domains of size polynomial in $b+m+2$ for $m$ tags, with polynomial additional work. At mixed width $h$ the time is
+\begin{equation*}
+    (b+m+2)^{O(h)}\poly(\text{input length}).
+\end{equation*}
+The same reduction, using just the two copies of a common domain, applies to the intersection of two permutation cosets when their groups are in the class.
+\end{lemma}
+
+\begin{proof}
+For coset intersection take the independent product of the two groups and use the relation of equality on the two faithful copies of the common domain. Preservation by a pair of maps says precisely that their permutations are equal. Use the given offsets to pull back the target relation. Take the preimage on the product and project to one coordinate. For two permutations $g_1,g_2$ of $\Omega$ we used precisely the condition
+\begin{equation*}
+       (g_1,g_2)\{(v,v):v\in\Omega\}=\{(v,v):v\in\Omega\}.
+\end{equation*}
+The comparison of the two indicators of this relation, after the offsets, is an ordinary string comparison under the product group.
+
+For a table apply Lemma~\ref{lem:basics-implicit-denominator} first. Put two objects in the same class when a map between them exists. This is an equivalence relation on the occurrences on both sides. In each class choose a reference object with group $U$ and maps $t_y$ from it to every occurrence. Thus the maps from $y$ to $z$ are exactly $t_z U t_y^{-1}$ by Proposition~\ref{thm:basics-model-answer}. First match the classes as colors of the tags. If this fails, no simultaneous map is possible. Otherwise pull back the target by the resulting witness, multiplying the target reference maps on the left by its inverse and reindexing the tags. The remaining group $J_0$ permutes the tags preserving their classes. Pad the faithful domain with a fixed point if empty.
+
+Let $I$ be the set of tags. On $I\times\Omega$ consider the two groups of maps
+\begin{equation*}
+    (y,v)\longmapsto (g y,g v) \quad (g\in J_0),
+    \qquad (y,v)\longmapsto (\sigma y,u_y v) \quad (\sigma\in J_0^I,\ u_y\in U_{\operatorname{class}(y)}).
+\end{equation*}
+Here $J_0^I$ denotes the permutation image on tags, and the $u_y$ in the second action vary independently. Both groups are in the class by closure. For the second one use the extension by the product of the reference groups, with permutation of equal types. Call the two displayed groups $D_1$ and $D_2$. For a side $Z\in\{X,Y\}$ use the reference maps $t_y^Z$ to define $T_Z(y,v)=(y,t_y^Z v)$. Find the intersection
+\begin{equation*}
+        D_1\cap T_Y D_2 T_X^{-1}.
+\end{equation*}
+This is an intersection of two cosets, since the second set is the left translate of $T_XD_2T_X^{-1}$ by $T_Y T_X^{-1}$.
+
+A common map first forces $\sigma y=g y$ for every $y$. On the copy of $\Omega$ belonging to $y$ it then requires
+\begin{equation*}
+                  g=t_{g y}^Y u_y (t_y^X)^{-1}.
+\end{equation*}
+Since the action on $\Omega$ is faithful, these are exactly the required tests. All copies must be retained even for $U=1$. Project back using the map from $J_0$ with its whole kernel, including the empty tag case, and restore the earlier witnesses and denominator. At mixed width take the class with the given triple of bounds. For two cosets with separate width bounds $h$, first take the coordinatewise maxima as in Lemma~\ref{lem:basics-linear-sparse}, at width at most $2h$. Apply Theorem~\ref{thm:basics-mixed-strings} to the indicated comparisons. Generator lengths can be compressed on the displayed faithful actions by Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+\fi
+
+\section{Refining a coset through one chief factor}\label{sec:residual-refinement}
+\ifoutline\else
+
+We will use a chain $H=C_0>C_1>\cdots>C_s=L$ for each type $L=L_i$. The coset of $L$ determines one coset at each earlier level. The point of the chain is that a step can be understood on a single chief factor, even when $L$ has very large index.
+
+% PP Pseudo-Proofs/1_basics/11_implicit.md#1_basics/11_implicit::def::refinement
+\begin{definition}\label{def:basics-implicit-refinement}
+Fix $L=L_i$ and $N=1$. Starting at $C=H$, keep $L\Le C$. When $L<C$, choose consecutive $D>E$ in a $C$-chief series with $LD=C$ and $LE<C$. These terms exist since the products with $L$ decrease from $LC=C$ to $L1=L<C$. Set
+\begin{equation*}
+    S=D/E,\qquad K=(L\cap D)E/E<S.
+\end{equation*}
+Indeed equality in the latter inclusion would give $D\Le LE$. The group $L$ normalizes both $D$ and $E$, so its action by conjugation on $S$ preserves $K$. Given an $L$-invariant $P$ with $K\Le P<S$, let $D_P$ be its preimage in $D$ and put $C'=D_P L$. This is a subgroup and $L\Le C'<C$ since $C'\cap D=D_P$.
+
+A \emph{prefix} at this level is a left coset $aC$. Its \emph{children} are the left cosets of $C'$ in $aC$.
+\end{definition}
+
+Choose one representative of each occupied prefix. Lifting $x\in S$ to $\hat x\in D$, we have a bijection
+\begin{equation*}
+                 S/P\longrightarrow \{cC':c\in aC\},
+                 \qquad xP\longmapsto a\hat x C'.
+\end{equation*}
+Indeed $C=DL$ and $D\cap C'=D_P$. Here $S/P$ denotes a set of left cosets, with no normality assumed. If $g a C=a'C$ use
+\begin{equation*}
+    (a')^{-1}g a=d l,\qquad d\in D,\ l\in L.
+\end{equation*}
+The induced map on its children is
+\begin{equation}\label{eq:child-transition}
+    xP\longmapsto \bar d\,\alpha_l(x)P ,
+    \qquad \alpha_l(x)=lxl^{-1}\text{ on }D/E.
+\end{equation}
+Two decompositions change the representative on the right by an element of $K$. Indeed if $l'=u l$, $d'=d u^{-1}$ with $u\in L\cap D$, then $\bar d'\alpha_{l'}(x)=\bar d\alpha_l(x)\bar u^{-1}$. To compute the decomposition lift in $L$ the image of $(a')^{-1}ga$ in $C/D$ and remove this lift on the right. Use Proposition~\ref{thm:basics-groups-operations} for these operations. The transitions compose as maps of actual cosets.
+
+When $S$ is elementary abelian the action on the children is affine. For a nonabelian layer we give a way to identify a child by symbols of several kinds. In particular a diagonal condition on two simple factors can be recorded without choosing independent maps on the two factors.
+
+% PP Pseudo-Proofs/1_basics/11_implicit.md#1_basics/11_implicit::lem::nonabelian
+\begin{lemma}\label{lem:basics-implicit-nonabelian}
+In Definition~\ref{def:basics-implicit-refinement} suppose $H$ has mixed width $h$ and $S$ is a product of isomorphic nonabelian simple groups $T_j$. We can choose $P$ as follows. Given representatives of a prefix and one child, we can encode that child by a list of symbols indexed by tags with explicit transported action. The list identifies the child.
+\begin{itemize}[leftmargin=1.8em]
+\item For large alternating $T_j$ each list uses graphs on domains of size polynomial in $b+2$ with explicit actions on these domains.
+\item In the remaining cases a tag uses a finite set of symbols on which the action of its stabilizer has order $(b+2)^{O(h)}$. Its entire local image can be traversed at this cost times a polynomial in the descriptions.
+\end{itemize}
+Tag counts per prefix are polynomial in $b+2$, and all graph domain degrees are bounded by an absolute power of $b+2$. Choosing $P$ and encoding one supplied child take $(b+2)^{O(h)}$ times a polynomial in the input.
+\end{lemma}
+
+\begin{proof}
+The full projections of $K$ split off as a product of diagonals on disjoint strips of coordinates by Lemma~\ref{lem:basics-triples-projection}. In a strip write $\varphi_{ij}:T_i\to T_j$ for the identification. On every other coordinate write $U_j<T_j$ for the projection. Keep the diagonal strips, and take the independent product of the $U_j$ on the other coordinates, with one possible enlargement described below. This subgroup contains $K$ and is proper before the enlargement. In the absence of proper coordinates at least one strip has size at least two since $K<S$.
+
+For $T_j=\Alt(q)$ with $q\Ge24$ take the natural action given by Lemma~\ref{lem:basics-classical-alternating}. For every proper coordinate enlarge $U_j$ to $U_j^+\Le T_j$ fixing every orbit of $U_j$ on the ordered six-tuples of natural letters setwise. The enlargement is proper, since otherwise $U_j$ would be six-transitive, contrary to Lemma~\ref{lem:basics-primitive-closure}. It is computable by Theorem~\ref{thm:basics-mixed-strings} applied to the orbit coloring under $T_j$. This group has the given width bound by inheritance, and $q\Le b$ by order and Proposition~\ref{thm:basics-groups-operations}. Isomorphisms between the natural alternating groups are transported bijections on their letters, so this enlargement is equivariant.
+
+The choices of strips and proper factors are invariant as a system under $L$, which normalizes $K$. Indeed conjugation permutes the simple factors and transports all projections and all pair identifications. Thus the chosen product $P$ is $L$-invariant. Simple factors, pure projections and the strip identifications are computable by Proposition~\ref{thm:basics-groups-operations}. For example pair projection of a subdirect pair is either full or the graph of the link isomorphism, detectable by order and recovered by lifts. For the transport of a link compute images of its generators in the actual quotient.
+
+\emph{The symbols.} For a proper coordinate take $x_j U_j$ or $x_j U_j^+$ as needed. For ordered pairs $i,j$ in a strip use
+\begin{equation*}
+    x_j\varphi_{ij}(x_i)^{-1}.
+\end{equation*}
+Attach the prefix and coordinate or ordered pair as the tag. Equal symbols for representatives $x,y$ mean that $x^{-1}y\in P$. In a strip the equality $y_j\varphi_{ij}(y_i)^{-1}=x_j\varphi_{ij}(x_i)^{-1}$ gives $x_j^{-1}y_j=\varphi_{ij}(x_i^{-1}y_i)$, the required identification in all the coordinates. Conversely right multiplication by $P$ preserves all symbols.
+
+In \eqref{eq:child-transition} write $\bar d=(d_j)_j$ and let $\alpha_j:T_j\to T_{j'}$ be the isomorphism induced by $l$. Then $x'_{j'}=d_{j'}\alpha_j(x_j)$. On a strip symbol $v$ it acts by
+\begin{equation*}
+    v\longmapsto d_{j'}\alpha_j(v)
+                  \varphi_{i'j'}(d_{i'})^{-1},
+\end{equation*}
+using the fact that $\alpha$ transports the links. For a proper coordinate the rule is left multiplication after an automorphism on the coset set. Thus in the nonalternating or bounded case at most $|\Aut(T_j)|\,|T_j|^2$ local permutations are possible for a fixed tag. One has $\log |T_j|=O(h\log(b+2))$ by Lemma~\ref{lem:basics-primitive-classical-size} or bounded order. Use Lemma~\ref{lem:basics-classical-outer} and traverse the action on the full local alphabet of size at most $|T_j|$, by explicit permutations and actual lifts. The local action is well-defined since the underlying child action is genuine and every possible symbol of a fixed tag occurs for some child. This costs the asserted bound with an absolute exponent.
+
+\emph{Graphs in the alternating case.} Write $\sigma_j$ for the letter bijection giving $\alpha_j$ and put $\tau_j=d_{j'}\sigma_j$. Then $x'_{j'}=\tau_j x_j\sigma_j^{-1}$. Let $\delta_{ij}$ be the letter bijection giving $\varphi_{ij}$. Use as a pair symbol the graph of the bijection $x_j\delta_{ij}x_i^{-1}$ between the two sets of letters. The equality $\delta_{i'j'}=\sigma_j\delta_{ij}\sigma_i^{-1}$ makes this graph transport by $\tau_i,\tau_j$ on the two arguments. Composing the bijection with $\delta_{ij}^{-1}$ on the right recovers the earlier group element $x_j\varphi_{ij}(x_i)^{-1}$.
+
+For a proper coordinate use the graph on six-tuples and their orbit names given by
+\begin{equation*}
+    v\longmapsto \operatorname{Orb}_{U_j}(x_j^{-1}v).
+\end{equation*}
+This identifies $x_jU_j^+$ by definition. Tuple positions move by $\tau_j$, orbit names by $\sigma_j$, because $(x_{j^\prime}^\prime)^{-1}\tau_j v=\sigma_j x_j^{-1}v$ with letter permutations acting on tuples entry by entry. Changing the decomposition by $u\in L\cap D$ fixes $\tau_j$ and changes $\sigma_j$ by a left element of the target proper projection on these names. Such an element fixes the names. The same change on strips preserves the link and does not change the transported graph domain. These formulas therefore give actual actions, with composition following from multiplication of decompositions. All domain sizes are polynomial since only fixed powers of $q$ occur.
+\end{proof}
+\fi
+
+\section{Comparing the lists}\label{sec:residual-implicit}
+\ifoutline\else
+
+For any node $aC$ in the refinement chain, the sum of the multiplicities at its descendant leaves gives the multiplicity of its prefix. A positive prefix has at least one occupied descendant. At any one level we therefore have at most $m$ positive prefixes if the original list has at most $m$ occupied labels. We can afford to keep a row for each of them.
+
+% PP Pseudo-Proofs/1_basics/11_implicit.md#1_basics/11_implicit::thm::implicit
+\begin{proposition}\label{thm:basics-implicit-implicit}
+In Definition~\ref{def:basics-implicit-data} suppose $H/N$ has mixed width $h$. Complete comparison in $\tau J$ of lists with at most $m$ occupied labels on each side takes deterministic time
+\begin{equation*}
+    (b+m+2)^{O(h)}\poly(\text{input length}).
+\end{equation*}
+This includes comparison of two multisets of objects with complete pair map cosets having $N$ in every object stabilizer. When the physical positions must be transported, include them in the pair map conditions.
+\end{proposition}
+
+\begin{proof}
+Use Lemma~\ref{lem:basics-implicit-denominator} so the whole $H$ now has mixed width $h$. For objects choose one reference $r$ in each connected class and reference maps $t_y:r\to y$. The label $t_y U_r$ with $U_r$ the entire reference group is carried to $t_z U_r$ exactly by maps in $t_z U_r t_y^{-1}$. Thus weights on these typed labels express precisely the object problem. Process the types in succession, imposing each exact answer inside the coset returned for the preceding types. Failure for any type implies failure for the whole comparison.
+
+\emph{The chain.} For the subgroup $L$ of the current type use Definition~\ref{def:basics-implicit-refinement} repeatedly, with the choice of $P$ in Lemma~\ref{lem:basics-implicit-nonabelian} for a nonabelian layer and $P=0$ in an elementary abelian layer. In the latter case $K$ is zero. Indeed $L$ preserves $K$ and $D$ acts trivially on $S$, so $K$ is $C$-invariant and proper in the minimal normal section. Each strict descent preserves $L$. Each descent at least halves the order. After at most $\log|H|$ steps the chain ends at $L$. Choose the chain inside the original ambient group, independently of all later restrictions of the allowed set.
+
+At each level aggregate weights by membership tests and addition on the supplied occupied list. For example, $aC=a^\prime C$ is the test $a^{-1}a^\prime\in C$. Begin by checking the totals. At a given level assume we have aligned all occupied prefixes $aC$ with these weights. Positivity means both occupied sets are identified by this match. Pull the target back by the actual representative. The current subgroup acts on the common prefix set, so the transitions in \eqref{eq:child-transition} give genuine actions above these prefixes.
+
+\emph{Elementary layer.} There is one vector in $S$ per child, on which a prefix move acts by an affine transformation. At any fixed prefix the conjugated tag stabilizer is a subgroup of $C$ and the linear part on $S$ is its actual chief action, since $D$ acts trivially by conjugation there. Compute the pair map cosets of the weighted lists above two prefixes as follows. First find one permitted map of these tags or return empty.
+After pulling back by this map use Lemma~\ref{lem:basics-linear-sparse} for the prefix stabilizer. The ambient group of that lemma is $C$ with chief factor $D/E$. For a prefix $aC$ we use the stabilizer conjugated into $C$ by $a^{-1}$. The child action in \eqref{eq:child-transition} has translation $\bar d$ and linear part given by conjugation on $D/E$. Restore the tag map. Compute these answers for all tag pairs on both sides and between them. Impose them by Lemma~\ref{lem:basics-implicit-diagonal}. This aligns the weighted children since their single coordinate already identifies them.
+
+\emph{Nonabelian layer.} Use the symbols of Lemma~\ref{lem:basics-implicit-nonabelian}. In the enumerated case first align the marginals of the weighted symbols at every tag. Obtain a pair table by first trying tag transport and then enumerating the local image of the stabilizer of the tag on its symbol alphabet. For each successful permutation retain its lift and the full pointwise kernel on the alphabet.
+The legal permutations give the exact pair coset by Proposition~\ref{thm:basics-model-answer}. They act on the original permutation cover. Compress there, and apply Lemma~\ref{lem:basics-implicit-diagonal} to impose all the marginals. The resulting coset identifies the occupied symbol sets at corresponding tags, since all their multiplicities are positive. They have size at most $m$ per tag. In the graph case keep the tagged polynomial-size graph domains directly.
+
+Now use one row per occupied child, giving its multiplicity as a row color. Add an explicit prefix indicator and encode each symbol either by its indicator on the occupied set at that tag or by its graph. Leave the columns of other prefixes blank, using a special color. All columns are transported by the actual remaining group. If the row counts of some color differ, reject the cross-comparison. Otherwise choose a bijection within colors and allow the full symmetric group on each row color class.
+Use Proposition~\ref{thm:basics-mixed-rectangle}. Matching rows in full imposes all the symbols of one and the same child, hence identifies the child by Lemma~\ref{lem:basics-implicit-nonabelian}. The projected answer is exactly the weighted-list answer for this level, including the whole kernel on unused labels. At $C=L$ this compares the original labels.
+
+\emph{Cost.} The number of types, levels, tags and pair computations is polynomial in $b+m+2$ apart from input reading. At every fixed level the domain of the final rectangle and those of the diagonal tests have size polynomial in $b+m+2$. The larger traversals of cost $(b+2)^{O(h)}$ are performed only for local comparisons.
+Their full alphabets are removed before the width-dependent tests, which would otherwise raise an already expanded size to a power proportional to $h$ one more time. Repeated levels act on the original domains with compressed generators and multiplicities no longer than the bit length of the total weight. Thus costs add over the levels, with the stated uniform bound. For an empty list the total weight test already decides the comparison. Return both homogeneous comparisons if the cross fails.
+\end{proof}
+
+This finishes the preliminary group algorithms. In Part~\ref{part:alternating} we return to a graph. As in Chapter~\ref{ch:width} we will test small sets of letters of an alternating section. Several such tests must now be carried out together. We begin by deriving their parameters and describing the actions on which they are made.
+\fi

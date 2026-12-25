@@ -1,0 +1,375 @@
+\chapter{Actions, lifts and the size of a comparison}\label{ch:actions}
+\ifoutline\else
+Suppose we have matched the vertices in one part of a graph. Which permutations of these vertices will still be possible after the remaining parts have been compared? A single match can tell us too little. In the ring of Chapter~\ref{ch:intro} one choice for the first column may determine all the others, even when each of them, taken separately, admits either choice.
+
+Here we describe the answer we keep at each comparison. It includes generators for the choices remaining on the original sets. We also give the group algorithms used to pass from one action to another and an estimate for the cost of searching for the image of a label. Most of the calculations in this chapter are polynomial in the size of an explicit description. The last two sections illustrate why we need to specify which sets that description includes.
+\fi
+
+\section{Allowed maps and their restrictions}\label{sec:basics-model}
+\ifoutline\else
+
+All groups are finite. As in Chapter~\ref{ch:intro}, maps act on the left, so $ba$ applies $a$ first. For an action written on the right as $i^g$ we take $g i=i^{g^{-1}}$. A solution written as $Hz$ in the right action then reads $z^{-1}H$ in the left action. We use this convention when drawing on \citet{YeChuLin}. We follow \citet[Section~3]{HJSub26} in combining answers and retaining the original action. The minimal supplement, the kernel of an action by automorphisms and the search on occupied labels below follow their Appendix~A.
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::def::cover
+\begin{definition}\label{def:basics-model-cover}
+A permutation group $U$ on a finite set is given by generators. We represent a \emph{section} by $U/N$, where $N\triangleleft U$ is also given by generators. We allow equality in $N\triangleleft U$. We call $U$ the \emph{cover} and $N$ the \emph{denominator}. A subgroup of the section is given by its full preimage in $U$.
+
+An action or homomorphism is specified by images of the generators. We assume that these images induce the indicated map, in particular that a homomorphism on a section kills the denominator. The \emph{image} of an action is the group of permutations actually induced. A \emph{lift} of an image element is a preimage in the specified group. It can be given as a permutation or by a straight-line program, a sequence of products and inversions starting with the original generators.
+\end{definition}
+
+For several actions of $U$ we say that a tuple of maps is \emph{attained} if it is the image of a single element of $U$. For example, let $U=\langle (1\,2)(3\,4)\rangle$ act on the pairs $\{1,2\}$ and $\{3,4\}$. Both permutations of each pair occur. The joint image has order two. The permutation interchanging the first pair and fixing the second pointwise has no lift.
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::def::transport
+\begin{definition}\label{def:basics-model-transport}
+Let $X,Y$ be objects on two systems of sets. Fix an identification $\tau$ from the first system to the second, and a group $G$ on the first. The allowed maps from the first to the second form the coset $\tau G$. The allowed groups on the two sides are $G$ and $\tau G\tau^{-1}$. Put
+\begin{equation*}
+    \cT(X,Y)=\{a\in\tau G:aX=Y\}.
+\end{equation*}
+We include in the objects all the data to be carried, such as the colors of tuples, the types of their arguments, marked points and multiplicities. A \emph{complete answer} gives generators for the stabilizers $G_X$ and $G_Y$ on the respective sides, decides whether $\cT(X,Y)$ is empty and, if possible, gives a member of it. If there are no allowed maps between the two systems at the outset, we still compute the two stabilizers in the separate groups supplied.
+\end{definition}
+
+We call the comparison from $X$ to $Y$ the \emph{cross-comparison}, and those of $X$ and $Y$ with themselves the \emph{self-comparisons}. A string is a function $X$ on a set $\Omega$ with explicit values, called colors. In ordinary string transport $(aX)(ai)=X(i)$. In some comparisons we shall also specify an action on the colors. In a \emph{table of maps} we have a family of objects with all the allowed maps between them, closed under identities, inverses and composition. Its classes consist of objects joined by a map.
+
+We impose conditions one after another. At a search step some conditions, for example a trial image of a point, may be used only on one branch. We call the conditions which should hold in the answer to the search \emph{permanent}. Each is a transport of data, so the maps satisfying it respect identities, inverses and composition among the objects.
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::thm::answer
+\begin{proposition}\label{thm:basics-model-answer}
+The following rules give complete answers, provided that the indicated restrictions and preimages can be computed.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Impose further transport conditions on a successful comparison, or take the full preimage of a solution under a specified action.
+\item Combine branch answers whose union is the set of all maps satisfying the permanent requirements. Apply the same coverage requirement to each of the self-comparisons when needed.
+\item Recover the maps in a class from its group at a reference object and one map from the reference to each object. Prescribe the restriction of a map to an invariant subset at the reference.
+\item Join maps on pieces along common data by requiring agreement of their joint restrictions to those data.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Given $a\in\cT(X,Y)$, an allowed map $b$ carries $X$ to $Y$ if and only if $a^{-1}b\in G_X$. The corresponding test on the other side gives
+\begin{equation}\label{eq:two-sides}
+           \cT(X,Y)=aG_X=G_Ya .
+\end{equation}
+We can therefore impose the next requirement in the coset just obtained. If the test was made on a projection, lift its representative and the generators of its stabilizer and adjoin the kernel in the current group. Two lifts of the same map differ by this kernel. Even when the cross-comparison fails, the next requirement can be imposed in each of the two stabilizers.
+
+Now let the successful branches give $a_jH_j$ and choose one of the $a_j$, say $a$. By the coverage hypothesis and \eqref{eq:two-sides} the union is a coset. Its source group is
+\begin{equation*}
+            \langle H_j,\ a^{-1}a_j : j\text{ successful}\rangle .
+\end{equation*}
+All the generators belong to the source stabilizer of the permanent data. Conversely, left multiplication by $a$ recovers every $a_jH_j$. If all branches fail, perform both self-comparisons separately.
+
+In one class take a reference $r$, maps $f_i:r\to i$ and $U=\Aut(r)$. The maps $i\to j$ are precisely $f_jUf_i^{-1}$. For a $U$-invariant subset $D$, write $d_i=f_i|_D$. A prescribed map $b:f_iD\to f_jD$ occurs on the boundary if and only if $d_j^{-1}bd_i$ lies in the image of $U$ on $D$. One lift and the kernel of this action give the whole fiber.
+
+Finally, suppose the pieces are joined only by identifying their copies of common data. A tuple of maps on the pieces descends to the union exactly when their restrictions to the common data agree, in the given identifications. Their inverses then descend as well. Once the whole common map has been fixed, the remaining choices on different pieces are independent. If there are other incidences between pieces we must keep their tests on the tuple. This description of the solution set leaves the cost of imposing agreement to each application.
+\end{proof}
+
+In a search for the image of an ordered tuple, prescribing an image is called \emph{pinning} the tuple. Successful trials can often shorten the remaining search.
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::lem::pins
+\begin{lemma}\label{lem:basics-model-pins}
+Suppose $J\Le G_Y$ is known. To find the image of a given ordered tuple it suffices to try one candidate in each $J$-orbit meeting the candidate list, provided that the list covers all possible images. Let $Fa$ be the first successful fiber, with $F$ the full stabilizer of the image tuple in $G_Y$. Enlarge $J$ by $F$ and then by $ba^{-1}$ for each further successful representative $b$. We may use the enlarged group throughout the search. At the end the answer, if nonempty, is $Ja$ for the final $J$.
+\end{lemma}
+
+\begin{proof}
+Left composition by a member of $J$ gives a bijection between the corresponding fibers. Every enlargement stays inside $G_Y$. A successful representative $b$ puts its image tuple in the orbit of the first successful image, since $ba^{-1}$ carries one to the other. Thus the image of any solution $c$ is obtained from the first image by a member $j$ of the final group. Now $j^{-1}c\in Fa$, and $F\Le J$. This proves the assertion. If no trial succeeds, coverage gives the empty answer.
+
+For a list of images one can take the entries in order. Move each prefix to its representative. The remaining freedom is the stabilizer of that prefix. Induction gives coverage as long as the eligible extensions are invariant under this stabilizer.
+\end{proof}
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::lem::restart
+\begin{lemma}\label{lem:basics-model-restart}
+Suppose a comparison on a base set gives a source group $A$ and, when successful, a coset $cA$. Impose a further transport condition on the lifts. Suppose we know the full new kernel $N$ on that base and can test a specified old base map for an admissible lift, returning one on success.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Successful lifts for a generating list of $A$ suffice to recover the new source group. In this case a single old cross-representative suffices to decide the cross-comparison.
+\item If a known subgroup of the new source group contains $N$ and has projected image $P$ in $A$, at most $[A:P]$ trials are necessary for the cross-comparison.
+\item Along a sequence of permanent proper subgroup replacements within a fixed group $G$ there are at most $\lfloor\log |G|\rfloor$ replacements.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A word in the lifts has the required base image. All other admissible lifts differ by $N$. If a cross-map over $ca$ with $a\in A$ succeeds, precomposition by a lift of $a^{-1}$ gives one over $c$.
+
+If the base comparison succeeds, write $cA$ as the disjoint union of sets $caP$. All elements in a single such set differ on the right by maps with admissible lifts. Test one representative, keeping its entire fiber on success. Recover each full successful branch by the known subgroup, then use Proposition~\ref{thm:basics-model-answer}.
+
+Every replacement divides the order by at least two and no group has order less than one. This counts a chain with a single continuation after each replacement. If a search branches before making its replacement, those branches must be charged separately.
+\end{proof}
+\fi
+
+\section{The cost of a comparison}\label{sec:actions-scale}
+\ifoutline\else
+
+We distinguish the size of the original graph problem from the sizes of the sets on which a group is currently acting. A passage to a subgroup may leave the first unchanged and reduce the second many times.
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::def::scale
+\begin{definition}\label{def:basics-model-scale}
+Let $n$ and $K=\lceil\log(2n+2)\rceil$ be as in Theorem~\ref{thm:main}. We count deterministic bit operations and use binary logarithms. Fix a power of two $x\Ge2$ for the whole computation on one input. Our goal is the bound $O(K^2/x)$ on the logarithm of the work.
+
+For a comparison we write $k$ for the logarithmic scale at its start. We keep $k$ when restricting its group or its domain. In the graph algorithm the scales we use lie in the range
+\begin{equation*}
+                 c K/x^3-O(1)\Le k\Le C K,
+\end{equation*}
+for absolute constants $c,C>0$. We allow the padding $\lceil\log(4n+2)\rceil\Le K+1$ in measuring the original input.
+\end{definition}
+
+A polynomial cost refers to the entire explicit description. This includes the domains of the covering permutations and induced actions, alphabets, lists of incidences, tables and coefficient data. For the field of order $p^f$ we use the prime $p$ and a defining polynomial of degree $f$. Arithmetic takes time polynomial in $f$ and $\log p$. Where a routine costs a polynomial in $p$ itself, we include this additional dependence. On an elementary abelian section we use its own prime as the characteristic.
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::def::compact
+\begin{definition}\label{def:basics-model-compact}
+For $A,C\Ge1$ write $\mathfrak C(k;A,C)$ for the class of groups supplied faithfully on at most $2^{Ak}$ points and of order at most $2^{Ck^2}$. When there is a projection to such a group we require both the faithful action and the quotient map. One may enlarge the covering domain to retain other actions. We continue to measure the projected group on the specified faithful action. Subgroups in this action and conjugates on renamed points satisfy the same bounds. A further quotient requires its own degree justification.
+\end{definition}
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::def::sections
+\begin{definition}\label{def:basics-model-sections}
+A \emph{section} of a group is a quotient of a subgroup. We write $[g,h]=ghg^{-1}h^{-1}$ and $[A,B]$ for the subgroup generated by the commutators with $g\in A$ and $h\in B$. A group $L$ is \emph{perfect} if $[L,L]=L$. Put $G^{[0]}=G$, $G^{[i+1]}=[G^{[i]},G^{[i]}]$ and let $G^\infty$ be the stable member of this series.
+
+For a prime $p$, $O_p(G)$ denotes the largest normal $p$-subgroup of $G$. For a nonabelian simple group $S$, $\mu(S)$ is the least index of a proper subgroup.
+\end{definition}
+
+Every perfect subgroup of $G$ lies in $G^\infty$, by induction along the series. Homomorphisms preserve commutators, so a surjection carries $G^\infty$ onto the stable member for its image. The product of normal $p$-subgroups is a normal $p$-subgroup, which gives the existence of $O_p(G)$. Finally $\mu(S)$ is the least faithful permutation degree of $S$. Every nontrivial orbit of $S$ is faithful, and we can use the cosets of any proper subgroup to obtain such an orbit.
+
+Two numbers will measure the size of a simple group. For an alternating group we use the number of letters. For other nonabelian simple groups we usually use the logarithm of the order. Lemma~\ref{lem:basics-classical-minimum} will give, for the latter groups, an absolute integer $D_{\mathrm{cut}}\Ge128$ such that
+\begin{equation}\label{eq:cut-degree}
+                \log|S|\Le D_{\mathrm{cut}}(\log\mu(S))^2 .
+\end{equation}
+A simple group isomorphic to an alternating group counts as such even in a classical action.
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::def::cuts
+\begin{definition}\label{def:basics-model-cuts}
+Fix $D_{\mathrm{cut}}$ as in \eqref{eq:cut-degree}, increasing it to allow fixed factors in the fine cutoff, and let $C_{\mathrm{test}}>256D_{\mathrm{cut}}$ be another absolute integer. Use positive parameters satisfying
+\begin{equation*}
+  \rho\asymp\eta\asymp\delta\asymp x^{-3},\qquad
+  \gamma=x^{-1},\qquad \alpha\asymp x^{-1/2},
+  \qquad \eta\Le\rho,\qquad\delta\Le a\eta,
+\end{equation*}
+for a fixed positive constant $a$. The implicit upper and lower multipliers in $\asymp$ are absolute. We take $x$ large enough that $\rho\Le\gamma\Le\alpha$.
+
+A group satisfies the \emph{alternating bound} if its simple alternating sections have degree at most $2^{\eta k}$. Subject to this bound, a group is \emph{low} at $u\Ge\eta$ if its nonalternating nonabelian simple sections have log order at most $D_{\mathrm{cut}}u^2k^2$. We call a nonalternating nonabelian simple factor above the indicated cutoff \emph{high} at that cutoff.
+\end{definition}
+
+Table~\ref{tab:cuts} gives the four cutoffs used most often. Fine and medium groups both satisfy the alternating bound. In applications we shall specify any constant changes of the cutoffs and preserve their required separations. The bounds are on the individual sections. For instance, a product of many copies of one small simple group can have large total order. Also, a bound on composition factors still needs an argument before it can be applied to arbitrary sections.
+\begin{table}[htbp]
+\centering
+\small\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}l@{\qquad\qquad}l@{}}
+\toprule
+Use & Cutoff on $\log |S|$\\
+\midrule
+Original vertical kernel & $D_{\mathrm{cut}}\rho^2 k^2$\\
+Fine groups & $D_{\mathrm{cut}}\gamma^2 k^2$\\
+Retained paths & $D_{\mathrm{cut}}\alpha^2 k^2$\\
+Medium groups & $C_{\mathrm{test}}\alpha^2 k^2$\\
+\bottomrule
+\end{tabular}
+\caption{Order tests on nonalternating nonabelian simple sections. The logarithmic scale $k$ is fixed at the start of the comparison.}
+\label{tab:cuts}
+\end{table}
+
+% PP Pseudo-Proofs/1_basics/1_model.md#1_basics/1_model::rem::uniform
+\begin{remark}\label{rem:basics-model-uniform}
+The degree coefficient $A$ in $\mathfrak C(k;A,C)$ will be fixed in the graph application. The coefficient $C$ and the reciprocals of the cutoff parameters may grow polynomially in $x$. For this reason a constant depending arbitrarily on those quantities would be insufficient in the final time bound. We write $O_A$ to allow dependence on the fixed degree conventions. In Chapter~\ref{ch:algorithm} we choose the absolute constants before choosing $x$ as a function of $K$ and treat small inputs separately.
+\end{remark}
+\fi
+
+\section{Computations on permutation sections}\label{sec:basics-groups}
+\ifoutline\else
+
+On a cover of degree $b$ a strictly descending chain of subgroups has length at most $\log(b!)$. A permutation and its inverse require only $O(b\log(2+b))$ bits. We can thus repeat an operation along such a chain if its output is compressed each time on the original cover. We record the operations we need, including the restrictions on the subgroups which can be used as inputs.
+
+% PP Pseudo-Proofs/1_basics/2_groups.md#1_basics/2_groups::thm::operations
+\begin{proposition}\label{thm:basics-groups-operations}
+For permutation sections given as in Definition~\ref{def:basics-model-cover}, the following operations take deterministic polynomial time. Orbits and pointwise stabilizers refer to explicitly given actions. For module decomposition and isomorphism the polynomial includes the characteristic by value.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Compute orders, constructive membership, compressed generators, pointwise stabilizers, orbits and group presentations by straight-line relators. In a nontrivial transitive action compute a maximal proper invariant partition, allowing the singleton partition. Compute the image and kernel of a prescribed homomorphism to another permutation section, lift an image element and pull back any subgroup supplied inside the image.
+\item Compute normal closures, intersections with subgroups normalized by the other input, commutators of normal subgroups, the stable derived group, chief and composition series, the solvable radical and centralizers of normalized sections. Isolate a minimal normal subgroup inside a given nontrivial normal subgroup. In a group with trivial radical list all minimal normal subgroups and their simple factors.
+\item Identify the abstract type and compute a faithful permutation action of any nonabelian simple section on at most the degree of the permutation cover. Compute a Sylow subgroup, a conjugator between two Sylow subgroups at the same prime, and the normalizer of a Sylow subgroup of a specified normal subgroup.
+\item Compute coordinates and action matrices on elementary abelian layers, a module composition series for a list of matrices, endomorphism fields of simple modules, isotypic summands of semisimple modules, and witnesses for module isomorphism. Compute the kernel of a specified homomorphism from a permutation section into a matrix group.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For the first assertion we use \citet[Lemmas~3.1, 3.3 and~3.4]{YeChuLin}. Constructive membership gives a straight-line program for an element which passes the membership test. To see how the denominators enter, let $\varphi:U/N\to V/M$ be the specified map. Pair the generators of $U$ with lifts of their images on the second domain. Adjoin $1\times M$. The resulting subgroup of $U\times V$ is the graph with the two denominators restored. In fact a word on the first side gives one legal pair, and its second component is arbitrary up to $M$.
+
+Thus the paired subgroup on the disjoint union of the two domains is
+\begin{equation*}
+    \{(u,v)\in U\times V : \varphi(uN)=vM\}.
+\end{equation*}
+Fixing the second domain pointwise gives the preimage in $U$ of the first kernel. Projecting onto the second domain gives the full preimage of the image. A membership program there evaluates on the paired lifts and supplies a preimage in $U$. An inverse image is generated by the kernel and lifts of the requested generators. An arbitrary subgroup of the codomain would first have to be intersected with the image.
+
+For the second assertion use \citet[Proposition~4.17]{YeChuLin} and the same map algorithms. For instance $A\cap B$ for $A$ normalizing $B$ is the kernel of $A\to\langle A,B\rangle/B$. An ascending chief series is a series of normal subgroups of the whole group in which every factor is minimal normal in the corresponding quotient. A composition series only requires normality in the next member and has simple factors. In a chief series the first member meeting a specified nontrivial normal subgroup nontrivially intersects it in a minimal normal subgroup. Indeed the intersection injects into and has nontrivial normal image in the corresponding chief factor. The series length and the number of strict group changes are bounded by $\log |U|$ on a cover $U$.
+
+The faithful representation and identification use the composition-factor algorithms of \citet[P10(iii) and P12]{KL90} applied to the supplied preimage of the section with its normal denominator. The section has one composition factor. We retain the permutations induced by the original generators.
+
+For the Sylow and normalizer algorithms see \citet[Proposition~4.17]{YeChuLin}. For conjugacy in $U/N$ let $P_1,P_2$ be the indicated Sylow $p$-subgroups. A Sylow subgroup of the preimage of $P_i$ has order $|N|_p |P_i|=|U|_p$ and maps onto $P_i$, where $|V|_p$ denotes the $p$-part of the order of $V$. Apply \citet[Corollary~3.5]{Kantor85} in $U$ to the two lifted Sylow subgroups. The result projects to a conjugator in the given quotient. All primes in the order of a section are at most the cover degree. One can find them by trial division.
+
+For the last assertion use the elementary coordinates, linear kernels and field algorithms of \citet[Lemma~3.4 and Propositions~4.17, 5.13, 5.15 and~5.16]{YeChuLin}. The input to the module algorithms consists of matrices with the same generator labels, which need not generate the full general linear group. For the kernel of a linear action compose with the quotient projection and use \citet[Lemma~3.16, Problem~16]{LM11}, as in the proof of Proposition~4.17 of \citet{YeChuLin}. For a representation over $\F_{p^f}$ this takes time polynomial in the permutation degree, the generator count, the matrix dimension, $f$ and $\log p$, with no restriction on the image. The resulting kernel contains the denominator.
+\end{proof}
+
+Two qualifications will matter repeatedly. The normalizer in the third assertion is for a Sylow subgroup of a \emph{normal} subgroup. The intersection in the second assertion has a normalization hypothesis. For instance, to match a subset in an arbitrary permutation group one cannot simply appeal to this assertion to intersect with its stabilizer in the symmetric group.
+\fi
+
+\section{Subgroups mapping onto a quotient}\label{sec:actions-supplement}
+\ifoutline\else
+
+Let $N$ be normal in $G$. To work on $G/N$ while retaining a group on the original domain we may want to replace $G$ by a smaller group still having the prescribed image. Any such subgroup is a \emph{supplement} to $N$ in $G$. We recall the construction of \citet[Proposition~4.17(iii)]{YeChuLin} to explain which normalizers enter.
+
+% PP Pseudo-Proofs/1_basics/2_groups.md#1_basics/2_groups::lem::supplement
+\begin{lemma}\label{lem:basics-groups-supplement}
+For $N\triangleleft G$ one can find in polynomial time $L\Le G$ and $K=L\cap N$ with $LN=G$ and $K$ nilpotent. We can start inside any given subgroup of $G$ still mapping onto $G/N$.
+\end{lemma}
+
+\begin{proof}
+Start at $L=G$ and compute $K$ by Proposition~\ref{thm:basics-groups-operations}. If all its Sylow subgroups are normal in $K$, they commute pairwise and give a direct product decomposition. Otherwise choose a Sylow subgroup $P$ not normal there.
+Replace $L$ by $N_L(P)$ and $K$ by $N_K(P)$. Since $K\triangleleft L$, a conjugate of $P$ under $L$ can be brought back by an element of $K$. Hence $N_L(P)K=L$, and the smaller group still covers $G/N$.
+
+Each normalizer is of a Sylow subgroup of a normal subgroup, as required. Each replacement at least halves $|K|$. Thus there are at most $\log |N|$ replacements, giving the polynomial bound. For a prescribed subgroup $G_0$ with $G_0N=G$, apply the argument to $G_0$ and $G_0\cap N$.
+\end{proof}
+
+A supplement need not be minimal. We can now obtain a minimal one without a search through all the subgroups. At each stage the only choice will be whether to keep a whole elementary abelian layer or to take the image of a splitting.
+
+% PP Pseudo-Proofs/1_basics/2_groups.md#1_basics/2_groups::lem::minimal
+\begin{lemma}\label{lem:basics-groups-minimal}
+Given $N\triangleleft G$, one can construct in deterministic polynomial time a subgroup $H\Le G$ mapping onto $G/N$ such that no proper subgroup of $H$ maps onto $G/N$. If $G/N$ is perfect, $H$ is perfect. In all cases $H\cap N$ is contained in the Frattini subgroup $\Phi(H)$, the intersection of the maximal proper subgroups of $H$ with $\Phi(1)=1$.
+\end{lemma}
+
+\begin{proof}
+Start with Lemma~\ref{lem:basics-groups-supplement}. In its nilpotent kernel $K$ take a series of $L$-normal subgroups with each factor minimal normal in the corresponding quotient of $L$. Such a series is obtained by successive applications of Proposition~\ref{thm:basics-groups-operations}. The factors are solvable and characteristically simple, hence elementary abelian. Descend through the quotients from $L/K$. In a new elementary layer $M$ take the full preimage of the previously attained subgroup. Refine $M$ by a composition series for the action of that subgroup. The action is well-defined since $M$ centralizes itself. It remains the same as long as we cover this preceding subgroup.
+
+Consider one step in this refinement. We have obtained a group $Q$ and must lift it through an extension with kernel a simple $Q$-module $V$,
+\begin{equation*}
+    1\longrightarrow V\longrightarrow E
+      \longrightarrow Q\longrightarrow 1.
+\end{equation*}
+A presentation of $Q$ is available by Proposition~\ref{thm:basics-groups-operations}. Choose lifts $e_i$ of its generators. All other lifts have the form $v_i e_i$ with $v_i\in V$. For an uncorrected word with value $w$ we record its correction $u$ by writing the new value as $uw$. If $w$ projects to $g$, the rules for product and inverse are
+\begin{equation*}
+        (uw)(vw')=(u+gv)ww',\qquad (uw)^{-1}=(-g^{-1}u)w^{-1}.
+\end{equation*}
+A relator has an uncorrected value in $V$. Its correction has to be the negative of that value. The relation evaluations with these lifts are therefore affine linear equations in all the $v_i$, also for straight-line relators. By the presentation the solutions correspond to homomorphisms $s:Q\to E$ right inverse to the projection. If such a splitting exists, take $s(Q)$.
+
+If the extension does not split, any subgroup $J\Le E$ mapping onto $Q$ intersects $V$ in a $Q$-submodule, since $V$ acts trivially by conjugation on $V$. Zero intersection would give a splitting. Full intersection gives $J=E$. Thus the chosen group in either case is minimal over $Q$. Minimality over the original quotient follows by induction, since any subgroup covering that quotient already maps onto the preceding minimal group. Compute a new module flag at each new original elementary layer. There are at most $\log |L|$ simple refinements, with polynomial cost by Proposition~\ref{thm:basics-groups-operations}.
+
+If the quotient is perfect, $[H,H]$ still covers it, hence equals $H$. If a maximal subgroup missed any element of the normal kernel, multiplying by the kernel would give $H$, contrary to minimality. This proves the Frattini assertion.
+\end{proof}
+
+For example, if $G$ is cyclic of order $p^2$ and $|N|=p$, no proper subgroup maps onto $G/N$. For the split extension $G=C_p\times C_p$ with $N$ the first factor, every lift of a generator of the quotient generates a complement. The computation looks for a splitting only over the subgroup reached at the preceding step.
+\fi
+
+\section{Automorphisms and affine actions}\label{sec:actions-kernels}
+\ifoutline\else
+
+An action on a group of permutations can be short to specify even if the group itself has far too many elements to list. For an abelian layer we have matrices. On a simple factor we shall use the orbit of one proper subgroup. We still have to detect the automorphisms acting trivially on all the layers.
+
+% PP Pseudo-Proofs/1_basics/2_groups.md#1_basics/2_groups::lem::kernels
+\begin{lemma}\label{lem:basics-groups-kernels}
+Let a permutation section $A$ act on a permutation section $B$ by automorphisms, given for each generator of $A$ by its values on generators of $B$. The action kernel is computable in deterministic polynomial time. For a nonabelian simple section we can test if a specified automorphism is inner and give a conjugating element when it is. One can compute the Fitting subgroup and each $O_p$ in polynomial time.
+\end{lemma}
+
+\begin{proof}
+Construct an $A$-invariant normal series in $B$ from the bottom up. In the next quotient choose a minimal normal subgroup, then close it under $A$. Distinct minimal normal subgroups commute. The resulting layer is elementary abelian or a direct product of nonabelian simple groups.
+
+In the nonabelian case a minimal normal subgroup of the chosen minimal normal subgroup is a simple factor. Close its list under both $B$ and $A$. There are at most $\log |B|$ factors in the list. For an elementary layer enlarge the generated subgroup by generator images until it is invariant. Each strict enlargement at least doubles its order, and we compress the generators after each enlargement. Generator images on any quotient element follow by evaluating a membership program for it. To evaluate an inverse automorphism use a membership program on the images of the generators.
+
+On elementary layers take linear kernels by Proposition~\ref{thm:basics-groups-operations}. On a nonabelian layer first take the kernel of the permutation action on its list of factors. For one factor $T$ use its faithful permutation action on at most the cover degree $b$ of $B$. Choose a nontrivial proper subgroup $U<T$ of index at most $b$. Take a nontrivial point stabilizer on a nontrivial orbit if possible. If only regular nontrivial orbits occur, then $|T|\Le b$ and a nontrivial cyclic subgroup works.
+
+List the orbit of $U$ under $T$ and the specified automorphisms. Each orbit under the inner group has size $[T:N_T(U)]\Le[T:U]$, since an automorphism preserves both indices. The bound on outer automorphisms in \citet[Lemma~4.20]{YeChuLin} gives
+\begin{equation*}
+    |\operatorname{Orb}(U)|\Le [T:U]\cdot|\Out(T)|
+          \Le 3 b\log b.
+\end{equation*}
+Equality of subgroups is tested by membership on their generators. The inner group acts faithfully because $U$ is not normal. An automorphism acting trivially on the orbit has commutators with the inner group which are inner and act trivially there. Thus it centralizes the inner group. Conjugation by $t$ is then the same as conjugation by the image of $t$, forcing that image to be $t$ since $Z(T)=1$. Thus the permutation kernel is the automorphism kernel. Include any additional automorphism to be tested in this construction. Membership in the permutation image of the inner group decides innerness, and its word supplies a conjugator.
+
+Having imposed triviality on every layer, ascend again. Suppose the current subgroup fixes $M$ pointwise and acts trivially on $L/M$ for a consecutive pair $M\Le L$. For each generator $t$ of $L$ define a map by
+\begin{equation*}
+    c_t:a\longmapsto t^{-1}a(t),
+\end{equation*}
+where $a$ belongs to the current subgroup. We have $c_t(a)\in M$. Since $a$ fixes $M$ pointwise, we obtain
+\begin{equation*}
+             c_t(ab)=c_t(a)\,a(c_t(b))=c_t(a)c_t(b).
+\end{equation*}
+This gives a homomorphism even if $M$ is nonabelian. Impose all these kernels by Proposition~\ref{thm:basics-groups-operations}. This forces identity on $L$. The last step forces identity on all of $B$.
+
+For the Fitting subgroup of $G$ take the intersection $D$ of the centralizers of all chief factors in one chief series of $G$. This is an intersection of normal kernels. For consecutive members $B_0\Le B_1$ of the series we have $[D,D\cap B_1]\Le D\cap B_0$. Intersecting the series with $D$ gives a central series. Conversely a normal $p$-subgroup centralizes every chief factor. For nonabelian or other-prime factors its image has trivial intersection with that factor, so the commutator is trivial there.
+
+On an elementary abelian $p$-factor the fixed space of a normal $p$-subgroup is nonzero by orbit counting and is $G$-invariant by normality. Hence it is the whole factor. Every nilpotent normal subgroup is a product of its characteristic Sylow subgroups, so is contained in $D$. This proves that $D$ is the Fitting subgroup. Its Sylow $p$-subgroup is characteristic and equals $O_p$.
+\end{proof}
+
+In an affine action even a nonsolvable cover may have solvable image.
+
+% PP Pseudo-Proofs/1_basics/2_groups.md#1_basics/2_groups::lem::affine
+\begin{lemma}\label{lem:basics-groups-affine}
+Suppose a permutation section acts on a vector space over a finite field by $v\mapsto L_gv+d_g$ with solvable linear image. Complete vector transport takes deterministic polynomial time in the cover and the explicit field and matrix data. This includes, for a given derivation $d_{gh}=d_g+L_gd_h$, the equation $d_g=w$ in an unknown group element $g$.
+\end{lemma}
+
+\begin{proof}
+In homogeneous coordinates the action is given by
+\begin{equation*}
+    R_g=\begin{pmatrix}L_g&d_g\\0&1\end{pmatrix}.
+\end{equation*}
+These matrices generate a solvable group, since the kernel over the linear image consists of translations and is abelian. The order divides $b!$ for a cover of degree $b$. The membership and vector stabilizer algorithms of \citet[Theorem~3.2(2), (5) and Section~6.2]{Luks92} allow polynomial dependence on the largest prime divisor of the group order other than the characteristic. This prime is at most $b$. Compute both point stabilizers.
+
+To carry $v$ to $w$, put two independent copies of the homogeneous matrix group on a direct sum and adjoin the interchange of the summands. This is still solvable and adds at most the prime two. Compute the stabilizer of $((v,1),(w,1))$ in it. An element with interchange exists exactly when a matrix carries $(v,1)$ to $(w,1)$, since the inverse can then be used in the other block. The interchange is present exactly when some returned generator has it. Read its block from the first copy to the second as the required matrix. This also solves $d_g=w$ by taking $v=0$ in a given affine action.
+
+To lift a matrix, descend a stabilizer chain of the cover. At each step use solvable matrix membership to select a transversal element leaving a remainder in the image of the next stabilizer. Evaluate images by straight-line programs in the cover. This takes at most $b^2$ trials per lift. After lifting the stabilizer generators, adjoin the kernel of $g\mapsto R_g$ by Proposition~\ref{thm:basics-groups-operations}. This restores the exact solution group, including the whole original action kernel.
+\end{proof}
+\fi
+
+\section{Labels on large orbits}\label{sec:actions-occupied}
+\ifoutline\else
+
+Let the symmetric group act on the subsets of a set of size $m$. A list of $m$ subsets might be supplied in $m^2$ bits. The orbit of just one entry of size $\lfloor m/2\rfloor$ already has at least $2^m/(m+1)$ elements. We wish to compare two lists without necessarily writing out these orbits. We call the labels appearing in a list \emph{occupied}. Equal labels are combined, adding their multiplicities in binary.
+
+For a small orbit we can afford the action on the entire orbit. For a large one we fix the image of an occupied label and pay for this search by the decrease in group order. We separate the search cost from the cost of one comparison.
+
+% PP Pseudo-Proofs/1_basics/2_groups.md#1_basics/2_groups::lem::occupied
+\begin{lemma}\label{lem:basics-groups-occupied}
+Suppose a group, or a specified quotient through which the action on labels factors, has log order at most $ck^2$. Let each of two multisets have at most $2^{ak}$ occupied labels with positive integral multiplicities, where $k\Ge1$ and $a,c\Ge0$. Suppose we can compute images and equality of labels, prescribe the image of one label, and solve ordinary string transport on an explicitly listed invariant label set. Require these operations on inherited subgroups and cosets with full preimages. For separate groups require the hypotheses on both sides with common upper bounds.
+
+For $D\Ge1$, let $T_{\mathrm{one}}$ bound a single-label comparison, $T_{\mathrm{explicit}}$ a string comparison on at most $2^{(a+D)k}$ positions, and $T_{\mathrm{data}}$ the polynomial overhead for the descriptions and the basic group and label operations at a visit. The logarithm of the time for complete transport of the multisets is at most
+\begin{equation}\label{eq:occupied}
+   \frac{ack^2}{D}+O\bigl((1+a+D)k+\log(2+c)\bigr)
+       +\log(2+T_{\mathrm{explicit}}+T_{\mathrm{one}}+T_{\mathrm{data}}).
+\end{equation}
+For fixed overhead polynomials the constant is absolute. Include in $T_{\mathrm{data}}$ any scale dependence and the cost of obtaining the integer cutoff $\lfloor2^{Dk}\rfloor$ if not supplied.
+\end{lemma}
+
+\begin{proof}
+Empty inputs are immediate. Pull the target back by an allowed map if one exists. Traverse the orbit of each occupied source label, stopping at $\lfloor 2^{Dk}\rfloor+1$ distinct images. If all the orbits have size at most $2^{Dk}$, their union is invariant and has at most $2^{(a+D)k}$ elements. A target label outside the union precludes a match. Otherwise compare the strings of multiplicities on this set, including zero for missing labels.
+
+If a traversal reached the stopping threshold, take that label. Try each occupied target label of the same multiplicity. In each successful single-label comparison impose that image, then continue in the resulting coset. Its source stabilizer has index greater than $2^{Dk}$ also in the acting quotient, since the label kernel lies in the stabilizer. Thus each branch of the search tree has at most $ck/D$ such descents. Only successful single-label tests give children. Hence there are at most $2^{ak}$ children per vertex and at most $2^{ack^2/D}$ leaves.
+
+Each vertex costs at most $2^{ak}(\lfloor 2^{Dk}\rfloor+1)$ label visits and $2^{ak}$ trials including failures. There are at most $1+\lfloor ck/D\rfloor$ vertices per leaf on average, giving \eqref{eq:occupied}.
+
+Combine the successes by Proposition~\ref{thm:basics-model-answer}. We need only the successful cosets within each branch, so we run the two self-comparisons once at the root.
+\end{proof}
+\fi
+
+\section{Testing a kernel on the original tuples}\label{sec:basics-kernel}
+\ifoutline\else
+
+Suppose $K\triangleleft E$ is defined by colors which $E$ need not preserve. We give an $E$-invariant relation for testing membership in $K$, following \citet[Appendix~Y]{HJSub26}.
+
+For example, give two pairs of letters different colors. Let $K$ permute the letters within each pair and allow $E$ also to exchange the pairs. Lying in the same pair is $E$-invariant. Requiring $a$ and $ga$ to lie in the same pair for each letter $a$ singles out $K$.
+
+% PP Pseudo-Proofs/1_basics/3_kernel.md#1_basics/3_kernel::def::scope
+\begin{definition}\label{def:basics-kernel-scope}
+Let $E$ act on a retained set of $d$ typed letters and let $K\triangleleft E$ be given by generators. Fix a domain of candidate bijections containing $K$. Suppose that within this domain $K$ consists exactly of the maps preserving given color predicates on tuples of the retained letters. Here the predicate values are fixed colors. For a coloring with a moving palette, use its graph and include the color itself as a typed argument, counted in the arity. Include every position or type needed to interpret the predicate. A signature specifies the argument types and arity, which we bound by $r$. For a partial relation we give its complement a blank color. If the candidates are taken in a larger domain we must also keep the tests defining the original domain.
+\end{definition}
+
+A long tuple may have its own vertex identifying that tuple or a distinguished occurrence. We can then test the ordered links from this vertex to the entries. A permutation is specified by its action on its alphabet, without a separate point for each possible permutation.
+
+% PP Pseudo-Proofs/1_basics/3_kernel.md#1_basics/3_kernel::lem::recognition
+\begin{lemma}\label{lem:basics-kernel-recognition}
+In each signature close the original tuple domain under $E$. Write $a\sim b$ on this domain when $a,b$ lie in the same $K$-orbit. The relation is $E$-invariant. A candidate $g$ belongs to $K$ if and only if
+\begin{equation}\label{eq:class-test}
+                    a\sim ga\quad\text{for every original tuple }a .
+\end{equation}
+An image outside the indicated domain fails the test. Testing all tuples of the enlarged domain gives the same answer. The degree and time per signature are at most $d^{O(r)}$ times a polynomial in the supplied description.
+\end{lemma}
+
+\begin{proof}
+If $b=ua$ with $u\in K$, then $eb=(eue^{-1})ea$ with $eue^{-1}\in K$. The converse follows by using $e^{-1}$. Each member of $K$ passes even the enlarged test. Conversely, by \eqref{eq:class-test} the image of each original argument is its image under some member of $K$. Thus the image stays in the predicate domain with its original color. Since the candidate is bijective, preservation follows and gives membership in $K$ by the defining hypothesis.
+
+The member of $K$ can depend on $a$. The original predicates justify this pointwise test. Preserving the relation $\sim$ allows whole classes to permute, whereas \eqref{eq:class-test} fixes the class of each tuple.
+
+Traverse the closure of the tuple domain under generators of $E$, and the orbits under generators of $K$ there. There are at most $d^r$ tuples per signature, and one may use an orbit number or the square table of equality. With a separate vertex for a long tuple, preservation of all its ordered links forces the tuple of images entry by entry. This uses only the given vertices and the individual links.
+\end{proof}
+
+A map carrying the defining data and candidate domain to the other side conjugates the kernels. Test on the identified set in this case, and separately on the two sides otherwise.
+\fi

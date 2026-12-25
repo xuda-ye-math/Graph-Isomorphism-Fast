@@ -1,0 +1,356 @@
+\chapter{Changes of dimension and forms}\label{ch:dimension}
+\ifoutline\else
+An invertible prime-field linear map $T$, acting on both coordinates, preserves the graph of a linear endomorphism $F$ precisely when $TF=FT$. If $F$ supplies multiplication by a generator of a larger field, fixing its graph imposes linearity over that larger field. There need be no invariant proper nonzero subspace. For example, the group of invertible $2$-by-$2$ matrices over $\F_{p^2}$ is transitive on the nonzero vectors of $\F_p^4$ and hence irreducible. The prime dimension is still four. The dimension over the commuting field has dropped from four for $\GL_4(p)$ to two for this subgroup.
+
+We will allow three kinds of objects in a matrix search, lists of points, subspaces and graphs. We must be able to find all maps taking one proposed object to another. We must also be able to pay for the number of proposals, using a decrease on the same spaces throughout the search. For this we keep both dimensions of every distinct simple type. The example explains one of the terms in our sum. There is another issue when the graph identifies two different simple types. After imposing that graph, counting the same type twice could miss the decrease altogether.
+
+We first establish monotonicity under arbitrary restriction. We then give the transporter algorithm, including the corrections for forms in characteristic two, and prove a decrease for the lists, subspaces and graphs used for branching.
+\fi
+
+\section{Two dimensions of a simple module}\label{sec:matrix-dimension}
+\ifoutline\else
+
+We follow \citet[Appendices~E.1.1 and~E.3]{CL26}. All modules in the dimension counts are over the prime field at first. For each simple module the commuting linear maps form a field. Both the field and the simple modules can change when we restrict the algebra. We include the algebra argument to specify what we can compute within the dimension bound.
+
+% PP Pseudo-Proofs/4_matrix/5_dimension.md#4_matrix/5_dimension::def::layers
+\begin{definition}\label{def:matrix-dimension-layers}
+For a unital algebra $B\subseteq\End_{\F_p}Z$ with $n=\dim_{\F_p}Z>0$, take a composition series of $Z$ as a left $B$-module. Call its successive quotients the \emph{simple layers}. Take one representative $X_i$ of each type among these layers. Write
+\begin{equation*}
+    K_i=\End_B X_i,\quad
+    f_i=[K_i:\F_p],\quad
+    r_i=\dim_{K_i}X_i,\quad
+    m_i=\dim_{\F_p}X_i=f_i r_i.
+\end{equation*}
+We use the word type for the isomorphism class as a $B$-module. Its multiplicity in a composition series of $Z$ is denoted by $e_i$. The field assertion and independence of the series are proved below.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/5_dimension.md#4_matrix/5_dimension::lem::algebra
+\begin{lemma}\label{lem:matrix-dimension-algebra}
+Each $K_i$ is a field. The multiplicities are independent of the series. Taking the simultaneous action on the distinct types gives
+\begin{equation*}
+    B/\mathfrak r=\prod_i\End_{K_i} X_i,\qquad
+    \mathfrak r^n=0,\qquad
+    \sum_i m_i\Le n.
+\end{equation*}
+The kernel $\mathfrak r$ is the largest nilpotent two-sided ideal, the radical of $B$. It is preserved by all anti-automorphisms. Any lift of a unit in the quotient is a unit. The description, including flags, fields, projections, ideal powers and lifts of matrix units, costs $p^{O(n)}(I+2)^{O(1)}$ deterministic bit operations from a spanning list or algebra generators for $B$, of input bit size $I$. Here lifts mean preimages, without a requirement to preserve products.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Flags.} Two simple submodules are identical or have direct sum. In the latter case compare flags starting with the two submodules by first going to that direct sum in either order and continuing by the same flag above it. Induction on dimension in the quotients by the two first submodules gives independence for arbitrary flags. Thus counting one copy of each type gives the asserted bound on the sum.
+
+\textup{(2)}\enspace \emph{The fields.} A nonzero endomorphism of a simple module has zero kernel and full image. Thus each endomorphism ring is a finite division ring. To see that it is a field let a finite division ring have center of order $q$ and dimension $a$ over that center. If $a>1$, the dimension $b$ of the centralizer of any noncentral element is a proper divisor of $a$, by taking a basis over this division subring. The class equation of the unit group then gives
+\begin{equation*}
+    q^a-1=q-1+\sum_{\text{noncentral classes}}\frac{q^a-1}{q^b-1}.
+\end{equation*}
+The value at $q$ of the $a$-th cyclotomic polynomial divides the left side and every term of the sum, by factoring $X^a-1$ and $X^b-1$ into the monic factors for exact orders. Those factors have integer coefficients by induction and monic division. Each primitive root $\xi$ of order $a$ has $|q-\xi|>q-1$, so the cyclotomic value exceeds $q-1$. This contradicts the equation and proves commutativity.
+
+\textup{(3)}\enspace \emph{Surjectivity.} Choose a $K_i$-basis in each $X_i$. Prescribe the images of their members in succession, using a single algebra element. Assuming earlier images are arbitrary, the changes at the next member obtainable by killing the earlier members form a submodule. If this submodule is zero, the last image is a $B$-linear function of the earlier images.
+
+Indeed addition and left multiplication of the prescribing algebra elements give the linearity and equivariance. A nonzero map between simple modules is an isomorphism. Hence this function uses only the earlier members of the same type, with coefficients in the endomorphism field. Evaluation at the identity contradicts independence. The submodule of changes therefore fills the next simple module, proving surjectivity.
+
+\textup{(4)}\enspace \emph{Kernel and construction.} Every kernel element lowers the flag, so $n$ factors suffice for zero. A nilpotent ideal kills every simple module, since otherwise its action on that module would be surjective as a span, remaining so under all powers. Thus the kernel contains every nilpotent ideal and is invariant under all anti-automorphisms. A lifted inverse modulo this ideal gives both a left and a right inverse after finite geometric series corrections.
+
+Starting with the identity and the generators, enlarge a basis by products with the generators until the span stops growing. There are at most $n^2$ enlargements. On each successive quotient scan nonzero vectors and take a generated submodule of least dimension. It is simple since a proper nonzero submodule contains a vector with a smaller generated submodule. Solve linear systems for homomorphisms of layers, endomorphism fields and the simultaneous projection. A field obtained this way has at most $p^n$ elements, since $f_i\Le m_i\Le n$.
+
+Bases and identifications can be computed by independence tests and a search over the images of a multiplicative generator. The multiplicative group of a finite field is cyclic since a finite abelian group has an element of order its exponent and the number of roots of a polynomial bounds its order in this case. The remaining operations on ideals and lifts are linear algebra in dimension at most $n^2$.
+\end{proof}
+
+We will sometimes know a field commuting with the new action before we know its simple layers. We give the estimate with any such field. In particular the dimension over a larger field can be used directly, even when that field does not preserve a chosen composition series.
+
+% PP Pseudo-Proofs/4_matrix/5_dimension.md#4_matrix/5_dimension::lem::restriction
+\begin{lemma}\label{lem:matrix-dimension-restriction}
+Suppose $X$ is one old simple type with dimensions $m=f r$ and endomorphism field $K$. Let $B'\subseteq B$ be a unital subalgebra with the same identity. Write $Y$ for the distinct new types occurring in $X$ on restriction to $B'$. For any field $F\subseteq\End_{B'} X$ containing the identity,
+\begin{equation*}
+    \sum_Y m_Y\Le m,\qquad \sum_Y r_Y\Le\dim_F X.
+\end{equation*}
+In particular $\sum_Y r_Y\Le r$ by taking $F=K$. If $Y$ occurs with multiplicity one in $X$, then $F$ embeds in $K_Y$.
+\end{lemma}
+
+\begin{proof}
+The first bound counts distinct types in a composition series. For the second, a chosen flag of $B'$-submodules need not be stable under the old scalar field. Put $g=[F:\F_p]$ and take a composition series for the algebra generated by $B'$ and $F$ on $X$. On each layer take a simple $B'$-submodule. Its translates by $F^\times$ span the layer by simplicity for the larger algebra. These translates are isomorphic as $B'$-modules, and each has intersection zero with the preceding sum or is already contained there. Hence the layer has the form $Y^a$ as a $B'$-module. The action of $F$ gives a unital embedding
+\begin{equation*}
+    F\hookrightarrow\Mat_a(K_Y).
+\end{equation*}
+This proves the last assertion when $Y$ has total multiplicity one. For arbitrary multiplicity the column space $K_Y^a$ is an $F$-space, so $a f_Y/g$ is a positive integer. The dimensions of the layer satisfy
+\begin{equation*}
+    \dim_F(Y^a)=\frac{\dim_{\F_p}(Y^a)}{g}
+                 =\frac{a f_Y}{g}\, r_Y\Ge r_Y.
+\end{equation*}
+Summing over these $F$-stable layers and retaining each $Y$ just once proves the second inequality.
+\end{proof}
+
+We now fix the spaces used for the entire search. Passing from a group to its linear span may create many new maps. We are interested here in the action of that span on each simple layer. Later we shall compute with the actual group of allowed maps.
+
+% PP Pseudo-Proofs/4_matrix/5_dimension.md#4_matrix/5_dimension::def::charges
+\begin{definition}\label{def:matrix-dimension-charges}
+For the input of Definition~\ref{def:matrix-parameters-inputs} use
+\begin{equation*}
+    Z_p=\F_p\oplus V_p\oplus V_p^*,
+\end{equation*}
+with the nondegenerate symmetric form
+\begin{equation*}
+       \bigl\langle(a,v,\lambda),(b,w,\mu)\bigr\rangle
+                    =ab+\lambda(w)+\mu(v).
+\end{equation*} The action is trivial on the line and inverse transpose on the last summand. The resulting adjoint involution is denoted by $\#$. For a subgroup $G$ take $B_p(G)$ to be the prime-field linear span of its represented matrices on $Z_p$. It is a unital algebra closed under $\#$ since the group elements have $g^\#=g^{-1}$. The scalar on the distinguished line gives a homomorphism $\epsilon_p$ fixed by $\#$.
+
+For such algebras or unital subalgebras on the same spaces define the following quantities, with separate types for different primes.
+\begin{equation*}
+    \Psi=\sum_p \sum_{i\ne\epsilon_p}e_i m_i,\qquad
+    \Phi=\sum_p\sum_i(m_i^2+r_i^2).
+\end{equation*}
+Here $\epsilon_p$ in the first sum denotes the type of the distinguished line. The distinction uses the actual line even when some former nontrivial types restrict to it. If two distinct old types restrict to the same simple module, their two contributions to $\Phi$ become one. In $\Psi$, each nontrivial copy still contributes its prime dimension.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/5_dimension.md#4_matrix/5_dimension::cor::decreasing
+\begin{corollary}\label{cor:matrix-dimension-decreasing}
+One has $\Psi\Le M$ and $\Phi\Le 2M^2$. Neither increases along a descending chain of unital subalgebras of these algebras, including chains from subgroup restrictions.
+\end{corollary}
+
+\begin{proof}
+The bounds follow by summing prime dimensions. An old layer is refined by taking a new composition series on it. An old copy of the distinguished type remains such a copy, proving monotonicity of $\Psi$. For $\Phi$ apply Lemma~\ref{lem:matrix-dimension-restriction} separately below each old type. The sum of squares of nonnegative numbers is at most the square of their sum. New types arising under different old ones are then counted only once.
+\end{proof}
+
+When a subgroup acts trivially on a formerly nontrivial simple layer, its copies contribute nothing further to $\Psi$. Fixing a graph can leave all layers below a nontrivial type nontrivial. For $\Phi$ we shall be able to use just the containment of the span in a suitable subalgebra.
+\fi
+
+\section{Isometries in an algebra with involution}\label{sec:matrix-adjoint}
+\ifoutline\else
+
+Suppose we want all isometries preserving a list of specified subspaces of a space with a form. The endomorphisms preserving each subspace by containment form an algebra. Requiring their adjoints to do the same gives an algebra with involution. It still contains every desired isometry since the adjoint of an isometry is its inverse. However, even inside a full matrix algebra this new algebra may have a large radical.
+
+We adapt the algorithm of \citet[Appendix~E.3.1 and Theorem~E.4.1]{CL26}. For a space of prime dimension $n$ we can afford to traverse $p^{O(n)}$ vectors. A layer of the radical can have dimension of order $n^2$. We will first remove the errors correctable by a linear equation. The remaining obstruction is a module for a product of full matrix algebras. Its small direct summands will let us use a single permutation action on their disjoint union.
+
+% PP Pseudo-Proofs/4_matrix/6_adjoint.md#4_matrix/6_adjoint::def::adjoint
+\begin{definition}\label{def:matrix-adjoint-adjoint}
+Take a unital algebra $B\subseteq\End_{\F_p} Z$ given by a linear basis, where $n=\dim_{\F_p}Z\Ge1$. It has an involutive anti-automorphism $a\mapsto a^*$ given on a basis. For a unit $b=b^*$ set
+\begin{equation*}
+    \cU(b)=\{u\in B^\times:u^* u=b\}.
+\end{equation*}
+For this calculation we use the right action $c\cdot v=v^*cv$. Its corresponding left action uses $v^{-1}$. For $u_*\in\cU(b)$ the answer is $u_* P$ where $P$ stabilizes $b$ under this right action, equivalently $(u_* P u_*^{-1})u_*$.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/6_adjoint.md#4_matrix/6_adjoint::lem::quotient
+\begin{lemma}\label{lem:matrix-adjoint-quotient}
+In the quotient $S=B/\mathfrak r$ of Lemma~\ref{lem:matrix-dimension-algebra} the involution either interchanges two simple factors by transposes or acts on one by the adjoint of a nondegenerate bilinear or Hermitian form, after compatible field and basis choices.
+
+In $S$ one can decide the equation for $\cU(b)$ and compute a representative and homogeneous generators on success in $p^{O(n)}(I+2)^{O(1)}$ deterministic bit operations for bit size $I$. The full homogeneous group at $1$ consists of independent general linear groups with inverse transpose on their paired directions and independent form groups on the self-paired directions.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Involution.} The radical $\mathfrak r$ of Lemma~\ref{lem:matrix-dimension-algebra} is invariant, so the involution descends. It permutes the minimal central idempotents, identifying the fields in each interchange. After accounting for the action on centers, an anti-isomorphism followed by transpose is a linear matrix algebra isomorphism.
+
+Such an isomorphism is conjugation by a basis change. Indeed, for a nonzero vector in the image of the first diagonal matrix unit, the images of the matrix units $E_{i1}$ applied to it give independent basis vectors with the prescribed action, as multiplication by $E_{1i}$ shows. This puts an exchanged pair into transpose form in the two bases.
+
+On a fixed factor the formula and its square give
+\begin{equation*}
+    a^*=D^{-1}\bar a^{\mathsf T} D,\qquad
+    \bar D^{\mathsf T}=cD,\qquad c\bar c=1.
+\end{equation*}
+Indeed applying the formula twice gives conjugation by a matrix which must commute with all matrix units, so is scalar. The bar has order dividing two. For a nonidentity bar choose $d/\bar d=c$ by cyclicity of field units. The kernel of $d\mapsto d/\bar d$ consists of the nonzero fixed scalars, so its image has the order of the norm-one subgroup. Replacing $D$ by $dD$ then gives a Hermitian matrix. With trivial bar the matrix is symmetric or, in odd characteristic, skew-symmetric. These choices use linear equations and field scans.
+
+\textup{(2)}\enspace \emph{Matching forms.} On an exchanged pair with $b=(b_1,b_1^{\mathsf T})$ take $(1,b_1^{\mathsf T})$. The two equations agree by self-adjointness. The homogeneous pairs are $(a,a^{-\mathsf T})$. On a fixed factor solve
+\begin{equation*}
+    \bar a^{\mathsf T}D a=Db.
+\end{equation*}
+The right side is a nondegenerate form with the same symmetry. For symmetric forms in characteristic two first distinguish alternating and nonalternating forms. A mismatch gives emptiness. Apply Lemma~\ref{lem:matrix-geometry-split} when both forms are alternating, in the Hermitian case and for symmetric forms in odd characteristic. In the last case use half the self-pairing as the quadratic form. In characteristic two every nondegenerate nonalternating symmetric bilinear form is isometric to the identity form of its dimension.
+
+Split off lines of nonzero self-pairing, normalizing by square roots. An alternating plane together with one such line is isometric to three identity lines, since in the identity form in dimension three the perpendicular complement of $(1,1,1)$ is an alternating plane. Repeating converts any residual alternating summand.
+
+\textup{(3)}\enspace \emph{Generators.} Elimination gives generators for a general linear group. For a form treated in Lemma~\ref{lem:matrix-geometry-split}, choose one hyperbolic pair if possible. Enumerate its candidate images and extend each valid match by splitting and cancellation. Recurse on the single complement for the pointwise stabilizer. By the orbit formula these generators and one representative for each image suffice. On an anisotropic remainder of dimension at most two enumerate the group.
+
+For the identity form $B_0$ in characteristic two put
+\begin{equation*}
+    v=(1,\ldots,1),\qquad
+    \lambda(x)=\sqrt{B_0(x,x)}=B_0(v,x).
+\end{equation*}
+Every isometry fixes $v$. In odd dimension its perpendicular is nondegenerate alternating by the formula for $\lambda$, and each symplectic transformation there extends by the identity on $v$. In even dimension put $A(x,y)=B_0(x,y)+\lambda(x)\lambda(y)$. This is alternating and satisfies $A(v,x)=\lambda(x)$. A radical vector has $\lambda(x)=0$ and hence vanishes by nondegeneracy of $B_0$. The isometries of $B_0$ are exactly the stabilizer of $v$ in the symplectic group of $A$, since fixing $v$ there preserves $\lambda$. Compute this stabilizer on vectors by Proposition~\ref{thm:basics-groups-operations}.
+
+Each matrix factor has natural vector space of prime dimension at most $n$, with all these dimensions summing to at most $n$. There is one recursive complement at each step, with the vector scans charged additively. This gives the time bound. For a representative $u_*$ with $u_*^*u_*=b$, the homogeneous group at $b$ is $u_*^{-1}\cU(1)u_*$.
+\end{proof}
+\fi
+
+\section{Correcting an approximate isometry}\label{sec:dimension-lift}
+\ifoutline\else
+
+For the first lift, a unit modulo the radical has an invertible preimage. The error of its equation will be in the radical. An example shows why solving one linear equation at each power of the radical might not suffice.
+
+Take $B=\F_2[t]/(t^3)$ in its regular representation, with $*$ the identity and $b=1+t^2$. Modulo $t^2$ we can take $u=1$. Every lift $1+ct^2$ of this choice still has square $1$. Yet the other approximate solution $1+t$ has square $b$ exactly. The following calculation finds exactly the part of the error which cannot be changed by the current linear correction and lets the stabilizer of $b$ at the preceding precision act on it.
+
+% PP Pseudo-Proofs/4_matrix/6_adjoint.md#4_matrix/6_adjoint::thm::lift
+\begin{proposition}\label{thm:matrix-adjoint-lift}
+For the data of Definition~\ref{def:matrix-adjoint-adjoint} of bit length $I$, an empty answer or the full coset $\cU(b)$ can be found in $p^{O(n)}(I+2)^{O(1)}$ deterministic bit operations with absolute exponents.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Initial approximation.} Put $\mathfrak r=\rad B$. For $1\Le i\Le n$ write
+\begin{equation*}
+    P_i=\{v\in B^\times:v^*bv-b\in\mathfrak r^i\},\qquad U_i=\{u\in B^\times:u^*u-b\in\mathfrak r^i\}.
+\end{equation*}
+A nonempty $U_i$ equals $u_iP_i$. The case $i=1$ follows from Lemma~\ref{lem:matrix-adjoint-quotient} by lifting all matrices involved and including $1+\mathfrak r$ in the stabilizer. To generate $1+\mathfrak r$, add one to lifts of additive bases in $\mathfrak r^a/\mathfrak r^{a+1}$ for all $a\Ge1$, since multiplication becomes addition on adjacent layers. The quotient lifts are units by Lemma~\ref{lem:matrix-dimension-algebra}.
+
+\textup{(2)}\enspace \emph{An obstruction module.} Given $U_i=u_i P_i$ with $i<n$, work modulo $\mathfrak r^{i+1}$. Put
+\begin{equation*}
+    V=\mathfrak r^i/\mathfrak r^{i+1},\qquad
+    D=\{z\in V:z=z^*\}\big/\{y+y^*:y\in V\}.
+\end{equation*}
+We use $D$ here for the obstruction space, locally in the proof. The square of $V$ vanishes and the radical annihilates it on both sides. Changing an approximate solution by a right factor $1+y$ with $y\in V$ changes its error by $by+(by)^*$. These are exactly the traces we divide out in $D$, since $b$ is a unit. Thus $D$ records the part still requiring a group action.
+
+There is a unital right module structure over $S=B/\mathfrak r$ given by
+\begin{equation*}
+    [z]\bar a=[a^*za].
+\end{equation*}
+Here the bar denotes the quotient. The expression is independent of the lift of $a$. A trace $y+y^*$ is sent to the trace of $a^*ya$. The cross term for $a+a'$ equals $a^*za'+(a^*za')^*$ and thus vanishes in the quotient. This proves additivity in the acting scalar, and multiplication gives the module law. In odd characteristic $D=0$. In characteristic two this construction includes any squaring of extension-field scalars.
+
+We can compute a decomposition into right $S$-modules
+\begin{equation*}
+                     D=\bigoplus_{\nu=1}^l D_\nu,\qquad
+               \dim_{\F_p}D_\nu\Le n,\qquad l\Le n^2.
+\end{equation*}
+Apply the central idempotents. On each matrix component $\Mat_r(K)$ take a basis of $D E_{11}$ over $K$ for this right action. Each basis vector $z$ gives one summand, the $K$-span of the $z E_{1t}$ for $1\Le t\Le r$. It is a submodule by matrix multiplication. Multiplication by $E_{t1}$ reads the corresponding coefficient at every basis vector. This proves independence. The sum exhausts the component because $\sum_t E_{t1}E_{1t}$ is its identity. Each prime dimension is $r[K:\F_p]\Le n$ by Lemma~\ref{lem:matrix-dimension-algebra}.
+
+\textup{(3)}\enspace \emph{One ordered list.} For $v\in P_i$ the right affine action on $D$ is
+\begin{equation*}
+    z\cdot v=c(v)+z\bar v,\qquad c(v)=[v^*bv-b].
+\end{equation*}
+Indeed $c(vv')=c(v')+c(v)\bar v'$. If $z_i=[u_i^*u_i-b]$, the obstruction for $u_i v$ is $z_i\cdot v$. Write $\pi_\nu$ for projection onto the summand $D_\nu$. This projection commutes with right multiplication. The right affine action on the coordinate $D_\nu$ is therefore given by
+\begin{equation*}
+   \pi_\nu(z\cdot v)=\pi_\nu c(v)+(\pi_\nu z)\bar v.
+\end{equation*}
+We use the coordinate action. The affine maps need not preserve the summand as a subset of $D$.
+
+Use the disjoint union of the $D_\nu$, of size at most $n^2 p^n$. Transport the ordered list of $\pi_\nu z_i$ to the list of zeros, one in each summand. Fix the images successively by orbits and point stabilizers in Proposition~\ref{thm:basics-groups-operations}, retaining all earlier images. This asks for one element of $P_i$ on the entire list. For a left action use $v^{-1}$ on the right and invert the returned representative. The answer is empty or
+\begin{equation*}
+              v_*P_i^0,\qquad P_i^0=\{v\in P_i:c(v)=0\}.
+\end{equation*}
+In the opening example $1+t\in P_2$ translates the obstruction by $[t^2]$. When $D=0$ use $v_*=1$ and $P_i^0=P_i$. Emptiness precludes any lift since every exact solution has zero obstruction.
+
+\textup{(4)}\enspace \emph{Final correction.} For $u'=u_i v_*$ the error $e=(u')^*u'-b$ is a trace in $V$. In the current quotient,
+\begin{equation*}
+    (1+y)^*(b+e)(1+y)=b+e+by+(by)^*
+                     \qquad (y\in V).
+\end{equation*}
+Since $bV=V$, solve a linear equation for $y$ canceling $e$. Lift $y$ into $\mathfrak r^i$ and use $u'(1+y)$ as $u_{i+1}$. Correct each generator $v$ of $P_i^0$ in the same way with $e=v^*bv-b$.
+
+The corrected generators lie in $P_{i+1}$ and have the full image of $P_i^0$ modulo $\mathfrak r^i$. Since $P_{i+1}\Le P_i^0$, it remains precisely to add the kernel
+\begin{equation*}
+    \{1+y:y\in\mathfrak r^i,\ by+(by)^*\in\mathfrak r^{i+1}\}.
+\end{equation*}
+This uses a basis modulo the next ideal power and generators of $1+\mathfrak r^{i+1}$. Conversely a solution at level $i+1$ had to have zero obstruction at step 3. This proves both failure detection and exactness of the new coset.
+
+\textup{(5)}\enspace \emph{Cost.} At level $n$ the ideal power is zero. There are at most $n$ lifting steps. All group operations are on the faithful $p^n$ vectors of $Z$ paired as needed with the action of degree at most $n^2p^n$ on the summands. Use Proposition~\ref{thm:basics-groups-operations} and compress generators to matrices after every operation. A generating list can be pruned by membership since the log order is at most $n^2\log p$. The ideals and the decomposition of the obstruction space use linear algebra in polynomially many coordinates. Thus the cost is as claimed.
+\end{proof}
+\fi
+
+\section{Transport of specified objects}\label{sec:matrix-objects}
+\ifoutline\else
+
+Given subspaces $U$ and $W$ of equal dimension, the condition $a U\subseteq W$ is linear in a matrix $a$. For an isometry taking $U$ to $W$ we have also $a^*W\subseteq U$, another linear condition. The two conditions together will let us apply Proposition~\ref{thm:matrix-adjoint-lift} to a problem involving \emph{two} systems of subspaces. We adapt \citet[Corollary~E.4.2]{CL26}, normalizing the scalar on the extra line directly and keeping the index of the allowed group in the cost.
+
+% PP Pseudo-Proofs/4_matrix/7_objects.md#4_matrix/7_objects::def::setup
+\begin{definition}\label{def:matrix-objects-setup}
+Fix algebras $B_p(G)$ as in Definition~\ref{def:matrix-dimension-charges}. For each prime let the nontrivial distinct types be precisely the directions $X_i$ of a product of full classical groups $P$, with the involution induced by $\#$ on the quotient as in Lemma~\ref{lem:matrix-adjoint-quotient}. Use the field $K_i$ from the type, and $p_i$ for its characteristic.
+
+Assume $r_i>M/D$ for every nontrivial direction. In particular the number of directions and every $f_i$ are at most $D$. On a self-paired direction in characteristic two, distinguish the action of the involution on $K_i$. A nontrivial field involution gives a Hermitian form. For the identity on $K_i$ require an alternating form, possibly with a specified quadratic refinement. On two directions exchanged by the involution take the common field by the identification from the involution. Write $E$ for the elementary product.
+
+For transport in $P$, allow point lists and subspaces in finite direct sums of directions in one characteristic per constraint. Subspaces are over the prime field. Repetitions of the same direction use the same matrix. For a prime-linear map $F:U\to X_j$ on a subspace $U\Le X_i$, its graph $\{(x,Fx):x\in U\}$ is one such subspace. We allow $i=j$. On an alternating direction in characteristic two also allow transport of specified quadratic refinements with that polar form.
+\end{definition}
+
+Here the conditions may be given on sums of many repeated spaces. The computation with an involution will count each distinct direction only once. The repetitions occur in the linear equations.
+
+% PP Pseudo-Proofs/4_matrix/7_objects.md#4_matrix/7_objects::thm::transporter
+\begin{proposition}\label{thm:matrix-objects-transporter}
+Given source and target pairs of the objects of Definition~\ref{def:matrix-objects-setup} and $Q\Le P$ by generators, one can find the complete transporter in $Q$, in deterministic bit time
+\begin{equation*}
+    2^{O(LM)}(I+2)^{O(1)} [P:Q]^{O(1)}.
+\end{equation*}
+Here $I$ includes all supplied pairs, the direction data and the generators of $Q$. The index factor is absorbed in the exponential when $Q$ contains $E$.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Polar conditions.} First work in each characteristic separately and keep only polar conditions in place of quadratic forms. Check all dimensions and direction labels. An empty product of groups can be handled directly. On the sum of one line and one copy of each direction of this characteristic form
+\begin{equation*}
+    A=\F_p\times\prod_{p_i=p}\End_{K_i}X_i.
+\end{equation*}
+Use its adjoint $*$, identity on the extra line and the prescribed adjoints and transpose exchanges on directions. Let $\epsilon$ be projection to the line. The full polar group in this characteristic consists of $T$ with $T^*T=1$ and $\epsilon(T)=1$.
+
+Form the subalgebra $B$ of $a\in A$ requiring both $a$ and $a^*$ to preserve all target subspaces by containment and to act on each target point as $\epsilon(a)$. It is unital and $*$-closed. In a second linear space $X$ require $a$ to send source subspaces into target subspaces, $a^*$ to send target subspaces into source subspaces, and
+\begin{equation*}
+    a z_s=\epsilon(a) z_t,\qquad
+    a^* z_t=\epsilon(a) z_s,
+\end{equation*}
+for paired points. We act componentwise on direct sums. These are linear equations with $B X\subseteq X$. Indeed the forward condition is closed under applying a target map last, and the reverse one under applying its adjoint first. For any genuine polar transporter $T$, one has $X=BT$. Indeed $BT\subseteq X$ and for $a\in X$ both $aT^{-1}$ and $(aT^{-1})^*=Ta^*$ satisfy the target conditions. Thus $a=(aT^{-1})T\in BT$. Conversely a member of $X$ with the two unit conditions is a transporter by invertibility and the dimension tests.
+
+\textup{(2)}\enspace \emph{An invertible generator.} Put $\mathfrak r=\rad B$ by Lemma~\ref{lem:matrix-dimension-algebra}. Under $X=BT$, the quotient $X/\mathfrak r X$ is a left regular module of $B/\mathfrak r$. In a component $\Mat_r(K)$ of this latter algebra, the image of $E_{11}$ must therefore be of dimension $r$ over $K$. Test this and choose a basis $b_1,\ldots,b_r$ there. This calculation uses the matrix units of the new semisimple quotient, acting on the module $X/\mathfrak r X$ by any lifts in $B$.
+
+The sum $\sum_t E_{t1} b_t$ generates this component, since acting by $E_{1t}$ reads back $b_t$. Add these sums over components and lift to $a_0\in X$. Given a genuine $T$, write $a_0=cT$. Under the identification with the left regular module, $c$ generates modulo $\mathfrak r$. Hence each matrix coordinate of its image has a left inverse and is a unit. Units lift by Lemma~\ref{lem:matrix-dimension-algebra}. Thus one may test without loss that
+\begin{equation*}
+    a_0\text{ is a unit},\qquad
+    X=B a_0,\qquad a_0a_0^*\in B.
+\end{equation*}
+The third test follows in the presence of $T$ from $a_0a_0^*=cc^*$. Inverses of invertible elements in a finite unital matrix algebra remain in the algebra, by finite multiplicative order.
+
+\textup{(3)}\enspace \emph{Equation and scalar.} The isometries $T=u a_0$ inside $X$ now correspond exactly to
+\begin{equation*}
+    u^* u=(a_0 a_0^*)^{-1}\qquad (u\in B^\times).
+\end{equation*}
+This follows by multiplying $a_0^*u^*u a_0=1$ on both sides by the corresponding inverse factors. Solve by Proposition~\ref{thm:matrix-adjoint-lift} and put the stabilizer on the left. In this coset each $T$ has $\epsilon(T)^2=1$. Normalize by
+\begin{equation*}
+                         T\longmapsto \epsilon(T)^{-1}T .
+\end{equation*}
+This is a homomorphism on the polar isometries with either scalar sign. The normalized representative remains in $X$ by linearity. Apply the same homomorphism to the generators of the left group. We obtain exactly the solutions with scalar one, since every such solution is fixed by normalization. Each surviving match is genuine and for any two matches $T_1,T_2$ the element $T_1T_2^{-1}$ stabilizes the target. Conversely all target stabilizers multiply any match to another one, proving completeness. Take the product over characteristics.
+
+\textup{(4)}\enspace \emph{Refinements and index.} For quadratic forms in odd characteristic the polar form determines the quadratic form. On an alternating direction in characteristic two the difference of refinements with the same polar form is the square of a linear functional, by additivity and taking square roots. There are as many refinements as vectors. Impose the required pairs, including preservation of refinements already in $P$, one at a time by orbit and point stabilizer computations with $g\cdot F=F\circ g^{-1}$. Translate each source by the representative already obtained.
+
+It remains to impose membership in the joint group $Q$. For the current coset $A_t x\subseteq P$ seek $a\in A_t$ sending $xQ$ to $Q$. Traverse this orbit of size at most $[P:Q]$ using $Q$-membership to recognize equal cosets. This works also when the projections of $Q$ in different characteristics are coupled. On success return $(A_t\cap Q)ax$ with the stabilizer from this traversal. Use Proposition~\ref{thm:basics-groups-operations} on paired actions throughout, compressing to the original vector actions at each stage.
+
+The dimensions in the algebra computation count each direction only once. Repeated occurrences just enlarge the linear systems by a polynomial in the input. Self-comparisons on both sides can be performed separately. Finally Lemma~\ref{lem:matrix-geometry-elementary} bounds $\log[P:E]$ by $O(\sum_i f_i\log p_i)=O(LM)$.
+\end{proof}
+\fi
+
+\section{Decrease from a single restriction}\label{sec:dimension-paid}
+\ifoutline\else
+
+We have bounded the cost when a single preimage is specified. In Chapters~\ref{ch:orbits} and~\ref{ch:density} the number of preimages tried will depend on an integer $h$. We prove the decrease in the sum of squares of Definition~\ref{def:matrix-dimension-charges} used by \citet[Theorem~E.1.3 and Appendix~E.6.8]{CL26}. The arbitrary commuting field in Lemma~\ref{lem:matrix-dimension-restriction} lets us handle each graph directly.
+
+% PP Pseudo-Proofs/4_matrix/7_objects.md#4_matrix/7_objects::def::paid
+\begin{definition}\label{def:matrix-objects-paid}
+With Definition~\ref{def:matrix-objects-setup} in force, for an integer $1\Le h\Le\lfloor M/(3D)\rfloor$ take one of the following in a single characteristic.
+\begin{itemize}[leftmargin=1.8em]
+\item An ordered list in one direction with prime-field rank at least $h$.
+\item A prime-field subspace of a direction with dimension and codimension at least $h$.
+\item The graph of a prime-linear isomorphism between distinct directions, or of a map $F$ on one direction $X_i$ for which $K_i[F]$ is a field strictly larger than $K_i$ in the endomorphism algebra over the prime field.
+\end{itemize}
+For such an object $O$ write $B[O]$ for the original algebras restricted in the indicated characteristic by the linear conditions for the target subalgebra in Proposition~\ref{thm:matrix-objects-transporter}, using the actions on the corresponding layers, $\epsilon_p$ and $\#$. Write $B$ for the whole family $(B_p(G))_p$. Each resulting algebra is unital. It contains the span of any restricted group whose induced action stabilizes $O$.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/7_objects.md#4_matrix/7_objects::lem::drop
+\begin{lemma}\label{lem:matrix-objects-drop}
+For every object as just specified,
+\begin{equation*}
+    \Phi(B)-\Phi(B[O])\Ge \frac{Mh}{2D}.
+\end{equation*}
+This remains a lower bound for the decrease to any further unital restriction.
+\end{lemma}
+
+\begin{proof}
+Refine each old layer as in Corollary~\ref{cor:matrix-dimension-decreasing}. The argument there shows that we can count a loss in just one of the two sums, or on just one old type. For an affected direction $i$ we have $m_i\Ge r_i>M/D\Ge3h$.
+
+For an ordered list, its span becomes a sum of copies of the scalar type, and the quotient has prime dimension at most $m_i-h$. For a subspace, take the layers in the subspace followed by the layers of the quotient. Again each new layer has prime dimension at most $m_i-h$. Thus in either case, counting distinct new types $Y$ below $i$,
+\begin{equation*}
+               \sum_Y m_Y^2\Le(m_i-h)\sum_Y m_Y
+                              \Le (m_i-h)m_i.
+\end{equation*}
+This loses $m_i h$ or more.
+
+For the graph of an isomorphism between distinct directions $X_i$ and $X_j$, preservation of the graph makes the restricted modules isomorphic. Every new type below $i$ already occurs below $j$. We can omit the entire old contribution $m_i^2+r_i^2$ before bounding the new sum by the old one.
+
+For a graph within one direction the restricted algebra commutes with the field $K_i[F]$. This field has degree at least two over $K_i$. Lemma~\ref{lem:matrix-dimension-restriction} gives directly
+\begin{equation*}
+         \sum_Y r_Y^2\Le\Bigl(\sum_Y r_Y\Bigr)^2
+             \Le \bigl(\dim_{K_i[F]} X_i\bigr)^2\Le r_i^2/4 .
+\end{equation*}
+Thus we lose at least $3r_i^2/4$. All three estimates exceed $Mh/(2D)$. Any further unital restriction preserves the lower bound by Corollary~\ref{cor:matrix-dimension-decreasing}.
+\end{proof}
+
+The transporter calculation allows a quadratic refinement as well. We made no assertion about the decrease from such a condition. We will use it only when the object has at most one proposed preimage, so there is no need to pay for a choice of preimages.
+\fi

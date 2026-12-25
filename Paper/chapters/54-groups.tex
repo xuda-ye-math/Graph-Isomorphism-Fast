@@ -1,0 +1,575 @@
+\chapter{The field and the choice of lifts}\label{ch:groups}
+\ifoutline\else
+We return to the equations in Chapter~\ref{ch:entrance}. There we selected certain subsets of a list of positions. The equations detected on these subsets generate $D_+$. For a pure translation the part still to be tested has dual $D/D_+$, with exact sequence
+\begin{equation*}
+           0\longrightarrow D'/D_+\longrightarrow D/D_+
+                          \longrightarrow D/D'\longrightarrow0.
+\end{equation*}
+We have to bound the supports of characters on both end terms, and we have to use the same cycles on the two terms. These cycles come from the large classical factors of the compact coordinate.
+
+Two actions enter the calculation. Over the matrix field we shall apply the locality result of Chapter~\ref{ch:exposure}. Over the prime field we shall use the bound on character supports in the affine comparison. As the allowed group decreases, the simple factors used in a test can change. Even if the special linear group stays the same, the subgroup above it on the original positions can change.
+
+This chapter prepares the two actions as in \citet[Appendices~N.8--10, O.1 and~O.4--5]{HJSub26}. We first verify that the new field and prime groups are still visible on the old compact quotient. Then we bound the rank required to fix a letter of an old selector under the new group. Finally we prove that the width bound for a simultaneous lift of the cycles passes to a different lift on the actual coefficient space. We will work directly with vectors in the isotypic summands to prove this last assertion.
+\fi
+
+\section{The two blocks of a large classical group}\label{sec:return-sizes}
+\ifoutline\else
+
+In this part a field calculation always starts with the degree of the \emph{original} compact coordinate of Definition~\ref{def:basics-model-compact}. There can be many copies of a comparison. They need no new faithful action of the compact coordinate. We resume the parameters of Chapter~\ref{ch:entrance}. In particular $\rho$ will again denote a parameter in an order cutoff.
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::def::field
+\begin{definition}\label{def:return-sizes-field}
+All logarithms are binary. Let $k$ be the original comparison scale and $H=O_A(\sqrt x)$ the height bound on its paths. Take $x$ large, $\alpha\asymp x^{-1/2}$ and $\rho\asymp x^{-3}$. The subscript $A$ allows dependence on the fixed degree constants of the original presentations. Use the comparison cutoff
+\begin{equation*}
+    \tau=C_{\mathrm{test}}\alpha^2 k^2,\qquad
+    C_{\mathrm{test}}>256D_{\mathrm{cut}},\qquad
+    \log k\Ge c_*x^4.
+\end{equation*}
+The constant $D_{\mathrm{cut}}$ is from Definition~\ref{def:basics-model-cuts}. Rounding the cuts to integers preserves the strict margins below. The constant $c_*$ can be increased after fixing the rank estimates.
+
+A \emph{heavy factor} here is a nonalternating simple classical group $T$ of log order $>\tau$, presented by a perfect natural matrix group of dimension $d$ over $\F_q$, $q=p^f$. Use the actual matrix field also for a unitary group. We require
+\begin{equation*}
+    d\log q\Le A k,\qquad d^2\log q>\tau.
+\end{equation*}
+The second inequality follows from $|T|\Le|\GL_d(q)|<q^{d^2}$.
+
+A \emph{field block} is a copy $S_q=\SL_h(q)$ with $h\Ge d/4$. Here rank refers to the number $h$ of axes. In linear type use ordinary axes. In a form space use part of one hyperbolic half and act on its partner by the contragredient, with field conjugation in unitary type. Leave an unused axis or pair. This makes the intersection with the scalar matrices trivial, so the same block embeds in $T$. The \emph{prime block} $S_p=\SL_h(p)$ uses the very same axes.
+
+When $q=p$ the two blocks coincide. For orbit estimates put
+\begin{equation}\label{eq:field-scales}
+    z=\log(2q),\qquad
+    w=1+\frac{k}{h\log q},\qquad M=(1+H)w.
+\end{equation}
+\end{definition}
+
+The factor $w$ compares the logarithm of a single position count to $h\log q$. A path can require $O_A(1+H)$ such counts, giving the scale $M$ for a joint record.
+
+There will be several rank bounds, some fixed when the comparison is chosen, others calculated inside it. We distinguish the dimension needed to start the calculation on a supported block. The square root below will suffice because the logarithm of the defining prime part of a special linear group grows quadratically in its rank.
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::def::reserve
+\begin{definition}\label{def:return-sizes-reserve}
+An installed bound $b$ for widths, list lengths and ranks has $\log(2+b)\Le C_b x^4$, where $C_b$ is chosen before $c_*$. Fix a positive integer $A_{\mathrm{let}}$ depending only on the original degree constants, large enough to bound the log sizes of the individual vector spaces on which the earlier matrices act by $A_{\mathrm{let}} k$ (including the extra coordinate in an affine action). The admission rank for a fresh test of previously specified labels is
+\begin{equation}\label{eq:letter-rank}
+    D_{\mathrm{in}}=\min\{j\Ge15:\tbinom j2>2A_{\mathrm{let}}k\}.
+\end{equation}
+Thus $D_{\mathrm{in}}=\Theta_A(\sqrt k)$ and it can exceed the installed widths. A fresh test uses this much room to analyze the original action on the labels. A restriction within that test inherits the action already analyzed, even when its new rank is smaller.
+\end{definition}
+
+Suppose a comparison retains an observation in addition to a group element. To prescribe the observation without losing any values in a desired quotient, we need surjectivity on its kernel. The following elementary facts will be used for a succession of observations.
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::lem::minimal
+\begin{lemma}\label{lem:return-sizes-minimal}
+Recall that $G^\infty$ is the stable term of the derived series of a finite group $G$. A minimal lift onto a group $S$ means a subgroup mapping onto $S$ with no proper subgroup doing so.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item A minimal lift $L$ has nilpotent kernel. If $S$ is perfect, so is $L$. If $S$ is perfect and $S/Z(S)$ is nonabelian simple, every nontrivial quotient of $L$ has $S/Z(S)$ as a section.
+\item If $D$ is perfect and each nontrivial quotient has a section from a list $\cL$, a surjection $\pi:G\to D$ remains onto on the kernel of any observation homomorphism $\theta:G\to Y$ whose image has no section isomorphic to any group in the list. In this case $\theta(G)=\theta(\ker\pi)$.
+\item For any surjection $\pi:G\to D$, one has $\pi(G^\infty)=D^\infty$. If $D$ is perfect with simple central quotient and $\ker\pi$ is solvable, a subgroup of $G^\infty$ whose image is not contained in $Z(D)$ normally generates $G^\infty$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Minimality.} Let $N=\ker(L\to S)$. For a Sylow subgroup $U$ of $N$, conjugacy inside $N$ gives $L=N N_L(U)$. Thus the normalizer maps onto $S$ and equals $L$. This holds at every prime, so $N$ is the direct product of its Sylow subgroups.
+
+If $S$ is perfect, $L'$ maps onto $S$ and equals $L$. Suppose also that $S/Z(S)$ is nonabelian simple. For a normal subgroup $J$ of $L$ with noncentral image $\bar J$ in $S$, simplicity gives $\bar J Z(S)=S$. Hence
+\begin{equation*}
+    \bar J\Ge [\bar J Z(S),\bar J Z(S)]=S'=S.
+\end{equation*}
+By minimality $J=L$. Every proper normal $J$ therefore has central image, so $L/J$ still maps onto $S/Z(S)$.
+
+\textup{(2)}\enspace \emph{Kernels.} Since $\ker\theta$ is normal, the map $G\to D/\pi(\ker\theta)$ factors through $\theta(G)$. The resulting quotient of $D$ must be trivial. Thus $\pi(\ker\theta)=D$. For each $g\in G$ choose $u\in\ker\theta$ with $\pi(u)=\pi(g)$. Then $gu^{-1}\in\ker\pi$ realizes $\theta(g)$. This reasoning repeats on the subgroup left by the preceding observations.
+
+\textup{(3)}\enspace \emph{Stable term.} A surjection takes a commutator subgroup onto the commutator subgroup. Iterate to stabilization on both sides. Under the extra hypotheses let $N$ be the indicated normal closure in $G^\infty$. Its noncentral image is all of $D$ by the argument in part 1. Therefore $G^\infty=N(G^\infty\cap\ker\pi)$. The quotient by $N$ is solvable and perfect, hence trivial.
+\end{proof}
+\fi
+
+\section{Excluding a simple section}\label{sec:groups-valuation}
+\ifoutline\else
+
+We give explicit bounds for the valuation and degree tests used in Chapter~\ref{ch:residual}. We will be comparing the defining prime part of the order of one group with the same prime part of the order of a group in another characteristic. A bound on the whole order of the latter group would be too large.
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::lem::valuation
+\begin{lemma}\label{lem:return-sizes-valuation}
+For a prime $p$ put $\ell_p(G)=v_p(|G|)\log p$, the logarithm of the order of a Sylow $p$-subgroup. Uniformly for prime powers $u$ with $p\nmid u$ and $e\Ge1$,
+\begin{equation*}
+    \ell_p(\GL_e(u))\Le 2e\log u.
+\end{equation*}
+For $j\Ge 2$ and $q$ a power of $p$,
+\begin{equation*}
+    \ell_p(\PSL_j(q))=\binom j2\log q.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+In the first assertion only $\prod_{i=1}^e(u^i-1)$ contributes. For odd $p$, let $t$ be the order of $u$ modulo $p$. Only $i=ta$ contributes and
+\begin{equation*}
+    v_p(u^{ta}-1)=v_p(u^t-1)+v_p(a).
+\end{equation*}
+Indeed raising $1+p^v b$ with $v\Ge1$ and $p\nmid b$ to a power prime to $p$ preserves the valuation of the difference from one. Raising it to the power $p$ increases that valuation by one by the binomial expansion. With $n=\lfloor e/t\rfloor$, the total is at most
+\begin{equation*}
+    n t\log u+(\log p)\sum_{r\Ge1}\lfloor n/p^r\rfloor
+    \Le e\log u+n\frac{\log p}{p-1}\Le 2e\log u.
+\end{equation*}
+We used $\log p\Le p-1$. For $p=2$, the odd indices each cost at most $\log u$. At $i=2a$ the same expansion applies to $u^2\equiv 1\bmod 8$, giving $v_2(u^{2a}-1)=v_2(u^2-1)+v_2(a)$. With $n=\lfloor e/2\rfloor$ the even indices cost at most $2n\log u+n$. Adding both costs gives at most $(e+n)\log u+n\Le 2e\log u$.
+
+In defining characteristic the upper unitriangular subgroup has order $q^{\binom j2}$ and index prime to $p$ by the order formula. The determinant image and the center of $\SL_j(q)$ both have order prime to $p$.
+\end{proof}
+
+Order is also insufficient to exclude sections of an alternating group of many letters. For these we compare permutation degrees. Recall the shear argument in Lemma~\ref{lem:basics-classical-minimum}.
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::lem::minimum
+\begin{lemma}\label{lem:return-sizes-minimum}
+Every nontrivial permutation action of $\SL_j(q)$ for $j\Ge3$ has degree at least $q^{j-1}$. A nonabelian simple section of a subgroup of $\Sym(n)$ has a proper subgroup of index at most $n$.
+\end{lemma}
+
+\begin{proof}
+With $e_1$ the first basis vector, take the elementary abelian group $\{1+e_1\lambda:\lambda(e_1)=0\}$ of first-row shears. Its conjugates generate the special linear group by elementary row reduction. In a nontrivial action the complex permutation module therefore has a nonidentity character of this abelian group among its simultaneous eigencharacters. The lower $\SL_{j-1}(q)$ is transitive on all the nonzero characters. Indeed the trace pairing identifies the additive characters with vectors over $\F_q$, and any two nonzero vectors extend to bases of equal determinant. These $q^{j-1}-1$ distinct weights together with the constant vector give the lower bound.
+
+For the second assertion take an epimorphism of a subgroup of $\Sym(n)$ onto the given simple group. Fix points one at a time, always taking the stabilizer within the current subgroup. On the first drop of the image the index of the new image is bounded by the orbit size of that point. The final pointwise stabilizer is trivial, so a drop occurs.
+\end{proof}
+
+The two blocks must pass different order tests. For the one over the matrix field we will exclude sections of a stationary action on a path. For the prime block we have to exclude sections of the kernel over the compact coordinate. Recall the respective cutoffs at $\alpha$ and $\rho$ of Lemma~\ref{lem:literal-state-vertical}.
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::lem::margins
+\Needspace{7\baselineskip}
+\begin{lemma}\label{lem:return-sizes-margins}
+At a heavy factor the following bounds hold for large $x$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The scales satisfy
+\begin{equation*}
+    z=O_A(x),\qquad h\gg_A k/\sqrt{xz},\qquad
+    w=O_A(\sqrt{x/z}),\qquad M=O_A(x/\sqrt z).
+\end{equation*}
+\item For $h/2\Le j\Le h$,
+\begin{equation*}
+    \log|\PSL_j(q)|>D_{\mathrm{cut}}\alpha^2 k^2,
+    \qquad \log|\PSL_j(p)|\gg_A \alpha^4 k^2>D_{\mathrm{cut}}\rho^2 k^2.
+\end{equation*}
+Both groups have $\ell_p$ exceeding every fixed multiple of $k\log(2+k)$. In a heavy simple group and in these blocks, the least proper subgroup index exceeds $2^{2\epsilon k}$ for $\epsilon=c_A\alpha^2$ with $c_A>0$ sufficiently small.
+\item Let $m=O_A(M)$ be a nonnegative integer and suppose $F\Ge 1$ satisfies
+\begin{equation*}
+    \log F=O_A((1+m)\log(2q(m+2))).
+\end{equation*}
+Then $\log F=O_A(x^{3/2})$. For any fixed polynomial $P$ we can choose $c_*$ so large that $|P(x,b)|F\Le k^{1/10}$. Then in particular $F(D_{\mathrm{in}}+1+b)=o(h)$ for that choice with $P$ dominating $1+b$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Entry rank.} The order inequality and the degree bound give
+\begin{equation*}
+    \log q=\frac{(d\log q)^2}{d^2\log q}
+            \Le \frac{A^2}{C_{\mathrm{test}}\alpha^2},
+    \qquad
+    h\Ge d/4\gg_A k/\sqrt{xz}.
+\end{equation*}
+Here $\log q\Le z\Le 2\log q$. Thus $h\log q\gg_A k\sqrt{z/x}$. For $w,M$ now apply \eqref{eq:field-scales}.
+
+\textup{(2)}\enspace \emph{Order, valuation and index.} The order formula gives $\log|\PSL_j(u)|\Ge j^2\log u/2$ for all sufficiently large $j$ uniformly in $u$. Indeed the central divisor is at most $u-1$ and $\prod_{i=2}^j(1-u^{-i})\Ge1-\sum_{i=2}^j2^{-i}\Ge1/2$. Now $j\Ge d/8$, so the field bound is at least $d^2\log q/128$.
+
+For the prime bound use $d\gg_A\alpha^2 k$, from $d^2\log q>C_{\mathrm{test}}\alpha^2k^2$ and $d\log q\Le Ak$. For both blocks the logarithm of the order of a Sylow $p$-subgroup is at least $\binom j2$ by Lemma~\ref{lem:return-sizes-valuation}. Thus it is $\Omega_A(k^2/x^2)$, and
+\begin{equation*}
+                  \frac{k}{x^2\log(2+k)}\longrightarrow\infty,
+\end{equation*}
+since $x^4\Le(\log k)/c_*$. Also $\rho^2/\alpha^4=O_A(x^{-4})$. For the index, Lemma~\ref{lem:return-sizes-minimum} gives a logarithm of at least $j-1=\Omega_A(\alpha^2 k)$ for either block. A nontrivial action of the heavy simple group restricts nontrivially to its embedded field block by simplicity. Thus one $\epsilon$ suffices for the index bound at every such entrance.
+
+The projective groups in these tests are nonalternating. Indeed the same lower bound on degree for actions of the special linear group applies to its nontrivial projective quotient. An isomorphic alternating group would have a natural degree at most $O(1+\log|\PSL_j(q)|)=O_A(1+k^2)$, too small. The argument is identical with $p$ in place of $q$.
+
+\textup{(3)}\enspace \emph{Admission.} The displayed logarithm is
+\begin{equation*}
+    O_A\Bigl(x\sqrt z+\frac{x}{\sqrt z}\log(2+x)\Bigr)=O_A(x^{3/2}).
+\end{equation*}
+The logarithm of $2+|P(x,b)|$ is bounded by a fixed multiple of $x^4$ independently of $c_*$. For the last assertion use $h\gg_A k/x$ and $k^{1/10}(1+\sqrt k)=o(k/x)$.
+\end{proof}
+\fi
+
+\section{The compact coordinate after restriction}\label{sec:groups-residual}
+\ifoutline\else
+
+Let $C_1$ be an attained subgroup of the original compact coordinate $C$. To apply a bound at $C_1$ we shall have to return to the equations on which $C$ acted. We will compare two subgroups, the one extracted from $C_1$ by the order test and the one originally extracted from $C$. Both are defined at the same cutoff.
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::def::residual
+\begin{definition}\label{def:return-sizes-residual}
+Suppose a compact coordinate $C$ has log order at most $k^2\poly_A(x)$. We use the following structural data at $\tau$.
+\begin{itemize}[leftmargin=1.8em]
+\item A normal subgroup $R_{\mathrm{all}}$ leaves a quotient whose nonalternating nonabelian composition factors have log order at most $\tau$. The subgroup $R_{\mathrm{all}}$ is a product of pairwise commuting perfect characteristic subgroups $R_p$, indexed by defining prime.
+\item For $Z_p=O_p(R_p)$, the quotient $Q_p=R_p/Z_p$ is a central image of a direct product of perfect natural matrix groups with heavy simple central quotients in characteristic $p$. Its center has order prime to $p$. The empty part is trivial.
+\end{itemize}
+Here $O_p$ denotes the largest normal $p$-subgroup. The first condition is on composition factors of the quotient. For a subgroup of $C$ we will need to exclude the heavy defining-$p$ simple groups with our degree bound even as \emph{sections} of this quotient.
+\end{definition}
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::cor::structure
+\begin{corollary}\label{cor:return-sizes-structure}
+For a supplied compact group with the stated log-order bound, the structure just defined is available, with the same degree estimates also for any subgroup in its given action. The construction costs $2^{\poly_A(x)k}$ times a polynomial in the actual input size, including the charts and the natural epimorphisms.
+\end{corollary}
+
+\begin{proof}
+Set $\theta=C_{\mathrm{test}}\alpha^2$. For sufficiently large $x$ this is at most one and $\theta^{-1}=O_A(x)$. The original degree coefficient is fixed and the log-order coefficient is polynomial in $x$. Thus the polynomial floor in Proposition~\ref{thm:basics-residual-residual} holds at the common trial floor. Its first two parts give the asserted subgroups and its last part the construction.
+The matrix dimensions and matrix field sizes satisfy Lemma~\ref{lem:basics-residual-large}, allowing a fixed enlargement of the original degree constant $A$ to write $d\log q\Le Ak$. A subgroup of the compact group in the same presentation retains both size bounds, so one can run the construction on it as well.
+\end{proof}
+
+For each prime $p$ write $R_{1,p}$ for the group extracted from $C_1$. We only need an inclusion in $R_p$. For instance, on restricting the compact group, one of the old matrix factors can have a new large simple section inside it even if the restricted action projects onto no old simple factor. The order and degree tests apply to the new section.
+
+% PP Pseudo-Proofs/11_return/1_sizes.md#11_return/1_sizes::lem::retained
+\begin{lemma}\label{lem:return-sizes-retained}
+Suppose the structural data hold for $C$ and a restriction $C_1\Le C$, with the same cut and bounds. Write $R_{1,p},Z_{1,p},Q_{1,p}$ for the restricted data.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Each nontrivial quotient of $R_p$ or $Q_p$ has one of its heavy simple factors as a section. One has $O_p(Q_p)=1$.
+\item $R_{1,p}\Le R_p$ and $R_{1,p}\cap Z_p\Le Z_{1,p}$. More generally any perfect subgroup of $C$ for which each nontrivial quotient has a heavy defining-$p$ simple section satisfying the same degree bound lies in $R_p$.
+\item Let $S$ be a supported special linear block in $Q_{1,p}$. Choose a minimal lift of $S$ to $R_{1,p}$, and inside it a minimal lift of its prescribed prime block. Each projects to $Q_p$ with its map to its own block still defined, its minimality unchanged and a $p$-group kernel over that block.
+\item If a joint top is a subgroup of $C\times L$ projecting onto $C$ and $L$ has no section isomorphic to a heavy simple factor of $R_p$, then this joint top contains $R_p\times1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Quotients.} The map $R_p\to Q_p/Z(Q_p)$ has solvable kernel. In a quotient, modulo the image of this kernel, one gets a quotient of a product of nonabelian simple groups. A nontrivial such quotient contains one of the factors. Otherwise the original quotient is solvable and perfect. The assertion on $O_p$ follows either by lifting across $Z_p$ or from the description of $Q_p$.
+
+\textup{(2)}\enspace \emph{Sections at the cut.} For a normal subgroup $N$ of a group $G$, any simple section of $G$ is a section of $N$ or $G/N$. Indeed, on a subgroup mapping onto the simple group, its intersection with $N$ maps onto that group or maps trivially. Apply this along a composition series. In $C/R_{\mathrm{all}}$ the nonalternating factors are excluded by order. Alternating composition factors have degree polynomial in $k$, by the order bound, whereas the simple groups in question have least index superpolynomial in $k$ by Lemma~\ref{lem:return-sizes-margins}. Use Lemma~\ref{lem:return-sizes-minimum} here also for sections of those alternating groups.
+
+Thus the indicated subgroup lies in $R_{\mathrm{all}}$. Otherwise its image in $C/R_{\mathrm{all}}$ would be a nontrivial quotient with an excluded section. Modulo $R_p$ the remaining commuting factors contribute only sections of groups of other defining characteristics, with their solvable kernels. Their nonabelian factors have $\ell_p=O_A(k)$ by Lemma~\ref{lem:return-sizes-valuation} on the original natural groups. An indicated heavy defining-$p$ simple section has much greater $\ell_p$ already on its field block. The subgroup therefore lies in $R_p$. Apply this to $R_{1,p}$ by part 1. Its intersection with $Z_p$ is a normal $p$-subgroup, proving the second inclusion.
+
+\textup{(3)}\enspace \emph{The two blocks.} Let $X$ denote either lift, with prescribed scalar $S_*$ equal to $S$ or its prime block. The map $X\to S_*$ is the restriction of the quotient map to $Q_{1,p}$ with its image identified. In particular
+\begin{equation*}
+    \ker(X\to Q_p)=X\cap Z_p
+      \ \Le\ X\cap Z_{1,p}=\ker(X\to S_*).
+\end{equation*}
+Hence $XZ_p/Z_p$ still maps onto $S_*$, with kernel an image of the $p$-group $X\cap Z_{1,p}$. The inverse image in $X$ of a proper subgroup still covering $S_*$ would contradict minimality. Both descents use the same projection, so the two lifted groups remain nested. In particular we have a subgroup of the old $Q_p$ mapping onto the new block. Its elements need not have the form of the original coordinate matrices used to specify the new block.
+
+\textup{(4)}\enspace \emph{Pure top.} Set $C_0=\{c:(c,1)\text{ belongs to the joint top}\}$. Sending a second component to its first component modulo $C_0$ gives a well-defined surjection from the second projection onto $C/C_0$. The image of $R_p$ there is trivial by part 1, so $R_p\Le C_0$.
+\end{proof}
+\fi
+
+\section{The kernel on an old matrix alphabet}\label{sec:return-labels}
+\ifoutline\else
+
+We now fix one of the heavy field blocks. An earlier comparison may use an ordered list of matrix labels defined over a different field. Even if the orbit of a single letter is small, an estimate for a stabilizer can give only \emph{some} lift fixing that letter for each allowed scalar. We want \emph{all} lifts in the group of the row calculation to fix the letter. We first study the action of the kernel, following \citet[Appendix~N.8]{HJSub26}.
+
+% PP Pseudo-Proofs/11_return/2_labels.md#11_return/2_labels::def::letters
+\begin{definition}\label{def:return-labels-letters}
+Let $\pi:\bar G\to S_q$ be a finite $p$-cover at a heavy entrance. Thus $\pi$ is onto with a $p$-group kernel $P$. We call the image in the special linear group the \emph{scalar} of a lift. For the orbit and label estimates of this section we also allow an initial supported restriction to any fixed positive fraction of the original $h$. We include this fraction among the fixed constants.
+
+Take a paired block $W$ as in Definition~\ref{def:chart-frames-frame}, writing $W$ also for its vector space and $\dim W$ for its paired rank. The supported group $S(W)=\SL(W)$ acts by identity on the chosen complement. In any subgroup of $\bar G$ mapping onto exactly $S(W)$ take a minimal lift $H_1$ of $S(W)$. Use
+\begin{equation*}
+    \dim W\Ge D_{\mathrm{in}},\qquad
+    C\triangleleft\bar G,\quad C\Le P,\qquad
+    G_0=CH_1,\qquad P_0=G_0\cap P.
+\end{equation*}
+Here $C$ is a group of vertical maps. Its name in this section is unrelated to the compact coordinate.
+
+An \emph{old letter} is a point of an earlier label alphabet. The alphabet has an action of $\bar G$ through a retained top coordinate on which $C$ acts trivially. The orbit of the letter has log size $O_A(k)$. Allow an action with image $\Theta$ on types or factors provided $\ell_p(\Theta)<\binom j2\log q$ for $j=\dim W$. In particular $\ell_p(\Theta)\Le2A_{\mathrm{let}}k$ suffices at every admitted rank. On the kernel of that action the letter is read through one or more of the following actual actions.
+\begin{itemize}[leftmargin=1.8em]
+\item An affine action over $\F_s$ in dimension $e$ with $(1+e)\log s\Le A_{\mathrm{let}}k$.
+\item A projective matrix action over $\F_s$ with $e\log s\Le A_{\mathrm{let}}k$ in positive dimension $e$. This includes the actions on projective points, dual points, and a refinement on which the matrix center acts trivially.
+\end{itemize}
+Use the joint image of the homomorphisms to these groups, retaining all relevant factors. In particular, an earlier marked list of Definition~\ref{def:literal-field-marked} uses the actual projective and dual lines at its original split of the outer action. For an even symplectic factor it can also include the corresponding quadratic form.
+In even characteristic the center of the symplectic group is trivial. Quadratic forms with a given polar form differ by the square of a linear form over the finite field, so there are at most $s^e$ choices. The letter bounds refer to that one field of origin. A complete old list need not itself have orbit bounded by $2^{O_A(k)}$.
+\end{definition}
+
+Here is why one can use \eqref{eq:letter-rank} on the old lists. In the earlier branch the factors are fixed individually and their action is inner. Even the type changes for the whole earlier comparison have order bounded by
+\begin{equation*}
+                     t!\prod_{i=1}^t|\Out(S_i)|,
+\end{equation*}
+where $t$ counts its simple factors $S_i$ at the cut. The logarithm is at most $\poly_A(x)\log(2+k)=o(k)$ by Section~\ref{sec:entrance-marked}. We will apply the bound separately for each original alphabet, even at a vertex where several lists are present. The movement of the bare address to which an old list is attached is a different action.
+
+% PP Pseudo-Proofs/11_return/2_labels.md#11_return/2_labels::lem::kernel
+\begin{lemma}\label{lem:return-labels-kernel}
+The whole $P_0=C(H_1\cap P)$ fixes every old letter. This conclusion also holds on its inverse images at the same top after dividing out actions invisible on the letters.
+\end{lemma}
+
+\begin{proof}
+Put $j=\dim W$ and $U=H_1\cap P$. Taking scalar images in $G_0=CH_1$ gives $P_0=CU$, so it suffices to treat $U$. By Lemma~\ref{lem:return-sizes-minimal}, each nontrivial quotient of $H_1$ has an $\PSL_j(q)$ section. By Lemma~\ref{lem:return-sizes-valuation}, its Sylow $p$-subgroups therefore have log order at least
+\begin{equation*}
+    \ell_p(\PSL_j(q))=\binom j2\log q>2A_{\mathrm{let}} k,
+\end{equation*}
+since $j\Ge D_{\mathrm{in}}$. The $p$-part of $|\Theta|$ is smaller than that of this section by hypothesis. Thus $H_1$ acts trivially on the types and we can use each indicated matrix homomorphism separately.
+
+\emph{Linear and affine actions.} In characteristic different from $p$, the matrix action has $\ell_p\Le2A_{\mathrm{let}} k$ by Lemma~\ref{lem:return-sizes-valuation}, including for a projective quotient or an affine action in homogeneous coordinates. The whole image of $H_1$ is then trivial.
+
+In characteristic $p$ a linear representation in dimension $e$ over $\F_s$ has dimension $e\log_p s$ over $\F_p$. Use $e+1$ for an affine representation. This dimension is at most $A_{\mathrm{let}} k/\log p<\binom j2$. The dimension condition of Lemma~\ref{lem:chart-thin-minimal-kernel} holds since $j\Ge15$. By that lemma the kernel $U$ of this minimal $p$-cover acts trivially.
+
+\emph{Projective actions in characteristic $p$.} Given $\varphi:H_1\to\PGL_e(s)$, form
+\begin{equation*}
+    \widehat H=\{(g,X)\in H_1\times\GL_e(s):
+                                  [X]=\varphi(g)\}.
+\end{equation*}
+The projection to $H_1$ has central kernel $Z$ of order $s-1$, prime to $p$. The preimage of $U$ is $Z\times U'$ for a Sylow $p$-subgroup $U'$ of that preimage. Indeed the product has full order and $Z$ is central. Thus $U'$ is the unique such Sylow subgroup and is normal in $\widehat H$. We obtain a central extension
+\begin{equation*}
+    1\longrightarrow Z\longrightarrow \widehat H/U'
+         \longrightarrow S(W)\longrightarrow 1.
+\end{equation*}
+It splits by Proposition~\ref{prop:chart-literature-elementary}. Choose the image of a splitting in $\widehat H/U^\prime$ and take its full preimage in $\widehat H$. This group meets $Z$ trivially and has order $|U'||S(W)|=|H_1|$. Its first projection is an isomorphism onto $H_1$, so its second projection provides a linear lift of $\varphi$. The preceding dimension argument kills $U$ on this lift.
+
+We have proved that $U$ acts trivially on each factor, hence on their joint image and on every old letter. Pulling back by a quotient map preserves this conclusion whenever its kernel is invisible on the letters.
+\end{proof}
+\fi
+
+\section{The support inherited by a smaller group}\label{sec:groups-broad}
+\ifoutline\else
+
+Let an original observation move on a set of size $2^{O_A(k)}$. At rank $h$ the cost of fixing it, measured in axes, will be of order $1+k/(h\log q)$. A calculation at a much smaller rank $j$ made directly on the orbit size could cost $1+k/(j\log q)$. To keep the first estimate we measure the action at high rank only once. We pass the resulting support and the number of moving factors to the smaller rank by comparing stabilizers.
+
+We give the argument for a joint observation whose log orbit is allowed to have an additional factor $L$. For example, the ordered record of a path of length $L$ can specify $L$ positions.
+
+% PP Pseudo-Proofs/11_return/2_labels.md#11_return/2_labels::lem::broad
+\begin{lemma}\label{lem:return-labels-broad}
+Let a finite $p$-cover $\pi:\bar G\to S_q$ act on a point $y$ with $\log|\bar G y|\Le A L k$, where $1\Le L\Le 1+H$. The same estimates hold at a rank bounded below by a fixed positive fraction of $h$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Some full paired frame of rank $O_A(Lw)$ has its complementary special linear group in the scalar image of the stabilizer of $y$.
+\item The orbit grades of $y$ from Definition~\ref{def:chart-orbits-grades} are thin on this complementary group, with at most $O_A(Lw)$ moving constituents in total. If the stabilizer already covers the scalar, the assertions hold with the empty frame.
+\item For any genuine subgroup over a supported scalar in the same chart, the two bounds hold relatively after projecting the frame to that scalar. Allow an additional $O_A(Lw)$ paired axes. The supported rank must exceed a sufficiently large multiple of $1+Lw$ and the fixed stable-rank floor.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Ordinary frame.} The index of the projected stabilizer in the scalar is at most $|\bar G y|$. Apply Lemma~\ref{lem:basics-classical-support}. A decomposition into a large space and an omitted space gives a full paired frame on the omitted space and the annihilator of the large space. The dimension omitted is $O_A(Lk/(h\log q))=O_A(Lw)$, negligible compared with $h$ by Lemma~\ref{lem:return-sizes-margins}. An already surjective stabilizer needs no omission.
+
+\textup{(2)}\enspace \emph{Measured grades.} Write $P=\ker\pi$, $P_y=P\cap\bar G_y$, and let $h_0$ be the rank of the complementary group. This is still a fixed positive fraction of $h$. We have
+\begin{equation*}
+       \log_p [P:P_y]\Le A L k/\log p < \binom{h_0}2,
+\end{equation*}
+since $h\gg_A k/x$ and $L=O_A(\sqrt x)$. Apply Lemma~\ref{lem:chart-orbits-grade-action} with the part of the stabilizer over this complementary group. The grades are thin with total moving count
+\begin{equation*}
+             u\Le\frac{A L k}{h_0\log q}=O_A(Lw).
+\end{equation*}
+
+\textup{(3)}\enspace \emph{Inherit the measurement.} Let $J\Le\bar G$ be the specified subgroup over a supported block. Project both signs of the old frame to that block and complete them at cost at most twice the old rank by Lemma~\ref{lem:chart-frames-completion}. The complementary scalar $S'$ fixes the old frame pointwise. Hence the original point stabilizer in $\pi^{-1}(S')$ covers $S'$. Its orbit grades restrict to $S'$ with the same moving count $u$ by Lemma~\ref{lem:chart-orbits-inheritance}.
+
+The stabilizer in $J$ may lack this coverage. Apply Lemma~\ref{lem:chart-orbits-point-mark} in $\pi^{-1}(S')$ to $J\cap\pi^{-1}(S')$. The rank hypothesis leaves at least $u+15$ axes for $S'$. Omitting at most $u$ further axes gives a scalar covered by $J_y$.
+
+On this scalar Lemma~\ref{lem:chart-orbits-inheritance} compares the interval from $J\cap P$ to $J\cap P_y$ with the one from $P$ to $P_y$. It yields thin grades with at most $u$ moving terms. In particular we only divided the initial log orbit by the large rank $h_0$.
+\end{proof}
+
+We can now fix a letter on the smaller scalar. The implicit constant in the orbit bound for a letter depends only on the original bounds. Increase $A$ in the preceding lemma to cover this constant.
+
+% PP Pseudo-Proofs/11_return/2_labels.md#11_return/2_labels::lem::letter
+\begin{lemma}\label{lem:return-labels-letter}
+In $G_0$ a full paired frame of rank $O_A(w)$ in $W$ suffices to fix any given old letter by \emph{every} lift of its complementary scalar.
+\end{lemma}
+
+\begin{proof}
+Apply Lemma~\ref{lem:return-labels-broad} with $L=1$ to its alphabet under $\bar G$. In $G_0$ use part 3 of that lemma, retaining the projected marks. For every scalar off the resulting frame there is a lift in $G_0$ fixing the letter. Any other lift differs by $P_0$, which fixes the letter by Lemma~\ref{lem:return-labels-kernel}.
+\end{proof}
+
+If $\bar G=V\rtimes\SL(V)$ acts by affine transformations on $V$, every scalar has a lift fixing a given nonzero vector $v$. Suppose $C=1$, $W=V$ and $H_1$ is the group of linear maps in $\bar G$. A scalar moving $v$ now has no lift in $H_1$ fixing it. Retaining the mark spanned by $v$ restores the conclusion. The extra frame in part 3 of Lemma~\ref{lem:return-labels-broad} allows for just such a change of stabilizer.
+
+% PP Pseudo-Proofs/11_return/2_labels.md#11_return/2_labels::lem::word
+\begin{lemma}\label{lem:return-labels-word}
+Work in $G_0$. Let $F$ be an earlier ordered list of $u$ such letters. In $W$, for $u w$ smaller than a sufficiently small fixed fraction of $\dim W$, one can keep equivariant signed subspaces of total dimension $O_A(uw)$ so that every lift of the scalar off any full completion fixes $F$. At a later supported restriction in this chart only the projections of those two subspaces need be kept. If $u=0$ both subspaces are zero.
+\end{lemma}
+
+\begin{proof}
+The action on each letter factors through $S(W)$ by Lemma~\ref{lem:return-labels-kernel}. For a letter take its scalar stabilizer in this action. A full frame as in Lemma~\ref{lem:return-labels-letter} gives an eligible mark in Corollary~\ref{cor:chart-frames-minimal-mark}, with a common size bound $d=O_A(w)$ and no prescribed columns. For $u>0$ the small fraction condition permits $2d+3\Le\dim W$. Use the two fixed spaces of the largest stabilizer given by that corollary. They transform equivariantly. For $u=0$ there is nothing to prescribe.
+
+Sum the corresponding subspaces for all letters, separately for each sign. Any scalar off a full completion fixes every letter, so all of its lifts fix the ordered list as a whole. For a later restriction use that a supported element fixes a vector or covector exactly when it fixes its projection. The two projected spans complete at cost bounded by the sum of their dimensions.
+
+For $u$ bounded by an earlier installed list length the small-fraction requirement holds by Lemma~\ref{lem:return-sizes-margins} and $\dim W\Ge D_{\mathrm{in}}$. The bound here counts the list at its one complete prescription. It gives no fixation of a moving attachment at which the list is read.
+\end{proof}
+
+For instance, when $q$ is fixed we have $w=O_A(\sqrt x)$. A word of length $u$ uses two spaces of total dimension $O_A(u\sqrt x)$ no matter how many times the word occurs at the same prescribed attachment. The spaces for a second word can be included by taking sums.
+\fi
+
+\section{A common lift of disjoint cycles}\label{sec:return-lift}
+\ifoutline\else
+
+Suppose we have bounded the character supports of a group of cycles on a sequence of subquotients. On each of them we may have worked with a different subgroup above the prime block. In order to combine the bounds we have to make two choices consistent.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item For one subgroup and an invariant flag we want a single lift of all the cycles that works on every layer.
+\item We want to transfer a bound from a preferred subgroup to the one acting on the equations.
+\end{enumerate}
+The first choice uses the image on the module paired with a fixed prime-block coordinate. We keep this coordinate throughout. For the second we follow \citet[Appendix~N.9]{HJSub26}.
+
+% PP Pseudo-Proofs/11_return/3_lift.md#11_return/3_lift::def::width
+\begin{definition}\label{def:return-lift-width}
+Use finite groups and finite-dimensional modules. Fix surjections
+\begin{equation*}
+    X\xrightarrow{\ \kappa\ }S_0\xrightarrow{\ \pi\ } S=\SL_h(p),
+    \qquad h\Ge8 ,
+\end{equation*}
+where $p$ is prime and $\ker\pi$ is a $p$-group. Let $X$ act on $V$ in characteristic $p$ by $\rho_V$. For a subgroup $Y$ covering $S_0$, the \emph{paired image} is
+\begin{equation*}
+    \{(\kappa(y),\rho_V(y)):y\in Y\}
+       \ \Le\ S_0\times\GL(V).
+\end{equation*}
+It maps to $S$ by $\pi$ on the first coordinate. An element acts trivially in this image exactly when it has identity $S_0$-coordinate and acts trivially on $V$.
+
+Fix $m$ disjoint coordinate cycles in $S$ of length $r=3$ or $5$, where $r\ne p$. They have determinant one and generate a group $E\cong C_r^m$. A \emph{simultaneous lift} in the paired image is a subgroup mapping isomorphically onto $E$. Use $e_i$ for the unique elements of this subgroup above the specified generators.
+
+For an integer $b\Ge0$ say that $Y$ has \emph{width at most $b$ with $p$-kernel} on $V$ if the paired image has $p$-group kernel over $S$ and, for a simultaneous lift of $E$, every character occurring on $V$ is nontrivial on at most $b$ of the $e_i$. We count this support over the algebraic closure. Since $r\ne p$, simultaneous diagonalization gives the equivalent test
+\begin{equation*}
+    (e_{i_1}-1)\cdots(e_{i_{b+1}}-1)V=0
+    \quad\text{for all distinct }i_1,\ldots,i_{b+1},
+\end{equation*}
+under the same kernel condition. The test is vacuous for $b\Ge m$. On the zero module the paired image is $S_0$ and the width is zero.
+\end{definition}
+
+% PP Pseudo-Proofs/11_return/3_lift.md#11_return/3_lift::lem::flags
+\begin{lemma}\label{lem:return-lift-flags}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item With the paired $p$-kernel condition, a Sylow $r$-subgroup of the preimage of $E$ in $Y$ maps to a simultaneous lift in the paired image. All simultaneous lifts there are conjugate by the paired kernel over $S$.
+\item Width with $p$-kernel passes to invariant subquotients, duals and restrictions still covering the prescribed $S_0$. On a $Y$-invariant flag, if every layer has width at most $b$ with $p$-kernel, so does the original module. The maximum of the bounds suffices.
+\item If an additional coordinate of $Y$ covers $S$ with $p$-group kernel and the same scalar map, adding it to the pair preserves these bounds. So does replacing $S_0$ by this coordinate.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Lifting.} A surjection takes a Sylow subgroup onto a Sylow subgroup. In the paired image, the preimage of $E$ has order $|E|$ times a power of $p$. Its Sylow $r$-subgroups therefore have order $|E|$ and project isomorphically to $E$. Given a conjugator $g$ within this preimage, take $e$ in the source Sylow subgroup with the same scalar. Then $ge^{-1}$ lies in the kernel and effects the same conjugacy of subgroups. This conjugacy respects each generator over $E$. Representatives chosen upstairs in $Y$ may still have nontrivial powers and commutators in the kernel invisible to the pair.
+
+\textup{(2)}\enspace \emph{Flags.} Restriction of a representation to an invariant subquotient takes the paired image to a quotient over $S_0$. Duality inverts characters without changing supports. An actual restriction of the group takes the paired image to a subgroup and part 1 applies.
+
+For a flag $0=V_0<\cdots<V_d=V$, map the paired image on $V$ to the simultaneous image on the layers $V_i/V_{i-1}$ with the same $S_0$-coordinate. The latter kernel over $S$ embeds into a product of $p$-groups. The kernel of the map between these images is unipotent on $V$, since its elements act trivially on the layers. Each has $p$-power order by the binomial formula, so the kernel between the images is a $p$-group by Cauchy's theorem. Thus the paired kernel on $V$ is also a $p$-group.
+
+A simultaneous lift in the paired image on $V$ now acts on every layer through a simultaneous lift there. The character projection for $\chi$ on this one lift $\widetilde E$ is
+\begin{equation*}
+    \frac{1}{|E|}\sum_{u\in\widetilde E}\chi(u)^{-1}u_V,
+\end{equation*}
+where $u_V$ denotes the matrix coordinate of $u$. This projection preserves the flag. A nonzero character space gives a nonzero space on at least one layer by taking the first $V_i$ it meets nontrivially. This proves the maximum bound.
+
+\textup{(3)}\enspace \emph{Additional coordinate.} The kernel in the simultaneous image embeds in the product of the two kernels, and its lifted $E$ projects isomorphically to a lift in each image. Then project away the old coordinate if desired.
+\end{proof}
+
+The following example for just the cycle group explains why the lift is simultaneous. The issue already occurs for a two-step flag.
+
+% PP Pseudo-Proofs/11_return/3_lift.md#11_return/3_lift::rem::joint
+\begin{remark}\label{rem:return-lift-joint}
+Even if separately chosen lifts have the right orders, their difference product can change. Over $\F_2$ let $A$ be the companion matrix of $t^2+t+1$. Use the group of upper block triangular matrices with two diagonal blocks in $\langle A\rangle$ and arbitrary upper block. Its quotient on the diagonal is $C_3^2$ with a $2$-group kernel. The two layers of the natural module have width one on the diagonal generators. Consider
+\begin{equation*}
+    g_1=\begin{pmatrix}A&I\\0&I\end{pmatrix},
+    \qquad
+    g_2=\begin{pmatrix}I&0\\0&A\end{pmatrix}.
+\end{equation*}
+Both have order three, since $I+A+A^2=0$. They fail to commute and
+\begin{equation*}
+    (g_1-I)(g_2-I)=\begin{pmatrix}0&A-I\\0&0\end{pmatrix}.
+\end{equation*}
+On the commuting diagonal lifts the product is zero, as on every simultaneous lift by conjugacy.
+\end{remark}
+\fi
+
+\section{The action on the isotypic summands}\label{sec:groups-comparison}
+\ifoutline\else
+
+We now fix the preferred lift $L$. The difficulty is that another lift need not preserve a flag chosen for $L$. We shall pass to a flag for the whole group $X$. On a simple layer of this flag we first show that $L$ fixes each isotypic summand of any normal subgroup in the kernel over $S_0$.
+
+% PP Pseudo-Proofs/11_return/3_lift.md#11_return/3_lift::def::comparison
+\begin{definition}\label{def:return-lift-comparison}
+In Definition~\ref{def:return-lift-width} write $T=\ker\kappa$ and $S_*=\PSL_h(p)$. Assume $T$ has no $S_*$ section. Fix a minimal lift $L\Le X$ over $S$ mapping onto $S_0$. On $V$ assume $L$ has width at most $b$ with $p$-kernel.
+
+We have $X=TL$ even if $T\cap L$ is nontrivial. Put $n=\dim V$. Require
+\begin{equation}\label{eq:lift-margins}
+    m>12b,\qquad \binom h2\log p>4\log(2+n).
+\end{equation}
+In applications $S_0$ is minimal over $S$, so a minimal lift onto $S_0$ is minimal over $S$. The conditions hold for $\log(2+n)=O_A(k)$, $m=\Omega(h)$ and $b\Le k^{1/10}$ at a heavy prime entrance by Lemma~\ref{lem:return-sizes-margins}.
+\end{definition}
+
+To count the generators moving an isotypic summand, start with a common eigenvector of the subgroup stabilizing it. Each extension of this eigencharacter occurs on the given module. Thus we can count on the module itself. The argument in \citet[Appendix~N.9]{HJSub26} counts on the space of endomorphisms, where a character can involve twice as many generators.
+
+% PP Pseudo-Proofs/11_return/3_lift.md#11_return/3_lift::lem::isotypes
+\begin{lemma}\label{lem:return-lift-isotypes}
+In Definition~\ref{def:return-lift-comparison}, take an absolute simple $X$-constituent $W$ of $V$ and $N\triangleleft X$ contained in $T$. Then $W|_N$ is semisimple and $L$ preserves each isotypic summand.
+\end{lemma}
+
+\begin{proof}
+The sum of all simple $N$-submodules is nonzero and $X$-invariant, hence all of $W$. The nonzero isotypic summands are permuted by $X$. Fix one of them, $D$.
+
+\textup{(1)}\enspace \emph{Generators moving one summand.} Let $E'$ be the simultaneous lift in the paired image of $L$ on $W$. It acts on the summands by its matrix coordinate. Its characters on $W$ have support at most $b$ by Lemma~\ref{lem:return-lift-flags}. Let $B$ be the stabilizer of $D$ in $E'$ and take a nonzero $B$-eigenvector $v\in D$ of character $\lambda$. Take an extension $\chi$ of $\lambda$ to $E'$. Such extensions exist by extending a basis of the elementary abelian group. Put
+\begin{equation*}
+    w_\chi=\sum_{tB\in E'/B}\chi(t)^{-1}t v.
+\end{equation*}
+Changing $t$ to $t b_0$ with $b_0\in B$ leaves its term unchanged since $b_0v=\chi(b_0)v$. The terms lie in distinct summands, so $w_\chi\ne0$. Multiplication by any $a\in E'$ permutes the cosets and gives $a w_\chi=\chi(a)w_\chi$. If $d_D$ generators move $D$, the expected support of a uniform extension satisfies
+\begin{equation*}
+    (1-1/r)d_D\Le b.
+\end{equation*}
+Indeed each generator outside $B$ takes every $r$-th root equally often. Thus $d_D\Le 3b/2$, also for every conjugated lift with the conjugated generators.
+
+\textup{(2)}\enspace \emph{From cycles to transvections.} Let $U$ be the image in $S$ of the stabilizer $L_D$. Choose a uniform conjugator in $L$ and a uniform generator. Its scalar is uniform in the conjugacy class of one cycle, since the cycles are conjugate in $S$ by basis permutations adjusted in determinant on a spare axis. Preservation of the summand implies membership of this scalar in $U$. Thus at most a fraction $3b/(2m)$ of the class lies outside $U$. The same bound holds on the inverse class since $U$ is a subgroup.
+
+Let $c$ be one cycle and take a nonzero linear form $\lambda$ supported off its axes and a basis vector $v$ on that cycle. Then
+\begin{equation*}
+    c(1+v\lambda)c^{-1}(1-v\lambda)
+                 =1+(cv-v)\lambda.
+\end{equation*}
+This is a transvection, written as a product of a cycle and a conjugate of its inverse. All transvections are conjugate in $S$ by a change of basis with determinant adjusted on an unused axis. Conjugating this formula uniformly and using a union bound shows that at most $3b/m$ of them are outside $U$.
+
+\textup{(3)}\enspace \emph{All directions.} For each nonzero vector $a$ consider
+\begin{equation*}
+    B_a=\{1+a\mu:\mu(a)=0\}.
+\end{equation*}
+A nonidentity transvection occurs in exactly $p-1$ of these indexed groups, once for each generator of its image line after subtracting the identity. Each $B_a$ has size $p^{h-1}$ and contains the identity of $U$. Averaged over nonzero $a$, the fraction $|B_a\setminus U|/|B_a|$ is $1-p^{1-h}$ times the fraction of transvections outside $U$, hence at most $3b/m$. When $B_a\not\Le U$, its missing fraction is at least $1-1/p$. Hence
+\begin{equation*}
+    \Pr_{a\ne0}(B_a\not\Le U)\Le\frac{3b}{m(1-1/p)}<\frac12.
+\end{equation*}
+The last inequality uses $m>12b$ in \eqref{eq:lift-margins}. The vectors with $B_a\Le U$ span the space, since a hyperplane contains fewer than half of the nonzero vectors. Choose a basis among them. Then $U$ contains all elementary transvections in these coordinates and equals $S$. Minimality implies $L_D=L$.
+\end{proof}
+\fi
+
+\section{Changing the lift on the same module}\label{sec:groups-centralization}
+\ifoutline\else
+
+We have ruled out permutations of the isotypic summands. An action within one summand can still conjugate the image of the normal subgroup. To study that action we take one minimal normal section at a time. In both the elementary and nonabelian cases we compare the $p$-parts of the orders. For a permutation of $s$ simple factors it will suffice to count the $p$-part of $s!$.
+
+% PP Pseudo-Proofs/11_return/3_lift.md#11_return/3_lift::lem::centralization
+\begin{lemma}\label{lem:return-lift-centralization}
+Under the hypotheses of Definition~\ref{def:return-lift-comparison}, on every absolute simple $X$-constituent $W$ of $V$, the images of $L$ and $T$ commute.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Reduce to a central extension of a minimal normal subgroup.} Replace $X$ by its paired image on $(S_0,W)$ and use the same letters for the images. Then $T$ acts faithfully on $W$, and minimality of $L$ over $S$ persists by taking preimages. Lemma~\ref{lem:return-lift-isotypes} applies in this image by inflating its normal subgroups.
+
+We have $X=TL$. Choose a maximal $X$-normal $Z\Le T$ centralized by $L$. Suppose $Z<T$ and take $N/Z$ minimal nontrivial $X/Z$-normal inside $T/Z$. We prove that $L$ centralizes $N$, a contradiction. Put
+\begin{equation*}
+    D=\langle t[l,a]t^{-1}:t\in T,\ l\in L,\ a\in N\rangle,
+    \qquad [l,a]=lal^{-1}a^{-1}.
+\end{equation*}
+By construction $T$ normalizes $D$, and so does $L$ since $T,N$ are normal. Hence $D$ is normal in $X$. Both $l$ and $al^{-1}a^{-1}$ centralize $Z$ since $Z$ is normal. So do all $T$-conjugates of their product, giving $[D,Z]=1$.
+
+If $[L,N]\Le Z$, then for fixed $a\in N$ the commutators $[l,a]$ lie in the center of $Z$. The map $l\mapsto[l,a]$ is then a homomorphism because $L$ centralizes $Z$ and these commutators commute. It is trivial by perfection of $L$ from Lemma~\ref{lem:return-sizes-minimal}, contrary to maximality of $Z$. Hence $DZ/Z$ is a nontrivial normal subgroup inside $N/Z$, giving $DZ=N$ and
+\begin{equation*}
+    D/(D\cap Z)\cong N/Z,\qquad D\cap Z\Le Z(D).
+\end{equation*}
+The group $N/Z$ is elementary abelian or a product of isomorphic nonabelian simple groups. To see this, take a minimal normal subgroup of $N/Z$. Its distinct $X/Z$-conjugates commute pairwise by minimality and generate $N/Z$. Take a maximal direct product from them. A remaining conjugate intersects this product trivially or is contained in it by minimality. This proves the direct product description, and a normal subgroup of one direct factor is normal in the product, proving simplicity of each factor.
+
+\textup{(2)}\enspace \emph{Pass to one irreducible image.} Over the algebraic closure take a simple $D$-summand $Y$ of $W$ and let $D_1$ be the image of $D$ in $\GL(Y)$. By Lemma~\ref{lem:return-lift-isotypes}, $lY$ is equivalent to $Y$ for each $l\in L$. In particular the kernels on $Y$ and $lY$ are equal. They are also conjugate by $l$, so the kernel on $Y$ is $L$-invariant.
+
+The resulting automorphism of $D_1$ is implemented by a linear isomorphism of $Y$. Compose $l:Y\to lY$ with a $D$-isomorphism back to $Y$.
+
+Schur's lemma makes $Z(D_1)$ scalar, hence fixed pointwise. As $D\cap Z$ has central image, $J=D_1/Z(D_1)$ is a quotient of $N/Z$. We show that $L$ acts trivially on $J$, which is immediate if $J=1$.
+
+\textup{(3)}\enspace \emph{Elementary quotient.} If $J$ is elementary abelian of prime $\ell$, the commutator of representatives is a nondegenerate alternating pairing into scalar $\ell$-th roots of unity. It is bilinear because the commutators are central, and its radical is zero by definition of $J$. For $\ell=p$ this forces $J=1$. Otherwise, one matrix representing each element of $J$ gives eigenvectors for conjugation by $J$, with distinct characters by nondegeneracy. Thus
+\begin{equation*}
+    |J|\Le(\dim Y)^2,\qquad
+    \dim_{\F_\ell}J\Le 2\log_\ell n.
+\end{equation*}
+By Lemma~\ref{lem:return-sizes-valuation}, $\ell_p(\Aut(J))\Le4\log n<\ell_p(S_*)$. A nontrivial action of $L$ would have an $S_*$ section by Lemma~\ref{lem:return-sizes-minimal}, which is impossible.
+
+\textup{(4)}\enspace \emph{Nonabelian quotient.} In the nonabelian case $J=Q^s$ with $Q$ nonabelian simple, since a normal subgroup of a product of nonabelian simple groups is a product of factors. In fact a nontrivial projection of a normal subgroup to one factor gives the entire factor by commutators with it. In $D_1$ take the stable derived groups of the preimages of the $s$ factors. Each covers its factor. They commute because their commutators are central and each is perfect. Together with the center they generate $D_1$.
+
+The simple module $Y$ is therefore a tensor product of simple modules for these groups and a scalar factor. Indeed pull back to their direct product. Restriction to the first factor is semisimple by the socle argument, with just one isotype since all other factors commute with it. Evaluation identifies the module with the tensor of that simple type and its multiplicity space, on which the remaining factors act irreducibly. Repeat. Every perfect factor acts nontrivially by the definition of $D_1$, so each such dimension is at least two. Therefore $s\Le\log n$.
+
+The factors of $J$ are its minimal normal subgroups, so $L$ permutes them. Its permutation action is trivial since any nontrivial image would have an $S_*$ section, whereas
+\begin{equation*}
+    \ell_p(\Sym(s))\Le s\frac{\log p}{p-1}\Le s\Le\log n<\ell_p(S_*).
+\end{equation*}
+On each factor the outer image is solvable by Lemma~\ref{lem:basics-classical-outer}, hence trivial by perfection. The remaining image in $Q$ cannot have $S_*$ as a section, since $Q$ is a section of $T$. This again forces triviality.
+
+\textup{(5)}\enspace \emph{Restore the center.} Automorphisms of $D_1$ inducing identity on $J$ and on the center $Z(D_1)$ inject into the abelian group $\Hom(J,Z(D_1))$ by the differences $g\mapsto\sigma(g)g^{-1}$. In fact $\sigma(g)g^{-1}$ lies in the center, is multiplicative in $g$ and is unchanged on multiplying $g$ by a central element. The differences multiply under composition since each automorphism fixes the center pointwise. The image of the perfect $L$ in this abelian group is trivial. Hence $L$ centralizes $D_1$.
+
+This holds on every isotype, so $[L,D]$ acts trivially on $W$. By faithfulness on $T$, $L$ centralizes $D$ and thus $N=DZ$. This contradiction proves $Z=T$.
+\end{proof}
+
+All that remains is to relate the paired images on the successive simple layers. The two lifts need not agree on the original module. We can allow an extra unipotent kernel when we pass from the layers back to that module.
+
+% PP Pseudo-Proofs/11_return/3_lift.md#11_return/3_lift::thm::change
+\begin{proposition}\label{thm:return-lift-change}
+Under the hypotheses of Definition~\ref{def:return-lift-comparison}, let $Y\Le X$ map onto $S_0$ and have no nontrivial quotient isomorphic to a section of $T$. Then $Y$ has width at most $b$ with $p$-kernel on $V$ and on each of its invariant subquotients. In particular this holds for any other minimal lift over $S$ mapping onto $S_0$.
+\end{proposition}
+
+\begin{proof}
+Over the algebraic closure take an $X$-composition series of $V$ with layers $W_i$. Use the joint map
+\begin{equation*}
+    \psi:X\longrightarrow S_0\times\prod_i\GL(W_i),
+\end{equation*}
+with first coordinate $\kappa$ and remaining coordinates the layer actions. By Lemma~\ref{lem:return-lift-centralization}, $\psi(T)$ commutes with $\psi(L)$. Since $X=TL$, the subgroup $\psi(L)$ is normal in $\psi(X)$ and $\psi(X)/\psi(L)$ is an image of $T$. The image of $Y$ in $\psi(X)/\psi(L)$ is both a quotient of $Y$ and a section of $T$. By hypothesis it is trivial. Thus $\psi(Y)\Le\psi(L)$ on \emph{all layers together}, with the same $S_0$-coordinate.
+
+The paired image $\psi(L)$ on the direct sum of the layers has $p$-kernel and width at most $b$ by Lemma~\ref{lem:return-lift-flags}. Its subgroup $\psi(Y)$ still covers $S_0$ and has the same bounds. Apply Lemma~\ref{lem:return-lift-flags} to this flag for $Y$ and then to its invariant subquotients. Scalar extension leaves the paired kernel unchanged. Finally every nontrivial quotient of another minimal lift has $S_*$ as a section by Lemma~\ref{lem:return-sizes-minimal}, so cannot be a section of $T$.
+\end{proof}
+
+The proposition concerns subgroups of a common $X$. To use it for a later comparison we must place that comparison and the earlier equations over the same prime cover $S_0$. In the next chapter we do so for both the original field calculation and the one with an additional marked position. We will specify which actions survive when we pass to an orbit of the vertical group.
+\fi

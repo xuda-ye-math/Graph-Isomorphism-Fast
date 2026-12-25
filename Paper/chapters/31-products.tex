@@ -1,0 +1,480 @@
+\chapter{Lists of classical factors}\label{ch:products}
+\ifoutline\else
+Consider a product of $s$ matrix groups, each of order at most $M$. The action we need to compare might be defined on a subgroup of the product, with the entries at some positions determined by those at others. We can afford a fixed power of $M$ in the running time. We cannot afford a power of $M$ depending on $s$.
+
+This is the problem of intermediate orders encountered by \citet[Appendix~K.3]{HJSub26}. Our application has more structure. Apart from one extra coordinate, the positions to be listed come with natural matrix actions in the characteristic of the coefficient space. We use the comparison at named positions of \citet[Chapters~18--22]{YeChuLin}, keeping a separate bound on each group list. A central cover introduced in a change of group will still have log order bounded by a constant times the maximum \emph{original} log order.
+
+Groups in other characteristics enter in a different way. There we can restrict the weights of a unipotent subgroup by counting their conjugates. We develop the matrix estimates for that argument in the latter part of the chapter.
+\fi
+
+\section{One bound for a list and another for the vectors}\label{sec:coefficients-products}
+\ifoutline\else
+
+A matrix group on $\F_q^a$ has a vector list of size $q^a$. Its entire group table can be much bigger. But a group using that same vector space may also have order much smaller than $q^{a^2}$. For example, $\SL_2(q)$ on the direct sum of many copies of its natural module still has order $q(q^2-1)$. We shall charge the actual order when we construct a table and the vector width when we select vectors and linear forms.
+
+% PP Pseudo-Proofs/7_coefficients/1_products.md#7_coefficients/1_products::def::labels
+\begin{definition}\label{def:coefficients-products-labels}
+For $1\Le i\Le s$ let $G_i\Le\GL_{a_i}(q_i)$ be individually listed groups with $a_i\Ge 1$ and all $q_i$ powers of one prime $p$. Let $P$ be a solvable permutation group, possibly trivial. We are given generators of a group
+\begin{equation*}
+    H\Le P\times\prod_{i=1}^s G_i.
+\end{equation*}
+The generators act on the union of the permutation domain and the regular domains of the lists. The elements of $H$ are labels. A projective action on a vector space $V$ over a finite field $F$ of characteristic $p$ is given by invertible matrices on generators. The relations hold up to nonzero field scalars. A supplied unital $F$-algebra $B\Le\End_F(V)$ commutes with those matrices.
+
+For $v,w\in V$ seek all labels $g\in H$ with
+\begin{equation*}
+    \rho(g)Bv=Bw,
+\end{equation*}
+where $\rho(g)$ is any lift of the projective action. This is the cyclic-space problem. A correcting unit is a $c\in B^\times$ with $c\rho(g)v=w$. Changing the lift by a nonzero scalar leaves the comparison unchanged and only rescales the correcting unit.
+
+To use the right actions of \citet[Definition~19.1]{YeChuLin}, transpose the vectors, matrices and algebra. Then $v^{\mathsf T}\rho(g)^{\mathsf T}c^{\mathsf T}=w^{\mathsf T}$ is the same correction on row vectors. Explicitly, use the right action $g\mapsto\rho(g^{-1})^{\mathsf T}$. Invert the labels of the answer to recover the required maps in our convention. A correcting unit on row vectors is transposed back, adjusting for the scalar of the chosen lift.
+
+Write
+\begin{equation*}
+    \begin{gathered}
+        w_i=a_i\lceil\log q_i\rceil,\qquad W=\sum_i w_i,\qquad r=\max\bigl(\{3,\lceil\log(s+2)\rceil\}\cup\{w_i:1\Le i\Le s\}\bigr),\\
+        e=1+\max\bigl(\{0\}\cup\{\lceil\log |G_i|\rceil:1\Le i\Le s\}\bigr).
+    \end{gathered}
+\end{equation*}
+Thus $r$ bounds an individual width and the log position count, $W$ is the total width, and $e$ bounds the log order of an individual group. Let $I$ majorize $16$, $p$ by value, the input lengths, the field degrees, permutation degrees and matrix dimensions. The prime dimension of $V$ means its dimension over $\F_p$.
+\end{definition}
+
+Theorem~22.9 of \citet{YeChuLin} bounds the logarithm of the cost, apart from a polynomial in the data, by $O(W+r^2)$. The term $r^2$ is too large when $r$ is of order $k$ and the groups themselves have log orders only $O(k^2/x)$. We need the following variant. The last term in its exponent pays for enumerating the accumulated small groups.
+
+% PP Pseudo-Proofs/7_coefficients/1_products.md#7_coefficients/1_products::lem::maximum
+\begin{lemma}\label{lem:coefficients-products-maximum}
+The cyclic-space problem has a deterministic complete answer in bit time
+\begin{equation*}
+    I^{O(1)}\,2^{O(e+r\sqrt W+r^{7/8}W)}.
+\end{equation*}
+One may request a correcting $B$-unit for a successful label.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Initial cases.} Test zero vectors directly. If $W=0$, use the solvable case of \citet[Lemma~21.7(b)]{YeChuLin}. When $r$ is absolutely bounded, enumerate the joint listed image, whose log order is at most $rW$. For each image use the solvable kernel after pulling the target back by the selected representative.
+Merge by Proposition~\ref{thm:basics-model-answer}. We henceforth take $r$ sufficiently large. It satisfies $r\Le W+3$.
+
+\textup{(2)}\enspace \emph{Recursion from the companion results.} We use \citet[Definitions~18.1, 20.1 and~20.8--20.9, Lemma~20.11 and Proposition~20.12]{YeChuLin} to remove batches of positions, and \citet[Proposition~22.6 and Lemma~22.7]{YeChuLin} when a comparison retains all its positions but the group has become more restricted. In these results an active position $i$ has two representations in characteristic $p$, each with central kernel,
+\begin{equation*}
+    \psi_i:G_i\longrightarrow\GL_{a_i}(q_i),
+    \qquad \eta_i:G_i\longrightarrow\GL_{n_i}(Q_i).
+\end{equation*}
+The first representation gives the inherited width $w_i$. The second supplies the vectors and covectors used in frame tests. Initially both are the given inclusion. A passive position stays in every complementary comparison, with no further frame tests there. At entry only $P$ is passive. As in \citet[Definition~21.6]{YeChuLin}, a group is small here if every nonabelian simple section has log order at most $\lceil r^{7/4}\rceil$.
+
+Take the constant frame parameter $t$ large enough that the contraction constant divided by $t$ in \citet[Proposition~22.6]{YeChuLin} is at most $1/2$. Start a tree at level $j=0$. There are three types of continuation.
+\begin{itemize}[leftmargin=1.8em]
+\item A complementary comparison drops a batch of active positions and stays in the same tree. Its answer is used to impose a condition on labels for the original positions. All the batch conditions at a node are imposed together before its residual comparison.
+\item At most one residual comparison leaves a given node with unchanged module and a restricted group. For every nontrivial perfect subgroup $Y$ of this residual group acting trivially at all passive positions the second representations satisfy the movement gap
+\begin{equation*}
+    \sum_{i\ {\mathrm{active}}}
+       \Bigl(\dim[X_i,Y]+\codim_{X_i} X_i^Y\Bigr)>4t.
+\end{equation*}
+Here $X_i=\F_{Q_i}^{n_i}$ with action through $\eta_i$, and $[X_i,Y]$ is the span of the differences $yu-u$ on $X_i$. Dimensions in this sum use the respective matrix fields. This is the hypothesis allowing a change of group. Each comparison from the change starts a new tree at level $j+1$.
+\item At a terminal node enumerate the remaining active image and compare on the passive part. After $J=\lceil\log r\rceil$ changes go directly to enumeration.
+\end{itemize}
+In particular a sequence of residual comparisons cannot increase the depth of a single tree.
+
+\textup{(3)}\enspace \emph{Bounds at one level.} At level $j$ let $W_c$ be the total current inherited width, counting all accumulated passive matrix positions. Let $n_i,Q_i$ be the dimensions and field sizes for the active second representations. The level bounds of \citet[Lemma~22.7]{YeChuLin} apply at every node. In particular,
+\begin{equation}\label{eq:list-level}
+    \begin{gathered}
+        W_c\Le W,\qquad \sum_{i\ {\mathrm{active}}} n_i^2\log Q_i\Le 2^{-j}rW,\qquad z_c:=\sum_{i\ {\mathrm{active}}}\log|\ker\psi_i|=O(W/\sqrt r),\\
+        n_i\lceil\log Q_i\rceil\Le C_1 w_i,\qquad \log|G_i|\Le C_1 n_i^2\log Q_i,\qquad \log\max_{g\in G_i}|g|\Le C_1 w_i.
+    \end{gathered}
+\end{equation}
+The last line holds for each current active position $i$, with $w_i\Le r$ and $C_1$ absolute. The passive groups are small and each passive matrix position has log order $O(r^{7/8}w_i)$. These bounds apply to the full preimages during a change.
+Indeed the old passive projection is kept on its joint domains, the active labels are inflated to the paired covers in \citet[Proposition~22.6]{YeChuLin}, and the module action is pulled back from the attained subgroup only. The hypotheses for the next step are the level bounds and, for a change, the gap obtained at the node.
+We may choose a common integer frame width bound $r_0=O(r)$ which also majorizes $t,3$ and $\lceil\log(s_c+2)\rceil$ for the current number $s_c$ of matrix positions. Indeed there are at most $W$ current matrix positions, $W\Le sr$, and every second width is $O(r)$.
+
+\textup{(4)}\enspace \emph{Controlling a single list.} Each new active group is a product over a common simple quotient $T$,
+\begin{equation*}
+    J_T\times_T\widetilde T.
+\end{equation*}
+The image $J_T$ of the chosen component on an inherited simple summand has center contained in its commuting field, of log size at most the new width. The second model $\widetilde T$ has scalar kernel of log size at most $\log Q_i$. Also $T$ is a section of a preceding active group. This gives the bound
+\begin{equation*}
+    \log |J_T\times_T\widetilde T|\Le\log|T|+O(r).
+\end{equation*}
+We claim that $e$ already bounds the log order of every new simple quotient $T$. Indeed all nonabelian simple sections at any current active position occur as sections of individual original listed groups. To prove this, restrictions and deletions need no argument. For a newly formed pair the kernel of its map to $T$ is central. A surjection from a subgroup of the pair onto a nonabelian simple group kills the intersection with this kernel. The simple section thus occurs in $T$, which was itself a section at a preceding active position. This proves the assertion by induction.
+
+By the rule for introducing a new active position, $\log|T|>\lceil r^{7/4}\rceil$. Consequently
+\begin{equation*}
+      \log|J_T\times_T\widetilde T|
+                     \Le \log|T|+O(r)=O(e).
+\end{equation*}
+This bound is uniform in the number of changes. Each new passive matrix group is an image of a subgroup at an old position, so the same estimate applies to its list.
+
+We check the actual construction, since the stated work bound in \citet[Proposition~22.6]{YeChuLin} allows a term $2^{O(r^2)}$. In its proof the semisimple modules, large components, central kernels, individual and pair images and their lifts are computed on subgroups or sections of the supplied lists. Products of all active lists are kept by generators.
+For example the semisimple image is obtained by mapping the attained projection in $G_i$ to its simultaneous action on all composition factors of the first module. Even its full list has at most $|G_i|$ entries. The normal restriction at that position can be computed by testing these entries on the moving summand against the listed image of its large subgroup.
+The kernel imposing all these restrictions uses a disjoint union of local quotient actions. Testing two projections for a common simple diagonal uses at most $|G_i||G_{i'}|$ entries, including two projections from the same original position. The searches for classical models run in time polynomial in $|T|$ by \citet[Proposition~5.7 and Lemma~22.4]{YeChuLin}. It suffices to test models with $Q^{n^2}\Le |T|^{64}$.
+Forming a paired cover uses two individual lists. The field characteristics in all inherited and new models are $p$. Hence before the translates are enumerated this construction costs $2^{O(e)}$ times a fixed polynomial in the current data. In particular the bound $2^{O(r^2)}$ obtained by replacing each group with the size bound for a full matrix group is unnecessary.
+
+\textup{(5)}\enspace \emph{Comparisons at a change.} Write $H_c$ for the group of the residual comparison and $m$ for the prime dimension of its module. By \citet[Proposition~22.6]{YeChuLin} we have a normal subgroup $H_0\triangleleft H_c$, an attained passive image $P'_0$, simple groups $T$ and maps
+\begin{equation*}
+    H_0 \xrightarrow{\ \pi\ } P'_0\times\prod_T T
+    \xleftarrow{\ \sigma\ } P'_0\times\prod_T (J_T\times_T\widetilde T),
+\end{equation*}
+with both arrows onto. Each index $T$ denotes one factor occurrence in the new product, including when two factors are abstractly isomorphic. The index $[H_c:H_0]$ has log $O(W/\sqrt r)$. For some normal $p$-subgroup $D_0\Le N_1=\ker\pi$ of $H_0$ one has
+\begin{equation*}
+    N_1/D_0\Le Z(H_0/D_0),\qquad
+    \log|N_1/D_0|\Le z_c+O(W/\sqrt r)=O(W/\sqrt r).
+\end{equation*}
+The first arrow requires descent. For each translate of $H_0$ the hypotheses of \citet[Proposition~19.12]{YeChuLin} hold with central order $|N_1/D_0|$. Summing over the translates, the new comparisons on subgroups of the middle image have total prime dimension at most
+\begin{equation*}
+    [H_c:H_0]\,|N_1/D_0|^3 m
+    =2^{O(W/\sqrt r)}m.
+\end{equation*}
+The overhead per translate is polynomial in that central order and the descriptions. In particular we do not enumerate $D_0$.
+
+The second arrow requires only inflation. Pull a comparison on a subgroup of the middle image back to its full preimage under $\sigma$. This keeps the same prime dimension and all correlations of the labels. Project the returned answer along $\sigma$ before restoring the labels through the descent.
+
+\textup{(6)}\enspace \emph{Cost in a tree.} Put $A_j$ equal to the sum of $1+\lceil\log |G_i|\rceil$ over the active positions at the tree entrance, and $e_j$ equal to their maximum. If there are none, perform the terminal passive comparison. Set
+\begin{equation*}
+    v=r_0(t+1),\qquad M_j=\max(1,2e_j,\lceil\sqrt{A_jv}\rceil).
+\end{equation*}
+By the second representation bound in \eqref{eq:list-level}, $A_j=O(2^{-j}rW)$, since even the contribution of the rounding at $i$ is $O(n_i^2\log Q_i)$. Part 4 gives $e_j=O(e)$. Consequently
+\begin{equation*}
+    M_j+te_j+v=O(e+r+2^{-j/2}r\sqrt W),\qquad v+A_jv/M_j=O(r+2^{-j/2}r\sqrt W).
+\end{equation*}
+Use \citet[Definition~20.8 and Proposition~20.12]{YeChuLin} for this $M_j$. Give position $i$ mass $1+\lceil\log|G_i|\rceil$. Above the enumeration cutoff one can take positions until first attaining mass $M_j/2$, since a single position adds at most $e_j\Le M_j/2$. Each batch extends this seed by at most $4t$ positions, so its mass is at most $M_j+4te_j$. The estimate for $M_j+te_j+v$ bounds the log cost outside the children and remaining comparisons, apart from a fixed polynomial in the current explicit data. At an enumeration terminal there are at most $2^{M_j}$ images. At level $J$ one can enumerate the full active image of log order $O(W)$. In either situation also enumerate the entire passive matrix image of log order $O(r^{7/8}W)$.
+Use solvable comparison on the remaining kernel and merge. No tree is started inside this enumeration.
+
+\textup{(7)}\enspace \emph{Total weight.} Give a node weight $m^2 2^{cW_c}$ with $c\Ge 2C_1$, using the current prime dimension. To check the weight hypotheses of \citet[Proposition~20.12]{YeChuLin}, take active position weights $c_i=cw_i$ and take $c_0$ to be $c$ times the total passive width, constant within a tree. The required inequalities are
+\begin{equation*}
+    c_0\Ge0,\qquad c_i\Ge 2\log\max_{g\in G_i}|g|.
+\end{equation*}
+These follow from the individual element-order bound in \eqref{eq:list-level}. They involve the order of \emph{one element}, even though the local enumeration uses the order of the whole group. In fact a batch $B_1$ deletes the factor $2^{\sum_{i\in B_1}c_i}$. Write $b(B_1)$ for the sum over these positions of the logarithms of their maximum element orders. For a single ordered pair of rows, \citet[Proposition~20.7]{YeChuLin} gives
+\begin{equation*}
+          \sum_h m_h^2\Le 5\cdot 2^{2b(B_1)} m^2,
+\end{equation*}
+where $m_h$ are the prime dimensions of the children. Since $2b(B_1)\Le\sum_{i\in B_1}c_i$, the sum of their weights is at most five times the weight at the node. 
+By \citet[Definitions~18.2 and~20.1]{YeChuLin} a row marks at most $4t$ vectors or linear forms with their positions in the batch. It may also mark up to fourteen vectors at one position. Each mark takes $O(r_0)$ bits including the specification of the position. There are at most $(s_c+1)^{4t}$ ways to extend the seed by at most $4t$ positions, allowing blanks. Since $\log(s_c+2)\Le r_0$, there are $2^{O(v)}$ ordered row pairs over all batches at a node. An edge removes mass at least $M_j/2$. Thus the sum of the weights in a tree is at most its entry weight multiplied by
+\begin{equation*}
+              2^{O(v+A_jv/M_j)}.
+\end{equation*}
+At a change the sum of squared dimensions is bounded by the square of the sum. As inherited width cannot increase, the multiplier to the next level is at most $2^{O(W/\sqrt r)}$. The product of the tree and transition factors over all levels has logarithm at most
+\begin{equation*}
+    O\Bigl(Jr+r\sqrt W\sum_{j=0}^{J-1}2^{-j/2}+JW/\sqrt r\Bigr)
+    =O(r\sqrt W+W).
+\end{equation*}
+We used $r\Le W+3$ and $\log(2+r)=O(\sqrt r)$. Summing over the $J+1$ levels preserves this exponent. Thus both the node count and every current prime dimension are bounded by $m_0^2 2^{O(r\sqrt W+W)}$ for initial prime dimension $m_0>0$.
+
+Recompress generators on the disjoint current domains after every step. Store current fields by absolute bases and the algebra and matrices by their arrays, retaining lifts at the parent. The current regular domains have total size at most $W$ times the maximum list size. A local central splitting uses an extension of degree at most the square of the central order from the descent.
+These bounds give a direct fixed polynomial bound on the data at each node in the sizes already charged. Local polynomials are never composed along an entire recursion chain. Hence the node count times the largest local cost gives the stated time. Restore all lifts in the changes and compute the correcting unit in the original module by \citet[Lemma~19.2]{YeChuLin}.
+Running the two homogeneous tests separately gives complete stabilizers even in case of failure.
+\end{proof}
+\fi
+
+\section{One unrestricted coordinate}\label{sec:products-coordinates}
+\ifoutline\else
+
+We apply this distinction to a short product. Sometimes we have to retain one arbitrary additional group in the comparison. We can enumerate its projection once. Enumerating all the other coordinates in succession could put a factor $B$ in the exponent of the time bound below.
+
+% PP Pseudo-Proofs/7_coefficients/1_products.md#7_coefficients/1_products::def::coordinates
+\begin{definition}\label{def:coefficients-products-coordinates}
+Fix $A$ and a parameter $B\Ge 2$. A permutation group $J$ is given with homomorphisms to the factors of
+\begin{equation*}
+    D\times\prod_{i=1}^s S_i.
+\end{equation*}
+Call the image of the joint homomorphism the label group. Here $s\Le B$, and $D$ and each $S_i$ have log order at most $Ak^2/x$. The coordinate images can be traversed with lifts at polynomial cost per element in the description and the individual order. The $S_i$ have specified surjections $\widetilde S_i\to S_i$ from matrix groups in characteristic $p$ of natural widths $a_i\lceil\log q_i\rceil$ at most $Ak$ in the notation of Definition~\ref{def:coefficients-products-labels}.
+Each $\widetilde S_i$ has log order $O_A(k^2/x)$ and is listable at polynomial cost in its order and the description. The extra factor $D$ can be arbitrary. One can omit it by taking $D=1$.
+
+A supplied action through the joint image is either an affine action over $\F_p$ or a projective linear action over a finite extension of $\F_p$. All coordinate labels, module data and action maps are specified on generators. An element acting trivially through the joint image must act trivially on the affine space or projectively as the identity in the projective problem.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/1_products.md#7_coefficients/1_products::thm::product
+\begin{theorem}\label{thm:coefficients-products-product}
+With these coordinates one can compare two affine points or two projective subspaces under any given coset of a subgroup of $J$. The deterministic bit cost is
+\begin{equation*}
+    2^{O_A(k^2/x)} I^{O(1)},
+\end{equation*}
+at a polynomial floor in $2+B+x$. Here $I$ bounds the explicit input and $p$ by value. The answer is complete on the actual permutation cover.
+\end{theorem}
+
+\begin{proof}
+Pull the target back by the coset representative. For the given subgroup of $J$ list its image in $D$ once. In each fiber choose a lift and pull the target back by it. Let $H\Le\prod_i S_i$ be the image of the kernel of the projection to $D$. On the regular matrix domains take the full inverse image under
+\begin{equation*}
+    \prod_i\widetilde S_i\longrightarrow\prod_i S_i.
+\end{equation*}
+Use lifts for the generators and all individual kernels. This generates the full inverse image, since a word lifting a given joint image differs from any other lift by a tuple of kernel elements. Inflation of the action through $H$ preserves exactly the admissible maps over $H$. For example, equal projections at two factors remain constrained to be equal in the image even if their lifts have independent scalar kernels.
+
+For an affine map $v\mapsto gv+d_g$, act on $(v,1)$ by the block matrix with top row $(g,d_g)$ and bottom row $(0,1)$. Equality of the two lines through these vectors is exact affine equality because the last coordinate stays one. Use the scalar algebra here.
+
+For a subspace comparison check the ranks first. Stack a basis of a rank $a>0$ subspace in $a$ copies of the module and use the full matrix algebra on the copy index.
+Each output component can be any linear combination of these basis vectors, independently of the others. Thus the cyclic space is the direct sum of $a$ copies of the subspace. The repeated projective action commutes with this algebra. The rank-zero case imposes no condition. Both reductions give cyclic-space comparisons of polynomial dimension under the actual labels.
+
+Use Lemma~\ref{lem:coefficients-products-maximum} with $P=1$. We have $W=O_A(Bk)$ and $r=O_A(k)$ at the stated floor. Also $e=O_A(k^2/x)$ by the individual matrix order hypothesis. The additional terms are bounded by
+\begin{equation*}
+    r\sqrt W+r^{7/8}W=O_A(\sqrt B\,k^{3/2}+B k^{15/8}).
+\end{equation*}
+For instance, if $k\Ge(2+B+x)^{16}$, then $Bx\Le k^{1/8}$ and $\sqrt B\,x\Le k^{1/8}$. Both terms are therefore $O_A(k^2/x)$. The regular domains have size $2^{O_A(k^2/x)}$ up to polynomial factors. The list and individual-kernel constructions cost a polynomial in this size. Multiplication by the number of extra-coordinate fibers keeps the same bound.
+Project to the labels, pull back to the starting cover including its full joint kernel, restore the representatives and merge by Proposition~\ref{thm:basics-model-answer}. The procedure on the two homogeneous inputs gives the requested groups in all cases.
+\end{proof}
+
+For example, take $s=2$ and suppose that the subgroup left after fixing $D$ maps onto the diagonal in $S\times S$. If the two covers are equal to $\pi:\widetilde S\to S$, the list comparison has labels
+\begin{equation*}
+        \{(a,b)\in\widetilde S^2:\pi(a)=\pi(b)\}.
+\end{equation*}
+The maps on the two lifted positions can differ. The equality that has to be preserved in the comparison is the one in $S$. This also explains why the last pullback must include the full kernel on the original domain.
+\fi
+
+\section{Shears and the rank of a weight}\label{sec:coefficients-unipotents}
+\ifoutline\else
+
+We develop the maximal-rank argument for the opposite-characteristic step of \citet[Appendix~L.1]{HJSub26}. For the classical group, write $\ell$ for the defining prime. For the coefficient module, write $p$ for its characteristic. Here $\ell\ne p$. This permits simultaneous diagonalization on elementary abelian $\ell$-subgroups, even if $p$ divides the order of the whole group.
+
+A character with a large matrix rank forces many conjugate weights, and hence a large module. In the other direction, a character of \emph{maximum} occurring rank constrains the action on the remaining coordinates. For a linear group the remaining special linear group already fixes the chosen weight space. In the form cases we first identify the small nonsingular matrix controlling that weight.
+
+% PP Pseudo-Proofs/7_coefficients/2_unipotents.md#7_coefficients/2_unipotents::def::weight
+\begin{definition}\label{def:coefficients-unipotents-weight}
+Use a natural perfect classical group $T$ on an $n$-space over $F=\F_q$ of characteristic $\ell$. Throughout take $n$ sufficiently large for Definition~\ref{def:basics-classical-models} and at least $16$. In the form cases this leaves enough spare hyperbolic pairs for extending lists of length one or two to length three, even after reserving two further dimensions. The parameter $q$ always denotes the \emph{matrix field size}. In the Hermitian case the fixed field has size $\sqrt q$.
+
+Let $M\ne 0$ be a linear representation in characteristic $p\ne\ell$, of dimension $m$. It may be obtained by pullback from a central quotient. Extend its coefficient field to $E$ containing a primitive $\ell$-th root of unity. Fix a nontrivial character $\chi:\F_\ell^+\to E^\times$.
+Use $\Tr$ for the field trace $F\to\F_\ell$ and $\tr$ for the matrix trace.
+
+For an elementary abelian $\ell$-subgroup $D$ of $T$, a \emph{weight space} is the simultaneous eigenspace for a character of $D$. An occurring weight has nonzero space. The operators of $D$ commute and are diagonalizable because $X^\ell-1$ has distinct roots in $E$. In particular an occurring weight on a subgroup extends to some occurring weight on the whole $D$.
+If an element of $T$ normalizes $D$, it carries every weight space to the space of the transported character. Indeed, if $d$ acts on $v$ as $\lambda(d)$ and $h$ normalizes $D$, then $d$ acts on $hv$ as $\lambda(h^{-1}dh)$.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/2_unipotents.md#7_coefficients/2_unipotents::lem::linear
+\begin{lemma}\label{lem:coefficients-unipotents-linear}
+For $T=\SL_n(q)$ let $r$ be the largest occurring character rank over all the groups of shears belonging to splittings $F^n=X\oplus Y$. The shear $t:X\to Y$ sends $(x,y)$ to $(x,y+tx)$. Its character with parameter $A:Y\to X$ is $\chi(\Tr\tr(At))$ and its rank is the rank of $A$. Then
+\begin{equation*}
+    r=O\Bigl(1+\frac{\log(2+m)}{n\log q}\Bigr).
+\end{equation*}
+If $r=0$ the group acts trivially. Otherwise some maximum weight occurs with $\dim X=r$. For this choice let $D=\ker A$ and take $Y=Y_0\oplus D$. Then $\dim D=n-2r$, and $\SL(D)$ extended by the identity on $X\oplus Y_0$ fixes the entire weight space. We take the trivial group in dimensions zero and one.
+\end{lemma}
+
+\begin{proof}
+The trace pairing of rectangular matrices in the two directions is perfect, including after taking the field trace. This gives all characters. In a splitting attaining the maximum keep only the shears between the source and target axes of an invertible $r$-minor. On this common subgroup the character is specified by that minor. Reallocate the remaining axes to make the rectangle balanced, of sizes $u,v$ with $u+v=n$ and $|u-v|\Le1$.
+In fact the shears between the selected axes, zero on all other axes, are literally the same matrices for both splittings. The restricted character extends to one occurring on the new rectangle, of rank at least $r$, hence exactly $r$.
+
+The full general linear groups on the two sides are transitive on the rank-$r$ matrices. For an absolute $c>0$, the number of such matrices is at least
+\begin{equation*}
+    c\,q^{r(u-r)+r(v-r)+r^2}=c\,q^{r(n-r)}.
+\end{equation*}
+Indeed choose image and kernel by Gaussian coefficients, each bounded below by its leading power, and an isomorphism on the quotient. The normalized order of $\GL_r(q)$ is at least $\prod_{j\Ge1}(1-2^{-j})>0$. Passing to the two special linear groups loses at most $(q-1)^2$ in the orbit size. The two special linear groups act as block diagonal elements of $T$, so all characters in their orbit occur. Thus
+\begin{equation*}
+    c q^{r(n-r)}\Le (q-1)^2m.
+\end{equation*}
+Use $n-r\Ge n/2$ and take logarithms for the estimate.
+
+At rank zero all elementary transvections act trivially. They generate $T$. For positive rank keep exactly $r$ axes on the source side of a nonsingular minor. Move the other source axes into the target. Extending the restricted character now has rank exactly $r$. Write
+\begin{equation*}
+    Y=Y_0\oplus D,\qquad D=\ker A,\qquad A|_{Y_0}:Y_0\to X\ \text{invertible}.
+\end{equation*}
+Split $D=Fu\oplus D_1$ for any nonzero $u$. Restrict the character to shears from $X$ into $Y_0\oplus D_1$, then enlarge the source to $X\oplus Fu$. An occurring extension now has parameter
+\begin{equation*}
+    \begin{pmatrix}A|_{Y_0}&0\\ \lambda&\mu\end{pmatrix}
+          :Y_0\oplus D_1\longrightarrow X\oplus Fu.
+\end{equation*}
+Its rank is $r+\rank\mu$ by the invertibility on $Y_0$. Hence $\mu=0$ by maximality. The original weight space lies in the eigenspace of the restriction to the common subgroup. That larger eigenspace is the sum of the spaces of \emph{all} its occurring extensions to the new rectangle. Since each has $\mu=0$, every shear $Fu\to D_1$ fixes every vector of the original weight space.
+Varying the splitting gives the elementary generators of $\SL(D)$. The assertion is also immediate for $\dim D<2$.
+\end{proof}
+\fi
+
+\section{The unipotent group for a form}\label{sec:products-parabolic}
+\ifoutline\else
+
+For the other types we move two isotropic lists at a time, keeping their pairing. This supplies an additive group of matrices on which to measure the rank. The larger unipotent group containing it will also enter the analysis of a maximum weight.
+
+% PP Pseudo-Proofs/7_coefficients/2_unipotents.md#7_coefficients/2_unipotents::def::parabolic
+\begin{definition}\label{def:coefficients-unipotents-parabolic}
+Use the unitary, symplectic or orthogonal model. Choose dual totally isotropic lists spanning $X,X'$ of equal length, totally singular in the quadratic case. Let $W=(X\oplus X')^\perp$ and decompose the space in the order $X,W,X'$. Take $\dagger$ to mean conjugate transpose in unitary type and transpose otherwise. Write $\eps=-1$ in symplectic type and $\eps=1$ otherwise. The form matrix, using the polar form in quadratic type, is
+\begin{equation*}
+    J=\begin{pmatrix}0&0&I\\0&B&0\\\eps I&0&0\end{pmatrix},
+    \qquad B^\dagger=\eps B.
+\end{equation*}
+For an orthogonal group in characteristic two retain the quadratic form $x^{\mathsf T} y+Q_W(w)$ on vectors $(x,w,y)$ as well. For $t:X'\to W$ and $u:X'\to X$ set
+\begin{equation*}
+    n(t,u)=
+    \begin{pmatrix}I&-\eps t^\dagger B&u\\0&I&t\\0&0&I\end{pmatrix},
+    \qquad
+    u^\dagger+\eps u=-t^\dagger Bt.
+\end{equation*}
+In the orthogonal case with $\ell=2$ impose $u_{ii}=Q_W(t_i)$ for the columns $t_i$ of $t$. Denote the subgroup with $t=0$ by $Z_X$.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/2_unipotents.md#7_coefficients/2_unipotents::lem::shape
+\begin{lemma}\label{lem:coefficients-unipotents-shape}
+For each $t$ there is a permitted $u$. The displayed matrices belong to $T$ and form a group with central elementary abelian subgroup $Z_X$. Their law is
+\begin{equation*}
+    n(t,u)n(s,v)=n(t+s,u+v-\eps t^\dagger Bs).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For odd $\ell$ take $u=-(\eps/2)t^\dagger Bt$. For even $\ell$ choose one entry from each off-diagonal pair, with the equation specifying the other. The diagonal equation in unitary type is the field trace onto the fixed field, which is surjective. In the remaining cases in characteristic two the polar matrix is alternating, so the diagonal equation is automatic and the additional quadratic values can be imposed.
+
+Multiplying $n^\dagger Jn$ gives $J$ with extra bottom-right block $u^\dagger+\eps u+t^\dagger Bt=0$. For the orthogonal case with $\ell=2$, preservation of the polar form reduces the quadratic test to basis vectors. The last basis block gives precisely the stated diagonal equation. Direct multiplication gives the group law.
+Since the matrices form a finite multiplicatively closed set of invertibles containing the identity, they form a group. Taking $t=0$ in the law gives ordinary addition of these $u$-parameters in either order. This proves both centrality and the elementary abelian assertion.
+
+Determinants are one. We verify membership in the derived group in both orthogonal characteristics directly. Work in the abelianization of the full isometry group. In orthogonal type a central parameter $u$ is alternating. For distinct $i,j,k$, conjugate the basic pair $E_{ij}-E_{ji}$ by the isometry acting on $X$ by $I+aE_{ki}$ and on $X'$ by its inverse transpose.
+On the parameters this gives $u\mapsto (I+aE_{ki})u(I+aE_{ki})^{\mathsf T}$. The difference of the two parameters is $a(E_{kj}-E_{jk})$. Thus every central pair has trivial class. For a list shorter than three, this calculation can be made on an extended list with spare hyperbolic pairs.
+
+Modulo these central elements the group law is addition on the columns of $t$. A Levi element with $X$-matrix $A$ acts on them by $t\mapsto t A^{\mathsf T}$. Take a matrix $t$ supported on column $i$ and use $A=I+E_{ji}$ with $j\ne i$. The difference $t A^{\mathsf T}-t$ has just column $j$, equal to the original column $i$. These differences have trivial class and give every single column. If the original list has length one, choose a spare hyperbolic pair perpendicular to that column in $W$ and include it in the list.
+For a nonsingular vector in odd characteristic remove its line. In every remaining nonzero case remove a nonsingular plane containing the vector, obtained by adjoining a partner. The orthogonal complement still contains a hyperbolic pair. For a zero column any spare pair works. The one-column element then has the same formula, extended by zeros. This proves membership in the derived group.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/2_unipotents.md#7_coefficients/2_unipotents::def::parameters
+\begin{definition}\label{def:coefficients-unipotents-parameters}
+Write a character of $Z_X$ at $n(0,u)$ as $\chi(\lambda_A(u))$. In the table, alternating matrices have zero diagonal and the rank is over $F$.
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}llXl@{}}
+\toprule
+Case & Parameter & $\lambda_A(u)$ & Rank\\
+\midrule
+Odd $\ell$ & $A^\dagger=-\eps A$ & $\Tr\tr(Au)$ & $\rank A$\\
+Even $\ell$, unitary & Hermitian $A$ & $\Tr_{F_0/\F_2}\tr(Au)$ with $F_0$ the fixed field & $\rank A$\\
+Even $\ell$, symplectic & $A$ modulo alternating matrices & $\Tr\tr(Au)$ & $\rank(A+A^{\mathsf T})$\\
+Even $\ell$, orthogonal & $A$ modulo symmetric matrices & $\Tr\tr(Au)$ & $\rank(A+A^{\mathsf T})$\\
+\bottomrule
+\end{tabularx}
+\end{minipage}\par\medskip
+
+The \emph{rank matrix} is $A$ in the first two cases and the polar matrix $\Delta=A+A^{\mathsf T}$ in the last two. In particular, for symplectic groups in characteristic two the polar matrix alone can lose a character. For example a nonzero diagonal parameter on one axis gives a nontrivial character on that axis but zero polar rank. We always select the weight space by the entire character.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/2_unipotents.md#7_coefficients/2_unipotents::lem::rank
+\begin{lemma}\label{lem:coefficients-unipotents-rank}
+The rules give all characters without repetition in the indicated parameter spaces. Let $r$ be the greatest occurring rank for any choice of the isotropic lists. In large dimension
+\begin{equation*}
+    r=O\Bigl(1+\frac{\log(2+m)}{n\log q}\Bigr).
+\end{equation*}
+If $r=0$, $T$ acts trivially. Otherwise some length-$r$ list has an occurring character with invertible rank matrix.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Character parameters.} For odd $\ell$ the full trace pairing on matrices is nondegenerate and invariant under simultaneous adjoints. The two eigenspaces of the adjoint over the prime field are orthogonal. Restriction to the $-\eps$ eigenspace is therefore nondegenerate. For Hermitian matrices in characteristic two the trace of the product lies in $F_0$.
+The diagonal pairing is the field trace pairing on $F_0$ and the off-diagonal pairs use the nonsingular trace pairing $F\to F_0$. In the last two rows, testing diagonal and paired entries shows that symmetric and alternating matrices are mutual annihilators. This proves the parametrization.
+
+\textup{(2)}\enspace \emph{Extending to a maximal list.} Extend any list to a maximal one of length $a\Ge(n-2)/2$. For the extended list spanning $\widehat X$, we have $Z_X\Le Z_{\widehat X}$ by extending $u$ by zeros in a compatible basis. Thus a character restricts by taking the corresponding principal submatrix, also for the polar. An occurring character attaining the maximum extends to an occurring weight on this larger elementary abelian group. Its rank is at least that of the original principal submatrix and hence equals $r$ by maximality.
+
+\textup{(3)}\enspace \emph{Orbit size.} The matrices $\diag(g,1,(g^\dagger)^{-1})$ for $g\in\SL_a(q)$ act by congruence on the parameters or their polars. Indeed conjugating a central element sends $u$ to $gug^\dagger$. Thus on transporting the character we may take $A$ to $(g^\dagger)^{-1}A g^{-1}$ and in the last two rows the same rule holds for the polar. The block diagonal matrices lie in the natural group, by determinant in unitary type and by perfection inside the isometry group in orthogonal type. Under general linear congruence the radical of a rank-$r$ form can move to any codimension-$r$ subspace. On the quotient the order of the isometry group is at most
+\begin{equation*}
+    q^{r+(r-1)+\cdots+1}=q^{r(r+1)/2}.
+\end{equation*}
+Indeed after $i$ independent basis images have been specified, the prescribed pairings of the next vector with them impose $i$ independent equations, using the linear argument of the pairing. Forgetting the other constraints gives the upper bound.
+With the radical fixed one obtains the general linear orbit of the induced form on the $r$-dimensional quotient by lifting changes of basis there. Thus the estimates of Lemma~\ref{lem:coefficients-unipotents-linear} give a lower bound on the number of forms in the orbit,
+\begin{equation*}
+    q^{r(a-r)}\,\frac{|\GL_r(q)|}{q^{r(r+1)/2}}
+    \ \Ge\ c q^{r(a-r)+r(r-1)/2}.
+\end{equation*}
+In symplectic characteristic two this merely counts the distinct polars and is still a lower bound on the number of full characters.
+
+Passing to the special linear group costs a factor at most $q-1$. The exponent before that loss is at least $r(a-1)/2$. Each resulting character has its own nonzero weight space. Hence
+\begin{equation*}
+        \frac{r(a-1)}2\,\log q
+           \Le\log m+\log(q-1)-\log c.
+\end{equation*}
+Use $a\Ge(n-2)/2$ to conclude.
+
+\textup{(4)}\enspace \emph{The two rank cases.} If $r=0$, in symplectic type with $\ell=2$ the representing matrices are symmetric. Thus all weights kill the alternating matrices in $Z_X$. In the other cases they kill all of $Z_X$. On a sufficiently long list the indicated subgroup contains a nonidentity unipotent. This is a noncentral element of the perfect group with simple central quotient, so its normal closure is the whole group. Indeed the normal closure surjects modulo the center, leaving an abelian perfect quotient.
+For $r>0$ choose a complement of the radical of the attaining form or polar and change basis on the maximal list. Restrict the weight to the paired list of the $r$ selected directions. The rank matrix there is invertible.
+\end{proof}
+\fi
+
+\section{Supported groups and their normalizers}\label{sec:coefficients-frames}
+\ifoutline\else
+
+A test vector fixed by a large subgroup $L$ can be compared at the position labeled by $L$. How many positions arise under transport, and which groups still act on the test at a fixed position? The index of $L$ controls the first count for conjugates. The second question concerns the quotient of the normalizer by $L$. This is the supported-normalizer argument in \citet[Appendix~L.1]{HJSub26}. We include the cases where a subgroup preserves a quadratic refinement of a symplectic form.
+
+% PP Pseudo-Proofs/7_coefficients/3_frames.md#7_coefficients/3_frames::def::support
+\begin{definition}\label{def:coefficients-frames-support}
+Let $C$ be a natural perfect matrix group on $V$ in large dimension $n$ over $\F_q$. Use a splitting $V=W\oplus U$ with $\dim U=u$ and $\dim W$ still large. For a form require $W$ nonsingular and $U=W^\perp$. Let $L$ act identically on $U$ and as the full natural perfect group of the same type on $W$.
+For a symplectic group in characteristic two also allow the derived orthogonal group of any specified quadratic refinement on $W$. Call each such $L$ a \emph{full supported group}, and $u$ its \emph{omission}. In linear type the specification includes both subspaces. In the other types it includes the actual forms.
+\end{definition}
+
+% PP Pseudo-Proofs/7_coefficients/3_frames.md#7_coefficients/3_frames::lem::enumerate
+\begin{lemma}\label{lem:coefficients-frames-enumerate}
+A full supported group $L$ has
+\begin{equation*}
+    [C:L]\Le q^{O(n(u+1))}.
+\end{equation*}
+Given the natural model and its generators, one can construct all such groups of omission at most $u$ in $q^{O(n(u+1))}$ times polynomial work in the input. A full supported group on a further summand of $W$ is still of this form in $C$, with the two omissions added when using the inherited type and form.
+\end{lemma}
+
+\begin{proof}
+List bases of $U$ and, in linear type, functionals on $V$ restricting to the dual basis on $U$ and with common kernel $W$. In a space with a form test nonsingularity of the restricted pairing by rank and take the perpendicular complement. For symplectic groups in characteristic two list the $q^{\dim W}$ quadratic refinements with given polar form. Their differences have zero polar form and are squares of linear functionals because the field is perfect.
+Here and below the number of such lists has log at most $O(n(u+1)\log q)$.
+
+Take the pointwise stabilizer in $C$ of the displayed vectors and the indicated covectors. It preserves $W$. The index is at most $q^{2nu}$ by the numbers of possible images. For the linear, unitary and symplectic choices this stabilizer is the desired group on $W$. For a refinement also stabilize its quadratic form at an additional index at most $q^{\dim W}$.
+The resulting restriction to $W$ is the full orthogonal group. In orthogonal type the restriction of the pointwise stabilizer lies between the derived and full orthogonal groups on $W$. Indeed commutators on $W$ extend by the identity to commutators on the ambient space. Taking the derived group of either restriction recovers the required group since the latter is perfect.
+
+For completeness the abelianization of the full orthogonal group in dimension $w$ has order at most $q^{2w}\,2(q-1)$ here. Remove a nonsingular anisotropic summand of dimension at most two to obtain a split quadratic space. Its full group is the stabilizer of the ordered basis of the removed summand, of index at most $q^{2w}$.
+On the split space, the exchange and scaling calculation in Lemma~\ref{lem:basics-classical-linked} gives at most one exchange and one scaling parameter modulo the derived group. Its image in the abelianization is therefore bounded by $2(q-1)$. This proves the index estimate without requiring a split form on $W$.
+
+All these subgroups are computed on vector sets, their duals or the indicated orbit of refinements, using Proposition~\ref{thm:basics-groups-operations}. A refinement orbit can be traversed by evaluating forms on a basis, since the polar form is already specified. To generate the derived subgroup take the normal closure of the commutators of generators. In the quotient by that closure the generators commute. Nested splittings give the last assertion by adding the removed spaces and extending by the identity.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/3_frames.md#7_coefficients/3_frames::lem::normalizer
+\begin{lemma}\label{lem:coefficients-frames-normalizer}
+Every nonabelian simple section of $N_C(L)/L$ is a section of a subgroup of $\GL_u(q)$, using the trivial group for $u=0$.
+\end{lemma}
+
+\begin{proof}
+Both spaces of the specified splitting can be read off from the group alone. We claim
+\begin{equation*}
+    V^L=U,\qquad \sum_{l\in L}(l-I)V=W.
+\end{equation*}
+In linear type both assertions follow from elementary additions. In a form space the special linear group on a large isotropic half, with the matching partner action, rules out fixed components on the paired lists.
+If a vector in the remaining anisotropic summand is nonzero, choose a column $t$ pairing nontrivially with it. The matrix of Lemma~\ref{lem:coefficients-unipotents-shape} moves the vector. This proves that $W$ has no nonzero fixed vector. Nonsingularity gives the same fact for covectors, using conjugate duality where necessary.
+The annihilator of the moving span in the dual of $W$ is the fixed space there, so the span is all of $W$.
+
+Conjugation transports both spaces in these formulas, so the normalizer preserves the actual splitting. Its restriction on $W$ modulo $L|_W$ is solvable, by the determinant in the linear and unitary cases and by the definition of the derived orthogonal group in orthogonal type. There is no quotient on $W$ for the full symplectic group.
+For an orthogonal choice inside a symplectic group in characteristic two, a normalizer element preserves the quadratic refinement. Its pullback is another invariant refinement and the difference is the square of a fixed linear functional, necessarily zero. Again the quotient on $W$ is abelian.
+
+The kernel of the restriction to $U$ in $N_C(L)/L$ therefore embeds in a solvable group. A simple nonabelian image of any subgroup kills its intersection with that kernel, which proves the result.
+\end{proof}
+
+% PP Pseudo-Proofs/7_coefficients/3_frames.md#7_coefficients/3_frames::lem::product
+\begin{lemma}\label{lem:coefficients-frames-product}
+Let $T$ be a central quotient of $\prod_i C_i$ and $L$ the image of a product of full supported groups $L_i$. Assume the number of factors, the omissions and the field logarithms are at most $P$, and each $n_i\log q_i\Le Pk$. The following hold.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The quotient $N_T(L)/L$ has all nonabelian simple sections of log order at most $P^{O(1)}$. It is fine at a polynomial floor in $P+x$.
+\item The index $[T:L]$, the number of these supports and their number of images under automorphisms of $T$ are at most $2^{P^{O(1)}k}$ for $P\Ge2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Quotient.} The full preimage of $L$ is $\prod_i L_i$ times the central kernel. Its derived group is precisely $\prod_i L_i$. Thus every lift of a normalizer element normalizes this product. Writing $Z$ for the central kernel and $N_i=N_{C_i}(L_i)$, we therefore have
+\begin{equation*}
+    N_T(L)/L\ \cong\ \bigl(\prod_i N_i\bigr)\big/\bigl(Z\prod_i L_i\bigr).
+\end{equation*}
+Indeed the reverse inclusion on normalizers follows by mapping the product to $T$. The displayed quotient is an image of $\prod_i (N_i/L_i)$.
+Intersecting a section source successively with the coordinate kernels reduces any nonabelian simple section to one coordinate. By Lemma~\ref{lem:coefficients-frames-normalizer} its log order is at most $u_i^2\log q_i$. The degree $a$ of a simple alternating section satisfies $a\Le 2+\log|\Alt(a)|$. For $k$ above a polynomial in $P+x$ we have
+\begin{equation*}
+        P^3\Le D_{\mathrm{cut}}\gamma^2 k^2,\qquad
+        2+P^3\Le 2^{\eta k}.
+\end{equation*}
+These suffice for both requirements of the fine cutoff in Definition~\ref{def:basics-model-cuts} and Table~\ref{tab:cuts}.
+
+\textup{(2)}\enspace \emph{Lists.} Multiply the index and list bounds of Lemma~\ref{lem:coefficients-frames-enumerate}. Inner conjugacy contributes at most $[T:L]$ copies. An automorphism $\sigma$ of the perfect central quotient $T$ trivial on its product of simple quotients induces a homomorphism $t\mapsto\sigma(t)t^{-1}$ to $Z(T)$. This vanishes by perfection. Thus the action of the automorphism group on $T/Z(T)$ is faithful. Modulo inner automorphisms the possible permutations and outer actions have order at most
+\begin{equation*}
+    a!\prod_i|\Out(C_i/Z(C_i))|,
+\end{equation*}
+for $a$ factors. Each simple quotient acts faithfully on the projective points of its natural space. Hence its minimum permutation degree is at most $q_i^{n_i}$, and Lemma~\ref{lem:basics-classical-outer} bounds its outer automorphism group by $3n_i\log q_i$. The log of the displayed number is at most $P^{O(1)}\log(2+k)$. Multiplication gives the stated estimates.
+\end{proof}
+
+\Needspace{17\baselineskip}
+The intersection of four vector stabilizers fixes the tensor of those vectors. If each stabilizer contains a full supported group of the ambient type omitting sufficiently few dimensions, the lemma gives one in the intersection. Extra quadratic refinements in symplectic type require a separate argument.
+
+% PP Pseudo-Proofs/7_coefficients/3_frames.md#7_coefficients/3_frames::lem::intersection
+\begin{lemma}\label{lem:coefficients-frames-intersection}
+Suppose four full supported groups in the same natural group each omit at most $u$ dimensions and have the ambient type, with no additional quadratic refinement in symplectic type. Their intersection contains a full supported group omitting at most $8u$ dimensions when the remaining dimension is large.
+\end{lemma}
+
+\begin{proof}
+Write their splittings as $V=W_i\oplus U_i$ and $U_0=\sum_i U_i$. In linear type $D=\bigcap_i W_i$ has codimension at most $4u$. Choose a complement $W$ of $D\cap U_0$ in $D$. Its codimension is at most $8u$. It has a complement in $V$ containing $U_0$.
+An element supported on this $W$ fixes each $U_i$ and has moving span in $W\Le W_i$. Its restriction to $W_i$ has determinant one.
+
+In a space with a form, enlarge $U_0$ to a nonsingular subspace by at most $\dim U_0$ vectors paired with its radical. To see the enlargement directly, first split off a nonsingular complement of the radical within $U_0$. In its perpendicular choose partners dual to a basis of the radical. Pairing with the radical and then with the partners shows that their joint span is nonsingular. The orthogonal complement of the enlarged space is contained in each $W_i$. Its natural perfect group lies in each specified group by extension by identity, using commutators in orthogonal type.
+\end{proof}
+
+Here is why the intersection argument in linear type pays for both sides of a splitting. In a space with basis $e_1,\ldots,e_n$ put
+\begin{equation*}
+      W_1=W_2=\ker(e_1^\vee+e_2^\vee),\qquad
+      U_1=Fe_1,\qquad U_2=Fe_2.
+\end{equation*}
+The two supported groups each act by the whole special linear group on the same hyperplane. Their intersection fixes the nonzero vector $e_1-e_2$ in that hyperplane. Thus taking that hyperplane alone would give too large a group. Dropping the additional direction gives a valid choice, spanned by $e_3,\ldots,e_n$ with complement $U_1+U_2$.
+
+In linear type, when $n-2r$ is sufficiently large, a maximum weight space already supplies a large group fixing every vector in it. For a form, the subgroup $Z_X$ need not contain enough shear directions for the same conclusion. We next study the full matrices $n(t,u)$ on a weight space and the action on four copies of it.
+\fi

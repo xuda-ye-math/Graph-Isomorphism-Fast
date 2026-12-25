@@ -1,0 +1,439 @@
+\chapter{Short tuples and their extensions}\label{ch:orbits}
+\ifoutline\else
+Suppose that a color table on two copies of a vector space distinguishes the pairs $(x,Fx)$, where $F$ is an unknown invertible linear map. Given the first argument $x$, the second lies in a singleton class. If the two spaces are different named directions, fixing the graph of $F$ gives the decrease in Lemma~\ref{lem:matrix-objects-drop}. If the two directions coincide and $F$ is multiplication by a known scalar, the class gives only a linear relation.
+
+We shall have to distinguish these possibilities when we are given much less information. Over a short tuple $b$, group the possible next entries $x$ by the color of $(b,x)$. In each direction take the span of all small classes. This contains the ordinary span of the entries of $b$ in that direction. We shall prove that either the two spans are equal for every sufficiently short tuple, or we can choose one target object and give a short enough list of possible preimages. The result is Proposition~\ref{thm:matrix-growth-ordinary}.
+
+There are three steps. Fast growth of a span supplies a list of independent points. If growth is bounded, we use the graphs of linear maps, looking first for a subspace or graph we can fix. Finally we consider the maximum possible increase in dimension on adjoining a single vector. The differences of points attaining the maximum may give another subspace we can fix. If this last test also gives no output, an increase greater than one would supply one of the maps already excluded.
+\fi
+
+\section{Small classes of extensions}\label{sec:matrix-spans}
+\ifoutline\else
+
+We use the short-tuple refinement of \citet[Theorem~E.1.3 and Appendix~E.6]{CL26}, with the parameters of Definition~\ref{def:matrix-parameters-scale} to allow the characteristics to vary. We keep the product $P$ and the directions of Definition~\ref{def:matrix-objects-setup}. We count the preimages that must be tried under a solution, even in cases in which the full orbit of the target object would be too large to list.
+
+% PP Pseudo-Proofs/4_matrix/8_spans.md#4_matrix/8_spans::def::target
+\begin{definition}\label{def:matrix-spans-target}
+Consider two lists of named vector tables of arity at most $\lfloor t_0/10\rfloor$, with the elementary product $E$ failing to preserve the target list. A solution is a simultaneous transporter in $P$. We call any of the following a \emph{permitted output}. Only the last alternative can require more than one branch.
+\begin{itemize}[leftmargin=1.8em]
+\item Certify that there is no solution.
+\item Give one pair of quadratic refinements that every solution must match on a single unrefined symplectic direction in characteristic two.
+\item Choose a target object $O$ and parameter $h$ of Definition~\ref{def:matrix-objects-paid} and return a list containing $g^{-1}O$ for every solution $g$, with
+\begin{equation*}
+    \log\max(1,\#\text{list})\Le 12LDM h/C.
+\end{equation*}
+\end{itemize}
+In the last case the object and parameter are chosen using the target data alone. The same holds for the target refinement when requested. The working time allowed throughout the target computation is $2^{O(L M w)}(I+2)^{O(1)}$ with absolute constants. Here $I$ includes the tables and the given action data.
+\end{definition}
+
+For a simple example of the cost of a list, fix the directions of $s$ arguments. Guessing their preimages can cost $2^{LMs}$. For each further entry in a class of size at most $p^j$ over those arguments we pay at most $2^{Lj}$. We will use the latter rate for vectors which are independent of one another. We need a partition into classes for which the rates are valid also on the source.
+
+% PP Pseudo-Proofs/4_matrix/8_spans.md#4_matrix/8_spans::def::refinement
+\begin{definition}\label{def:matrix-spans-refinement}
+Take all ordered tuples of up to $w$ vectors in the disjoint union of the named directions, including the empty tuple. The initial colors record the directions, all linear relations in each direction over its named field, all applicable pairings, any specified form values and all input colors on matching tuples.
+
+A direction has a paired direction representing its full prime-field dual by taking the field trace of the pairing. Indeed the trace is a nonzero map, since its defining polynomial has degree less than the field size. Composing the pairing with trace is therefore nondegenerate over the prime field, also for a Hermitian pairing. It includes self-pairing.
+
+In each round keep the current color and record all colors on projections with repetitions and reorderings of length at most $w$. For length below $w$ record counts of one-vector extensions by direction and old color. The \emph{cells over} $b$ in direction $i$ are the classes of $x\in X_i$ by the old color of $(b,x)$. For $|b|<w$ define
+\begin{equation*}
+    S_b^i=\Span_{K_i}
+         \bigcup_{\substack{A\text{ a cell over }b\text{ in }X_i\\|A|\Le p_i^j}} A,
+    \qquad S_b=\bigoplus_i S_b^i,\qquad
+    \nu(S_b)=\sum_i\dim_{K_i} S_b^i.
+\end{equation*}
+Use the direct sum of additive groups, and apply $\nu$ also to directionwise subspaces and quotients. Record the separate dimensions at $b$ and membership in $S_b^i$ at $(b,x)$.
+
+Other marks are deterministic functions of the old data on one side. They must respect transport by $P$ and renaming of old colors. Any keys involving color names refer to colors occurring on that side, with absent entries read as empty. Use the same rule on both sides. Compress the records by equality on both sides together. Repeat until no class of the joint partition splits. At stability use the final cells to define $S_b$.
+\end{definition}
+
+The additional marks are those of Definition~\ref{def:matrix-graphs-medians} and Definition~\ref{def:matrix-density-spectra} in this chapter and the next, respectively, with each mark calculated from the data of the preceding round.
+
+% PP Pseudo-Proofs/4_matrix/8_spans.md#4_matrix/8_spans::lem::stability
+\begin{lemma}\label{lem:matrix-spans-stability}
+Every solution transports all the stable records. If any joint color has different counts on the two sides one may report failure. The induced partition on the target can be computed from that side alone. At stability, for tuples of length less than $w$, extension to another such tuple can only increase the separate spans, and reordering leaves them unchanged.
+
+The spans contain the entries of the tuple. A prescribed linear combination of entries in a direction has its extension color determined by the tuple color whenever the needed extension fits. Basic refinement is within the working time if each additional round of marks is within that time.
+\end{lemma}
+
+\begin{proof}
+The initial data and all updates are preserved under any solution, including the entries of maps between color names. On either side each equality of records is tested using just the local partition and the original data. By renaming invariance, joint compression with the other side induces the same equality relation.
+
+A stable individual partition remains stable since recomputing the data with renamed colors just renames the keys. Thus witness choices restricted to the target may use fixed orders of coordinates and the target partition independently of the source.
+
+A tuple color determines the color of every subtuple with repetitions allowed. Appending entries to $b$ therefore refines the cells over $b$, since we can project away the new arguments while retaining the last variable. A reordering allows projection in both directions. A small cell splits only into small cells, so spans increase. An entry of the tuple is determined by its equality, giving a singleton cell. A prescribed linear combination is the unique extension having its defining linear relation. Counts and the relations in extension colors determine its color.
+
+When $I$ counts the given lists and colors, enumeration of all tuples, projections and initial data takes at most a fixed power of $(1+D\,2^{LM})^{O(w)}w^{O(w)}$, times a polynomial in $I+2$. Indeed all coefficient lists on at most $w$ entries in a direction have at most $2^{LDw}$ choices, and $w\log w=O(LMw)$. The number of strict rounds is at most the number of tuples on both sides. Sorting and integer counts only require polynomial overhead.
+\end{proof}
+
+We first test the dimensions in the final records. The additional marks will be defined even at intermediate rounds at which this test fails.
+
+% PP Pseudo-Proofs/4_matrix/8_spans.md#4_matrix/8_spans::def::slow
+\begin{definition}\label{def:matrix-spans-slow}
+The bounded-span test requires
+\begin{equation*}
+    \dim_{K_i} S_b^i\Le C |b|\qquad (|b|\Le w-10),
+\end{equation*}
+in every direction. In particular $S_{\varnothing}=0$ whenever the test passes. At stability write
+\begin{equation*}
+    D_{b,x}=S_{b,x}/S_b,\qquad
+    D_{b,x}^a=S_{b,x}^a/S_b^a,
+\end{equation*}
+for the increments under adjoining a single entry. A projection to a named direction is used in every such quotient.
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/8_spans.md#4_matrix/8_spans::lem::fast
+\begin{lemma}\label{lem:matrix-spans-fast}
+A failure of the bounded-span test at stability yields a permitted target output.
+\end{lemma}
+
+\begin{proof}
+Assume first the target has a violation of dimension $d$ over $b$ in direction $i$. Choose
+\begin{equation*}
+    d'=\min(d,Cw)>C|b|,\qquad h=\min(d',\lfloor M/(3D)\rfloor).
+\end{equation*}
+Use an ordered list of $d'$ vectors from the generating cells, independent over $K_i$ and hence over the prime field. This is an object of Definition~\ref{def:matrix-objects-paid}. For each source tuple with the color of $b$ list independent entries having the individual extension colors of this target list. These classes have the same sizes by the recorded counts. We use the tuple only to generate the list of proposals. Each solution is covered by the inverse image of the witnessing tuple. The number of tuples with prescribed directions is at most $2^{LM|b|}$ and each entry costs at most $2^{Lj}$. Thus
+\begin{equation*}
+    \log\max(1,\#\text{list})
+        \Le L(M|b|+jd')\Le 2LMd'/C\Le 8LDMh/C.
+\end{equation*}
+Here $d'\Le M$ and $d'\Le4Dh$ for large $M$. Listing fits the working time since $jd'\Le jCw$. A violation only on the source excludes any solution by Lemma~\ref{lem:matrix-spans-stability}.
+\end{proof}
+\fi
+
+\section{The increment from one vector}\label{sec:orbits-probability}
+\ifoutline\else
+
+For the rest of the chapter suppose that the bounded-span test passes. If a vector $v$ is outside the old span, all points in its cell over $b$ look the same to the extension counts. This allows us to bound the chance of catching even a prescribed $v$ when we enlarge the tuple.
+
+% PP Pseudo-Proofs/4_matrix/8_spans.md#4_matrix/8_spans::lem::probability
+\begin{lemma}\label{lem:matrix-spans-probability}
+At stability with bounded spans, take $|b|+1\Le w-10$ and $v\in X_a\setminus S_b^a$. For a uniform $x$ in any nonempty union of cells over $b$ in one direction,
+\begin{equation*}
+    \Pr[v\in S_{b,x}^a]\Le p_a^{f_a C(|b|+1)-j}.
+\end{equation*}
+Whenever $x\in S_b^i$, one has $S_{b,x}=S_b$.
+\end{lemma}
+
+\begin{proof}
+Take one cell $A$ of $x$ and the cell $B$ of $v$ over $b$. Count pairs $(x,y)\in A\times B$ with $y\in S_{b,x}^a$. Their number for fixed $y$ is constant on $B$. Indeed at $(b,y)$ the record counts each color of $(b,y,x)$. That color determines membership of $x$ in $A$ by projection, and the bit for $y\in S_{b,x}^a$ by reordering.
+
+Each fixed $x$ permits at most $p_a^{f_a C(|b|+1)}$ choices of $y$ by the span bound. Therefore
+\begin{equation*}
+    \Pr_{x\in A}[v\in S_{b,x}^a]
+         \Le \frac{p_a^{f_a C(|b|+1)}}{|B|}
+         \Le p_a^{f_a C(|b|+1)-j}.
+\end{equation*}
+Here $|B|>p_a^j$ since $v$ is outside the old span. Average over the cells to get the assertion for unions.
+
+If $x\in S_b^i$, its entire old cell lies there by the bit at $(b,x)$. For $y\in S_{b,x}^a$ every point of the old cell of $y$ has some witness in that cell of $x$. Thus its old cell has size at most
+\begin{equation*}
+    p_i^{f_i C |b|}p_a^{f_a C(|b|+1)}
+            \Le 2^{2LDCw}<p_a^j,
+\end{equation*}
+by Lemma~\ref{lem:matrix-parameters-slack}. Hence $y$ was already in $S_b^a$. The reverse inclusion follows by Lemma~\ref{lem:matrix-spans-stability}. In particular one may exchange lists generating the same ordinary linear spans in the named directions by adjoining and deleting entries whenever the intermediate lengths satisfy the bounds.
+\end{proof}
+
+Although the allowed bound on $\nu(S_b)$ grows with $|b|$, we need a bound for one more entry independent of $|b|$. To get it we repeat the extension with the same color, arranging that the new dimensions add.
+
+% PP Pseudo-Proofs/4_matrix/8_spans.md#4_matrix/8_spans::lem::increment
+\begin{lemma}\label{lem:matrix-spans-increment}
+At stability with bounded spans and $s=|b|\Le w/8$, one has
+\begin{equation*}
+    \nu(D_{b,x})\Le2DC.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Choose $s+1$ vectors successively from the cell of $x$ over $b$. Require the individual increments modulo $S_b$ to form a direct sum. For this it suffices to avoid every vector in a single direction of the previously combined span outside $S_b$ in that direction. Sum the bound of Lemma~\ref{lem:matrix-spans-probability} over all such vectors.
+
+The failure probability is at most $D\,2^{-j+O(LDCw)}<1$ by Lemma~\ref{lem:matrix-parameters-slack}. Indeed the sum of earlier increments lies in the span over $b$ and all the earlier points, taken modulo $S_b$. It decomposes by direction, so a nonzero intersection would have a witness in one direction. Only $D$ directions and $2^{O(LDCw)}$ vectors per direction need be avoided.
+
+The individual dimensions of each chosen increment agree with those of $D_{b,x}$ by the records. The combined span has total dimension at most $DC(2s+1)$ by the bounded-span test. Thus $(s+1)\nu(D_{b,x})\Le DC(2s+1)$, as required.
+\end{proof}
+\fi
+
+\section{Local maps and distance in rank}\label{sec:matrix-graphs}
+\ifoutline\else
+
+Fix a tuple $b$. A linear rule sending $x$ to a vector of $S_{b,x}^a$ might have no evident meaning away from a subspace $U$ on which we observed it. We also want to remove the dependence on $b$. To do so we shall group the rules by rank distance and mark certain graphs, as in \citet[Appendix~E.6.3]{CL26}. Stability of the colors will give a single linear rule on all of $X_i$. Distances, ranks and codimensions in the rest of this chapter are over the prime field unless a different field is indicated.
+
+% PP Pseudo-Proofs/4_matrix/9_graphs.md#4_matrix/9_graphs::def::maps
+\begin{definition}\label{def:matrix-graphs-maps}
+For directions $i,a$ of the same characteristic $p$, take the following sets of $\F_p$-linear maps from $X_i$ to $X_a$, computed from the old data of a refinement round.
+\begin{equation*}
+    \begin{aligned}
+       \cE_{ia}
+         &=\{F:F x\in S_x^a\text{ for every }x\in X_i\},\\
+       \cL_{ia}
+         &=\{T:\text{there exist a tuple }b\text{ and }U\Le X_i,\ |b|\Le t_*,\
+                  \codim U\Le w,\
+                  T x\in S_{b,x}^a\text{ for all }x\in U\}.
+    \end{aligned}
+\end{equation*}
+A member of $\cE_{ia}$ is called global and a member of $\cL_{ia}$ local. A local map is specified on all of $X_i$, including its unrestricted values off $U$. A witness is the pair $b,U$. Entries of $b$ may even have characteristics different from $p$. The constraints defining $\cE_{ia}$ are homogeneous linear equations. The local witnesses need not agree for two different maps. The empty tuple and full domain witness every global map. For directions of different characteristics set $\cE_{ia}=0$.
+\end{definition}
+
+Two extensions of a single rule on $U$ agree there, so their rank distance is at most $w$. We will need to compare extensions from different domains, including domains specified with different tuples. A much larger distance cutoff will still imply close agreement.
+
+% PP Pseudo-Proofs/4_matrix/9_graphs.md#4_matrix/9_graphs::lem::gap
+\begin{lemma}\label{lem:matrix-graphs-gap}
+At stability with bounded spans take $k\Le2DC+1$ maps in $\cL_{ia}$, concatenate witnessing tuples into $b_*$, and intersect witnessing domains to get $W$. For every $K_a$-linear combination $T$ of the maps one has
+\begin{equation*}
+    \rank T\Le j/2
+    \quad\Longrightarrow\quad
+        T W\subseteq S_{b_*}^a\quad\text{and}\quad
+        \rank T\Le\codim W+ f_a C|b_*|.
+\end{equation*}
+The relation $\rank(T_1-T_2)\Le j/2$ gives equivalence classes in $\cL_{ia}$ of rank diameter at most $3w$, and the number of classes is at most $p^{2D^2 C}$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Gap.} For all $x\in W$ one has $Tx\in S_{b_*,x}^a$ by monotonicity. The length of $b_*$ is at most $w/8$ by Lemma~\ref{lem:matrix-parameters-slack}. If $v\in TW$ were outside $S_{b_*}^a$, the uniform distribution on the whole $X_i$ would satisfy
+\begin{equation*}
+    \Pr[x\in W,\ Tx=v]\Ge p^{-kw-j/2}>p^{f_a C(|b_*|+1)-j},
+\end{equation*}
+for large $M$. Indeed $\codim W\Le kw$ and the fibers of $T|_W$ have codimension at most $j/2$ in $W$. This contradicts Lemma~\ref{lem:matrix-spans-probability}, since the whole $X_i$ is a union of cells over $b_*$. This proves the containment and then the rank bound. Two maps at distance at most $j/2$ therefore have distance at most $2w+2DCt_*<3w$. The triangle inequality for rank and $6w<j/2$ give transitivity of this relation.
+
+\textup{(2)}\enspace \emph{Number of classes.} Select maps successively at rank distance greater than $j/2$ from every element of the $K_a$-span of those already chosen. If $k=2DC+1$ maps are reached, every nonzero combination has rank greater than $j/2$ by the last nonzero coefficient. Even restricted to $W$ and taken modulo $S_{b_*}^a$, its rank exceeds
+\begin{equation*}
+    j/2-kw-f_a C|b_*|> f_a k.
+\end{equation*}
+The probability that such a combination vanishes there at uniform $x\in W$ is less than $p^{-f_a k}$. There are fewer than $p^{f_a k}$ nonzero combinations. Consequently for some $x\in W$ the $k$ maps would have $K_a$-independent values in $D_{b_*,x}^a$, contradicting Lemma~\ref{lem:matrix-spans-increment}.
+
+A maximal selection thus has at most $2DC$ members. Each local map is within $j/2$ of a span element. By the gap applied to the difference, its distance to that element is at most $(2DC+1)w+DCw/8=o(j)$. Consequently two local maps assigned to the same span element are equivalent. The size of the span is at most $p^{2D^2 C}$, proving the bound without assuming that the span consists of local maps.
+\end{proof}
+\fi
+
+\section{Marking the graphs of global maps}\label{sec:orbits-medians}
+\ifoutline\else
+
+Choosing an arbitrary local map from each class could discard a transporter. The graphs of all maps in a class are close as subspaces. We use a subspace minimizing the sum of distances to them. This is an intrinsic construction once we specify which minimizer to use. It need not initially give the graph of a map.
+
+% PP Pseudo-Proofs/4_matrix/9_graphs.md#4_matrix/9_graphs::def::medians
+\begin{definition}\label{def:matrix-graphs-medians}
+Write $[T]$ for the graph of $T$ in $X_i\oplus X_a$ and put
+\begin{equation*}
+    d(H,R)=\dim H+\dim R-2\dim(H\cap R).
+\end{equation*}
+For each ordered pair of directions of the same characteristic use the following marks in every round. A unary mark gives a membership bit on the indicated one-entry tuples, and a binary mark gives a bit on the indicated ordered pairs.
+\begin{itemize}[leftmargin=1.8em]
+\item Leave the median marks blank if the bounded-span test fails, or the rank distance relation of Lemma~\ref{lem:matrix-graphs-gap} is not an equivalence relation with the stated count and diameter bounds. Otherwise for each class $\cB$ take the greatest minimizer under inclusion of $\sum_{T\in\cB}d(H,[T])$, over prime-field subspaces $H$ of the sum. Call this subspace the \emph{median} of the class. Mark three unions for this ordered pair.
+
+For a selected subspace $H$, its vertical kernel is $\{y:(0,y)\in H\}$ and its domain is its projection to $X_i$. On $X_a$ mark the union of the vertical kernels. On the direction paired with $X_i$ mark the union of annihilators of the domains. On $X_i\times X_a$ mark the union of the selected subspaces which are graphs of maps on all of $X_i$.
+\item Leave the following two unary marks blank if $\dim_{\F_p}\cE_{ia}>2D^2 C$. Otherwise over nonzero $F\in\cE_{ia}$ mark the union of kernels of dimension at most $w$, and separately the union of annihilators of images whose annihilator has dimension at most $w$. Use the direction paired with $X_a$ in the latter case.
+\end{itemize}
+\end{definition}
+
+% PP Pseudo-Proofs/4_matrix/9_graphs.md#4_matrix/9_graphs::lem::median
+\begin{lemma}\label{lem:matrix-graphs-median}
+The stated greatest minimizers exist, and these rules are equivariant marks within the working time of Definition~\ref{def:matrix-spans-target}.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Greatest minimizer.} For fixed $R$, the function $\dim(H\cap R)$ is supermodular on subspaces, since
+\begin{equation*}
+    (H_1\cap R)+(H_2\cap R)\subseteq(H_1+H_2)\cap R.
+\end{equation*}
+Dimension itself satisfies equality in the modular identity. Thus the objective is submodular and its minimizers are closed under sum and intersection. This gives the unique greatest one. The distance satisfies the triangle inequality by intersecting $H\cap R$ and $R\cap S$ inside $R$. On graphs it satisfies $d([T],[T'])=2\rank(T-T')$ since their intersection projects isomorphically onto the kernel of the difference. When marks are made, the graph diameter is at most $6w$. Comparing with one graph bounds the optimal average by $6w$. Thus each minimizer is within $6w$ of some graph and within $12w$ of every graph of the class by the triangle inequality.
+
+\textup{(2)}\enspace \emph{Enumeration.} When the bounded-span test passes, list all eligible tuples $b$ and list the domains $U$ by common kernels of at most $w$ functionals. For each choose a basis of $U$ and extend it. Every basis vector of $U$ has at most $p^{DC(t_*+1)}$ choices of image by the span bound.
+
+The others have at most $p^M$ choices each. Enumerate and test the local condition on all of $U$, then deduplicate matrices. These enumerations cost at most $2^{O(LMw)}(I+2)^{O(1)}$ since $DC(t_*+1)\Le w/50$ by Lemma~\ref{lem:matrix-parameters-slack}. The global space is also given directly by linear equations, whether or not the span bound passes. Its members are enumerated for the last two unary marks only if its dimension is at most $2D^2 C$.
+
+Check the equivalence, number and diameter conditions by comparisons of these lists. In each eligible class take any member graph. Enumerate its subspaces of codimension at most $12w$ by linear equations and add at most $12w$ ambient vectors in all ways. The distance bound shows that every minimizer is included, by first taking its intersection with the member graph and then extending a basis of the intersection.
+
+Compute the objectives by linear algebra and take the greatest minimizing subspace. This costs a further fixed power of the same time bound. None of the choices of bases or starting graph affect the result. The intrinsic definitions, together with transport of the trace pairings, give the required equivariance.
+\end{proof}
+
+The two unary marks on a median address the two ways in which a subspace can fail to be the graph of a map defined everywhere. Both failures are witnessed by a nonzero vector, using the paired direction for a proper domain.
+
+% PP Pseudo-Proofs/4_matrix/9_graphs.md#4_matrix/9_graphs::lem::lift
+\begin{lemma}\label{lem:matrix-graphs-lift}
+At stability with bounded spans and the stated marks, $|\cE_{ia}|\Le p^{2D^2 C}$ in equal characteristic, and the binary median mark is exactly the union of the graphs in $\cE_{ia}$. For $b,U$ of the sizes in Definition~\ref{def:matrix-graphs-maps}, consider a prime-linear map
+\begin{equation*}
+    f:U\to X_a/S_b^a,\qquad f(x)\in D_{b,x}^a.
+\end{equation*}
+Exactly one member of $\cE_{ia}$ induces $f$ on that domain and quotient.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:matrix-graphs-gap} the median marks are made. The intersection of each greatest minimizer with a class graph has codimension at most $12w$ in both spaces by Lemma~\ref{lem:matrix-graphs-median}. That intersection projects injectively to the first coordinate.
+
+It follows that the vertical kernel has dimension at most $12w$ and the domain has codimension at most $12w$. Each unary union thus has size at most $p^{2D^2 C+12w}<p^j$. Stable unary marks define unions of cells over the empty tuple. These two unions must lie in $S_{\varnothing}=0$. Thus each domain has zero annihilator and every vertical kernel vanishes. All medians are therefore full graphs.
+
+For each fixed $x$ the forward fiber of the binary mark has size at most $p^{2D^2 C}$. It is a union of cells over $x$ and so lies in $S_x^a$. This puts every selected graph in the global space, and by the distance bound it belongs to its original class. Indeed the rank distance of the selected map to a class member is at most $6w<j/2$. Two global maps in one class agree by Lemma~\ref{lem:matrix-graphs-gap} with empty witnesses and full domains. Every global map is local, proving the first assertions.
+
+Lift $f$ linearly to $X_a$, then extend to the whole $X_i$. For $x\in U$ all representatives of $f(x)$ lie in $S_{b,x}^a$ because $S_b^a\subseteq S_{b,x}^a$. Thus this extension has witness $b,U$. Apply Lemma~\ref{lem:matrix-graphs-gap} to its difference from the unique global map in its class, using the empty witness for that global map. They agree on $U$ modulo $S_b^a$. Two global lifts of the same $f$ differ on $U$ by a map into $S_b^a$. Their rank distance is at most $w+f_a C |b|<j/2$, so the two lifts coincide.
+\end{proof}
+
+We can already select a target if the global maps give anything beyond the scalar multiplications on individual directions. Doing this before considering maximum growth will leave just one possible nonzero increment to account for.
+
+% PP Pseudo-Proofs/4_matrix/9_graphs.md#4_matrix/9_graphs::lem::fields
+\begin{lemma}\label{lem:matrix-graphs-fields}
+At stability with bounded spans one can give a permitted output or assume that on both sides the only global maps are the ordinary scalar multiplications in each direction. More precisely,
+\begin{equation*}
+       \cE_{ia}=0\quad(i\ne a),\qquad \cE_{ii}=K_i .
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:matrix-graphs-lift} the last two unary marks are made. Their sizes are bounded by $p^{2D^2 C+w}<p^j$, so they contain no nonzero vectors by the empty span. Also any nonzero global map has rank greater than $j/2$ by Lemma~\ref{lem:matrix-graphs-gap}. Thus any noninvertible nonzero target map has a kernel of dimension greater than $w$ or an image of codimension greater than $w$.
+
+In either case select this subspace with $h=w$. The other dimension or codimension is the rank, greater than $j/2>w$. Also $w\Le M/(3D)$ by Definition~\ref{def:matrix-parameters-scale}. List the corresponding subspaces of all global source maps of the same rank for this pair of directions. Transport carries global maps by $F\mapsto g_a F g_i^{-1}$, so the list covers every solution. Its log size is at most $2 L D^2 C\Le12LDM w/C$. Failure of invertibility only on the source excludes a solution.
+
+Thus we may assume all nonzero global maps on both sides are isomorphisms. The set $\cE_{ii}$ contains $K_i$ since $S_x^i$ contains $x$ and is $K_i$-linear. It is closed under addition. For $F,H\in\cE_{ii}$ we have
+\begin{equation*}
+            H(Fx)\in S_{Fx}^i\subseteq S_{x,Fx}^i=S_x^i,
+\end{equation*}
+by Lemma~\ref{lem:matrix-spans-probability}. Thus it is closed under products. Every nonzero member has its inverse among its powers. The resulting finite division ring is a field by the class equation argument in Lemma~\ref{lem:matrix-dimension-algebra}.
+
+If there is a nonzero global map between different directions on the target, use its graph. If some $\cE_{ii}$ on the target contains $F\notin K_i$, use the graph of $F$. The graph is eligible in the latter case since $K_i[F]$ is a field strictly larger than $K_i$. In either case use $h=w$. List the graphs of the corresponding source maps, all computable by Lemma~\ref{lem:matrix-graphs-lift} and the linear equations. The same log bound as for the subspace applies. Indeed transport conjugates the endomorphisms and preserves the scalar field. If the source alone has such a map, there is no solution. In the remaining case the assertion holds on both sides.
+\end{proof}
+\fi
+
+\section{Consecutive equal maxima}\label{sec:matrix-growth}
+\ifoutline\else
+
+Suppose from now on that the preceding tests have given no output. At stability the bounds on the spans hold and the global maps are exactly those in the conclusion of Lemma~\ref{lem:matrix-graphs-fields}. One more subspace test will be needed. If it too gives no output, adjoining one vector to a tuple of length less than $t_0$ adds at most one dimension in total. The argument uses the maximum increments and the seven evaluations in \citet[Appendix~E.6.4]{CL26}. Testing the graphs first will let us read off the maximum increment directly from one evaluation in each input direction.
+
+% PP Pseudo-Proofs/4_matrix/10_growth.md#4_matrix/10_growth::def::plateau
+\begin{definition}\label{def:matrix-growth-plateau}
+Fix an input direction $i$. For integers $0\Le t\Le t_*$ put
+\begin{equation*}
+    m(t)=\max_{|b|\Le t,\ x\in X_i}\nu(D_{b,x}).
+\end{equation*}
+These nondecreasing integers are at least one by the empty span and at most $2DC$ by Lemma~\ref{lem:matrix-spans-increment}. Since $t_*-t_0=4DC$, choose $t_0\Le t<t_*$ with $m(t)=m(t+1)=r$. Take a tuple $b$ of length at most $t$ attaining the maximum for some $x$. We use $r$ locally for this maximum. The point of the equality $m(t)=m(t+1)$ is that we can append a second vector after the first and still have the same upper bound on the increment. Use the notation
+\begin{equation*}
+    S=S_b,\qquad D_x=D_{b,x},\qquad
+    A=\{x\in X_i:\nu(D_x)=r\},\qquad U=A-A.
+\end{equation*}
+\end{definition}
+
+Thus $A$ is nonempty. A lower bound on its cardinality would by itself be insufficient. We need a set almost filled by $A$ on which addition is always defined. That set will be $U$.
+
+% PP Pseudo-Proofs/4_matrix/10_growth.md#4_matrix/10_growth::lem::overlap
+\begin{lemma}\label{lem:matrix-growth-overlap}
+The set $A$ is a union of cells over $b$, disjoint from $S^i$. If $x,y\in A$ and $D_x\cap D_y=0$, then
+\begin{equation*}
+    S_{b,x,y}/S=D_x\oplus D_y,\qquad
+    x+y\in A,\qquad D_{x+y}\subseteq D_x\oplus D_y.
+\end{equation*}
+Put $\delta_0=2^{-j/2}$. For fixed $x\in A$ the disjointness condition fails for uniform $y\in A$ with probability at most $\delta_0$. For three independent uniform points of $A$ their increments fail to form a direct sum with probability at most $2\delta_0$. Moreover $U$ is a $K_i$-subspace containing $A$ and $S^i$, with
+\begin{equation*}
+    |A|\Ge(1-2\delta_0)|U|,\qquad \dim_{\F_{p_i}} U>j.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Equal maxima.} Membership is determined by the recorded dimensions. A member cannot lie in $S^i$ by Lemma~\ref{lem:matrix-spans-probability}, so $|A|>p_i^j$. For $c\in K_i^\times$ and $v\in S^i$, the spans over $b,x$ and $b,cx+v$ agree. Indeed each contains the other added point, so adjoining both gives the same span by that lemma. This proves invariance of $A$ under both operations.
+
+For disjoint increments the span after adjoining both points already has dimension at least $2r$ modulo $S$. The two consecutive maxima bound the two increments by $r$ each, proving equality. Replacing $x,y$ by $x+y,x$ gives the same span by Lemma~\ref{lem:matrix-spans-probability}, since each list generates the other linearly. The two increments again sum to $2r$ in dimension, so each has dimension $r$. This proves the asserted inclusions.
+
+\textup{(2)}\enspace \emph{Disjointness.} Apply Lemma~\ref{lem:matrix-spans-probability} for $y$ to every vector in one of the directions in the span over $b,x$ outside the old span. The total failure probability is at most $D\,2^{-j+O(LDCw)}\Le\delta_0$. For the third point $z$, condition on $x,y$. Bound the probability that $v\in S_{b,z}^a$ for each $v\in S_{b,x,y}^a\setminus S_b^a$ in each direction $a$. The same count gives at most $\delta_0$ in total, hence $2\delta_0$ including the first pair.
+
+\textup{(3)}\enspace \emph{Differences.} For every $x\in A$ the overlap $|A\cap(A+x)|$ is at least $(1-\delta_0)|A|$. In particular every such $x$ belongs to $U$. For $v=x-x'$ with $x,x'\in A$, the symmetric difference satisfies
+\begin{equation*}
+    |A\mathbin{\triangle}(A+v)|
+       \Le |A\mathbin{\triangle}(A+x)|+
+           |A\mathbin{\triangle}(A+x')|\Le4\delta_0 |A|.
+\end{equation*}
+Thus every $v\in U$ has overlap at least $(1-2\delta_0)|A|$.
+
+The sum of any two such shifts still has overlap at least $(1-4\delta_0)|A|>0$ by the same triangle inequality, so $U$ is closed under sums. It is closed under negatives and $K_i$-scalars by construction. Translation invariance of $A$ under $S^i$ puts $S^i$ in $U$. Summing overlaps over $U$ counts $|A|^2$ ordered pairs, giving the density assertion. The dimension bound follows from $|A|>p_i^j$.
+\end{proof}
+\fi
+
+\section{An increment determined by evaluation}\label{sec:orbits-evaluate}
+\ifoutline\else
+
+If $U$ has small codimension, we can try to construct a local map with a prescribed value at a point $z\in A$. The point must work for every direction and every prescribed value. We will choose it by considering the seven nonempty sums of three inputs.
+
+% PP Pseudo-Proofs/4_matrix/10_growth.md#4_matrix/10_growth::lem::evaluate
+\begin{lemma}\label{lem:matrix-growth-evaluate}
+If the prime-field codimension of $U$ is at most $w$, then for some $z\in A$ and every direction $a$
+\begin{equation*}
+    D_z^a=\{Fz+S^a:F\in\cE_{ia}\}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Choice before fixing the value.} For independent uniform $z,x,y\in U$ consider the seven points
+\begin{equation*}
+    z,\ x,\ y,\ z+x,\ z+y,\ x+y,\ z+x+y.
+\end{equation*}
+Require all to be in $A$, their increments pairwise disjoint, and the first three increments a direct sum. The three decompositions of the last sum are shown in Figure~\ref{fig:cube}. Every pair of the seven forms is independent over the prime field, including in characteristic two, since their nonzero coefficient patterns are distinct. Thus any pair is uniform on $U^2$, and conditional on membership of that pair in $A^2$ it is uniform there. The same conditioning is valid for the three inputs together. By Lemma~\ref{lem:matrix-growth-overlap} failure has probability at most $(14+21+2)\delta_0$, accounting for seven memberships, all pairs and the first triple. Thus fix $z\in A$ with conditional success probability at least $1-\theta$, where $\theta=1/1000$. Only now fix a direction $a$ and $u_0\in D_z^a$.
+
+\begin{figure}[htbp]
+\centering
+\input{figures/cube}
+\caption{The seven sums used for evaluation. Each of the three middle sums joins its two summands below. The three arrows give the decompositions used to compare components of a vector in $D_{z+x+y}^a$.}
+\label{fig:cube}
+\end{figure}
+
+\textup{(2)}\enspace \emph{A partial addition rule.} For $x$ with $z,x,z+x\in A$ and increments pairwise disjoint, the projections of $D_{z+x}$ onto $D_z,D_x$ in their direct sum are injective by disjointness and the containment in Lemma~\ref{lem:matrix-growth-overlap}. They are isomorphisms in every direction, since their sums of dimensions are equal and no direction can gain dimension under projection. Define $g(x)$ in $X_a/S^a$ by
+\begin{equation*}
+    g(x)\in D_x^a,\qquad u_0+g(x)\in D_{z+x}^a.
+\end{equation*}
+These conditions determine $g(x)$ uniquely. Set $g(x)=0$ elsewhere on $U$. On the successful seven-point event, Lemma~\ref{lem:matrix-growth-overlap} applied to the three decompositions of $z+x+y$ puts $u_0+g(x+y)$ in each of the sums
+\begin{equation*}
+    D_{z+x}^a+D_y^a,\qquad D_{z+y}^a+D_x^a,\qquad D_z^a+D_{x+y}^a.
+\end{equation*}
+In $D_z^a\oplus D_x^a\oplus D_y^a$ the first component of $u_0+g(x+y)$ is $u_0$. The first two displayed sums therefore force the other components to be $g(x),g(y)$. Thus the additivity test on $x,y$ fails with probability at most $\theta$.
+
+\textup{(3)}\enspace \emph{Correction of all values.} For any $v\in U$ the differences $g(x+v)-g(x)$ and $g(y+v)-g(y)$ agree with probability at least $1-2\theta$ by the two additivity tests at $(x+v,y)$ and $(x,y+v)$. The two differences are independent and identically distributed. The largest atom has probability at least this collision probability. Define $f(v)$ to be the resulting strict majority.
+
+For fixed shifts $v,v'$ the following three identities hold simultaneously at a uniform starting point $x$ with probability at least $1-6\theta>0$,
+\begin{equation*}
+    f(v)=g(x+v)-g(x),\qquad f(v')=g(x+v+v')-g(x+v),\qquad f(v+v')=g(x+v+v')-g(x).
+\end{equation*}
+Thus $f(v+v')=f(v)+f(v')$.
+
+We use the majority property directly, without estimating the fraction of values at which $f$ and $g$ agree. For every fixed $v\in U$, a fraction at least $1-2\theta$ of all $x\in U$ have
+\begin{equation*}
+        f(v)=g(x+v)-g(x)\in S_{b,v,x}^a/S^a .
+\end{equation*}
+Indeed $g(x)\in D_x^a$ and $g(x+v)\in D_{x+v}^a$ even when either value was set to zero. Adjoining $x+v$ to $b,v,x$ does not enlarge its span by Lemma~\ref{lem:matrix-spans-probability}.
+
+If a representative of $f(v)$ were outside $S_{b,v}^a$, it would belong to $S_{b,v,x}^a$ for at least a fraction $1-2\theta/(1-2\delta_0)$ of all $x\in A$, by the density of $A$ in $U$. But $A$ is a union of cells over $b,v$ by projection. The same probability lemma bounds this fraction by
+\begin{equation*}
+              p_a^{f_a C(|b|+2)-j}=o(1).
+\end{equation*}
+Thus $f(v)\in D_v^a$ for every $v\in U$.
+
+\textup{(4)}\enspace \emph{Evaluation.} Choose $x$ meeting the requirements in part 2 with $f(z)=g(x+z)-g(x)$. Such an $x$ exists since the two failure probabilities are at most $\theta$ and $2\theta$. Then
+\begin{equation*}
+            f(z)-u_0=g(x+z)-\bigl(u_0+g(x)\bigr)
+                    \in D_z^a\cap D_{z+x}^a=0.
+\end{equation*}
+The first membership uses $f(z)\in D_z^a$, the second the defining condition for $g(x)$. In different characteristics an additive map from $U$ to $X_a/S^a$ is zero, so $u_0=0$. In equal characteristic $f$ is prime-linear and has a global lift by Lemma~\ref{lem:matrix-graphs-lift}. The reverse inclusion follows by monotonicity of the spans. The random choices were only used for existence.
+\end{proof}
+
+The right side in Lemma~\ref{lem:matrix-growth-evaluate} now has a very simple form. This is where we use the earlier choice of a graph whenever there was a nonstandard map.
+
+% PP Pseudo-Proofs/4_matrix/10_growth.md#4_matrix/10_growth::thm::ordinary
+\begin{proposition}\label{thm:matrix-growth-ordinary}
+One can give a permitted target output, or use the following equality on both sides for every tuple of length at most $t_0$.
+\begin{equation*}
+    S_b^a=\Span_{K_a}\{x\in b:x\in X_a\}.
+\end{equation*}
+Here direction names distinguish all occurrences even on isomorphic spaces.
+\end{proposition}
+
+\begin{proof}
+Fix a direction $i$ and the two equal maxima in Definition~\ref{def:matrix-growth-plateau}. Use the first admissible $t$ in the indicated range, a choice determined on either side by that side alone. Consider all tuples $b$ witnessing the maximum at this $t$. If one on the target has $\codim_{\F_{p_i}}U>w$, take its subspace $U$ with $h=w$. This is permitted since $\dim_{\F_{p_i}}U>j>w$ by Lemma~\ref{lem:matrix-growth-overlap}. For each source tuple of the same color, at the same direction and increment value, form the difference set and keep subspaces of the required dimension. By transport every preimage is covered. By Lemma~\ref{lem:matrix-parameters-slack} the logarithm of the list size, with zero replaced by one, is at most
+\begin{equation*}
+                LMt_*\Le 12LDMw/C.
+\end{equation*}
+We only use $b$ to generate this list. The checks and scans are within the working time of Definition~\ref{def:matrix-spans-target}. If only the source admits such a witness, or the two sequences of maxima differ, there is no solution.
+
+Otherwise on each side take any witnessing $b$. We may use Lemma~\ref{lem:matrix-growth-evaluate}. At the point $z$ supplied there the increment is zero outside $i$ by Lemma~\ref{lem:matrix-graphs-fields}. In direction $i$ it is
+\begin{equation*}
+                 (K_i z+S^i)/S^i ,
+\end{equation*}
+of dimension one since $z\in A$ is outside $S^i$. But $z$ attains the maximum. Thus $m(t)=1$, and $t\Ge t_0$.
+
+Repeat for each input direction. For $|b'|<t_0$ and $x\in X_i$ outside $S_{b'}^i$, the line of $x$ modulo $S_{b'}^i$ already accounts for one dimension in $D_{b',x}$. It is therefore the entire increment. For $x\in S_{b'}^i$ the increment vanishes by Lemma~\ref{lem:matrix-spans-probability}. Start at the empty span and adjoin the entries of a tuple in order. This gives the asserted equality.
+\end{proof}
+
+For example, a vector appearing in a small class over $b$ is now a linear combination of the entries of $b$ in its own direction. A vector in $X_i$ outside this span lies in a cell over $b$ of size greater than $p_i^j$. We still have to decide whether the geometry of the pairings and form values alone determines that color. We turn to the sizes and intersections of the remaining cells.
+\fi

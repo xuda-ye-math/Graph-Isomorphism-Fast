@@ -1,0 +1,482 @@
+\chapter{Common prefixes and affine answers}\label{ch:prefix}
+\ifoutline\else
+Consider a common affine map over $\F_2$ with fixed linear part $1$. If a first comparison requires $0\mapsto 0$ and a second requires $1\mapsto 0$, then each comparison alone is possible. Projecting the two answers to the linear part gives the same answer. But their translations must be different. Requiring the first map to agree with a reference on its translation and making the same requirement on the second map detects the failure.
+
+We return to the lifting problem of Definition~\ref{def:interfaces-model-entry} with the comparisons of Chapter~\ref{ch:private} available as operations. The task in this chapter is to impose compatibility on a family of comparisons. They have a whole top map in common. They must also agree at each step on every path that is to be shared. The individual answers come with all their lifts, and for each choice of common data the lifts must be taken over those very data.
+
+There are two difficulties. First, a child comparison can itself stand for many comparisons. We will impose agreement by reading their indices in order, using only one new letter at a time. Second, the literal envelope can admit maps on the paths that the true group does not admit. We shall see that, after imposing the true projections on pairs, a certain local quotient of the two kernels is nilpotent. Its central factors lead to affine comparisons. We then explain how to return the answers to these comparisons to the original action.
+\fi
+
+\section{Comparisons at fixed positions}\label{sec:literal-prefix}
+\ifoutline\else
+
+Recall the groups $\Gamma\Le\Gamma^\circ$ and the maps $h,\nu$ of Definition~\ref{def:interfaces-model-system}. At top identity we have $V\Le T$, the true kernel and the kernel in the envelope. At identity of the whole shared map we have $A_0\Le B$ instead. We first specify which operations we can use after prescribing an address and its image. The cost of an operation will be charged on the indicated retained actions, even when we must also keep earlier witnesses in a larger auxiliary action.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::def::fixed
+\begin{definition}\label{def:literal-prefix-fixed}
+Recall the stationary bounds in Definition~\ref{def:interfaces-model-cut}. Use the following fixed-address operations with a compact coordinate $C$ and actual additional retained actions.
+\begin{itemize}[leftmargin=1.8em]
+\item In the literal case use the prescribed-position operation of Definition~\ref{def:interfaces-contracts-comparison} with a medium second coordinate.
+\item In the generated case use Proposition~\ref{thm:core-mixed-occupied} with a fine second coordinate and medium $C$.
+\end{itemize}
+Include intersection of two supplied cosets on one such domain. To obtain this operation from the position comparison, argue as in Corollary~\ref{cor:core-retained-diagonal}. Take two disjoint copies of the domain, allow the product of the two groups, and match corresponding letters across copies by a binary relation. Its preservation is equality of the two maps, also for two different specified cross-identifications.
+
+The product of the compact coordinates has twice the log-order bound. The other coordinate is a product acting on disjoint sets. It is in the same section class by closure under extensions. A relation of fixed arity is a two-color string on a retained set of tuples with its actual permutation action. Sequentially intersecting many cosets uses only the two copies at a time.
+
+An alphabet of a linear reading represented by its whole-map preimage need not be a faithful alphabet of the linear quotient. In an intersection use both specified preimages on the same whole-map domain. Whenever the only extra domains at fixed addresses are stationary alphabets with their actual inherited maps, their disjoint actions are eligible as second coordinates. This includes a subgroup acting jointly on these alphabets and the previous second coordinate. The fixed addresses are prescribed before making this assertion.
+\end{definition}
+
+A prescribed observation in the literal envelope may still come from no true map at its specified top. We begin by eliminating these observations, always using the tuple of maps read by an observation together. This is the narrowing of Definition~\ref{def:interfaces-model-joint}.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::lem::narrow
+\begin{lemma}\label{lem:literal-prefix-narrow}
+Let $V\Le T$ be the currently computed true and envelope kernels at top identity. Take a transported family of whole observations on an active retained list. Include a specified bounded number of paths and endpoints per observation. Assume the action on their letters, positions and incidence at top identity has a common retained domain with the original whole-map interpretations.
+
+The simultaneous conditions requiring each observation to be attained in $V$ can be imposed by the fixed-address operations and group operations. They preserve the entire true comparison. The same holds for a fixed finite tuple of observation modes and separately for each successive family.
+\end{lemma}
+
+\begin{proof}
+Project $T$ and $V$ to the indicated retained domain. Use the same letters for these images in the next computation. The image of $T$ is low at the kernel cut by Lemma~\ref{lem:interfaces-products-low}. For observation position $i$ and prescribed destination $i'$ first require a move in $V$. If none exists, allow no maps. Otherwise use one such move $a$. In this proof write $T_{(i)},V_{(i)}$ for the subgroups fixing the position $i$ in the retained action. Write $x_i(t)$ for the whole map of the indicated alphabets, from the source at $i$ to the destination at $ti$. Put $N_i=\ker(x_i|_{T_{(i)}})$. The allowed maps for this move are precisely
+\begin{equation*}
+    \{t\in T:t i=i',
+    \quad x_i(t)=x_i(av) \text{ for some }v\in V_{(i)}\}=\{t:(av)^{-1}t\in N_i\text{ for some }v\in V_{(i)}\}
+    =a V_{(i)} N_i.
+\end{equation*}
+Here the equality uses the composition law at the transported position. This is a subgroup coset since $N_i\triangleleft T_{(i)}$. The tests compose because the observations compose. For a pair of observations take $i$ to be the ordered pair and use the kernel on the whole pair. The same $v$ must realize both readings.
+
+Use the position operation on the whole retained projection, with trivial compact projection if convenient. Indeed the image of $T$ at top identity is low at $\rho$ in the literal case and fine in the generated case, within the respective bounds on the second coordinate. Pull the result back in full to the original $T$. At a nonidentity top use a true lift. Dividing by this lift reduces exactly to the identity-top tests since the true comparison carries the test system. Thus adjoining the true lifts over the attained top and the tested kernel gives the required maps. Use an attained true cross if one exists. Otherwise run both self-comparisons.
+
+The formula is also a literal test on the prescribed roles, with their own destination and whole maps. Further families can be imposed one after another without changing $V$. Only the active domains entering each call are used in the position operation. Old copies are carried by full preimages.
+\end{proof}
+\fi
+
+\section{Reading an index one letter at a time}\label{sec:prefix-prefix}
+\ifoutline\else
+
+The prefix construction is from \citet[Appendix~J.3]{HJSub26}. Two orders are involved. In the tree of indices, a comparison at a word $w$ uses the completed comparisons for its extensions by one letter. At this one vertex of the tree we also follow the shared paths in order, starting with the top. These paths need not have the same length as $w$.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::def::prefix
+\begin{definition}\label{def:literal-prefix-prefix}
+Fix a shared height $s$. We consider the following inputs to a \emph{prefix comparison}.
+\begin{itemize}[leftmargin=1.8em]
+\item An index is read in order. A letter can be a root or higher label with given action, or the next child in one of the shared paths. When a whole earlier path must be followed, give its ancestors as earlier letters. Terminal flags distinguish completed indices from their strict extensions. At one prefix the next labels form a retained set. They either move by the higher action or are children of a single parent prescribed by the prefix. The list of indices itself need not be retained.
+\item The entering system supplies the two homogeneous sides and any cross. In that system the shared action $h$ carries the index system. For each index pair we have completed map tables of the actual corresponding child comparisons, with the stipulated exterior projections and full preimages. They use the same prescription on that index and its destination. Every dependence on another child is either through the designated common data or inside one joint child.
+\item The prefix comparison asks for all reference maps for which a single shared map $h$ has a witness at every index, to the destination prescribed by $h$. The shared data consist first of the actual higher map, then of all designated paths of the reference through $s$. On the envelope, equality of these data must imply equality of \emph{every} component counted in $h$. In particular if a prescribed extra map is made a higher coordinate, include it in all the projections where it is to be shared. A pending mark to be compared later is outside this $h$. We use this convention at every invocation of the prefix comparison.
+\item A shorter comparison at height $a<s$ receives a reference and the actual product of available maps, with equality already imposed through $a$. Its query compares the next whole maps over each designated $a$-parent to those of the reference. The only extra moving index is one next letter $j$ of the current prefix table. We call such letters the \emph{immediate siblings}. A stationary step is a local-map query. An affine step is a difference of shifts with common linear part.
+\end{itemize}
+The input for this reduction includes algorithms for these shorter comparisons giving exact answers. It also includes the fixed-address operations in Definition~\ref{def:literal-prefix-fixed}. At internal prefix nodes use a literal reference. At the last merge, at the root, take the designated true reference with its ordered point conditions. A literal reference here means the corresponding system of the envelope, with its maintained projections and witness conditions. In generated mode every entered reference is the actual group with no omission.
+\end{definition}
+
+In Figure~\ref{fig:prefix-tree} the answer at $wb$ has already taken account of the terminal word $wb$, marked by $\ast$, and the continuation by $d$. When we work at $w$, the additional index in a shorter comparison is $b$ or $c$. For example, write $h_{\Le a}$ for the common movement through height $a$. At an affine step of the shared path, the two conditions at $w$ equate the translations at $b$ and $c$ separately to the reference translation.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/prefix}
+    \caption{The next letters at a prefix and an affine step on a shared path.}
+    \label{fig:prefix-tree}
+\end{figure}
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::lem::prefix
+\begin{lemma}\label{lem:literal-prefix-prefix}
+The prefix comparison of Definition~\ref{def:literal-prefix-prefix} reduces to its stated operations and shorter comparisons, with actual preimages. The reduction uses only immediate siblings as new moving qualifiers, including when an index is a long ordered word. At height zero no shorter comparison is needed.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Fixing a prefix.} Work from the leaves to the root of the prefix tree. At a leaf take the supplied complete maps. At each depth compute the two homogeneous tables and the table between the sides for all pairs of prefixes at that depth. Read each address consecutively from its root. Insert a sort tag before a choice between continuing that path and reading a new address or higher label. Thus any choice of a next child refers to the parent just prescribed. If a terminal is also a prefix use a distinct terminal child. A missing child is recorded by a blank distinct from all occupied types. The number of nodes is bounded by one plus the total length of the words in this encoding, including terminal flags.
+
+Fix a prefix pair. Prescribe its source and destination, using the actual preimage over the indicated positions. We arrange that the next sibling set is moved through the higher data.
+\begin{itemize}[leftmargin=1.8em]
+\item A label already moved by the top needs no change.
+\item At a prescribed stationary parent adjoin its \emph{whole actual} map as a higher coordinate, using the original action on its alphabet. It is a stationary coordinate at this prescribed parent.
+\item At a prescribed affine parent the linear part is known from the top and the preceding path data. Prescribe one actual child and try its images, at most the retained alphabet size. Impose this image on the reference and on each child comparison carrying the shared path, before projecting to the common higher action. The image and the linear part determine all images by the affine formula. Use one source child, the indicated homogeneous stabilizers of that child and its candidate image, and the full coset for each successful branch. Union the completed answers by Proposition~\ref{thm:basics-model-answer}. An empty child list needs no such choice.
+\end{itemize}
+At a prefix with earlier prescribed path steps, whole stationary maps used as coordinates are taken jointly. Earlier affine steps on this path already have a child image in the prefix. All these coordinates are determined by $h$. No factorial enumeration is required. When a child table returns, we retain its maps on the actual domains. A choice made only to move its immediate siblings has already been released by the union rule.
+
+\textup{(2)}\enspace \emph{One higher map.} Project the completed child tables and the reference to this common higher action. Let $U_{jj'}$ be the image of the maps carrying the child at $j$ to the child at $j'$. A nonempty image is a coset in the higher maps sending $j$ to $j'$. Let $U_0$ be the corresponding higher image on the reference. The higher maps needed are precisely
+\begin{equation*}
+    \{g\in U_0:g\in U_{j,gj}\text{ for every }j\}.
+\end{equation*}
+Intersect the entries with the reference action. The maps on the objects compose and invert by the original table laws and the common higher projection. Thus the position operation of Definition~\ref{def:literal-prefix-fixed} computes this set. Use Lemma~\ref{lem:interfaces-products-returned} to form the group and cross of the product over this image. When the higher map is nonidentity on the sibling set the product carries a child to its prescribed destination. Its kernel at identity has separate fixed children.
+
+\textup{(3)}\enspace \emph{Continuing on the shared paths.} At this point the higher map is common but there can be different lifts in the different copies. Suppose that equality has been imposed through $a<s$. Use the actual reference ancestors, without making their auxiliary copies into new parents. At an occupied reference parent and sibling $j$, compare the next reference map with that of child $j$. For stationary alphabets this is the legal diagonal on the two whole maps at that parent. For affine alphabets the two maps have the form
+\begin{equation*}
+    v\longmapsto L v+t_0,\qquad v\longmapsto L v+t_j.
+\end{equation*}
+The parent and the higher data are common, so $L$ is common. Their discrepancy $t_j-t_0$ transforms by the affine law with linear part $L$. It vanishes precisely when its scalar evaluations vanish on all covectors. A covector $\lambda$ at the source moves to $\lambda L^{-1}$ at the target.
+
+More explicitly, let $\Delta(\sigma)=t_j(\sigma)-t_0(\sigma)$ at the chosen parent and sibling, with linear map $L_\sigma$. For a following map $\tau$ take the readings at their destinations. Then
+\begin{equation*}
+    \Delta(\tau\sigma)=\Delta(\tau)+L_\tau\Delta(\sigma),
+    \qquad (\lambda L_\sigma^{-1}L_\tau^{-1})\Delta(\tau\sigma)=(\lambda L_\sigma^{-1}L_\tau^{-1})\Delta(\tau)+(\lambda L_\sigma^{-1})\Delta(\sigma).
+\end{equation*}
+Thus the scalar shift composes additively at the transported covector. The full covector alphabet has the same size as the original vector alphabet. Use the shorter queries on the attained product, for every sort of next step. They impose exactly equality through $a+1$. No particular child lift is frozen for this induction.
+
+\textup{(4)}\enspace \emph{The fiber at a completed prefix.} At $s$, every child has the same $h$. Over it the product formula of Lemma~\ref{lem:interfaces-products-independence} gives precisely a reference lift and an independent witness for every child with that whole exterior, including all the child's earlier dependencies. The induction up the prefix tree now proves the assertion at its root. At the final merge the reference factor is the true one. Its own ordered conditions therefore act once. They were never copied to the other factors.
+
+\textup{(5)}\enspace \emph{What is stored.} At a literal product retain the actual old relations on the copies and their incidence, the common higher maps and every achieved next-map equation. A prescribed affine child is imposed on the child, and equality of stationary maps on their actual alphabets. At top identity these are tests on the corresponding physical domains. The group of the product before any ordered tests is obtained with the literal reference by the same construction.
+
+Upon imposing further local conditions, update this group's kernel by those conditions. Where the actual comparison has a smaller attained top, use its true lifts there and retain the tested identity kernel. Apply Lemma~\ref{lem:literal-prefix-narrow} to each required new local observation. In particular we do not infer that a bare projection, after discarding its witnesses, is itself defined by bounded relations. The prescription and equations of a completed child remain conditions of its own witnessed system.
+
+The only new movable index in each shorter query is the next sibling. The remainder of the prescribed prefix is already fixed as an ordered source and destination. Below a completed child the fiber description of Lemma~\ref{lem:interfaces-products-suffix} applies. At $s=0$ the product over the higher image already gives the common movement.
+\end{proof}
+
+There is a case in which the witnesses computed by the prefix comparison suffice to check the original condition. It is when any two witnesses with the same shared map give the same answer to the condition.
+
+It is essential to ask for the same $h$ that was used to form the kernels. For example, let the envelope consist of three independent flips $(r,q,t)\in\F_2^3$, the true group be given by $r+q+t=0$, and the top be trivial. Every pair of the three coordinates has full projection in the true group. For $h=(r,q)$ the condition $q=0$ is unchanged by the envelope kernel. If we share just $r$, every reference has a witness $(r,0,r)$, even a reference with $q=1$. To include $q$ in $h$ one must share it as well. This can be done by making it a higher coordinate when the higher presentations allow that operation.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::cor::blind
+\begin{corollary}\label{cor:literal-prefix-blind}
+Call a subgroup \emph{invisible} to a table if multiplying an entry on the left by its image at the destination leaves that entry unchanged as a set. Use the entire $h$ of Definition~\ref{def:literal-prefix-prefix} in computing the kernels. Suppose the table on the narrowed whole readings is legal and $B=\ker h$ in the literal envelope is invisible to it. Then it can be imposed on the true comparison by Lemma~\ref{lem:literal-prefix-prefix}. The same holds at a bounded tuple of roles, with its \emph{simultaneous} $B$-image.
+\end{corollary}
+
+\begin{proof}
+At a fixed index alignment intersect the actual projected envelope coset with the legal maps by Definition~\ref{def:literal-prefix-fixed}. Use its entire preimage as the leaf answer. At common $h$ any two lifts in the envelope differ by an element of the destination $B$. Hence one successful leaf witness implies the reference passes that leaf. Conversely a true reference passing the table is itself a witness at each leaf. This proves both directions and the full preimage rule. A tuple uses the concatenation of the indicated paths as its index and one actual tuple table.
+\end{proof}
+\fi
+
+\section{A common image of subnormal subgroups}\label{sec:prefix-clifford}
+\ifoutline\else
+
+We now examine the ambiguity left by a comparison which cannot distinguish maps over the same true shared movement, but which does distinguish some lifts in the envelope. The distinction between $A_0$ and $B$ in Chapter~\ref{ch:readings} is essential here.
+
+The following two facts are used in \citet[Appendix~J.3]{HJSub26}. We give a proof of the intersection assertion by passing down the subnormal chains one simple quotient at a time. In a step of prime index we will have to control the composition factors of a permutation module, including in the characteristic dividing the index.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::lem::clifford
+\begin{lemma}\label{lem:literal-prefix-clifford}
+Let $N$ be subnormal in a finite group $H$ and use any coefficient field.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Restriction of a simple $H$-module to $N$ is semisimple. For one normal step its simple types are conjugate.
+\item Every simple constituent of $\operatorname{Ind}_N^H 1$, the permutation module on $H/N$, has an $N$-fixed vector different from zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A normal step.} For $N\triangleleft H$ choose a simple $N$-submodule in the restriction. All its $H$-translates are simple for $N$, and their sum is a nonzero $H$-submodule. It is the whole module by simplicity. A sum of simple submodules is semisimple, and the types here form one orbit. Iterating the semisimplicity along a subnormal chain proves the claim.
+
+\textup{(2)}\enspace \emph{Going up a chain.} For $K\triangleleft H$ and a simple $K$-module $X$, the restriction of $\operatorname{Ind}_K^H X$ to $K$ is the direct sum of the conjugates of $X$, by the coset basis. Every simple $H$-constituent restricts to a subquotient of this semisimple module. Its set of simple types is invariant under conjugation by $H$. Since it is nonzero, it contains $X$.
+
+Induction is exact, since the group algebra is free as a right module over the subgroup algebra. Apply this argument successively to every simple constituent at the preceding step, starting with the trivial $N$-module and using transitivity of induction. Thus restriction of each final simple constituent has the trivial $N$-module as a constituent. Restriction at the end contains an actual trivial $N$-submodule by part 1.
+\end{proof}
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::lem::joint_image
+\begin{lemma}\label{lem:literal-prefix-joint-image}
+Suppose $\pi:H\to U$ is onto, with $H$ finite. If a nonempty family of subnormal $H_i\Le H$ all map onto $U$, then
+\begin{equation}\label{eq:prefix-residual}
+    \pi\Bigl(\bigcap_i H_i\Bigr)\ \Ge\ \gamma_\infty(U),
+\end{equation}
+where $\gamma_\infty(U)$ is the stable term of $\gamma_1=U$, $\gamma_{j+1}=[\gamma_j,U]$.
+\end{lemma}
+
+\begin{proof}
+Discard repetitions. Refine a subnormal chain down to each $H_i$ so that every step $N\triangleright M$ has simple quotient. Both $N$ and $M$ still map onto $U$. Starting with $J=H$, process the chains in turn from top to bottom. At such a step $J$ is normal in $H$ and $J\Le N$. Replace it by
+\begin{equation*}
+                J_1=J\cap\bigcap_{x\in H}x M x^{-1}.
+\end{equation*}
+Thus $J_1$ is again normal in $H$ and lies in $M$. Our final subgroup lies in every $H_i$.
+
+Write $P=\pi(J)$ and $P_1=\pi(J_1)$. Suppose $\gamma_\infty(U)\Le P$. We will prove that it is still contained in $P_1$. If $J\Le M$ there is no change. Otherwise $J$ maps onto $N/M$ by normality and simplicity. Since $J$ is normal in $H$, it maps onto every conjugate of this quotient.
+
+\textup{(1)}\enspace \emph{Nonabelian quotient.} The group $J/J_1$ maps onto each factor in the product of the conjugate quotients, and embeds in this product. It is perfect. Indeed on dropping the last coordinate the kernel is a normal subgroup of the last simple factor, by surjectivity there. Thus it is either trivial or the entire factor, in both cases perfect. Induct on the number of factors, using that an extension of perfect groups is perfect. It follows that $P/P_1$ is perfect as well.
+
+Each group $J\cap xMx^{-1}$ is normal in $J$ and contains $[J,xMx^{-1}]$. The latter projects onto $[P,U]$, which maps onto $P/P_1$ because it contains $[P,P]$. The iterated commutator of the groups $J\cap xMx^{-1}$ thus still maps onto $P/P_1$ by perfectness. It lies in their intersection $J_1$. Hence $P=P_1$.
+
+\textup{(2)}\enspace \emph{Prime index.} Identify $N/M$ with the additive group of $\F_p$. There is an $H$-module embedding
+\begin{equation*}
+      J/J_1\ \longrightarrow\ \F_p[H/M],\qquad
+      jJ_1\longmapsto\bigl((x^{-1}jx)M\bigr)_{xM\in H/M}.
+\end{equation*}
+Each entry is defined since $J\Le N$ and $J$ is normal in $H$. Replacing $x$ by $xm$ for $m\in M$ does not change the entry. Each coordinate is additive, the common kernel in $J$ is $J_1$, and conjugating $j$ by an element of $H$ permutes the coordinates by left multiplication.
+
+Thus $P/P_1$ under conjugation is a subquotient of $\operatorname{Ind}_M^H 1$. By Lemma~\ref{lem:literal-prefix-clifford} every simple constituent has a nonzero $M$-fixed vector. But the action factors through $U$ and $\pi(M)=U$, so each such constituent is trivial. Commutation with $U$ therefore descends a composition series of $P/P_1$ as a module. After finitely many commutations we reach $P_1$ or a subgroup of it. Each step preserves containment of $\gamma_\infty(U)$ since $[\gamma_\infty(U),U]=\gamma_\infty(U)$. This proves the required containment and finishes the induction.
+\end{proof}
+
+Equality in \eqref{eq:prefix-residual} is possible for every $U$, already with two subgroups. Put $Q=U/\gamma_\infty(U)$ and let $q:U\to Q$ be the quotient map. Use $H=U\times Q$, project to $U$, and take
+\begin{equation*}
+             H_1=U\times 1,\qquad
+             H_2=\{(u,q(u)):u\in U\}.
+\end{equation*}
+Both subgroups map onto $U$, and the image of the intersection is exactly $\ker q$. Here $H_1$ is normal and $H_2$ is subnormal. Indeed $H_2$ is the preimage under $q\times\operatorname{id}_Q$ of the diagonal in $Q\times Q$. The subgroups of pairs agreeing modulo the successive terms of the lower central series of $Q$ start at $Q\times Q$ and end at the diagonal since $Q$ is nilpotent. Each is normal in its predecessor because modulo the next term the two coordinates of a pair in the predecessor differ by a central element.
+
+Apply the lemma at one decorated role whose movement is prescribed by $h$. We use the notation $A_i,B_i,F_i$ of Definition~\ref{def:interfaces-model-joint}. For each specified shared component we use the joint narrowing with this role. This condition should be distinguished from narrowings on the individual components alone.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::cor::difference
+\begin{corollary}\label{cor:literal-prefix-difference}
+At a narrowed decorated role $i$ the group $B_i/A_i$ is nilpotent. Here all shared components other than the top are the stated paths or have subnormal kernels at top identity and have been narrowed jointly with $i$.
+\end{corollary}
+
+\begin{proof}
+Work inside the true top kernel $V$. At the fixed decorated position $i$, let $x_i$ denote the local reading and put
+\begin{equation*}
+    H=\{v\in V:v\text{ fixes }i\text{ with its decoration},\ x_i(v)\in B_i\}.
+\end{equation*}
+For $b\in B_i$ take a lift in $B$. Its top and all shared paths are identity. The single narrowing at $i$ gives a true lift of this reading, still with top identity, so $x_i(H)=B_i$.
+
+For each shared path or component $r$, let $H_r$ consist of those elements of $H$ fixing the whole indicated data at $r$, including the prescribed decorations. This is subnormal by Lemma~\ref{lem:interfaces-model-kernel-order} or by the stated kernel property. Now use the simultaneous narrowing of $i$ with $r$ on the chosen lift in $B$. This gives
+\begin{equation*}
+    x_i(H_r)=B_i\quad\text{for every }r,\qquad
+    x_i\Bigl(\bigcap_r H_r\Bigr)=A_i.
+\end{equation*}
+Indeed the first lift can vary with $r$. The intersection fixes the whole shared movement and contains every element of $A_0$. Apply \eqref{eq:prefix-residual} to $x_i:H\to B_i$ to get $\gamma_\infty(B_i)\Le A_i$. When there are no additional shared components the single projection already gives $A_i=B_i$. Normality is part of Definition~\ref{def:interfaces-model-joint}. The quotient has terminating lower central series.
+\end{proof}
+\fi
+
+\section{The discrepancy on a central factor}\label{sec:prefix-translation}
+\ifoutline\else
+
+We can now impose a table that is unchanged by the true shared kernel. First enlarge the table to one that is unchanged by the kernel in the envelope. To pass from the larger table to the smaller one, at each step we will use an affine operation in which that latter kernel acts only by translations.
+
+Here and in the rest of this chapter we specify the operations used by a reduction. Their order of use is significant. A comparison at smaller height may use the entire procedure for its height. At the same height we distinguish a pure translation from the more general affine comparison.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::def::translation
+\begin{definition}\label{def:literal-prefix-translation}
+The following reduction uses a translation operation at the current height. Its input is one of the raw affine tests of Definition~\ref{def:interfaces-model-task}, with trivial linear action of the entire current $B$. Local elementary sections of true stationary images, their transported subquotients, and the indicated actual affine differences are allowed.
+
+The operation must return the full zero answer on the actual entering system, with its literal description by the original zero tests, including any earlier true restrictions and the genuine preimages. We use the operation as a hypothesis of the next lemma. Its calls to Lemma~\ref{lem:literal-prefix-prefix} for invisible tables require only strictly shorter comparisons.
+\end{definition}
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::lem::blind
+\begin{lemma}\label{lem:literal-prefix-blind}
+Suppose a legal table $\cL$ of the actual map system has
+\begin{equation*}
+    C_i\Le \cL_{ii},\qquad C_i\triangleleft F_i,
+    \qquad C_i\Le B_i,\qquad B_i/C_i\ \text{nilpotent},
+\end{equation*}
+with these subgroups transported by the entering maps. Here $\cL_{ii}$ is the legal automorphism group and $F_i$ is the whole true fixed-position group. Assume the sections between $C_i$ and $B_i$ have the stationary whole-map presentations required for Definition~\ref{def:literal-prefix-translation}. Imposing $\cL$ reduces to that operation, the fixed-address operations and Lemma~\ref{lem:literal-prefix-prefix}. In particular this applies to a table invisible to $A_i$, taking $C_i=A_i$ under Corollary~\ref{cor:literal-prefix-difference}.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Enlargement.} First enlarge each nonempty entry ending at $i'$ to $B_{i'}\cL_{ii'}$. This is a coset because of normality. It is computed by adjoining the actual $B_{i'}$ generators to the legal destination group. It is unchanged by $B$, so impose this enlarged table by Corollary~\ref{cor:literal-prefix-blind}.
+
+\textup{(2)}\enspace \emph{Central factors.} Use a chief series under $F_i$ in $B_i/C_i$. That is, between successive terms insert no further subgroup normal in $F_i$, choosing a maximal chain of such terms. Transport a chosen series throughout the entering orbit, which is well defined by normality in $F_i$. Each grade $U_i/W_i$ is central in $B_i/W_i$. Indeed a nontrivial normal subgroup of a nilpotent group meets its center nontrivially, as seen by taking its last nontrivial successive commutator with the group. The intersection with the center is $F_i$-invariant, so minimality gives the entire grade. Being abelian and minimal as an operator group, the grade is elementary abelian for one prime $p$.
+
+\textup{(3)}\enspace \emph{An affine test.} Suppose membership in $U\cL$ is in force, and let $x:i\to i'$ be the candidate reading. Write $x=u y$ with $u\in U_{i'}$ and $y$ legal. Use the quotient
+\begin{equation*}
+    M_i=(U_i/W_i)\big/\bigl((U_i\cap\cL_{ii})W_i/W_i\bigr).
+\end{equation*}
+The class of $u$ in $M_{i'}$ is independent of the chosen $y$ because two choices have ratio in $U_{i'}\cap\cL_{i'i'}$. The candidate transports these quotients by conjugation. Its legal part transports the denominators and its $U$-part acts trivially on the elementary grade. If $z$ follows $x$, writing $z=v w$ with $w$ legal gives
+\begin{equation*}
+    z x= v (w u w^{-1}) (w y).
+\end{equation*}
+Thus the class for $zx$ is the class for $z$ plus the conjugated class for $x$. Vanishing means exactly membership in $W\cL$, since $u$ then differs by an element of $W_{i^\prime}$ from an element of $U_{i^\prime}\cap\cL_{i^\prime i^\prime}$ and the latter is absorbed in $y$. Decompositions on generators and representatives use the intersection of the legal coset with $U_{i'}x$ by Definition~\ref{def:literal-prefix-fixed}, and linear maps use the actual section action.
+
+The kernel of the shared action in each ensuing envelope projects into the entering $B_i$. At each grade its conjugation on $U_i/W_i$ is trivial. Apply Definition~\ref{def:literal-prefix-translation} to this actual discrepancy, using the same shared height. Keep the attained equation literally on these roles. Descend to $C\cL=\cL$. If conditions are needed on more than one transported family apply them successively on the attained restrictions, with the same original series or its transported restrictions. The two homogeneous sides are always treated even at an empty cross.
+\end{proof}
+
+An equality between two marked maps may involve several occurrences of each. We take the two actual readings together before asking for the equality. In the presence of a repeated role the two displayed maps can be functions of a single permutation.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::cor::pairs
+\begin{corollary}\label{cor:literal-prefix-pairs}
+Suppose a comparison requires equality of maps on two displayed marks. Each mark is read on one actual role, including its incidence names and the top, and each $A_i$ is invisible on these data. The equalities can also use prescribed changes of frame. Assume the pair test is a legal table and that its bounded role presentations have the stationary sections of Lemma~\ref{lem:literal-prefix-blind}. Then one can impose all these equalities together with the pair positions moved as prescribed by $h$.
+\end{corollary}
+
+\begin{proof}
+First group all the tests for a given ordered pair of underlying bare roles. This includes repeated displays at a role. In that case all of them use the same underlying map there. Incidence names moved by the local readings are positions at that fixed pair. For each position prescribe the actual coset of maps carrying the incidence and satisfying the equality. On displayed sets of letters compute equality by a diagonal comparison of the two actual actions. For a quotient reading take the prescribed equality coset on the whole-map preimage as in Definition~\ref{def:literal-prefix-fixed}.
+
+A preassigned change of frame replaces the diagonal by the graph of the given identification. Impose these prescriptions together by Definition~\ref{def:literal-prefix-fixed} on the simultaneous projection, keeping the full whole-map preimages. The resulting table on the pair need only be imposed at the original bare positions. In particular no new hypothesis that $B_i$ fixes each incidence name is required.
+
+Take the joint narrowed true and envelope role projection $F_{ii'}$. In its shared-identity image $B_{ii'}$ take
+\begin{equation*}
+    C=B_{ii'}\cap (A_i\times A_{i'}).
+\end{equation*}
+It is normal in $F_{ii'}$ and invisible on the comparison. The kernel of the two quotient projections on $B_{ii'}$ is exactly $C$. Thus the quotient embeds in $B_i/A_i\times B_{i'}/A_{i'}$ and is nilpotent by Corollary~\ref{cor:literal-prefix-difference} for the two single roles. Apply Lemma~\ref{lem:literal-prefix-blind} to the pair table. No assertion is made that arbitrary elements of $A_i$ and $A_{i'}$ have one joint lift. The prefix can expose the two real paths in order. Their whole fixed pair is a bounded occurrence for the translation grades. Every shorter equality still uses the original reference ancestors and one immediate sibling.
+\end{proof}
+
+There is also a comparison of marks for which the two readings come from different copies of a system. This occurs when a child has been attached to a prefix and we have finished sharing $h$. The mark still to be shared is a function of the local map and need not be one of the path entries of $h$.
+
+% PP Pseudo-Proofs/6_literal/1_prefix.md#6_literal/1_prefix::lem::marks
+\begin{lemma}\label{lem:literal-prefix-marks}
+Consider a prefix merge in which, after $h$, additional marks must be common. Suppose each is a reading $m$ at an actual role $i$ with $m(A_i)=1$ for the kernel computed \emph{before} adding the mark. Both the reference and the children read maps from the same earlier narrowed envelope. Require the whole-map presentations of Definition~\ref{def:literal-prefix-fixed} for these readings and those of Definition~\ref{def:literal-prefix-translation} for the ensuing central grades of $m(B_i)$. After sharing $h$, equality of the marks reduces to elementary translations at this height. The discrepancy is read using the displayed pair of maps at $i$ and one immediate sibling $j$. At a role with several marked entries moved among themselves, $m$ records their whole induced action.
+\end{lemma}
+
+\begin{proof}
+Use the destination subscript $i$ for the next calculation. With $0$ denoting the reference, the destination values $m^j,m^0$ come from whole lifts with the same $h$ in the original envelope. Thus
+\begin{equation*}
+    \Delta_j=m^j(m^0)^{-1}\in m(B_i).
+\end{equation*}
+The group $m(B_i)$ is a quotient of $B_i/A_i$, hence nilpotent by Corollary~\ref{cor:literal-prefix-difference}. In the composition of two product maps $a,b$ all indices at $b$ are the images under $a$. Suppressing those indices, the exact identity is
+\begin{equation*}
+    \Delta_j(ba)=m^j(b)m^j(a)m^0(a)^{-1}m^0(b)^{-1}=\Delta_j(b)\,m^0(b)\Delta_j(a)m^0(b)^{-1}.
+\end{equation*}
+Choose transported chief grades of $m(B_i)$ as in Lemma~\ref{lem:literal-prefix-blind}. After the earlier congruences, projection of this identity gives an affine law on the current grade. At identity of the shared reference motion the reference map there is in $B_i$ and conjugates trivially. Thus Definition~\ref{def:literal-prefix-translation} applies with the original common motion, the stated role and one sibling. Completing the grades gives exact equality and each congruence is a test on the actual displayed pair.
+\end{proof}
+\fi
+
+\section{Translations in different simple types}\label{sec:literal-affine}
+\ifoutline\else
+
+An affine test requires one displacement vector to vanish. Even when its class is determined by the shared action, that action may be too large for a coefficient comparison. We use the evaluations of \citet[Appendix~J.4]{HJSub26} on dual spaces visible at individual roles. We must prove that the evaluation of the displacement is independent of the part of a lift that a role cannot see. We must also prove that the tested functionals span the required dual even when the original module is not semisimple.
+
+Throughout, a \emph{rational type} is an isomorphism class of simple modules over the actual prime field $\F_p$. In a semisimple module we group all copies of one rational type into its isotypic summand. This field matters because an additive image of a translation subgroup is automatically an $\F_p$-space. Taking its span over a larger field could introduce vectors with no translating lift.
+
+We first ask which translations can be made simultaneously. On one isotypic summand we can use the kernel of the action on that summand. On the whole module we have to use the intersection of these kernels.
+
+% PP Pseudo-Proofs/6_literal/2_affine.md#6_literal/2_affine::lem::independent
+\begin{lemma}\label{lem:literal-affine-independent}
+Let $U$ act affinely on a finite $\F_p$-space $M$, with offset $d$ and semisimple linear action $m$. Write $M=\bigoplus_\lambda M_\lambda$ for its isotypic decomposition over $\F_p$, with $m_\lambda:U\to\GL(M_\lambda)$ the restricted linear action. Put
+\begin{equation*}
+    L_\lambda=\ker m_\lambda,\qquad
+    L_0=\bigcap_\lambda L_\lambda,\qquad
+    W_\lambda=\operatorname{pr}_\lambda d(L_\lambda).
+\end{equation*}
+If all the $L_\lambda$ have equal index in $U$, then
+\begin{equation*}
+    d(L_0)=\bigoplus_\lambda W_\lambda.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Write $d_\lambda=\operatorname{pr}_\lambda d$. On $L_\lambda$ the projected offset is additive. For $u\in U$ and $b\in L_\lambda$,
+\begin{equation*}
+    d_\lambda(ubu^{-1})=d_\lambda(u)+m_\lambda(u)d_\lambda(b) +m_\lambda(u)m_\lambda(b)d_\lambda(u^{-1})
+    =m_\lambda(u)d_\lambda(b).
+\end{equation*}
+This gives $U$-invariance of $W_\lambda$ and, by using $L_0$ in all summands, of $d(L_0)$. The latter is an $\F_p$-submodule, hence the direct sum of its isotype projections. Denote the $\lambda$-projection by $W_0\Le W_\lambda$ for this proof.
+
+Indeed every simple submodule lies in just one isotypic summand. If $W_0\ne W_\lambda$, take a simple nonzero quotient $X$ of $W_\lambda/W_0$. The resulting homomorphism $f:L_\lambda\to X$ is onto, equivariant for conjugation, and zero on $L_0$. Intersect $L_\lambda$ successively with all the other $L_\mu$.
+The images under $f$ are invariant. At the first drop we have a normal intersection $J$ with $f(J)=X$ and $f(J\cap L_\mu)=0$. Because $[J,L_\mu]\Le J\cap L_\mu$, equivariance shows $L_\mu$ acts trivially on $X$.
+
+The simple quotient $X$ has type $\lambda$, and the kernel on one copy of its type equals the kernel $L_\lambda$ on the sum of all copies. We have $L_\mu\Le L_\lambda$, and equality of indices forces equality of kernels. Then $J\Le L_\mu$, contradicting the drop. This gives $W_0=W_\lambda$ for each $\lambda$.
+\end{proof}
+
+The proof only needs that no $L_\mu$ is properly contained in a different $L_\lambda$. Some condition is necessary. Let $U=\GL_2(2)$ and $M=\F_2\oplus\F_2^2$ with the trivial and natural linear actions. The natural module is simple, since $U$ permutes its three nonzero vectors transitively. Use for the offset on the first summand the parity of this permutation, with values in $\F_2$, and use zero on the second summand. This is a cocycle. On the first summand both translations occur, whereas the common linear kernel is trivial.
+
+Now suppose the common translations have been removed. The offset itself can be nonzero on a subgroup fixing a functional. We need it to vanish \emph{after evaluation} at the functional, for the particular subgroups supplied by the paths.
+
+% PP Pseudo-Proofs/6_literal/2_affine.md#6_literal/2_affine::lem::evaluate
+\begin{lemma}\label{lem:literal-affine-evaluate}
+Let $M$ be a semisimple isotypic module over $\F_p$ for an affine action of $U$. Suppose the offset vanishes on the linear kernel. For each subnormal $N\Le U$ it vanishes on $N$ after evaluation at any element of $(M^*)^N$. The same conclusion holds for several isotypes if the corresponding projected offset vanishes on each of their linear kernels.
+\end{lemma}
+
+\begin{proof}
+Treat one isotype at a time. At one normal restriction the module is semisimple with conjugate types by Lemma~\ref{lem:literal-prefix-clifford}. Conjugation by the original group carries a whole isotypic summand to another such summand, and hence carries one new kernel to the other. They consequently have equal index, and their intersection is the old linear kernel inside the new group. The offset vanishes on this intersection by hypothesis. Apply Lemma~\ref{lem:literal-affine-independent} to the new group.
+
+It gives zero projected offset on each new isotype kernel. Repeat on the individual types down the subnormal chain. At the end the offset projection on the trivial isotype of $N$ is zero on $N$. A fixed functional kills every nontrivial simple submodule, giving the assertion.
+\end{proof}
+
+For a path kernel the last lemma concerns a space of fixed functionals. The spaces at the different occurrences need not be disjoint. We only need their sum to contain every functional on the current grade.
+
+% PP Pseudo-Proofs/6_literal/2_affine.md#6_literal/2_affine::lem::span
+\begin{lemma}\label{lem:literal-affine-span}
+Let $U$ act on a raw linear module with summands on a transported list of occurrences $i$. In the stabilizer of $i$ take a subgroup $N_i$ trivial on its summand. Suppose the subgroups are transported by $U$ and are subnormal in $U$. On any semisimple subquotient $Z$ of the raw dual,
+\begin{equation*}
+    Z=\sum_i Z^{N_i}.
+\end{equation*}
+The assertion holds also for a restricted group and its displayed sublist whenever the same properties hold. In particular one can use the kernels of decorated paths followed by the indicated local linear map at top identity.
+\end{lemma}
+
+\begin{proof}
+At $i$, the local dual is a quotient of a sum of copies of the permutation module on the cosets of $N_i$ in the position stabilizer. Send the coset of identity to each of a spanning list of vectors fixed by $N_i$. Inducing to $U$ gives the whole dual on that orbit, as a quotient of a sum of $\operatorname{Ind}_{N_i}^U 1$. Indeed representatives for the cosets of the position stabilizer identify the induced summands with the actual transported summands, one at each position of the orbit. Hence every simple constituent has a nonzero $N_i$-fixed vector for some $i$ by Lemma~\ref{lem:literal-prefix-clifford}.
+
+Each simple summand of $Z$ contains such a vector. The indicated sum of fixed spaces is $U$-invariant because the $N_i$ are transported, so it contains that entire summand. This proves the formula. Restriction preserves the argument under the given hypotheses. For decorated kernels at top identity use Lemma~\ref{lem:interfaces-model-kernel-order}, intersecting the relevant chains on a tuple.
+\end{proof}
+
+Finally we give the operation that will be used twice, once for a grade and once for the entire affine comparison. All vector spaces in this operation are over the prime field. A map from the source to the destination has the form $v\mapsto m(a)v+d(a)$, so that
+\begin{equation*}
+             d(ba)=m(b)d(a)+d(b).
+\end{equation*}
+In particular, the image of a group of translations at the source is carried linearly to its image at the destination whenever the two groups correspond by conjugation.
+
+% PP Pseudo-Proofs/6_literal/2_affine.md#6_literal/2_affine::lem::correct
+\begin{lemma}\label{lem:literal-affine-correct}
+Let actual maps in a group act affinely on a transported family of vector spaces, each with an origin. Let $P$ be transported normal subgroups acting by translations. Given the complete answer for sending zero into the translation image $d(P)$ at the destination, on each side and between sides, one can recover the exact zero answer on the original maps by polynomially many group and linear operations.
+\end{lemma}
+
+\begin{proof}
+The additive maps $d|_P$ have elementary abelian images. Compute their kernels and lifts of vector bases on the actual permutation groups using Proposition~\ref{thm:basics-groups-operations}, for example using the homomorphism from $P$ into the additive space of translation vectors. For a nonzero translation image the prime $p$ divides $|P|$ and hence is at most the permutation degree. The additive space in coordinates acts faithfully on disjoint copies of $\F_p$ by coordinate addition. To correct a representative $a$ multiply on the left by a destination element $u\in P$ with $d(u)=-d(a)$. Then $d(ua)=0$. Do this also for each homogeneous generator on its own side.
+
+The corrections cover the entire image modulo $P$ because the comparison before correction is saturated by $P$. Add the full kernel of $d|_P$. If a zero solution has the same image modulo $P$ as a corrected solution, their ratio is a translation in $P$ with vector zero. This proves that the generated answer is full. Corrections on projected summands separately would require a proof of the corresponding joint image equality.
+\end{proof}
+\fi
+
+\section{Recovering the affine maps}\label{sec:prefix-return}
+\ifoutline\else
+
+We apply the preceding results to the displacement in the original coordinates. We specify the affine action available at each stage. At the entrance the action is on the raw sum of the local spaces. Once we pass to the quotient by the true translations the displacement there will be read through the shared map. The individual summands of the raw action will still be used to define the local readings.
+
+% PP Pseudo-Proofs/6_literal/2_affine.md#6_literal/2_affine::def::return
+\begin{definition}\label{def:literal-affine-return}
+In a raw affine test assume $m(A_0)=1$ and use the following data \emph{at its entrance}. Write $M_i$ for the local spaces and put
+\begin{equation*}
+    M=\bigoplus_i M_i,\qquad
+    D=d(A_0)^\perp\Le M^*,\qquad Z=D/E,
+\end{equation*}
+for a transported subspace $E\Le D$. A preceding comparison has returned exactly the maps satisfying $d\in E^\perp$ and has left the entire true $A_0$ available. Work on that group with its true reference, keeping the requirements already in force. Since $d(A_0)=D^\perp$, the new affine action on $Z^*=E^\perp/d(A_0)$ is induced by the whole $h$. Its displacement at $h(a)$ is $d(a)+d(A_0)$. In the selector construction of Lemma~\ref{lem:interfaces-products-eliminate}, $E$ is the span of the tested supported functionals $D_+$. A direction or a quotient at a later step is always an actual subquotient for the group acting at that step. In generated mode take $E=0$, so that no preceding comparison on forms is needed.
+
+At a fixed occurrence alignment we have the whole projected group on the top, decorated path and the actual local tuple from which its linear map is read. For common linear readings the tuple is the same for all the indicated siblings, and the sibling designation at a prescribed role is carried by the higher data. The use of a stationary whole permutation to read a quotient matrix is allowed.
+
+If individual covectors are used as indices, transport a covector $\xi$ by the dual map. The value at that index is a scalar with trivial linear action, since the target covector on $m(a)v$ has value $\xi(v)$. The decorated kernels on the shared image are subnormal at top identity. The hypotheses also apply after actual restrictions. The higher and fixed-role groups have the retained presentations of Definition~\ref{def:literal-prefix-fixed}, with fine kernel over the compact coordinate, and with the true single and paired narrowings whenever needed.
+
+For the affine operation use the appropriate case of Definition~\ref{def:interfaces-contracts-comparison} with Definition~\ref{def:interfaces-contracts-witness}. In the general compact case require Definition~\ref{def:interfaces-contracts-support} on the actual tested restrictions of $Z$ and their indicated subquotients. In generated mode only the first affine operation, with medium compact and fine second coordinate, is used. The affine operations here are on one fixed-role projection or the true top, never on the full shared group.
+
+For both forms of the reduction, require that the $h$ used to define $A_0,B$ be determined \emph{on the envelope} by the entire higher action and the designated paths as in Definition~\ref{def:literal-prefix-prefix}. Keep any prescribed higher reading as such in every participating comparison. In a pure translation $m(B)=1$ on the raw family. In the second form we allow $m(B)\ne1$ while $m(A_0)=1$, and the reduction can call Definition~\ref{def:literal-prefix-translation} in addition for the central discrepancy grades of Lemma~\ref{lem:literal-prefix-blind}. These latter calls are pure translations.
+\end{definition}
+
+Take one grade on the current direction, specified by a subspace $Y$ of its dual. Before testing all of $Y$ we factor out the translations belonging to its own linear kernel. In this calculation the current group has already been restricted by any earlier grades.
+
+% PP Pseudo-Proofs/6_literal/2_affine.md#6_literal/2_affine::lem::fiber
+\begin{lemma}\label{lem:literal-affine-fiber}
+On the attained affine fiber in Definition~\ref{def:literal-affine-return}, write $\Lambda$ for the attained shared image, $G$ for its top and $U=\ker(\Lambda\to G)$. Thus $U$ is the image of the current true top kernel in $\Lambda$. Let $Y$ be a transported subspace of the current dual which is semisimple for $U$, with one orbit of rational types. Write $d_Y$ for the offset projected to $Y^*$ and $L_0$ for the common linear kernel in $U$ on that space as in Lemma~\ref{lem:literal-affine-independent}. Put
+\begin{equation*}
+    Z_1=\bigl(d_Y(L_0)\bigr)^\perp\Le Y,\qquad
+    Z_1^*=Y^*/d_Y(L_0).
+\end{equation*}
+The fixed evaluations on $Z_1^{N_i}$ are well defined through the actual occurrence alignment, the top, its decorated path and its local linear reading. Here $N_i$ consists of all elements of $U$ fixing the occurrence and its decorated path and acting trivially on the indicated local linear space. These data descend to the shared image since $m(A_0)=1$. The larger whole tuple used to read them can still depend on the lift. These evaluations are affine, their linear action is a subquotient of the supplied raw action on the relevant subgroup, and their simultaneous zero tests are equivalent to zero on $Z_1$.
+\end{lemma}
+
+\begin{proof}
+The isotypes of $Y^*$ have conjugate kernels because the entering homogeneous group permutes them transitively. Apply Lemma~\ref{lem:literal-affine-independent} to $U$ on $Y^*$. Removing $d_Y(L_0)$ amounts to removing the separate $W_\lambda$ using one joint subgroup. A nonzero quotient of an isotypic summand is a sum of copies of the same simple module. Thus each remaining nonzero isotype still has the same linear kernel. Its offset now vanishes on that kernel. Hence Lemma~\ref{lem:literal-affine-evaluate} applies on every $N_i$. Subnormality follows from the stated data, using images and intersections when passing to the current shared group.
+
+For clarity put $Q_i=Z_1^{N_i}$ and let $\mathrm{ev}_i:Z_1^*\to Q_i^*$ be restriction. A lift $a$ carrying $i$ to $i'$ transports $Q_i$ to $Q_{i'}$ in the dual action, since it transports the corresponding kernels. Hence there is an induced affine map $\psi_a$ given by
+\begin{equation*}
+    \psi_a\bigl(\mathrm{ev}_i(v)\bigr)
+       =\mathrm{ev}_{i'}\bigl(m_1(a)v+d_1(a)\bigr),
+\end{equation*}
+where $m_1,d_1$ are the action and displacement on $Z_1^*$. Here $m_1(a)$ maps the annihilator of $Q_i$ to that of $Q_{i'}$.
+
+If two lifts $a,b$ have the same required occurrence reading, the shared image of $ba^{-1}$ lies in $N_{i'}$. Its linear action is identity after this evaluation, and its evaluated offset is zero by Lemma~\ref{lem:literal-affine-evaluate}. Thus $\psi_b=\psi_a$. These maps compose by the affine law on the lifts. Compute a generator map by any actual lift and subsequent evaluation, keeping the original projection in order to return all maps.
+
+The $Q_i$ are subspaces of $Z_1$ invariant under the indicated position stabilizers. They are therefore subquotients of the raw dual for these stabilizers. The quotient evaluations inherit the flags and subquotient maps by intersections and images. No exactness of modular fixed spaces is used. Since the fixed spaces span $Z_1$ by Lemma~\ref{lem:literal-affine-span}, a vector vanishes on $Z_1$ exactly when every one of these restrictions vanishes.
+\end{proof}
+
+We have obtained affine tests on groups small enough for the available operations. For a nontrivial type these are tests at specified occurrences. For a trivial type we can work on the top itself. In both cases there will be a correction on a single group of translations. We give the return procedure of \citet[Appendix~J.4]{HJSub26} in the notation of the two kernels.
+
+% PP Pseudo-Proofs/6_literal/2_affine.md#6_literal/2_affine::prop::affine_return
+\Needspace{8\baselineskip}
+\begin{proposition}\label{prop:literal-affine-affine-return}
+Under Definition~\ref{def:literal-affine-return} there is a reduction of exact zero on the original test to the stipulated affine operations, fixed-address operations and strictly shorter comparisons. In the second form it also uses pure translations on central discrepancies at the same height. On each run at most $\dim Z$ successive grades are needed for the entering affine fiber. This bound counts the grades of that fiber alone. All returns are on the actual groups with their complete preimages.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Quotient by the true translations.} First verify the action on $Z^*$. The true shared kernel translates by $d(A_0)$. Conjugation by a true map transports this entire subspace. In the attained group $d$ takes values in $E^\perp$. Two lifts of the same $h$ have offsets differing by a vector of $d(A_0)$ and identical linear parts. This gives the action on the true shared image. We use no action of the larger envelope on this quotient. Even in the pure selector case, where $d(B)\Le E^\perp$, some elements of $B$ can have nonzero displacement modulo $d(A_0)$.
+
+\textup{(2)}\enspace \emph{Choosing a grade.} On a nonzero remaining fiber take one simple submodule of the dual for $U$, the kernel on the actual top in the current shared group. Take the span $Y$ of all its translates under the homogeneous group. The sum is semisimple for $U$ since each translate is simple, and its types form one orbit. Transfer it to the other side by one allowed cross-map when present. With no cross make the two choices independently. Compute the span by closure under generators. Composition series, isotypes and kernels are provided by Proposition~\ref{thm:basics-groups-operations}.
+
+\textup{(3)}\enspace \emph{Testing the grade modulo its translations.} Compare first on $Y^*$. For the trivial $U$-type the whole of $U$ acts by translations. Remove $d_Y(U)$ there. The induced action is through the true top, so one affine operation there suffices. In the rest of this step and the next suppose the types are nontrivial. Use Lemma~\ref{lem:literal-affine-fiber}. At each role alignment take its whole projection on the retained tuple. The evaluated affine maps descend to this projection, even though a particular tuple might contain more information than the linear part.
+
+Compute the complete maps by the stipulated affine operation, using the actual witness cover. The successful maps form a legal table, since the evaluated maps transport, compose and invert. If several sibling requirements concern one common tuple, impose their maps together by Definition~\ref{def:literal-prefix-fixed} on that tuple. Their positions move through the prescribed higher data at this role.
+
+\textup{(4)}\enspace \emph{One common map.} In the pure case the resulting tables are unchanged by $B$ at shared identity. To check this, multiply a tuple by a local element of the destination $B$-image. Both the old and new tuple are attained by true maps, by the single narrowing at this alignment. They agree on the top, on every decorated shared path being read and on the \emph{raw linear} reading, since $m(B)=1$. Their true lifts can differ on other shared paths. Nevertheless Lemma~\ref{lem:literal-affine-fiber} shows that their evaluated affine actions agree. The argument requires no vanishing statement for the offsets of $B$.
+
+Thus in the pure case Corollary~\ref{cor:literal-prefix-blind} applies. In the second form the identical argument gives invisibility to $A_0$. Freeze the narrowed $A_i,B_i$ at this join. Use Lemma~\ref{lem:literal-prefix-blind} with $C_i=A_i$ and the genuine central translations. A restricted shared-identity group is still inside the one frozen for its current join. In each case agreement on the higher data and paths gives agreement on $h$, also for the witnesses from the envelope. Hence the evaluations are imposed at one common $h$ and by Lemma~\ref{lem:literal-affine-fiber} they suffice.
+
+\textup{(5)}\enspace \emph{Correction on a grade.} In either case apply Lemma~\ref{lem:literal-affine-correct} with the full preimage of $L_0$ on the current group, or with the preimage of $U$ on the trivial type. On $Y^*$ these groups act by translations with exactly the image factored out in step \textup{(3)}. This completes the affine grade, including its kernel. The point condition can stay on the true reference with its own predecessor domain and the original raw observations.
+
+Temporary tables used in solving that condition can be discarded. If $\cW_{\mathrm{old}}$ denotes the direction before this grade, the new direction is
+\begin{equation*}
+    \cW_{\mathrm{new}}=\ker(\cW_{\mathrm{old}}\longrightarrow Y^*).
+\end{equation*}
+After the attained point condition, the offset belongs to $\cW_{\mathrm{new}}$ and the linear maps preserve it. This fiber has the same origin. Its dimension has dropped by $\dim Y>0$. Recompute the groups, submodule and surviving types for its next grade.
+
+\textup{(6)}\enspace \emph{Correction on the raw space.} When the remaining fiber is zero we have exactly the maps preserving zero modulo $d(A_0)$. Write $r$ for the projection of the attained group to the original reference. Use Lemma~\ref{lem:literal-affine-correct} once more with $r^{-1}(A_0)$, while any earlier witnesses are still present. This group projects onto the entire original $A_0$, since the test on $E$ retained that subgroup and every subsequent grade was imposed through $h$. Its translation image is exactly $d(A_0)$, as the raw test is read on the reference. This last correction belongs to the whole original shared fiber and is separate from the isotype correction. The ultimate answer is the literal zero of the raw test. Return that condition and the actual lifted generators on the entering domains. Its intermediate affine point conditions are no longer needed.
+\end{proof}
+
+% PP Pseudo-Proofs/6_literal/2_affine.md#6_literal/2_affine::rem::order
+\Needspace{12\baselineskip}
+\begin{remark}\label{rem:literal-affine-order}
+During Proposition~\ref{prop:literal-affine-affine-return} the only new ordered conditions needed on the true reference are the completed affine grades of its remaining fiber. Their directions are subquotients of $Z^*$ on their predecessor groups, by construction. Given the predecessor, each displacement and linear part is read from the raw slot actions and the specified shared movement. A test of an intermediate grade of a fiber can be complete while the remaining fiber is still open. It contributes its ordered condition and does not supply a completed private comparison for that fiber.
+
+A product witnessing the earlier test on $E$ is still kept with all its original conditions and its exterior. These conditions remain when omitting an ordered grade on the designated reference. A real correction in the current group is carried out before projecting its private witnesses. The final literal equations replace all temporary structures of this call only upon return to its own entering domain.
+\end{remark}
+
+In the example at the beginning of the chapter, the equality with a reference was an equation of translations. In general a letter on a path may itself be affine, and the group acting over the preceding letters may have nontrivial linear image. We next consider how to obtain the required affine comparison from such a letter.
+\fi

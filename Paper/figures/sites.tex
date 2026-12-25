@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+   obj/.style={minimum width=13mm,minimum height=6.8mm,inner sep=1pt,
+               draw=Ink!70,rounded corners=1.8pt},
+   prv/.style={obj,draw=Accent,fill=Accent!9},
+   lnk/.style={line width=.5pt,draw=Ink!65}]
+   \draw[Ink!62,rounded corners=2.5pt] (-1.59,2.25) rectangle (10.25,3.10);
+   \node[anchor=east] at (-1.68,2.675) {$E$};
+   \foreach \j/\x in {1/0,2/4.33,3/8.66}{
+      \node (s\j) at (\x,1.49) {$s_{\j}$};
+      \node[prv] (u\j) at (\x-.68,.25) {$U_{s_{\j}}$};
+      \node[obj] (x\j) at (\x+.68,.25) {$X_{s_{\j}}$};
+      \draw[lnk] (u\j.north)--(s\j)--(x\j.north);
+      \draw[Ink!65,line width=.4pt,rounded corners=2pt,densely dashed]
+         (\x-1.49,-.26) rectangle (\x+1.49,.77);}
+   \foreach \j/\k in {1/-.53,1/.53,2/3.80,2/4.33,2/4.86,3/8.66}{
+      \node[gi point,fill=Ink] (p) at (\k,2.67) {};
+      \draw[lnk] (p)--(s\j);}
+   \foreach \k in {1.97,6.33,6.71}{\node[gi point] at (\k,2.67) {};}
+   \node[prv] (u) at (3.65,-1.70) {$U$};
+   \foreach \j in {1,2,3}{\draw[gi arrow] (u\j.south)--(u);}
+\end{tikzpicture}
+

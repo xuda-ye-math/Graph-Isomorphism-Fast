@@ -1,0 +1,16 @@
+\begin{tikzpicture}[gi label,x=1cm,y=1cm,
+     rnode/.style={draw=Accent!70,rounded corners=2pt,fill=Accent!5,
+                 minimum height=.70cm,minimum width=2.5cm,inner sep=3pt},
+     inc/.style={draw=Ink!72,line width=.6pt}]
+  \node[rnode] (G) at (0,0) {$G$};
+  \node[rnode] (A) at (-2.70,-1.36) {$D_0\quad y=0$};
+  \node[rnode] (B) at (2.70,-1.36) {$D_1\quad y=x$};
+  \node (I) at (0,-2.72) {$Z\times D$};
+  \node[rnode] (D) at (0,-4.08) {$D$};
+  \draw[inc] (G)--(A)--(I)--(B)--(G);
+  \draw[inc,densely dashed] (I)--(D);
+  \node[right] at (4.7,0) {rank $0$};
+  \node[right] at (4.7,-1.36) {rank $1$};
+  \node[right] at (4.7,-4.08) {rank $2$};
+\end{tikzpicture}
+

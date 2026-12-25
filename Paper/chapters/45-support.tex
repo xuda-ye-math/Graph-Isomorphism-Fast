@@ -1,0 +1,668 @@
+\chapter{Chains, rows and signed supports}\label{ch:support}
+\ifoutline\else
+Consider three equations over $\F_2$,
+\begin{equation*}
+         x_1+x_2=1,\qquad x_2+x_3=1,\qquad x_1+x_3=1.
+\end{equation*}
+Any two have a simultaneous solution. All three together have none, since the sum of the left sides is zero. Suppose instead that we are told, for every pair of variables, all the attainable pairs of values. The homogeneous equations on that pair are the characters that vanish on differences of attainable values. The inhomogeneous data give prescribed values of these characters. A common solution requires that the prescribed values add to zero at every relation among the homogeneous equations. For finite abelian groups, once the local sets are nonempty cosets, this is also sufficient.
+
+In the application a pair of variables is replaced by all the positions specified by a paired frame. We call the resulting restriction a star. The equations on it form an abelian group of rows. A row extends to larger stars by inserting zeros at the additional positions. Our task is to control the relations among these extensions, even though an attainable tuple on a smaller star need not extend to an attainable tuple on a larger one.
+
+We give three arguments used for this purpose. The first works with chains of inclusions of stars and cochains on a second order of labels. The second controls the dependence on a matrix argument by separating off a few unrestricted columns. In the last we describe the witness problem precisely and obtain generators for the equations. Each generator will be fixed in every occupied position and in every value by a common perfect subgroup.
+\fi
+
+\section{Moving a cycle to larger ranks}\label{sec:flags-chains}
+\ifoutline\else
+
+We give the chain calculations for the two flag arguments of \citet[Appendix~S.4]{HJSub26}. Horizontally, a flag of vertices carries a coefficient at its first vertex as in Definition~\ref{def:flags-interval-chains}. Vertically, each coefficient is resolved by cochains on a second order, using the last label of that flag. We use ordinary horizontal homology unless an augmentation is specified.
+
+The desired conclusion is a \emph{zero transition}. A cycle using small ranks should bound when a controlled set of larger ranks is allowed. A vertical resolution lets us test this one first label at a time, at a cost depending only on the length of vertical flags. All orders are finite and all coefficient groups are abelian.
+
+For example, take the order of nonempty subsets of a three-element set, with rank the cardinality and with constant integral coefficients. On ranks one and two there is a cycle
+\begin{equation*}
+   \sum_{i=1}^3\Bigl((\{i\}<\{i,i+1\})-(\{i+1\}<\{i,i+1\})\Bigr),
+\end{equation*}
+using cyclic indices. The terms at each pair cancel in the boundary and the terms at the singletons cancel by cyclic summation. The cycle is nonzero in homology since there are no two-dimensional chains at this cutoff. As soon as rank three is admitted we can append the whole set to each edge. The sum of the resulting triangles with the same signs has the given boundary. In this case adjoining just one vertex suffices to fill every positive cycle.
+
+% PP Pseudo-Proofs/9_flags/12_chains.md#9_flags/12_chains::def::transition
+\begin{definition}\label{def:flags-chains-transition}
+Use a poset $P$ with a nonnegative integer rank, strictly increasing under strict comparison, and a covariant system $F$. Write $P_{\Le R}$ for the lower truncation at $R$, and $P_{[B,R]}$ for the interval of ranks from $B$ to $R$. These ranks can be relative to a prescribed base.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item A zero transition from $R$ to $R'\Ge R$ in positive degrees through $j$ means that for $1\Le i\Le j$ the inclusion of chain complexes gives a zero map
+\begin{equation*}
+    H_i(P_{\Le R},F)\longrightarrow H_i(P_{\Le R'},F).
+\end{equation*}
+Equivalently every such cycle in the first complex bounds in the second. We call $R'$ a sufficient cutoff. When a bound is also required on the available ambient dimension, we give this requirement separately or give a common upper bound for the cutoff and sufficient dimension.
+\item For $R'\Ge R$ a shift through degree $j$ from $R$ to the interval $[B,R']$ is a chain map in those degrees into the interval, homotopic through that degree to inclusion in $P_{\Le R'}$. We require the shift to use integral chains with coefficients transported by incidence from the first input vertex to the first output vertex, naturally for all systems. Such shifts are provided by upper carriers (see Lemma~\ref{lem:flags-interval-shift}).
+\item A system vanishes across gap $g$ if every incidence map across a rank increase at least $g$ is zero. The subsystem generated through $R$ in $F$ has value at $y$ given by
+\begin{equation*}
+    \sum_{\substack{x\Le y\\\rk x\Le R}}
+              \im\bigl(F(x)\to F(y)\bigr).
+\end{equation*}
+\end{enumerate}
+\end{definition}
+
+The rank from which we start matters. A zero transition gives a filling for a cycle already present at rank $R$. It says nothing about a cycle first appearing at $R'$. For instance take two pairs of vertices, incomparable within each pair, putting each vertex of the first pair below both vertices of the second and making no further comparisons. Give the two pairs ranks zero and one. With constant integral coefficients the transition on $H_1$ from zero to one vanishes, although at rank one the four edges form a circle.
+
+Here is how to transfer a bound on the rank of fillings when an error group disappears after going up a prescribed number of ranks.
+
+% PP Pseudo-Proofs/9_flags/12_chains.md#9_flags/12_chains::lem::shift_error
+\begin{lemma}\label{lem:flags-chains-shift-error}
+Let $j\Ge1$ and $g\Ge0$. Suppose at each relevant $R$ we have a shift through degree $j$ from $R$ to ranks through $S(R)$. Require that each term transports its entry from a first vertex $x$ to a first vertex $y$ with
+\begin{equation*}
+                \rank y-\rank x\Ge g.
+\end{equation*}
+The lower output rank may depend on $x$. For $g=0$ we can take the identity.
+
+In this lemma a transition bound $T$ for a system means zero transitions from $R$ to $T(R)$ in positive degrees through $j$, at the ranks used.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item A system vanishing across gap $g$ has zero transitions to $S(R)$ also in degree zero.
+\item Let $f:F\to F'$ be a surjection with kernel vanishing across gap $g$. A transition bound $T$ for $F'$ gives $S(T(R))$ for $F$.
+\item Let $f:A^\bullet\to D^\bullet$ be a termwise surjection of cochain systems with kernel vanishing across gap $g$ in each degree. A transition bound $T$ for $H^v(A^\bullet)$ gives $T(S(R))$ for $H^v(D^\bullet)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Zero chain map.} Each term of a shifted chain has crossed at least the gap, so the shift map vanishes. Its homotopy to inclusion gives the result.
+
+\textup{(2)}\enspace \emph{Filling a projection.} Project a cycle and fill its image in $F'$ at $T(R)$. Lift the filling entry by entry in $F$ and subtract its boundary. What remains is a cycle in the kernel. Part 1 removes it.
+
+\textup{(3)}\enspace \emph{Lifting before taking cohomology.} Write $\partial$ for the horizontal boundary on flags of vertices and $\delta$ for the differential of the cochain systems. We use the term \emph{vertical} for the latter direction. The maps commute since each $\delta$ is a map of coefficient systems.
+
+Given a horizontal cycle of degree $1\Le i\Le j$ with entries in $H^v(D^\bullet)$, take a horizontal chain $z$ of vertical cocycle representatives. Entrywise we get a chain $u$ of vertical degree $v-1$ and horizontal degree $i-1$ with
+\begin{equation*}
+                 \delta z=0,\qquad \partial z=\delta u.
+\end{equation*}
+For $i=1$, $u$ is a horizontal zero-chain. For a complex starting in degree zero take $u=0$ if $v=0$.
+
+Choose arbitrary lifts $\tilde z,\tilde u$ to the respective terms of $A^\bullet$. The two errors are
+\begin{equation*}
+            \delta\tilde z,\qquad \partial\tilde z-\delta\tilde u.
+\end{equation*}
+Both have entries in the kernel of $f$. One shift $s$ kills both. By naturality and the chain identity we now have
+\begin{equation*}
+           \delta(s\tilde z)=0,\qquad \partial(s\tilde z)=\delta(s\tilde u).
+\end{equation*}
+Thus $s\tilde z$ represents a horizontal cycle with entries in $H^v(A^\bullet)$. Its projection represents the shift of the original cycle. We fill at $T(S(R))$ and project. The shift of the original cycle is homologous to that cycle, giving the required filling.
+\end{proof}
+\fi
+
+\section{Cochains on a second order}\label{sec:support-vertical}
+\ifoutline\else
+
+Suppose a vertex $x$ has labels $e<T$ and coefficient groups $F(x),M$ with map $a:F(x)\to M$. We will replace $F(x)$ at this vertex by the complex
+\begin{equation*}
+      F(x)\oplus M\longrightarrow M,\qquad (z,w)\longmapsto w-a(z).
+\end{equation*}
+Embedding $F(x)$ by $z\mapsto(z,a(z))$ recovers its original group as the kernel. Separating the terms with the same first label leaves, at $e$, the complex $F(x)\xrightarrow{-a}M$, and at $T$ the group $M$ alone. The map from the second piece to the first in the full coboundary is the missing term $w$.
+
+This construction works for an arbitrary finite order of labels at $x$. The coefficients are always taken at the first vertex of a horizontal flag and the last label of a vertical flag.
+
+% PP Pseudo-Proofs/9_flags/12_chains.md#9_flags/12_chains::def::vertical
+\begin{definition}\label{def:flags-chains-vertical}
+At each $x\in P$ let $Q_x$ be a finite label order with initial element $e$ and covariant coefficients $\cA_x(T)$, $T\in Q_x$. The initial coefficient is $F(x)=\cA_x(e)$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item At $x$ use normalized cochains
+\begin{equation*}
+    C^v(x)=\bigoplus_{T_0<\cdots<T_v} \cA_x(T_v),\qquad v\Ge0.
+\end{equation*}
+Repetitions evaluate to zero. For $\sigma=(T_0<\cdots<T_{v+1})$ put
+\begin{equation*}
+    (\delta c)_\sigma
+       =\sum_{i=0}^v(-1)^i c_{\sigma\setminus T_i}
+            +(-1)^{v+1}\cA_x(T_v\Le T_{v+1})c_{\sigma\setminus T_{v+1}}.
+\end{equation*}
+Only the last deletion requires a coefficient map. In degree zero the augmentation from $F(x)$ sends $z$ to $(\cA_x(e\Le T)z)_T$.
+\item Along $x\Le y$ the old labels persist, including their predecessor orders, with incidence on their coefficients commuting with projections to larger labels. An old coefficient projects to zero upon incidence followed by projection to a new larger label. Use extension by zero on all new flags.
+
+With a single ambient label order one may implement these rules by zero groups outside a predecessor-closed set at each vertex. The sets must grow under incidence, with the same zero-projection requirement for newly admitted labels. All incidences compose. Labels have sizes $s(T)\Ge0$ preserved by transport, increasing by at least one at each strict comparison. Assume $s(e)=0$ and $s(T)\Le l$ whenever $\cA_x(T)\ne0$.
+\item Write $J_E^v(x)$ for the summands of $C^v(x)$ beginning at $T_0=E$, zero if absent. The differential $\delta_E$ omits the $i=0$ term of $\delta$ and otherwise uses the same signs. In particular, a degree-zero entry $z$ at $E$ has differential $-\cA_x(E\Le T)z$ at $(E<T)$. We take vertical cohomology, writing $\cH^v_E=H^v(J_E)$. Horizontal incidence is the one on these cochains. We label first terms consistently across vertices. If only restrictions of labels are specified, we may index by equivalence classes for the identifications along incidences. We require that each vertex have at most one representative of each such class and that the size be constant on each class.
+\end{enumerate}
+\end{definition}
+
+The groups with fixed first label need not be subcomplexes under the full coboundary. On each we suppress the first deletion. The total complex uses the full coboundary.
+
+% PP Pseudo-Proofs/9_flags/12_chains.md#9_flags/12_chains::lem::total
+\begin{lemma}\label{lem:flags-chains-total}
+With the stated incidences, $C^\bullet$ is a cochain system, and the $J_E$ are cochain systems with the indicated differential. Give horizontal degree $h$ and vertical degree $v$ total index $h-v$ with differential
+\begin{equation}\label{eq:support-total}
+    \partial_{\mathrm{tot}}=\partial+(-1)^h\delta.
+\end{equation}
+The augmentation from the horizontal chains of $F$ to this total complex induces a homology isomorphism at every cutoff, compatible with inclusion.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Incidence and signs.} Omitting two labels in opposite orders cancels by the signs and coefficient composition, also when the first label is held fixed. At a new flag with old last label all predecessors would already be old. At a new final label only dropping that last label could give an old contribution, whose projection there is zero. Thus the zero extensions commute with coboundaries and the same check applies to the augmentation. Horizontal boundaries commute with coboundaries, so the signed sum squares to zero.
+
+\textup{(2)}\enspace \emph{Vertical exactness.} At one vertex the augmented vertical complex contracts by prepending $e$. In degree zero the homotopy evaluates at $e$ and returns the result in $F(x)$. On positive degrees it evaluates on the flag with $e$ prepended, using zero for a repeated initial label. The two terms of the homotopy identity cancel in pairs by deletion except for deletion of the prepended label, giving the identity. If $e$ is already first, the sole surviving term comes from dropping that initial label before prepending. The augmentation is injective by its $e$-component.
+
+\textup{(3)}\enspace \emph{Total comparison.} Quotient by the image of the augmented horizontal chains. Each vertical column is exact by part 2. In a total cycle of the quotient take the greatest horizontal degree with a nonzero component. That component is vertically closed, so subtract the signed total boundary of a vertical primitive. All remaining terms have smaller horizontal degree. This proves the quotient acyclic, using boundedness at each cutoff. The inclusion of the augmented chains is natural in that cutoff.
+\end{proof}
+\fi
+
+\section{The number of changes of cutoff}\label{sec:support-sweep}
+\ifoutline\else
+
+Suppose we can fill cycles with coefficients in each $\cH^v_E$. How many times must we increase the horizontal ranks to get a filling with the original coefficients? A flag beginning with a label of size $s$ has at most $l-s$ further steps that can give a nonzero coefficient. Treating the degrees separately for each $s$ could thus require quadratically many increases. Instead we use the weight of \citet[Appendix~S.4]{HJSub26}. We suppress the first deletion in the vertical differential only while treating one weight.
+
+% PP Pseudo-Proofs/9_flags/12_chains.md#9_flags/12_chains::lem::sweep
+\begin{lemma}\label{lem:flags-chains-sweep}
+Suppose that for each $E,v$ there are zero transitions for $\cH^v_E$ in positive horizontal degrees through $j+l$ with a common sufficient cutoff $T(R)\Ge R$. It suffices to have these bounds at the successive ranks in use. Then $F$ has zero transitions in positive degrees through $j$ with cutoff given by at most $2l+1$ successive applications of $T$ starting at $R$. At any one application a maximum over the involved first labels and cohomology degrees suffices.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Largest weight.} We may replace all sizes and $l$ by their integer parts, since a size increase of at least one stays at least one. Pass by Lemma~\ref{lem:flags-chains-total} to a total cycle of index $1\Le i\Le j$. On components in $J_E^v$ put weight
+\begin{equation}\label{eq:support-weight}
+    w=2s(E)+v.
+\end{equation}
+Horizontal terms preserve weight. A vertical term with the same first label raises it by one. Adding a new first label decreases it by at least one. Also $s(E)+v\Le l$ for a nonzero term, so $0\Le w\Le2l$.
+
+\textup{(2)}\enspace \emph{A horizontal cycle of classes.} Group the terms with given $E,v,h$ in one horizontal chain. Fix such a component $z$ of largest weight, with first label $E$, cochain degree $v$ and horizontal degree $h=i+v$. The cycle identity for \eqref{eq:support-total} at horizontal degree $h$ and vertical degree $v+1$ for this label gives $\delta_E z=0$. Indeed the target weight is $w+1$. A horizontal term there would need weight $w+1$ already, and a change of first label would need even higher weight.
+
+At bidegree $(h-1,v)$ with first label $E$ the identity is
+\begin{equation*}
+    \partial z+(-1)^{h-1}\delta_E b=0,
+\end{equation*}
+where $b$ is the component at $(h-1,v-1,E)$, taken to be zero for $v=0$. Indeed adding $E$ as a new first label requires an old first label of size at least $s(E)+1$, so a contribution of that kind would have come from weight at least $2(s(E)+1)+v-1>w$. Thus $z$ represents a horizontal cycle in $\cH_E^v$ of degree $h$, with $1\Le h\Le j+l$.
+
+\textup{(3)}\enspace \emph{Removal.} Fill this horizontal class at the supplied cutoff. Lift the filling flag by flag to vertical cocycles of first label $E$ at bidegree $(h+1,v)$. Subtract its total boundary. The vertical term keeping the same first label is zero and the part now left at $(h,v,E)$ is a vertical boundary. If $v=0$ this part is zero. Otherwise subtract the total boundary of a primitive at $(h,v-1,E)$ with sign $(-1)^h$. All other new components are of smaller weight.
+
+To check the two subtractions, note that the horizontal boundary of the first lift changes only the chosen component at weight $w$. Its other nonzero terms add a first label and therefore lower weight. The vertical primitive in the second subtraction has weight $w-1$, so only its vertical boundary keeping the first label has weight $w$. Thus components of the same original weight do not interfere with one another. Use a common maximum cutoff for their removals. The weight strictly decreases between rounds and there are at most $2l+1$ rounds. Return by the natural isomorphism of Lemma~\ref{lem:flags-chains-total}.
+\end{proof}
+
+For example when $l=4$, the positions $(s(E),v)=(1,3)$ and $(2,1)$ both have weight five. By \eqref{eq:support-weight} we may use the same increase of the horizontal cutoff for both. The vertical coboundary from the second position can go to weights six, four or two, as in Figure~\ref{fig:weights}. There is no vertical term from one position of weight five to another.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/weights}
+    \caption{Weights for $s+v\Le4$ and possible vertical terms from $(s,v)=(2,1)$.}
+    \label{fig:weights}
+\end{figure}
+
+To compute the cohomology with a fixed first label, we will sometimes compare the coefficients at a label with the groups at the joins obtained by adjoining another label. We give the contraction on the resulting system. All labels above the fixed one are retained, even those with zero coefficients.
+
+% PP Pseudo-Proofs/9_flags/12_chains.md#9_flags/12_chains::lem::join_contraction
+\begin{lemma}\label{lem:flags-chains-join-contraction}
+Let a finite order with least element $D$ have joins and use last-label coefficients $A(T)$ there. In the cochain complex with first label $D$ fixed, replace the coefficient system by $T\mapsto A(T\vee B)$ with its induced incidences for a fixed $B>D$. Use these whole groups, including $A(B)$ at $D$. This projected complex is exact, without any restriction on the groups $A(T)$ that may be zero.
+\end{lemma}
+
+\begin{proof}
+View the fixed-first complex as the augmented cochains of the strict upper order of $D$, with augmentation group $A(B)$ and all coboundary signs negated. Put $f(T)=T\vee B$ on the upper order. This retraction is above the identity, and the projected coefficients at $T$ and $f(T)$ agree with identity incidence. Its image has initial object $B$, so the augmented complex there contracts as in Lemma~\ref{lem:flags-chains-total}.
+
+Write $f^*$ for evaluating a cochain on the image of a flag, with repeated labels giving zero. For the unnegated cochain signs the homotopy comparing $f^*$ to the identity has value on $T_0<\cdots<T_{v-1}$ given by
+\begin{equation*}
+    \sum_{i=0}^{v-1}(-1)^i
+      c(T_0,\ldots,T_i,f(T_i),\ldots,f(T_{v-1})).
+\end{equation*}
+It is zero from degree zero to the augmentation group. The last label has the same projected coefficient as $T_{v-1}$. Deleting a vertex away from the change of maps cancels with the term applying the homotopy after a deletion. At the changes, adjacent contributions cancel except for $f^*$ and the negative identity, just as in Lemma~\ref{lem:flags-interval-prism}. Last deletions use projection to the same join. At the augmentation both maps are identity. Negate the homotopy for the fixed-first signs. Exactness follows since the retraction factors through the contractible augmented complex.
+\end{proof}
+\fi
+
+\section{An alternating sum on flags}\label{sec:flags-arrays}
+\ifoutline\else
+
+We return to modules of type $(r,d)$, with the field $E=\F_q$, $q=p^f$, and $k=\F_p$. How much freedom do we have in the choice of a mark for a vector of a module of this type? Suppose we can write the vector as a sum of elements indexed by signed marks. Given a particular $D$ of signed size at least $r+1$, we would like a sum in which no mark contains $D$.
+
+The flag argument of \citet[Appendix~R.5--6]{HJSub26} allows this whenever the dimension is large enough. It gives a second result for functions of a matrix, where we can bound the degree except on a small space of columns. We prove both results using one idempotent. We use $K_r$ for a bound $(Cq)^{C(r+1)}$ where the absolute constant $C$ can increase a fixed number of times.
+
+% PP Pseudo-Proofs/9_flags/13_arrays.md#9_flags/13_arrays::def::flag_operator
+\begin{definition}\label{def:flags-arrays-flag-operator}
+For $s\Ge1$, in $\SL_s(E)$ let $U$ be the upper unitriangular subgroup, $T$ the diagonal subgroup and $B=TU$. Choose determinant-one monomial representatives $\dot\sigma$ of permutations. In the group algebra over $k$ put
+\begin{equation}\label{eq:flag-sum}
+    X=\sum_{b\in B} b,\qquad
+    W=\sum_{\sigma\in\mathfrak S_s}\sgn(\sigma)\dot\sigma,
+    \qquad e=|T|^{-1}XW.
+\end{equation}
+Here $|T|=(q-1)^{s-1}$ is invertible in $k$. Multiplying a monomial representative by an element of $T$ on either side does not change its left or right Borel coset. Thus the products $XW$ and $WX$ are independent of the representatives.
+\end{definition}
+
+The two factors play different roles. The sum over the upper triangular group kills a short tuple of vectors and covectors. The alternating sum makes it possible to pass from simple factors to their extensions. To see this we calculate the square of $e$ by cancellation on the set of complete flags.
+
+% PP Pseudo-Proofs/9_flags/13_arrays.md#9_flags/13_arrays::lem::idempotent
+\begin{lemma}\label{lem:flags-arrays-idempotent}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The element $e$ is idempotent.
+\item Let $s\Ge r+2$. On $d+1$ mutually orthogonal paired blocks of rank $s$, use the corresponding operators $e_i$. Their product kills every $k$-module of the ambient scalar of type $(r,d)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Alternating flags.} Identify $gX$ with the flag whose $j$-space is spanned by the first $j$ columns of $g$. The stabilizer of the standard flag consists of the determinant-one upper triangular matrices, which form the Borel subgroup $B$. Distinct coset sums are independent. Write $w_0$ for the reversing permutation. In $XWX$ all terms except $X\dot w_0X$ with its sign vanish. Indeed for any other permutation there is a pair of increasing positions with increasing images, so the intersection of the two Borel subgroups contains an upper root subgroup of order $q$. Thus each orbit coefficient in $X\dot\sigma X$ is divisible by $p$. Indeed the coefficient is $|B\cap\dot\sigma B\dot\sigma^{-1}|$ by counting the elements of $B$ taking the flag of $\dot\sigma$ to one specified flag. For $w_0$ the stabilizer is $T$, giving
+\begin{equation*}
+    XWX=|T|\sgn(w_0)\sum_{u\in U}u\dot w_0 X.
+\end{equation*}
+A flag of a matrix $F$ occurs in the displayed sum exactly when the square on the bottom $j$ rows and first $j$ columns is nonsingular for every $j$. This follows by eliminating in reversed row order, scaling the successive pivots and using earlier columns to clear the other entries in the pivot rows. The resulting unitriangular coordinates give the unique $u$.
+
+In $WXWX/|T|$ the coefficient of $F$ is thus the signed sum over row orders $\sigma w_0$ whose first $j$ rows against the first $j$ columns have nonzero determinant for every $j$. Indeed we have to test $\dot\sigma^{-1}F$ on the rows read from the bottom. This reads $F$ in the order $\sigma(s),\ldots,\sigma(1)$ up to row scalings, and the sign is $\sgn(\sigma)\sgn(w_0)$. Row scalings do not affect the test. If the first column has at least two nonzero entries, swap the first row in each admissible order with the earliest later row having such an entry. Before that later index, expansion along the first column leaves the same minor multiplied by a nonzero scalar. From that index onward the row sets coincide. This is a sign-reversing involution. It gives cancellation also in characteristic two, since then the two equal contributions sum to zero.
+
+If the first column has only one nonzero entry the corresponding row is forced first. Delete it and the column and continue. Only coordinate flags survive, each with its permutation sign, since a full sequence of forced pivots means the reordered matrix is upper triangular. This proves $(WX)^2=|T|WX$. Inversion of group elements gives $(XW)^2=|T|XW$, since inverse representatives give the same coset sums.
+
+\textup{(2)}\enspace \emph{Killing a tuple.} On a block with $a'$ primal and $b'$ dual tuple entries and $a'+b'\Le r$, choose a nonzero vector $v$ on the first $b'+1$ axes annihilated by the covectors, and a nonzero covector $\lambda$ on the last $a'+1$ axes vanishing on all the vectors. The two axis sets are disjoint since $s\Ge a'+b'+2$.
+The upper transvections $1+c v\lambda$ for $c\in E$ form a subgroup of order $q$ fixing the tuple. The sum over $B$ therefore counts each image of that tuple with multiplicity divisible by $p$. Thus $X$ kills every tuple, and so does $e$.
+
+Split each tensor slot according to the paired blocks and their complement. Any resulting summand of a test module misses at least one block in its slots, and the other operators preserve this assignment. Thus the product kills that summand by the tuple calculation. It kills every simple factor of a module of the indicated type after scalar extension. The product is idempotent because the blocks commute, so lowering a finite filtration forces it to be zero on the entire module.
+\end{proof}
+
+Say the subgroups $M_C$ are transported if $gM_C=M_{\pi(g)C}$ for every element of the cover. We set a missing subgroup equal to zero. The argument uses the full coefficient group $M$, which may have elements of order higher than $p$.
+
+% PP Pseudo-Proofs/9_flags/13_arrays.md#9_flags/13_arrays::lem::large_mark
+\Needspace{10\baselineskip}
+\begin{lemma}\label{lem:flags-arrays-large-mark}
+Let a $p$-cover of the full scalar on $V$ act on a finite abelian $p$-group $M$ of type $(r,d)$. Suppose $M=\sum_C M_C$ is a transported sum of subgroups indexed by signed marks $C$ admitting a full paired completion of rank at most $b$. If
+\begin{equation*}
+    \dim_E V\Ge b+(d+1)(r+2),
+\end{equation*}
+then for every signed mark $D$ of size at least $r+1$,
+\begin{equation*}
+    M=\sum_{C:\,D\not\Le C} M_C.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Coordinates with one spare axis per block.} It suffices to take $|D|=r+1$ and to treat a summand with $C\Ge D$. Choose a full paired completion $W_0$ of $C$ of rank at most $b$. It is the rank of $W_0$ that will enter the dimension estimate. In particular $C$ itself can be a full paired frame of rank $b$ and signed size $2b$. Use a core of that rank and $d+1$ disjoint auxiliary blocks $H_i$ of size $s=r+2$. Represent the primal and dual lists of $W_0$ in paired coordinates by
+\begin{equation*}
+    x\longmapsto(x,(C_i x)_i),\qquad
+    \ell\longmapsto(\ell,(\ell D_i)_i).
+\end{equation*}
+Here $C_i$ maps from the primal core to $H_i$ and $D_i$ maps back. Choose $C_i$ with image on the last $\dim D^+$ axes and inducing an isomorphism there on $D^+$. Choose $D_i$ supported on the first $\dim D^-$ input axes so the dual maps have the analogous property on $D^-$. These choices use extensions of linear maps on the two core lists. They give $D_i C_i=0$ and so preserve the pairing on the graphs. Extending paired bases realizes this description of the given $W_0$.
+
+Let $L_i$ be the full pointwise stabilizer in $\SL(H_i)$ of the projections of the two lists of $D$. Its first $\dim D^-$ rows and last $\dim D^+$ columns coincide with those of the identity. Only one diagonal entry is left since $|D|=s-1$. With the first set of rows and last set of columns so fixed the matrix is block lower triangular, with one by one middle block. The determinant forces that entry to be one, so $L_i$ lies in the lower unitriangular group. The support of $e_i$ lies in $\bigcup_\sigma B\dot\sigma$. An upper triangular matrix times a monomial can have every diagonal entry nonzero only if $\sigma(j)\Ge j$ for all $j$, hence only for the identity permutation. Thus that support meets $L_i$ just at the identity, with a nonzero coefficient.
+
+\textup{(2)}\enspace \emph{Lifting the identity.} Take coefficient precision $\Z/p^u$ annihilating $M$. In the group algebra of the inverse image of the block product lift $\prod_i e_i$ arbitrarily and then take an idempotent power. Such a power exists in a finite multiplicative monoid by eventual periodicity. Take an exponent in the periodic range divisible by the period. Its reduction to the scalar algebra over $k$ remains $\prod_i e_i$. This lift acts as zero on $M$. Indeed on each absolute simple factor the kernel acts trivially, and the operator is zero by Lemma~\ref{lem:flags-arrays-idempotent}. Idempotence removes the elementary filtrations and then the exponent filtration.
+
+Split this lifted element as $A+B'$ according to membership of the group elements in the inverse image $L$ of $\prod_i L_i$, with $A$ the part supported in $L$. The augmentation of $A$ modulo $p$ is exactly the sum of the coefficients of $\prod_i e_i$ on $\prod_i L_i$. By part 1 only the identity contributes, with nonzero coefficient. Since $L$ is a $p$-group, $A$ is a unit of $(\Z/p^u)[L]$.
+
+In fact the augmentation ideal in $k[L]$ kills every simple by the fixed-vector argument in Lemma~\ref{lem:flags-type-type-rules}, hence is nilpotent by the regular representation. An inverse modulo $p$ lifts by the finite geometric series for the nilpotent ideal generated by $p$.
+
+\textup{(3)}\enspace \emph{Transport of summands.} On $M$ we have $1=-A^{-1}B'$. All group elements on the right have scalar outside $\prod_i L_i$ since left multiplication by $L$ preserves its complement. If the scalar $g$ of such an element had $D\Le gW_0$, the unchanged core coordinates in the two graphs would force it to fix the auxiliary projections of every vector of both lists of $D$. Thus $D\not\Le gW_0$ and $D\not\Le gC$. Applying the identity to $M_C$ proves the claim.
+\end{proof}
+\fi
+
+\section{Sums over rectangles}\label{sec:support-measures}
+\ifoutline\else
+
+We next work with functions of one unrestricted array. Letting the scalar change the rows leads to the same flag operator. We now apply it to an array and then sum over all the entries of a triangle. This gives the sum over an entire square of entries. In several blocks we allow the columns of the squares to overlap.
+
+% PP Pseudo-Proofs/9_flags/13_arrays.md#9_flags/13_arrays::def::measures
+\begin{definition}\label{def:flags-arrays-measures}
+Let $H,Z$ be $E$-spaces with $\dim Z=R$. Identify $A=\Hom_E(Z,H)=H\otimes_E Z^\vee$, with the scalar acting on the rows $H$. We allow the dual row action as well. All functions here have values in $k$. We act on a function by precomposing with the inverse map on the arrays, and on a measure by moving the basis letters. Use the measures in the group algebra $k[(A,+)]$, with
+\begin{equation*}
+    [x][y]=[x+y],\qquad \langle[x],f\rangle=f(x),\qquad
+    \Delta(x)=[x]-[0].
+\end{equation*}
+Thus a translated difference $[y]\Delta(x)$ pairs with $f$ to give $f(y+x)-f(y)$. For a translation-stable space of functions the measures vanishing on it form an ideal $\cI$, since multiplication by a letter translates the measure. For an additive subspace $L\Le A$ write $N(L)=\sum_{x\in L}[x]$.
+\end{definition}
+
+% PP Pseudo-Proofs/9_flags/13_arrays.md#9_flags/13_arrays::lem::rectangle
+\begin{lemma}\label{lem:flags-arrays-rectangle}
+Suppose a translation- and scalar-stable space of $k$-valued functions on $A$ has type $(r,d)$ on the row scalar. Let $s\Ge r+2$. Choose $d+1$ independent row subspaces $H_i$ of dimension $s$ forming a direct sum, and any $s$-spaces $V_i\Le Z^\vee$. Then
+\begin{equation*}
+    \prod_i N(H_i\otimes_E V_i)\in\cI.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The quotient of measures by $\cI$ is the dual function module, of the same type by Lemma~\ref{lem:flags-type-type-rules}. Pair the $H_i$ with their coordinate duals in a basis extending their direct sum. Use the product of the operators \eqref{eq:flag-sum} on these blocks. It kills the quotient by Lemma~\ref{lem:flags-arrays-idempotent}. In the dual row case parametrize the scalar by the matrices $h=g^{-\mathsf T}$ acting on the rows. This exchanges the signs throughout the type test. Form $XW$ with the upper triangular group in $h$ to keep the same lower triangle in the actual row coordinates.
+
+On each block take bases $e_1,\ldots,e_s$ of the rows and $a_1,\ldots,a_s$ of its column space. Apply the block operator to the letter at $\sum_j e_j\otimes a_j$. Convolve the result with the norm of the entries at $(i,j)$ with $i\Ge j$. On all blocks together the input is the letter at the sum of the indicated arrays. The product of operators acts separately on these summands, and convolution by the norms preserves $\cI$.
+
+Convolution with the lower-triangular norm sums the full fiber of the projection to the strictly upper entries. In one block, at a fixed diagonal scaling and permutation, this projection is affine in the free upper unitriangular coordinates. For the identity permutation it is bijective, so the convolution gives the full rectangle once. Otherwise some column $j$ goes to a row $\sigma(j)<j$.
+
+Its projected entries have at most $\sigma(j)-1$ free coordinates, fewer than $j-1$. The map has the same number of input and output coordinates, so the projection has deficient rank and all nonempty fibers have size divisible by $p$. These terms vanish. The normalization by $|T|$ cancels the number of diagonal scalings. This proves the stated product identity in the quotient.
+\end{proof}
+
+For example in a two by two square we have just one strictly upper entry. For the identity permutation this entry runs over $E$ at fixed diagonal scaling. Using the signed interchange instead puts the first diagonal entry up to sign there, independently of the free upper entry of the triangular matrix. After convolution with the lower triangle each of the latter contributions occurs $q$ times, giving zero in $k$.
+
+For a subspace of columns we have obtained a rectangle sum involving every entry. We need to force this sum by taking differences, each in one column direction. We use the identity of \citet[Appendix~R.6]{HJSub26} with an extra translation $z\otimes b$. This gives a choice of rows even after all the column directions have been assigned. The number of rows needed for this choice is independent of $R$.
+
+% PP Pseudo-Proofs/9_flags/13_arrays.md#9_flags/13_arrays::lem::norm
+\begin{lemma}\label{lem:flags-arrays-norm}
+For a nonzero column space $V'\Le Z^\vee$ let $I_\ell$ be the ideal generated by $\Delta(w\otimes a)$ for $w\in H$ and a fixed nonzero $a$ on the line $\ell\Le V'$. It is independent of that choice of $a$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item The product $\prod_{0\ne a\in V'} I_{Ea}$ lies in the ideal generated by the row sums $\sum_{b\in V'}[w\otimes b]$.
+\item If $\dim_E V'=s$, the product $\prod_{\ell\in\mathbb P_E(V')} I_\ell^{s(q-1)}$ lies in the ideal generated by $N(H'\otimes_E V')$ for $s$-spaces $H'\Le H$. For a specified product of generators the subspaces $H'$ may be taken in the span of its row vectors.
+\item Alternatively, for $P\Le H$ with $\codim_H P\Ge s-1+q^s$, the generating norms in part 2 can be required to have $H'\cap P=0$, dropping the row span requirement.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A single sum.} Move nonzero scalings of $a$ into $w$. For any $w_a$ and $z\in H$ consider
+\begin{equation}\label{eq:shifted-row}
+    \sum_{b\in V'}[z\otimes b]\prod_{0\ne a\in V'}\bigl([w_a\otimes b]-[w_a\otimes a]\bigr).
+\end{equation}
+At every $b\ne0$ the factor indexed by $a=b$ vanishes. The value at $b=0$ is the product of $\Delta(w_a\otimes a)$ up to sign. On the other hand, for $J\subseteq V'\setminus\{0\}$ take the first summand for $a\in J$ and the second summand elsewhere. Summing over $b$ gives, up to sign,
+\begin{equation*}
+   \Bigl[\sum_{a\notin J,\ a\ne0}w_a\otimes a\Bigr]
+     \sum_{b\in V'} [w\otimes b],\qquad w=z+\sum_{a\in J}w_a.
+\end{equation*}
+For $w=0$ the sum is counted with multiplicity and is zero.
+
+\textup{(2)}\enspace \emph{Several sums.} Take $z=0$ in part 1. Partition the factors into $s$ copies of the product of part 1 by giving each line its $q-1$ nonzero representatives in each copy. A product of the resulting $s$ row sums is zero for linearly dependent rows, since the map from $(V')^s$ to the array space has nontrivial kernel and the fibers have size divisible by $p$. Otherwise it is exactly the rectangle norm in the assertion.
+
+\textup{(3)}\enspace \emph{Avoiding a row space.} Use \eqref{eq:shifted-row} one copy at a time. In each term enlarge $P$ to $P_*$ by adjoining the rows of the sums already obtained. Before the next choice, at most $s-1$ rows have been adjoined. Choose $z$ outside the space
+\begin{equation*}
+    P_*+\langle w_a:0\ne a\in V'\rangle_E.
+\end{equation*}
+Indeed $H/P_*$ has dimension at least $q^s$, and there are only $q^s-1$ vectors $w_a$. Every row $w=z+\sum_{a\in J}w_a$ in this expansion therefore lies outside $P_*$. The final $s$ rows are independent modulo $P$, giving the required rectangle. The vector $z$ does not change the product at $b=0$.
+\end{proof}
+\fi
+
+\section{Unrestricted columns and a polynomial}\label{sec:support-presentation}
+\ifoutline\else
+
+We apply the array cover of Chapter~\ref{ch:arrays} only to the columns. Its conclusion supplies many hits at each subspace. To obtain rectangles we must direct these hits toward whole sets of lines. Once this is done we choose the rows by Lemma~\ref{lem:flags-arrays-norm}.
+
+% PP Pseudo-Proofs/9_flags/13_arrays.md#9_flags/13_arrays::thm::presentation
+\begin{proposition}\label{thm:flags-arrays-presentation}
+Suppose a space of $k$-valued functions on $A$ is stable under translations and scalar row changes and has type $(r,d)$ for that scalar. Set $s=r+2$. If
+\begin{equation*}
+    \dim_E H\Ge (d+1)s-1+q^s,
+\end{equation*}
+each of its functions is a sum of terms
+\begin{equation*}
+    f_U(x|_U)\,P_U(x),\qquad \dim_E U\Le r+1,
+\end{equation*}
+where $U\Le Z$, $f_U$ is arbitrary and the total degree of $P_U$ in the underlying $k$-coordinates is at most $K_r(1+R+d)$. Repetitions of the same $U$ are allowed.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A family of column spaces.} When $R<s$ use $U=Z$. Otherwise choose a list of $T_0$ column $s$-spaces such that every codimension-$s$ subspace of $Z^\vee$ is complementary to some list member. We may take $T_0\Le C2^s(1+Rs\log_2(2q))$. A uniform $s$-space has probability at least $\prod_{j=1}^s(1-q^{-j})\Ge2^{-s}$ of being complementary to a fixed target. Indeed one may draw $s$ independent uniform vectors, require independent images modulo the target, and then condition on their own independence. The chance of missing some target in $T_0$ independent trials is at most $q^{Rs}\exp(-2^{-s}T_0)$, below one for a permitted $T_0$.
+
+For one listed space ask for $s(q-1)$ actual designated factors on each of its lines, giving capacity $c=s(q^s-1)$. Set the demand $a_0=(T_0+d+1)c$. In the row coordinates of a basis of $H$, use $I_U$ for the ideal of the restriction to $U\Le Z$ as in Definition~\ref{def:flags-covering-differences}. This is distinct from the line ideal indexed by $\ell\Le Z^\vee$ in Lemma~\ref{lem:flags-arrays-norm}.
+Apply Lemma~\ref{lem:flags-covering-cover} through rank $s-1$ with demand $a_0$. We obtain a threshold $D$ at most $K_r(1+R+d)$ after increasing the absolute constant. Indeed the estimate there is $(Cq)^{Cs}(1+R+a_0)$, and substituting the values of $a_0,c,T_0$ still gives the required linear dependence on $1+R+d$. We will show
+\begin{equation}\label{eq:array-annihilator}
+    \bigcap_{\dim_E U\Le s-1} I_U^D\ \subseteq\ \cI.
+\end{equation}
+
+\textup{(2)}\enspace \emph{Filling the requests.} Consider one product supplied by that cover. Keep a list for each chosen column space, with one request per required occurrence on each of its lines. Once such a set of requests is filled, keep the corresponding factors apart and begin a fresh set there. Pick a deficient line in each current set. Their span has codimension less than $s$, since otherwise it extends to a codimension-$s$ space complementary to one of the listed spaces despite containing its chosen line.
+
+Write $L'$ for this span in $Z^\vee$. Its annihilator $U$ in $Z$ has rank at most $s-1$. While fewer than $a_0$ factors have been used, some unused original designation hits $U$. Its column belongs to $U^\perp=L'$. Express that column as an $E$-linear combination of the deficient lines and telescope. In each term a new occurrence can be assigned to one request, moving any nonzero scalar into its row. The choice of the deficient lines can be made separately in each resulting term at the next step. Earlier assignments are unchanged. The same row may occur many times.
+
+After at most $a_0$ steps at least $d+1$ sets are complete since unfinished sets use at most $T_0 c$ factors.
+
+\textup{(3)}\enspace \emph{Independent rectangles.} Use $d+1$ complete sets in turn. In each term put $P$ equal to the span of the row spaces of the rectangle norms already obtained. Since $\dim_E P\Le ds$, the row dimension assumption gives $\codim_H P\Ge s-1+q^s$. By part 3 of Lemma~\ref{lem:flags-arrays-norm} the next set is a sum of multiples of rectangle norms with row space disjoint from $P$.
+
+This gives $d+1$ row spaces forming a direct sum, so Lemma~\ref{lem:flags-arrays-rectangle} puts the product, including the remaining multipliers, in $\cI$. This proves \eqref{eq:array-annihilator}.
+
+\textup{(4)}\enspace \emph{Taking annihilators.} The orthogonal space to a finite intersection of subspaces is the sum of their orthogonal spaces by vector-space duality. For fixed $U$ split $Z$ into $U$ and a complement. Then $I_U$ is the augmentation ideal in the complementary array variables extended by the full group algebra of the restricted entries. Indeed it is the kernel of the joint restriction homomorphism, as the separate row kernels generate that kernel by the tensor product description.
+
+On one $k$-coordinate the functions $\binom{x}{j}$ for $0\Le j<p$ are polynomials of degree $j$ dual to the basis $\Delta(1)^j$. Applying a difference lowers the binomial index by one, and evaluating at zero gives the asserted duality. Tensoring across the complementary coordinates shows that $(I_U^D)^\perp$ consists of sums of arbitrary functions on the restricted entries times polynomials of total degree below $D$ on the remaining coordinates. Linear coordinate changes preserve the degree bound. Taking the sum over the marks proves the assertion.
+\end{proof}
+
+For clarity, the unrestricted part of a term uses arbitrary linear combinations of the original columns. There is no assertion that those columns belong to a prescribed basis of $Z$. In each term of the proof we can take the polynomial to be a function of a complementary array. The list, the expansions and the separate choices of translations in the proof give a span assertion. The comparison algorithm will need none of these as data.
+\fi
+
+\section{Stars and homogeneous equations}\label{sec:flags-rows}
+\ifoutline\else
+
+At one step of a comparison in \citet[Appendix~S.2--3]{HJSub26}, some readings are prescribed and the next ones have abelian differences. A \emph{star} is a restricted instance obtained by choosing a paired frame. We want witnesses on all small stars to force a witness on the entire instance. When exact current values are prescribed, the next induction step can supply this implication by restriction. With only residues prescribed the stars can make incompatible choices of representatives.
+
+The rows below are additive equations on the current values. We use them twice. First, locality in problems of smaller moving count gives row generators, each fixed by a single large subgroup. Second, a common choice of representatives is reduced to checking relations among rows. Both arguments keep the original witness problem on each star, even on restricting the group used to prove the bounds to a subgroup.
+
+Throughout, $E=\F_q$, $q=p^f$, and $k=\F_p$. We pair a finite abelian group $M$ with its additive character group $M^*=\Hom(M,\mathbb Q/\Z)$ by evaluation. Thus a row $(d_y)_y$ takes the value $\sum_y d_y(t_y)$ at a tuple $(t_y)_y$.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::lem::characters
+\begin{lemma}\label{lem:flags-rows-characters}
+For finite abelian groups character duality is exact, the bidual map is an isomorphism, and the annihilator of a finite intersection of subgroups is the sum of their annihilators. Coordinate restriction is dual to extension by zero.
+\end{lemma}
+
+\begin{proof}
+As in the proof of Lemma~\ref{lem:flags-type-type-rules}, to extend a character of $B\Le M$ over one additional element $t$ let $h$ be the order of $t+B$. Choose a value whose $h$-fold multiple is the value at $ht$. It gives a well-defined extension, and repetition proves exactness. A nonzero element is detected on its cyclic group and hence in $M$.
+
+Cyclic groups have equally large duals, so exactness and induction by cyclic factors give $|M^*|=|M|$. The evaluation map is therefore an isomorphism. Taking annihilators twice recovers the original subgroup by exactness and separation. The intersection formula now follows by dualizing the annihilator formula for a sum. The coordinate assertion follows by evaluation.
+\end{proof}
+
+We describe a step of a comparison in which earlier values have already been prescribed. An earlier prescription can ask that all these values be the identity in their respective groups. This is called the homogeneous earlier prescription. At the current positions it is the \emph{differences} that form abelian groups. Thus with earlier values fixed we can work in an affine set for a finite abelian group, using a common choice of origin to add a difference to a value. We use the term exposure for the choice of which readings are current.
+
+Recall from Definition~\ref{def:chart-thin-thin} that a thin abelian coefficient has an arbitrary static $p$-group summand and copies of the two additive signed modules. For a point orbit we take the grades of Definition~\ref{def:chart-orbits-grades}. We call the range in which the scalar estimates used on the given support apply the stable range. In particular we leave at least $15$ axes whenever applying the thin module and point orbit results of Chapters~\ref{ch:frames} and~\ref{ch:extensions}.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::def::exposure
+\begin{definition}\label{def:flags-rows-exposure}
+A source here is a finite witness problem with its inherited restrictions. Its readings are divided into earlier, current and later ones. All three sorts are retained in the witness tests. Only the following properties of the source and its stars are used. The group used for transport may differ from the group supplying witnesses.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item \emph{Operating action.} A finite perfect group $G$, called the operating group, maps by $\pi$ onto $\SL_E(V)$ with kernel $P$ a $p$-group. For a full paired frame $X$ let $S_X$ be the scalar supported on its paired complement. Write $J^\infty$ for the stable derived subgroup of $J$ and put
+\begin{equation*}
+    G[X]=(\pi^{-1}S_X)^\infty,\qquad
+    L_y(X)=(G[X]\cap G_y)^\infty,
+\end{equation*}
+where $G_y$ is the stabilizer of $y$ in the finite $G$-set $Y$ of current positions. At each $y$ there is a transported finite abelian $p$-group $V_y$ of current differences. This means that transport gives isomorphisms $V_y\to V_{gy}$ compatible with multiplication.
+\item \emph{Marks and point actions.} Each position has an equivariant signed mark $\mu_y$ admitting a full completion of paired rank at most $r$. Put $Y_X=\{y:\mu_y\Le X\}$. At every relevant completion $X$ with sufficient complementary dimension, $G_y\cap\pi^{-1}S_X$ covers $S_X$ and the action on $V_y$ of $L_y(X)$ is thin through $S_X$. Thus the kernel acts trivially there.
+
+In a characteristic central elementary series $(P_i)$ of $P$, the point grades
+\begin{equation*}
+    P_iP_y/P_{i+1}P_y,\qquad P_y=P\cap G_y
+\end{equation*}
+are thin for this same scalar, with total moving multiplicity at most $m$. This is the moving count at $y$, counting both signs together and summing over $i$. These bounds include all positions in $Y_X$ irrespective of later support restrictions. They are required for all small completions and their enlargements used within the scalar room, including further restrictions to supported blocks. Stable dimension, marks and previously required room are included in a floor $E_*$.
+\item \emph{Stars.} There is a star of the source at each full paired $X$. Its current positions are exactly $Y_X$. The full frame gives the whole source, with its original tests. A witness on a larger star restricts to a witness on each smaller one, preserving prescribed earlier readings. With those readings set to the homogeneous identities, the joint attainable tuples of current differences form a subgroup
+\begin{equation*}
+    U_X\Le\bigoplus_{y\in Y_X} V_y,\qquad
+    \operatorname{pr}_{Y_X}U_{X'}\Le U_X\quad(X\Le X').
+\end{equation*}
+These subgroups transport under $G$. With any permitted earlier prescription, the current tuples attained are empty or a single coset of $U_X$ in the current coordinates. Coordinates for a fixed prescription are compatible under restriction. They may be torsor coordinates with any common origin at each position. Neither the origins nor the prescribed values need be equivariant.
+
+The \emph{raw rows} are
+\begin{equation}\label{eq:exposure-rows}
+    D_X=U_X^\perp
+       =\Bigl\{d\in\bigoplus_{y\in Y_X}V_y^*:
+                      \sum_{y\in Y_X}d_y(t_y)=0
+                      \text{ for all } t\in U_X\Bigr\}.
+\end{equation}
+They extend by zero under inclusion of frames because differences restrict. No surjectivity of the restriction $U_{X'}\to U_X$ is assumed.
+\item \emph{Locality.} Take any finite set $I$ of independent copies with fixed indices. In each copy prescribe the earlier readings. At $y$ prescribe the current $I$-tuple modulo $A_y^\perp$ with $A_y\Le(V_y^*)^I$ a transported family of subgroups for the current operating group. All later readings remain free. Locality at rank $b$ means that witnesses on all stars of rank at most $b$ imply witnesses on the whole source for these same prescriptions. \emph{Complete locality} uses only exact current values and a single copy. Its implication applies separately to any finite number of copies.
+
+For example, $A_y=0$ places no condition at $y$, and $A_y=(V_y^*)^I$ fixes all entries there. With two copies one may take $A_y=\{(d,-d):d\in V_y^*\}$ to prescribe their difference at $y$. The copies have independent witnesses, and this last condition couples their readings.
+\end{enumerate}
+The action and thinness hypotheses are needed only in the large-ambient case of a locality implication. At an ambient dimension below its allowance, the full original star must still belong to the family.
+\end{definition}
+
+For example, suppose the coefficient at each occurrence of an unknown is $\Z/4\Z$. Prescribing its value modulo two uses the subgroup of characters generated by $t\mapsto t/2\bmod\Z$. The two possible lifts of such a value differ by $2$. Even when all the prescriptions use only the quotients, the groups $U_X$ record the simultaneous values before taking the quotients. This distinction will let us recover one lift that works at all stars.
+
+We call $L_y(X)$ the point terminal at $X$. Enlarging the frame inside the stable range always restricts this group in the following way.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::lem::point_terminal
+\begin{lemma}\label{lem:flags-rows-point-terminal}
+For $C\Le X$ full completions of the mark of $y$ in one operating group, both in the stable range,
+\begin{equation*}
+    L_y(X)=(G_y\cap\pi^{-1}S_X)^\infty
+          =(L_y(C)\cap\pi^{-1}S_X)^\infty.
+\end{equation*}
+This group covers $S_X$. If $J\Le G_y$ is perfect and $\pi(J)\Le S_X$, then $J\Le L_y(X)$ and the action of $J$ on $V_y$ is the restriction along $\pi:J\to S_X$.
+\end{lemma}
+
+\begin{proof}
+Every perfect subgroup lies in every term of the derived series of any containing group. The first equality follows by applying this fact to the right-hand stable subgroup and $G[X]$. The second follows by first inserting $L_y(C)$ by the same fact and then using the reverse inclusion of the defining groups. Surjectivity follows by taking the derived series in the scalar, which is perfect in the indicated dimensions. The remaining statements follow from the first equality and the stipulated action.
+\end{proof}
+\fi
+
+\section{Fixing the entries of one row}\label{sec:support-row-condition}
+\ifoutline\else
+
+Fixing a row under a group can involve permuting its summands. We need a generating set in which the group for a given row fixes every summand separately. Moreover, we want to specify a subgroup covering a supported scalar before we ask for the generators. The image of this subgroup must be precisely that scalar. Other subgroups, such as the point stabilizers in the original group, may have larger images.
+
+The term \emph{relative floor} below means a sufficient lower bound on the dimension we need in the specified block for this argument, independently of how many dimensions have already been removed.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::def::row_condition
+\begin{definition}\label{def:flags-rows-row-condition}
+Fix a frame $X$, and let $D$ denote the raw rows there, or more generally a transported group in $\bigoplus_{y\in Y_X}R_y$ for specified coefficient groups $R_y$. Use the following condition with paired rank $a$ and relative floor $D_0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Take \emph{any} paired block $Z$ in the complement of $X$ with $\dim Z\Ge D_0$, and \emph{any} subgroup $B\Le G$ mapping onto exactly the scalar supported on $Z$. Here and below a paired block has dimension equal to its paired rank. Use any finite \emph{fixed} set $I$ and any family $A_y\Le R_y^I$ transported by $B$.
+\item For every row in
+\begin{equation*}
+    D^I\cap\bigoplus_{y\in Y_X} A_y,
+\end{equation*}
+there is an expression as a sum of elements of this same intersection with the following property. For each term there are a full paired frame $C$ of rank at most $a$ in $Z$ and one perfect subgroup of $B$ over the full scalar supported on $Z\ominus C$, fixing individually every position and every value in that term's support. Here $\ominus$ denotes the paired complement inside the indicated block. The same assertion applies after homomorphisms at individual positions transported by $B$.
+\end{enumerate}
+The floor is relative to $Z$ even if $Z$ is much smaller than the original complement. The subgroup may depend on a term. A term can have arbitrarily many occupied positions. All its positions and their values must be fixed by the \emph{same} subgroup, at a cost measured in protected axes. A single subgroup for the entire generating set is not required.
+\end{definition}
+
+The distinction between an output constraint and an input constraint is already visible for a map $\Z/4\Z\to\Z/2\Z$. Requiring zero in the output still allows the input $2$. The condition on rows is formulated for arbitrary local subgroups so that an output constraint can always be pulled back.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::lem::derived
+\begin{lemma}\label{lem:flags-rows-derived}
+The row condition passes, with the same parameters, through finite products of groups obtained from the same $D$ with fixed copy indices, imposition of subgroup constraints at individual positions, and positionwise images. Any of these operations may be repeated and may include output support restrictions. All operations for a given request must be equivariant under its subgroup $B$. One may also retain only a $B$-invariant set of output positions while keeping the full input domain.
+\end{lemma}
+
+\begin{proof}
+Concatenate the fixed index sets when taking products. At one position let $f_y$ be the current output homomorphism on the allowed inputs $A_y$. Imposing $f_y(t)\in B_y$ replaces $A_y$ by
+\begin{equation*}
+    \{t\in A_y:f_y(t)\in B_y\}.
+\end{equation*}
+Compose successive local maps. Requiring zero on an output therefore imposes the corresponding local kernel. Forgetting an output uses the zero map with no constraint.
+
+This gives one expression of the original form followed by local maps. The fixing subgroup of an input term fixes all its surviving positions and their images by equivariance. Equations involving different positions and permutations of the copy indices are outside this argument.
+\end{proof}
+
+Once the positions are fixed, we can choose generators so that fixing all the values in any one generator costs at most one further paired axis. This follows from the thinness of the coefficients.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::lem::thin_terms
+\begin{lemma}\label{lem:flags-rows-thin-terms}
+Let a group covering $\SL_E(Z)$ fix all positions of a direct sum of thin coefficient groups and act on the coefficients through that scalar, with $\dim Z$ in the stable range. Character duals, invariant subgroups and quotients are thin. Every invariant subgroup is generated by terms whose entries are all fixed by the scalar off at most one paired axis. The group over that complement may be taken perfect.
+\end{lemma}
+
+\begin{proof}
+Character duality exchanges the additive signs by the trace pairing $\Tr_{E/k}(\ell(v))$, identifying $k$ with the subgroup of order $p$ in $\mathbb Q/\Z$. The trace form is nondegenerate by separability. The direct sum is one thin abelian coefficient since the positions are fixed. By Lemma~\ref{lem:chart-thin-fixed-terms} an invariant subgroup splits into its static and moving parts and has the asserted generators. Quotients split as well, with moving part a quotient of a semisimple module.
+
+Taking the stable derived subgroup in the preimage over the retained scalar gives a perfect lift, since that scalar is perfect.
+\end{proof}
+
+We will also have to produce generators of an image while recording the row terms \emph{and} some auxiliary unknowns used to obtain it. Choosing the auxiliary unknowns one position at a time need not preserve a fixing group. We take one orbit of each chosen solution and use thinness on this orbit span.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::lem::auxiliary
+\begin{lemma}\label{lem:flags-rows-auxiliary}
+Suppose the rows at $X$ satisfy the row condition and their coefficient groups have the thin point actions of the exposure, allowing thin subquotients of fixed copies or duals. For a block $Z$ and a subgroup $B$ as in Definition~\ref{def:flags-rows-row-condition}, consider a solution group consisting of fixed copies of these rows together with auxiliary entries at each position. All these are abelian groups.
+Impose arbitrary homogeneous subgroup conditions locally on all entries at that position. The auxiliaries are in copies of the thin point coefficients or their duals, or in transported subquotients of such copies. The stabilizer of each position in $B$ fixes the copy indices there. Use a positionwise homomorphic image of these solutions supported only at positions fixed by $B$. Assume all local operations are $B$-equivariant and that the scalar room survives the loss of $a+1$ axes.
+
+The output is generated by outputs of actual solutions in which the rows and all auxiliary entries together have one fixing subgroup as in the row condition with paired cost $a+1$. If $B$ fixes the output group pointwise, cost $a$ suffices.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Projection to rows.} At one position write the allowed subgroup as $C_y$ with coordinates $(t_y,z_y)$ for the rows and the auxiliaries. Eliminate the auxiliaries at each position by taking the image of its subgroup under the row projection. This gives necessary and sufficient conditions on the copies of the given rows, because a preimage can be chosen separately at each position. Decompose the row projection into generating terms by the row condition and lift each term, taking all entries zero off its support.
+
+The kernel of the projection is the direct sum over positions of $\{(0,z_y):(0,z_y)\in C_y\}$. Keep its single-position generators only where they can contribute to the output. Each such position is fixed by $B$.
+
+\textup{(2)}\enspace \emph{Fixing the values.} For each lifted term take its common perfect subgroup on the remaining block, or for a term of the kernel take $B^\infty$. Its orbit span lies in the solution group and uses no further positions. Indeed the action preserves the local equations and fixes each occupied position. The auxiliary values at these positions can still move.
+
+The subgroup acts on their values through the remaining scalar by Lemma~\ref{lem:flags-rows-point-terminal}. The restricted signed modules split into the new signed modules and fixed coordinates. The same thinness holds on the auxiliary groups by Lemma~\ref{lem:flags-rows-thin-terms}. Applying that lemma again to the orbit span gives solution generators fixed in all values at a cost of at most one additional paired axis. Taking outputs proves the general bound.
+
+Suppose now that $B$ fixes every output value. For the perfect subgroup $K$ just chosen and a solution $s$ in the generating set, put $W=\langle Ks\rangle$. By Lemma~\ref{lem:chart-thin-fixed-terms},
+\[
+ W=W^K\oplus [K,W].
+\]
+In particular the projection of $s$ to $W^K$ is still an actual solution. Its output agrees with that of $s$ because the output map kills every difference $kv-v$ with $v\in W$ and $k\in K$. This projection fixes all the values without using another axis. The hypothesis on copy indices matters here. A permutation of several copies of a static coefficient could introduce a nontrivial action on their sum.
+\end{proof}
+\fi
+
+\section{Relations supplied by smaller moving counts}\label{sec:support-dual-generation}
+\ifoutline\else
+
+We will use locality twice, first at smaller moving counts and later at the current one. For the former application we give its equivalent statement in terms of generators. The equality concerns all the positions simultaneously. For example, the diagonal subgroup in $\F_p\oplus\F_p$ projects onto both factors, but its annihilator contains every row $(d,-d)$. Separate tests on the two factors would miss these rows.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::lem::dual_generation
+\begin{lemma}\label{lem:flags-rows-dual-generation}
+Suppose the homogeneous locality implication at rank $b$ holds for a fixed copy set $I$ and transported subgroups $A_y$, for every prescription of the current residues. Use \eqref{eq:exposure-rows} on the full frame, writing $U$ for the entire source's homogeneous group and $D=U^\perp$. Then
+\begin{equation*}
+    D^I\cap\bigoplus_y A_y
+      =\sum_{\rk X\Le b}
+          \operatorname{ext}_{Y_X}
+             \Bigl(D_X^I\cap\bigoplus_{y\in Y_X} A_y\Bigr),
+\end{equation*}
+where $\operatorname{ext}$ appends zero entries outside the indicated positions.
+\end{lemma}
+
+\begin{proof}
+Set $H_y=A_y^\perp\Le V_y^I$. A tuple $t$ prescribes the residues $t_y+H_y$. It has a whole-source witness precisely when $t$ belongs to $U^I+\bigoplus_y H_y$. Test the residues of an arbitrary tuple in the full product of the $V_y^I$. By the locality hypothesis and restriction, the subgroup of feasible prescriptions before taking residues satisfies
+\begin{equation*}
+    U^I+\bigoplus_y H_y
+    =
+    \bigcap_{\rk X\Le b}
+         \operatorname{pr}_{Y_X}^{-1}
+           \bigl(U_X^I+\bigoplus_{y\in Y_X} H_y\bigr).
+\end{equation*}
+Take annihilators using Lemma~\ref{lem:flags-rows-characters}. The projection on each set $Y_X$ is surjective on the ambient product. Thus annihilating a preimage gives precisely the zero extensions of the annihilator on $Y_X$. Annihilating the sum with the subgroups $H_y$ imposes membership at each $y$ in $H_y^\perp=A_y$.
+\end{proof}
+
+To use this identity on a given star, we will change the operating group and take further stars. We make explicit which parts of the instance may change. In particular, restricting the group that transports witnesses does not reduce the set of allowed witnesses at the current star.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::def::inheritance
+\begin{definition}\label{def:flags-rows-inheritance}
+Use a family of exposures at the same step with the following closure on the admitted range of ranks.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item For a star $X$, a block $Z$ and a subgroup $B$ as in the row condition, keep the whole source of the star. In particular all $Y_X$, the transported differences and the group $U_X$ stay unchanged at this point. Take any inclusion-minimal subgroup of $B$ covering the supported scalar.
+With this subgroup acting on the retained source, allow a new exposure over $Z$. In passing to the new stars keep the old restrictions frozen and use the actual marks and relative point grades of the new action. Project any old signed lists that remain required to the new block. All the data of an exposure must be supplied on this inherited source.
+\item This operation is available also at the next restriction, retaining all old frames. After the initial choice of $Z$ it suffices to allow the \emph{entire} complement of each newly protected frame inside the current block. This last simplification concerns successive restrictions of one fixed row request. A separate application of the locality theorem at smaller count makes new row requests and can again use arbitrary supported blocks.
+
+The relative room for inheritance, including any dimension needed for the admitted stars and stable scalar facts, is covered by $E_*$ and the locality floors in use. We allow a fixed positive fractional margin by increasing the absolute room constant.
+\end{enumerate}
+The definition concerns sources, groups, equivariant local data and their restrictions. It imposes no witness extension from a star.
+\end{definition}
+
+For a single row request we choose the first block $Z$ freely in the complement. Thereafter, as each additional star is selected in the current block, we keep its full paired frame. Its two lists have already been paired there. In the estimate of \citet[Appendix~S.2]{HJSub26} the two lists can be counted separately. Here we need only the paired rank of each new frame.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::thm::hereditary
+\begin{proposition}\label{thm:flags-rows-hereditary}
+Use a family with the stated inheritance. At a given exposure let $u$ bound the maximum moving count. For each $0\Le w<u$ assume locality for the homogeneous earlier prescription at rank $b_w$ and supported ambient floor $L_w$ on all inherited exposures of moving count at most $w$, including all allowed copies and residues. At each such use of locality the admitted range in the inherited block includes all ranks through $b_w$. On every admitted star the raw rows then satisfy the row condition with
+\begin{equation}\label{eq:exposure-cost}
+    a_u=1+\sum_{0\Le w<u} b_w,\qquad
+    D_u=C\Bigl(E_*+1+a_u+\max_{0\Le w<u}L_w\Bigr),
+\end{equation}
+where an empty maximum is zero. The constant $C$ depends only on the chosen fixed room margin.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A common decrease.} Fix $X,Z,B$, the copy set $I$ and the local subgroups $A_y$ of Definition~\ref{def:flags-rows-row-condition}. In the original group retain for comparison the full preimage of the supported scalar on $Z$, with its original kernel $P$. Each point in $Y_X$ has a stabilizer covering that scalar there, by restriction of the point terminal over $X$. This need not hold inside $B$. Choose a single minimal lift $M\Le B$ covering the scalar. It is perfect, since $M^\infty$ still covers the same perfect scalar.
+
+When going to the supported scalar on $Z$ a moving simple becomes the sum of one moving simple and a static part. Thus $u$ still bounds the moving counts before we take $M$.
+Lemma~\ref{lem:chart-orbits-strict-drop} applies on the relative point grades of the original preimage, including positions that may disappear after a local map. On the new supports covered by the point stabilizers in $M$, every positive count drops by at least one. A position of count zero is fixed by $M$.
+Hence if $u>0$ the new maximum is $w<u$, with $w=0$ allowed. Empty sets of positions require only the zero row. In both cases the inherited \emph{whole} difference group is still $U_X$. This equality is needed when dualizing locality on the new stars. Replacing the witnesses by witnesses in $M$ could change the group being dualized.
+
+\textup{(2)}\enspace \emph{Decomposition at a positive count.} The local subgroups are transported also under $M$. For $u>0$ apply the locality hypothesis at $w$ to this inherited source with homogeneous earlier readings. By Lemma~\ref{lem:flags-rows-dual-generation}, the constrained group on $D_X^I$ is a sum of the constrained groups of its finer stars extended by zero. This is an assertion on the entire prescribed tuple. The original group need never provide independent witnesses for separate positions.
+
+For each summand keep its actual frame $X'$ in the current block $Z$. It is a full paired frame there, of paired rank at most $b_w$, by the star definition in the inherited exposure over $Z$. All projected requirements on the retained positions have already been tested in this frame. The next block is $Z\ominus X'$, so exactly $\rk X'$ axes are lost.
+
+Use the preimage of the remaining complementary scalar in $M$ as the next operating subgroup for the row request. This subgroup fixes the new frame and preserves all the earlier ones. The new local subgroups are its restrictions of the original ones. Inheritance gives the same procedure at the new star.
+
+\textup{(3)}\enspace \emph{The last step and room.} Along any branch the counts at which locality is invoked are strictly decreasing. The sum of paired ranks used is at most $\sum_{w<u} b_w$ by additivity of paired rank in these successive orthogonal complements. After the first chosen block all subsequent comparisons use its whole remaining complement. Hence $D_u$ in \eqref{eq:exposure-cost} leaves all required $L_w$, the room $E_*$ and the stipulated fixed margin even at the last step. Different summands use different branches.
+
+At zero count, including when $u=0$ to begin with, the minimal lift fixes every remaining position. It is perfect and lies in each relevant point terminal by Lemma~\ref{lem:flags-rows-point-terminal}. Thus it acts on all the coefficients through one scalar, with thin restrictions. Apply Lemma~\ref{lem:flags-rows-thin-terms} to the invariant subgroup of all constrained row copies. It costs at most one more axis per final term. After the zero extensions, its fixing subgroup is still contained in the original $B$ and fixes the whole term. The image assertion follows from Lemma~\ref{lem:flags-rows-derived}. No positive-count branch used locality at $u$.
+\end{proof}
+
+For instance, with $u=2$ a summand obtained using count one can require a further decomposition at count zero. If its two successive frames have ranks $b_1$ and $b_0$, they lie one in the complement of the other, so we allow the final term $b_1+b_0$ protected axes before the last application of thinness. Another summand may pass directly to count zero. Its protected axes are counted separately. We never take the joint stabilizer for these two summands.
+\fi
+
+\section{A common representative of prescribed residues}\label{sec:support-residual}
+\ifoutline\else
+
+We return to arbitrary earlier values. Suppose we are given a coset of allowed current values at each position, and have witnesses using these cosets on the small stars. To recover a simultaneous choice of exact current values, choose any representative at each position and use the difference from that representative as the unknown. We call the restrictions of the homogeneous rows to the new unknown groups the residual rows.
+
+% PP Pseudo-Proofs/9_flags/14_rows.md#9_flags/14_rows::lem::residual
+\begin{lemma}\label{lem:flags-rows-residual}
+Fix the prescriptions at an exposure, with copies $I$ and $H_y=A_y^\perp$. Choose a representative of the prescribed translate in each $V_y^I$ using the common coordinates. Set
+\begin{equation}\label{eq:exposure-residual}
+    R_y=H_y^*,\qquad H_X=\bigoplus_{y\in Y_X}H_y,\qquad
+    D_X^{\mathrm{res}}=\operatorname{res}_{H_X}(D_X^I)\Le H_X^*.
+\end{equation}
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item At every star with witnesses for the prescriptions there is a unique character on $D_X^{\mathrm{res}}$ such that an unknown in $H_X$ added to the chosen references is attainable precisely when it gives that character by evaluation. These characters agree under extension by zero between comparable stars with witnesses.
+\item The homogeneous groups $D_X^{\mathrm{res}}$ are transported and extend by zero. The $R_y$ have the thin point action, and the row condition on the raw rows passes to these groups.
+\item Suppose all stars through rank $b$ have witnesses and every relation among the zero extensions of their residual rows is annihilated by the specified characters. Then there is a single exact current prescription satisfying the residues, attainable on all those stars. Under complete locality at $b$, full witnesses exist for the original prescriptions.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Character.} Let $t^0$ be the chosen reference tuple. If $t^0|_{Y_X}+h_X$ is attained with $h_X\in H_X$, then the feasible corrections to $t^0|_{Y_X}$ are
+\begin{equation*}
+    h_X+(U_X^I\cap H_X).
+\end{equation*}
+The annihilator of the difference group in $H_X^*$ is exactly the group $D_X^{\mathrm{res}}$ of \eqref{eq:exposure-residual}. Indeed a character trivial on the intersection extends to $U_X^I+H_X$ by zero on $U_X^I$, then to the whole ambient group by Lemma~\ref{lem:flags-rows-characters}. Conversely any such restriction vanishes on the intersection. Thus the specified character is $\chi_X(d)=d(h_X)$. It is independent of the attained $h_X$ chosen here, and biduality characterizes the whole coset by
+\begin{equation*}
+    d(h)=\chi_X(d)\qquad(d\in D_X^{\mathrm{res}}).
+\end{equation*}
+Restricting a witness from the larger star proves compatibility.
+
+\textup{(2)}\enspace \emph{Transport.} The restrictions to the $H_y$ are transported positionwise maps and commute with zero extensions. Apply Lemma~\ref{lem:flags-rows-derived} to them and Lemma~\ref{lem:flags-rows-thin-terms} to the coefficient actions. This uses only equivariance of the subgroups, without imposing equivariance of the prescriptions.
+
+\textup{(3)}\enspace \emph{Exact values.} Summing the character values defines a character on the sum of the extended residual rows by the relation hypothesis. Extend it to $\bigoplus_y R_y$ by Lemma~\ref{lem:flags-rows-characters}. By biduality it is evaluation at one tuple in $\bigoplus_y H_y$. Adding that tuple to the references works on every indicated star by part 1. Apply complete locality separately in each copy.
+\end{proof}
+
+In the three equations at the start of the chapter let the unknowns be unrestricted and choose zero references. Identify an element of $\F_2$ with its half in $\mathbb Q/\Z$. Each pair contributes one nonzero row and the specified character takes value $1/2$ on it. The three rows add to zero but the three values add to $1/2$. This is precisely the obstruction in part~\textup{(3)}. In the witness problem we must show that every relation is generated by ones that can be tested inside slightly larger stars. For that we will need to move a row away from additional signed coordinates.
+\fi

@@ -1,0 +1,352 @@
+\IndexHeading{Index of notation}{idx:notation}
+The symbols are grouped by the comparison or proof in which they occur. A page number leads to the definition or to the statement or formula using that convention. In particular $k$ denotes a numerical scale in the algorithm and can denote the prime field in a calculation on modules.
+
+\begin{NotationList}
+\IndexBlock{The graphs and the scale of the comparison}
+\Notation{V(G),E(G)}{Vertex set and edge set of a graph}{eq:adjacency}
+\Notation{\Aut(G)}{Group of all vertex permutations preserving adjacency}{sec:result}
+\Notation{n,K}{Larger graph order and $\lceil\log(2n+2)\rceil$}{thm:main}
+\Notation{T(n)}{Worst-case number of bit operations}{eq:main}
+\Notation{x,k}{Common power of two controlling the saving and logarithmic scale of a comparison}{def:basics-model-scale}
+\Notation{\mathfrak C(k;A,C)}{Groups with given faithful action of degree at most $2^{Ak}$ and order at most $2^{Ck^2}$}{def:basics-model-compact}
+\Notation{\eta,\delta}{Exponents in the alternating degree bounds at the working and original scales}{def:basics-model-cuts}
+\Notation{\rho,\gamma,\alpha}{Parameters of the order bounds for vertical kernels, fine groups and paths}{tab:cuts}
+\Notation{D_{\mathrm{cut}},C_{\mathrm{test}}}{Coefficients in the four order tests}{tab:cuts}
+\IndexBlock{Actions and stabilizers}
+\Notation{U/N}{Permutation section with cover $U$ and denominator $N$}{def:basics-model-cover}
+\Notation{\tau G,\cT(X,Y)}{Allowed coset and the subset transporting $X$ to $Y$}{def:basics-model-transport}
+\Notation{G_X,G_Y}{Source and target stabilizers}{eq:two-sides}
+\Notation{[g,h]}{Commutator $ghg^{-1}h^{-1}$}{def:basics-model-sections}
+\Notation{G^{[i]},G^\infty}{Derived series and its stable member}{def:basics-model-sections}
+\Notation{O_p(G),\mu(S)}{Largest normal $p$-subgroup and least proper index of a nonabelian simple group}{def:basics-model-sections}
+\Notation{\Phi(H)}{Frattini subgroup}{lem:basics-groups-minimal}
+\Notation{a\sim b}{Equality of the kernel orbits of two tuples}{eq:class-test}
+\IndexBlock{Natural groups and their frames}
+\Notation{Q,p,f,d}{Matrix field order, characteristic, degree over its prime field and natural space dimension}{def:basics-classical-models}
+\Notation{C,V}{Natural perfect group and its space}{def:basics-classical-models}
+\Notation{\Inn(T),\Out(T)}{Inner and outer automorphism groups of $T$}{lem:basics-classical-outer}
+\Notation{s_i,d_i(a)}{Exchange of partners and reciprocal scaling in a hyperbolic pair}{lem:basics-classical-parity}
+\Notation{c_g}{Cocycle measuring change of a quadratic refinement in characteristic two}{eq:quadratic-cocycle}
+\Notation{U,W}{Named subspace of a frame and complementary space for the supported action}{def:basics-classical-frame}
+\Notation{\widetilde S_i}{Universal perfect central cover of $S_i$}{def:basics-cycles-lifts}
+\Notation{m_i,\ell,a_i}{Available axes, cycle length and number of disjoint cycles in factor $i$}{def:basics-cycles-cycles}
+\IndexBlock{Primitive groups, slots and rows}
+\Notation{D,M,R}{Bounds by permutation degree, order or matrix dimension for nonabelian composition factors}{def:basics-primitive-mixed}
+\Notation{h}{Mixed width for these three bounds}{eq:mixed-width}
+\Notation{a(G)}{Largest degree of an alternating simple section, with value zero if none exists}{def:basics-primitive-mixed}
+\Notation{\sigma_\omega(J,z)}{Largest total weight of quotient steps visible at $z$}{def:basics-primitive-budget}
+\Notation{p_0,b_0}{Structural projection and row action}{def:basics-mixed-rectangle}
+\Notation{\cB_0}{Blocks of rows permuted freely within blocks at structural identity}{eq:row-kernel}
+\Notation{C,\Gamma,q}{Active slots, letters of the alternating action and number of letters}{def:basics-mixed-test}
+\Notation{F_X,F_Y}{Subgroups of the stabilizers obtained from the tests on sets of letters}{lem:basics-mixed-certificates}
+\Notation{b_i,c_i}{Branching ratio and cap on alternating degree at one partition interval}{def:basics-mixed-hierarchy}
+\Notation{W,\Psi}{Weight of a comparison and its exponential parameter}{eq:width-tree}
+\IndexBlock{Linear images, residuals and coset labels}
+\Notation{\F_p[\Omega]}{Permutation module on the original letters}{lem:basics-linear-witness}
+\Notation{\theta,S_i}{Threshold coefficient and simple central quotients of the components}{def:basics-linear-component}
+\Notation{l,Y'}{Chosen line and span of its orbit under the restricted group}{lem:basics-linear-span}
+\Notation{H,K,T_i}{Numerator, joint kernel and simple factors of the product tested on triples}{def:basics-triples-factor}
+\Notation{B_i}{Kernel of projection to the $i$th factor in the triple test}{thm:basics-triples-visibility}
+\Notation{R,R_p}{Residual for the permitted quotients and its perfect subgroups by characteristic}{thm:basics-residual-residual}
+\Notation{P_p,T_p}{Normal $p$-core of $R_p$ and corresponding central cover}{thm:basics-residual-residual}
+\Notation{(i,xL_i)}{Label of type $i$ given by a left coset}{def:basics-implicit-data}
+\Notation{S,K}{Chief layer and its subgroup from the chosen label stabilizer}{def:basics-implicit-refinement}
+\IndexBlock{Alternating sections on the original domain}
+\Notation{N,K_g}{Padded order $4n$ and its logarithmic size}{def:alternating-ports-scale}
+\Notation{a,Q,B}{Padding coefficient, minimum degree for this reduction and factor of decrease}{eq:axes-scale}
+\Notation{r,h,m,t}{Packing parameters, pack length for testing uniformity and tuple length}{eq:axes-lengths}
+\Notation{W_*,C_{\mathrm{out}}}{Length allowance in the outer reduction and coefficient in the lower bound on $\log K$}{eq:axes-window}
+\Notation{\operatorname{cap}(G)}{Bound measured by the alternating sections of the supplied group}{def:alternating-ports-literal}
+\Notation{X}{Active set determining the maps of a literal presentation}{def:alternating-ports-instance}
+\Notation{c(u,y)}{Value at output vertex $y$ for address $u$}{def:alternating-encodings-outputs}
+\Notation{A_i,\lambda}{Alphabet of axis $i$ and action on the union of the alphabets}{def:alternating-axes-axes}
+\Notation{e_i(g),\pi:G\to C}{Sign in the chosen charts and action on oriented axes}{def:alternating-axes-axes}
+\IndexBlock{Disjoint tests on one axis}
+\Notation{D,\kappa}{An unordered test and its cardinality}{def:alternating-tests-pack}
+\Notation{H_D,K_D}{History stabilizer acting evenly on $D$, and its kernel on $D$}{def:alternating-tests-pack}
+\Notation{\theta_D,V(D)}{Restriction to the test and the next slice of visible addresses}{def:alternating-tests-visible}
+\Notation{J_D}{Subgroup of $H_D$ fixing every uninspected address}{lem:alternating-tests-positions}
+\Notation{E_j}{Points whose stabilizer misses part of the $j$th quotient}{lem:alternating-packing-index}
+\Notation{P_I,H_I,K_I}{Groups permuting the tests in $I$, fixing each test, and fixing all their letters}{def:alternating-packing-joint}
+\IndexBlock{Graphs on neighborhoods and profiles of columns}
+\Notation{Y_z}{Immediate out-neighbors with their colored graph}{def:alternating-neighborhoods-data}
+\Notation{b,b'}{Degree parameters for the graph comparisons}{def:alternating-neighborhoods-degrees}
+\Notation{\cC,A_i(c),Z_i(c)}{Column domain, membership bit and centered bit}{def:alternating-scalar-columns}
+\Notation{\ell,\tau,J}{Block length, fourth moment threshold and bound on completions}{def:alternating-scalar-thresholds}
+\Notation{\cH}{Heavy quartets with four distinct entries}{def:alternating-scalar-thresholds}
+\Notation{w_R(i),P_R(T,c)}{Row weight and profile sum for a block of columns}{def:alternating-decoding-profile}
+\Notation{d_z(i,j),M_0}{Completion count at the anchor and its sum over pairs}{def:alternating-anchor-raw}
+\IndexBlock{Probability measures on triples and sites}
+\Notation{\mu,T}{Point probability and symmetric triple measure}{def:alternating-smoothing-law}
+\Notation{Q(i,j),r_i(j)}{Pair transition and density of its row}{def:alternating-smoothing-move}
+\Notation{L_*,D}{Bound on positive completions per pair and base in the growth test}{def:alternating-partitions-weights}
+\Notation{P_j(A)}{Partition at level $j$ for a list $A$ of marks}{def:alternating-partitions-hierarchy}
+\Notation{[x],p(X),T_A}{Site containing $x$, mass of site $X$ and projected triple measure}{def:alternating-partitions-transition}
+\Notation{K(X,Y;Z)}{Transition probability to $Z$ for inputs $X,Y$}{def:alternating-partitions-transition}
+\Notation{c_j(A)}{Entropy allowance for passing to the next level}{def:alternating-exchange-budget}
+\Notation{D_J(d)}{Prediction of the subtotal for positions in $J$ given the data $d$}{def:alternating-patterns-pattern}
+\Notation{p_R,S_R,H_J}{Reference law for a decorated input, its support and the pair of predictions for $J$}{def:alternating-decoration-labels}
+\Notation{F_R}{Partial product for a shared position with value $R$}{def:alternating-decoration-product}
+\Notation{G,E}{Kept letters and the abelian group into which they inject}{thm:alternating-completion-table}
+\IndexBlock{Growth on the alphabet}
+\Notation{V_0,L_0}{Domain of the raw relation and support of the point measure}{def:alternating-growth-input}
+\Notation{D_0,W}{Growth base and bound on the number of units selected at one step}{def:alternating-growth-input}
+\Notation{U,a_C,m_1}{Closed set, mass of unit $C$ and mass of $U$}{def:alternating-growth-units}
+\Notation{C_{\mathrm{loc}}}{Local cap bound for an enlargement}{def:alternating-closure-expansion}
+\Notation{U_s,X_s}{Copy of the old set at site $s$ and the exterior part of the site}{def:alternating-host-copies}
+\IndexBlock{Actions on records and paths}
+\Notation{E,K,G}{Original group, kernel and image in the two coordinates}{def:interfaces-model-entry}
+\Notation{H}{Height of the forest of original positions}{def:interfaces-model-roles}
+\Notation{\Gamma,\Gamma^\circ}{Actual group and literal envelope}{def:interfaces-model-system}
+\Notation{h,\Lambda,\nu}{Shared projection, its target and the projection to the top}{def:interfaces-model-system}
+\Notation{V,T}{Kernels of the top projection in the actual group and the envelope}{def:interfaces-model-system}
+\Notation{A_0,B}{Kernels of the shared projection in the same two groups}{def:interfaces-model-system}
+\Notation{\sigma,y,\ell}{Tag, displayed affine child and chosen representative on directions}{eq:readings-tag}
+\Notation{\cP_a(e)}{Allowed maps of the child at attachment $a$ over exterior $e$}{def:interfaces-products-child}
+\Notation{J_F,M_F,U_F}{List of slots, coefficient space and space of private translations for selector $F$}{def:interfaces-products-prezero}
+\Notation{\Delta_F(e)}{Displacement modulo the translations at the destination}{lem:interfaces-products-eliminate}
+\Notation{\Pi,A,C}{Sylow subgroup, coprime group normalizing it and its fixed subgroup in $\Pi$}{def:interfaces-hall-data}
+\Notation{R_p,P_p}{Defining-$p$ part of the heavy residual and its normal $p$-core}{def:interfaces-contracts-support}
+\IndexBlock{Several matrix actions on the same group}
+\Notation{M,\cP,L}{Dimension allowance, primes and upper bound on their logarithms}{def:matrix-parameters-scale}
+\Notation{D,C,w}{Bound on the number of large directions, span growth factor and refinement length}{def:matrix-parameters-scale}
+\Notation{j,J,u}{Exponents used for small classes, density and shrinkage}{def:matrix-parameters-scale}
+\Notation{t_0,t_*}{Short tuple length and its extension for the increment argument}{def:matrix-parameters-scale}
+\Notation{V_p}{Given matrix space of characteristic $p$}{def:matrix-parameters-inputs}
+\Notation{E,P}{Elementary subgroup and full classical group}{def:matrix-windows-supports}
+\Notation{X_i,K_i,f_i}{Simple layer of type $i$, commuting field and its prime-field degree}{def:matrix-dimension-layers}
+\Notation{r_i,m_i}{Dimensions over $K_i$ and over the prime field}{def:matrix-dimension-layers}
+\Notation{Z_p,B_p(G)}{Space with a trivial line and a dual added, and the algebra spanned by the action}{def:matrix-dimension-charges}
+\Notation{\Psi,\Phi}{Total nontrivial prime dimension with multiplicities and quadratic sum over distinct types}{def:matrix-dimension-charges}
+\Notation{\cU(b)}{Solutions of $u^*u=b$ in the unit group}{def:matrix-adjoint-adjoint}
+\Notation{B[O]}{Subalgebras for the stabilizer conditions on the object $O$}{def:matrix-objects-paid}
+\Notation{S_b^i,\nu(S_b)}{Span of small extension cells and sum of the dimensions over the named fields}{def:matrix-spans-refinement}
+\Notation{D_{b,x}}{Increment $S_{b,x}/S_b$}{def:matrix-spans-slow}
+\Notation{\cE_{ia},\cL_{ia}}{Global and local prime-linear maps from $X_i$ to $X_a$}{def:matrix-graphs-maps}
+\Notation{[T],d(H,R)}{Graph of a map and distance between two subspaces}{def:matrix-graphs-medians}
+\Notation{m(t)}{Maximum increment with at most $t$ preceding vectors}{def:matrix-growth-plateau}
+\IndexBlock{Entropy, geometry and phases}
+\Notation{H,D_{\mathrm{KL}}}{Entropy and relative entropy in bits}{def:matrix-entropy-entropy}
+\Notation{\Sigma(B),W(B)}{Biased functionals and their common kernel}{def:matrix-entropy-spectrum}
+\Notation{V(A)}{Equivariant subspace obtained from the difference bound on $A$}{lem:matrix-periods-periods}
+\Notation{\ell,s,b,t}{Auxiliary prime, rounded square root of $M$, block length and total length}{def:matrix-detection-cycle}
+\Notation{\rho,N,H}{Large quotient map, nilpotent kernel and upper bound on its log order}{def:matrix-corrections-table}
+\Notation{v,c_\gamma}{Table on the positions and additive correction under $\gamma$}{eq:fiber-law}
+\Notation{T_a,\partial_a,b_q}{Translation operator, difference operator and degree threshold}{def:matrix-corrections-differences}
+\Notation{R_h,\xi_h}{Cyclotomic field and the chosen root of unity}{def:matrix-phases-transform}
+\IndexBlock{Residual orbits and occupied labels}
+\Notation{R_{\mathrm{all}},T_p}{Residual and quotient of its defining-$p$ subgroup by its $p$-core}{def:core-residual-residual}
+\Notation{\cM,\varpi}{Product of natural perfect groups at one prime and map to $T$}{def:core-residual-residual}
+\Notation{\Gamma_p}{Group matching the inner action and a matrix lift at $p$}{prop:core-residual-prime}
+\Notation{\widehat J}{Cover of the indicated group fixing a point on the residual orbit}{thm:core-residual-anchor}
+\Notation{s}{Reciprocal accuracy requested in the compact comparison}{def:core-retained-budget}
+\Notation{xU_i}{Coset label of type $i$ with the group acting on the left}{def:core-auxiliary-marks}
+\Notation{G_0,\pi_C,\pi_L}{Joint group and projections to the two coordinates}{def:core-mixed-data}
+\IndexBlock{The series and the actions on a simple factor}
+\Notation{\lambda}{Log-order cutoff for a high factor}{def:core-charts-high}
+\Notation{E,K,H}{Current group, kernel and compact parent}{def:core-series-state}
+\Notation{N_t,M_t}{Term of the frozen series and its intersection with $K$}{def:core-series-intervals}
+\Notation{B_t,L_t}{Preimages of the low radical and of the socle modulo that radical}{def:core-series-intervals}
+\Notation{I_t,S_a,T_a}{Indices, simple factor at $a$ and preimage of the pure factor}{def:core-series-intervals}
+\Notation{\Sigma_t}{$M_t$-orbits on triples and factor names at layer $t$}{def:core-series-charts}
+\Notation{w(P),b_i}{Total high weight and scaled maximum orbit weight at the first nonlow layer}{def:core-progress-weight}
+\Notation{D_a}{Star of axis $a$ on the ordinary query}{def:core-progress-star}
+\Notation{A_a}{Stabilizer of the star string in the original kernel at $a$}{def:core-exhaustion-task}
+\Notation{\overline A_a}{Image of the star stabilizer intersected with $L_t$ in the simple product}{def:core-exhaustion-diagram}
+\Notation{\theta_j(g),\beta_j(g)}{Original and second isomorphisms from $S_j$ to $S_{gj}$}{def:core-second-equation}
+\Notation{c_j}{Specified automorphism in the equation between the two actions}{eq:links-two-actions}
+\Notation{t(j)}{First layer supplying the inner group in the second action}{def:core-controllers-controller}
+\IndexBlock{Local maps and affine comparisons}
+\Notation{\gamma_\infty(U)}{Stable member of the lower central series of $U$}{eq:prefix-residual}
+\Notation{D,E,Z}{Annihilator of $d(A_0)$, space of forms already imposed and quotient $D/E$}{def:literal-affine-return}
+\Notation{x_i}{Common local tuple used by the occurrences over $i$}{def:literal-packets-occurrences}
+\Notation{P_B}{Translation image of the kernel of the linear action within $B$}{prop:literal-packets-coprime}
+\Notation{A_i,S_i}{Image of the true shared kernel at $i$ and its legal subgroup}{def:literal-frames-incidence}
+\Notation{N_i,R_i}{Chief section and image of $S_i$ modulo $W_i$}{def:literal-frames-incidence}
+\Notation{D_\beta,J_\beta}{Image at an incidence and the inner group of its factor product}{def:literal-frames-incidence}
+\Notation{A_*}{Subgroup acting by inner automorphisms at every incidence}{lem:literal-frames-inner}
+\Notation{H_\beta}{Image of the legal part on the frame at $\beta$}{def:literal-proper-proper}
+\Notation{F_e}{Specified frame bijection along an oriented edge}{eq:simple-links}
+\IndexBlock{An entrance and its earlier comparisons}
+\Notation{D,D'}{Rows annihilating the true and envelope translations at a pure translation}{def:literal-field-entrance}
+\Notation{D'[Y]}{Rows of $D'$ supported on the sublist $Y$}{def:literal-field-entrance}
+\Notation{\tau,R,Z,Q}{Heavy cutoff, defining-$p$ part of the residual, its $p$-core and quotient $R/Z$}{def:literal-field-entrance}
+\Notation{\cR,T^+}{Preimages of $R\times1$ and $Z\times1$ in the envelope}{def:literal-field-entrance}
+\Notation{F,r_i,e}{Word, number of pairs in factor $i$ and number of required refinements}{def:literal-field-marked}
+\Notation{\xi^*}{Pin of an actual address in the stationary case}{def:literal-field-augmented}
+\Notation{d,q,h}{Natural dimension, matrix field size and current rank}{lem:literal-field-rank}
+\Notation{z,w}{Field logarithm $\log(2q)$ and width $1+k/(h\log q)$}{lem:literal-field-rank}
+\Notation{E_0}{Initial allowance for sizes at the field entrance}{lem:literal-field-supply}
+\Notation{H_*,Y_x}{Original height cap and rounded value of $x^{7/2}$}{def:literal-field-field-output}
+\Notation{\ell_s,B_s}{Log length allowance at shared height $s$ and corresponding length bound}{def:literal-field-field-output}
+\Notation{\widehat\Gamma}{Homogeneous group of the presentation before the new equations}{def:literal-physical-placement}
+\Notation{s(v)}{Original shared height at the producer $v$}{def:literal-physical-birth}
+\Notation{\Delta_c}{Difference in height from the present producer to the earlier one at $c$}{lem:literal-physical-depth}
+\IndexBlock{Orders of lists and actions on weights}
+\Notation{G_i,P,H}{Individually listed matrix groups, solvable permutation group and joint label group}{def:coefficients-products-labels}
+\Notation{w_i,W,r}{Width of a position, total width and bound on individual widths and log count}{def:coefficients-products-labels}
+\Notation{e}{One plus the largest rounded log order of an individual list, or one for no lists}{def:coefficients-products-labels}
+\Notation{D,S_i}{Extra group and factors in the affine comparison}{def:coefficients-products-coordinates}
+\Notation{\ell,F}{Defining prime and matrix field in the opposite-characteristic calculation}{def:coefficients-unipotents-weight}
+\Notation{X,W,X',n(t,u)}{Three summands of the space with form and a unipotent matrix in these coordinates}{def:coefficients-unipotents-parabolic}
+\Notation{Z_X,\lambda_A}{Central subgroup and functional specifying a character}{def:coefficients-unipotents-parameters}
+\Notation{L}{Full supported group on the retained summand}{def:coefficients-frames-support}
+\Notation{B_A,D}{Weight space with parameter $A$ and space of maps from $X'$ to $W$}{def:coefficients-symbols-space}
+\Notation{L_t,\alpha(t,s)}{Operators and their multiplier on the weight space}{eq:weights-symbol-law}
+\Notation{B_0,H_0,D_0}{Common weight space and its two tensor factors over the algebraic closure}{thm:coefficients-symbols-symbol}
+\Notation{aJ',aY}{Tag of a translated slot and the corresponding dual test space}{def:coefficients-slots-slot}
+\Notation{R,R^{\mathrm h}}{Residuals at the fine and medium cutoffs}{def:coefficients-residual-parts}
+\Notation{T_p,T_o}{Quotients in the coefficient characteristic and in the other characteristics}{def:coefficients-residual-parts}
+\Notation{T_{\mathrm h},T_{\mathrm m}}{Heavy and intermediate parts of $T_p$}{def:coefficients-residual-parts}
+\IndexBlock{Tensor tags and transport on the positions}
+\Notation{\cA}{Dual of the selected simple direction $V$}{ch:tensors}
+\Notation{H_a,N_a}{Intersections of $J_a$ with $R_o$ and with $N$}{lem:coefficients-opposite-point}
+\Notation{\tau,J_\tau,Y_\tau}{Triple of a space and two groups, its stabilizer and the fixed space in the fourth power}{def:coefficients-opposite-tag}
+\Notation{m_\tau(v)}{Fourth power of the evaluation at $v$, restricted to $Y_\tau$}{lem:coefficients-tensors-readout}
+\Notation{W,U_0,D/E}{Prefix group, subgroup defining the final label and elementary chief section}{def:coefficients-marginal-level}
+\Notation{c(g),p(g)}{Action on the palette and permutation induced on the occupied colors by the address action}{eq:medium-palette}
+\Notation{aU_i}{Coset in the medium group assigned to a row of type $i$}{def:coefficients-rows-assignment}
+\IndexBlock{Signed spaces and relative movement}
+\Notation{F,V,V^\vee}{Matrix field, natural space and dual over that field}{sec:chart-frames}
+\Notation{(U,L),T(U,L)}{Signed mark and pointwise stabilizer in the special linear group}{def:chart-frames-frame}
+\Notation{X^+,X^-,S_X}{Two halves of a full paired frame and the group on its complementary support}{def:chart-frames-frame}
+\Notation{\pi,P,P_D}{Cover map, kernel and intersection of the kernel with $D$}{def:chart-frames-cover}
+\Notation{D[T_0]}{Perfect terminal of the preimage of $T_0$ in $D$}{def:chart-frames-cover}
+\Notation{V^+,V^-}{Natural and dual moving modules over the prime field}{def:chart-thin-thin}
+\Notation{H^1(A,M)}{Cocycles modulo coboundaries}{def:chart-thin-cocycle}
+\Notation{P_i,H_i,B_i}{Terms of the central elementary series, their intersections with $H$ and products with $C$}{def:chart-orbits-grades}
+\Notation{V_i(H,C)}{Relative elementary grade $B_i/B_{i+1}$}{def:chart-orbits-grades}
+\Notation{R_u,r(v)}{Kernel of the middle projection and a signed root}{def:chart-radical-radical}
+\Notation{W_*,S_*}{Common complementary space and its special linear group}{def:chart-sections-common}
+\Notation{\mathfrak m(D),s(D)}{Fixed spaces of the scalar image in both signs and the sum of their dimensions}{def:chart-nodes-node}
+\Notation{u(D),r(D)}{Moving count on the relative grades and rank $s(D)+u(D)$}{def:chart-nodes-rank}
+\Notation{\cD,R}{Family of nodes and bound on node rank}{def:chart-nodes-rank}
+\Notation{I,H_j}{Augmentation ideal and subgroups defined by its powers}{def:chart-lie-algebra}
+\Notation{\cC,F_d L}{Lie subspace for $C$ and filtration by relative weight}{def:chart-lie-relative}
+\IndexBlock{Maps, boundary subgroups and congruences}
+\Notation{J,J_0}{Join of the parents and an intermediate subgroup with only ordinary rank drop}{thm:chart-boundaries-boundary-chart}
+\Notation{c(C\cap D)}{Whole map at a node $D$ represented by $c\in C$}{def:chart-maps-whole-map}
+\Notation{J_D,Q_D}{Intersection of $N_G(B)$ with all nodes $D<E\Le B$, and its part in $P$}{def:chart-maps-movement}
+\Notation{O_D,U_D,V_D}{Movement orbit, stabilizer in $Q_D$ and regular quotient}{def:chart-maps-movement}
+\Notation{K_0,L_e}{Root condition subgroup and edge ratio subgroup}{def:chart-tuples-tree}
+\Notation{F_e(D)}{Pointer from a child to its parent component}{def:chart-tuples-pointer}
+\Notation{B_D(U;J),W_D(U;J)}{Allowed normalizer intersection at the key and its quotient by $U\cap D$}{def:chart-tuples-loop}
+\Notation{\cT^A,T(H)}{Passing group with root subgroup $A$ and tuples with all entries in $H$}{def:chart-finite-restriction}
+\Notation{J_A,\operatorname{cl}(A)}{Join of the indexed parents and closure on their index set}{def:chart-gauge-flat}
+\Notation{D_N^b(X)}{Group generated by brackets of height at most $b$ with at least $N$ leaves}{def:chart-gauge-tree}
+\Notation{\Psi_s(X),Y_s(X)}{Bracket groups at the stage and intermediate thresholds}{def:chart-gauge-stage}
+\Notation{R_F,V_i,L_C}{Normal subgroups from the complements of flats}{def:chart-gauge-sectors}
+\Notation{C(K)_n}{Compatible arrays on $[n]^K$ in simplicial degree $n$}{def:chart-simplicial-grid}
+\Notation{\bigwedge_i D_i}{Greatest common descendant in the formal family, when it exists}{lem:chart-intervals-meet}
+\Notation{B_\delta,w_0}{Node assigned to a block and allowance for a single change in rank}{def:chart-correction-allowance}
+\Notation{t_+,c_q}{Enlarged rank allowance and derived cutoff for correction}{def:chart-correction-cutoff}
+\IndexBlock{Flags, placements and affine restrictions}
+\Notation{C_r(P,M)}{Chains on the poset with coefficients at the first vertex}{def:flags-interval-chains}
+\Notation{\cS(V,A)}{Pairs of a nonzero subspace of $A$ and a complement in $V$}{def:flags-interval-splittings}
+\Notation{\cM,x_{ij}}{Partial matchings of the bipartite graph and indicator of a chosen edge}{def:flags-matching-law}
+\Notation{h_D}{Lower bound on spare axes from the degree $D$ in the evaluation at zero}{eq:moment-height}
+\Notation{\Lambda,Z}{Weighted sum and pairing error $I_s-BA$}{cor:flags-gram-placements}
+\Notation{\cA(V),\mu_V,L(V)}{Ambient moment space, moment map of placements and its image}{def:flags-injections-moment}
+\Notation{x(D,u),y(D,u)}{Block parameters for degree $D$ and support bound $u$}{eq:moment-block}
+\Notation{P_i}{Operators giving a decomposition of the identity after inclusion}{lem:flags-injections-operators}
+\Notation{c_p}{Length of a coordinate cycle of order prime to $p$}{def:flags-cycles-width}
+\Notation{N^\epsilon(F)}{Names of sign $\epsilon$, the classes in $H^1(F,V^\epsilon)$}{def:flags-names-name}
+\Notation{F[C]}{Ordinary restriction of a perfect cover off the paired frame $C$}{def:flags-names-occurrence}
+\Notation{T_D}{Pointwise scalar stabilizer of a witness mark}{def:flags-witness-support}
+\Notation{a_*,J^\epsilon}{Reference lifts and subspaces in the joint witness criterion}{eq:joint-witness}
+\IndexBlock{Arrays and support of a row}
+\Notation{Q,\cA,\Delta(\beta)}{Group algebra for a row, tensor product over the rows and a first difference}{def:flags-covering-differences}
+\Notation{M^*}{Character group of a finite abelian group, with contragredient action}{def:flags-type-field-type}
+\Notation{(r,d)}{Type bounding permutation columns and tensor slots}{def:flags-type-field-type}
+\Notation{\tau}{Standard rotation on a paired plane}{def:flags-promotion-probe}
+\Notation{P_{[B,R]}}{Rank interval in the ordered set}{def:flags-chains-transition}
+\Notation{Q_x,C^v(x)}{Order of labels at $x$ and cochains with coefficients at the last label}{def:flags-chains-vertical}
+\Notation{X,W,e}{Borel sum, alternating sum of representatives and normalized flag operator}{eq:flag-sum}
+\Notation{A}{Arrays in $\Hom_E(Z,H)$, with the scalar acting on rows}{def:flags-arrays-measures}
+\Notation{U_X,D_X}{Group of simultaneous differences and its annihilator, the group of raw rows}{eq:exposure-rows}
+\Notation{a,D_0}{Paired rank bound and relative dimension floor in row generation}{def:flags-rows-row-condition}
+\Notation{G_D,\rho}{Preimage of the pointwise stabilizer and the coefficient map}{def:flags-avoidance-relative}
+\Notation{D[Z]}{Rows in $D$ with support contained in $Z$}{def:flags-private-heredity}
+\Notation{d_m,N_m}{Width bound on kernel coinvariants and sufficient dimension}{thm:flags-private-private-width}
+\Notation{\cX,\cB_\xi}{Pins and the star specified at the pin $\xi$}{def:flags-pairs-coverage}
+\Notation{W_m,L_m}{Width of the star quotient bounded by $W_m$ in dimension at least $L_m$}{thm:flags-pairs-star-width}
+\IndexBlock{Decorated frames and their coefficients}
+\Notation{D_i,A}{Successive perfect terminals of the activations and the final allowed terminal}{def:flags-lifts-start}
+\Notation{\cY(H,B)}{Relative source over the paired base $B$ with terminals contained in $H$}{def:flags-lifts-source}
+\Notation{x=(X,A_x)}{Decorated vertex with frame $X$ and terminal $A_x$}{def:flags-lifts-source}
+\Notation{g_j,e_j}{Rank gap and exterior spare for integral exactness}{eq:interval-spare}
+\Notation{b(D)}{Minimum completion rank of a partial signed mark}{eq:interval-completion}
+\Notation{\Delta(D,u),T_j(D,u)}{Rank increment and ordinary moment cutoff}{eq:moment-cutoff}
+\Notation{e:\cF(Y)\to Q}{Equivariant test at the chosen ambient $Y$}{def:flags-moments-test}
+\Notation{N(D),N_H(D)}{Pair of name spaces and group normalizer in $H$}{sec:flags-normalizer}
+\Notation{L_z(y)}{Elements of the lower terminal normalizing the upper one}{eq:lower-normalizer}
+\Notation{M(x),D(x),F(x)}{Active coefficients, active rows and their quotient $M(x)/D(x)$}{eq:active-rows}
+\Notation{\alpha=(x,z,v)}{Index of a letter from a coefficient at $x$ stable at $z$}{def:horizontal-letters-letter}
+\Notation{P_F(y)}{Subgroup generated by the actual letter values, zero below the anchor rank}{def:horizontal-letters-simple-test}
+\IndexBlock{Flags of marks, first lists and local prescriptions}
+\Notation{\Gamma_y,\widetilde S_y}{Normalizer of the terminal and subgroup over the special linear group on $Y$}{def:horizontal-ordinary-bounds}
+\Notation{\rho,d,d_1}{Columns and slots for the whole group, and pure degree for the span of an arriving image}{def:horizontal-ordinary-bounds}
+\Notation{\Sigma_v(Y),T_\sigma}{Flags of signed marks with the stated size bound, and last mark of a flag}{def:horizontal-ordinary-target}
+\Notation{(X,L)}{Label formed by a frame and an occurrence}{def:horizontal-germs-germ}
+\Notation{\operatorname{pr}_S D,D[S]}{Projection onto positions in $S$ and rows supported on $S$}{def:horizontal-germs-literal}
+\Notation{L_y,A_y}{Perfect terminal of the point stabilizer and kernel of restriction of names to it}{def:horizontal-zero-joint}
+\Notation{Z_T,\cR(T)}{Positions carrying $T$ and their coefficient sum}{def:horizontal-activation-diagram}
+\Notation{\cC(T),B(T),\cK(T)}{Image of the rows on those positions, quotient by the image and kernel of projection}{def:horizontal-activation-diagram}
+\Notation{\widehat J_\gamma,Y_X(\gamma)}{All positions carrying the germ and those in $Y_X$}{def:horizontal-systems-projected}
+\Notation{N(w)}{Ambient dimension requirement at working rank $w$}{eq:working-dimension}
+\Notation{T_*(R')}{Cutoff for one germ with entering rank $R'$}{eq:germ-cutoff}
+\Notation{\Gamma,\sigma}{Log allowances for horizontal transitions and literal positions}{eq:exposure-logs}
+\IndexBlock{Field blocks and comparisons on the original equations}
+\Notation{S_q,S_p}{Special linear groups on the same axes over the matrix field and the prime field}{def:return-sizes-field}
+\Notation{z,w,M}{Field logarithm, width of one position and allowance $(1+H)w$ for a path}{eq:field-scales}
+\Notation{D_{\mathrm{in}}}{Admission rank for a fresh test of the earlier labels}{eq:letter-rank}
+\Notation{T,S_*}{Kernel of the first projection and projective simple group in the change of lift}{def:return-lift-comparison}
+\Notation{U,D',D}{Envelope translation image and annihilators of the envelope and true images}{eq:old-annihilators}
+\Notation{F,U_*}{Nested minimal lifts chosen over the field and prime blocks}{lem:return-system-compatible}
+\Notation{\bar G,P}{Measured quotient by $A$ and its scalar kernel}{eq:measured-data}
+\Notation{K_0,C_j}{Intersections of $C$ with the shared kernel of the envelope and the private kernel $K_j$}{eq:measured-data}
+\Notation{\bar I,\cN,E}{Orbits of positions, invariant coefficients and annihilator of the measured translations}{eq:measured-data}
+\Notation{D_r}{Perfect terminal for the record $r$ over its signed mark}{eq:record-terminal}
+\Notation{G_0,P_0}{Operating group at a smaller rank and kernel over its scalar group}{eq:operating-groups}
+\Notation{G_{\mathrm{inn}}}{Subgroup fixing the simple factors and inducing inner actions}{eq:branch-index}
+\Notation{J_F,D_+}{Positions selected by the marker $F$ and sum of the supported row spaces over all markers}{eq:marked-rows}
+\Notation{U_x,J_x^+}{Pin stabilizer inside $T^+$ and original star at $x$}{eq:original-stars}
+\Notation{v(y),w_o(y)}{Log orbit sizes of $y$ under $\cR$ and $T^+$}{lem:return-stars-progress}
+\Notation{D'/D_+,D/D'}{Two successive quotients for the return from a pure translation}{eq:two-remainders}
+\Notation{Q_e,Q_t}{Sylow images on the observations before and after the ordered clauses}{eq:clause-chain}
+\Notation{\ell_s,B_s}{Installed log length and length at original shared height $s$}{eq:earlier-lengths}
+\IndexBlock{Scheduling comparisons on a path}
+\Notation{\bar V,W,h'}{High natural space, paired block and dimension of the block}{def:paths-model-entrance}\noalign{\nobreak}
+\Notation{\cT,\cJ,\cA}{Passing tuples, operating transports and their semidirect product}{def:paths-model-entrance}
+\Notation{\cB,d_*}{Physical tree and bound on its original depth}{def:paths-model-blocks}
+\Notation{b_\beta,v_\beta}{Bare path address and last component at the block $\beta$}{def:paths-model-blocks}
+\Notation{\Lambda_d}{Signed size allowance for the additional labels on entry at depth $d$}{def:paths-model-blocks}
+\Notation{D_\xi}{Perfect terminal of a reading in the original chart}{eq:schedule-terminal}
+\Notation{d_\xi}{Middle dimension for the least high mark of the reading}{eq:schedule-increment}
+\Notation{I_s,I_p}{Factors of the fresh index from the scalar image and the kernel}{eq:schedule-factors}
+\Notation{B_\beta,B^\beta_u}{Address terminal and its pointer to component $u$}{def:paths-schedule-bounds}
+\Notation{l,R_0,w_0}{Test length, absolute record rank bound and bound on one increment}{def:paths-schedule-bounds}
+\Notation{Z_\beta,y}{Keys closed under the two steps and an occurrence at the block}{def:paths-schedule-birth}
+\Notation{T_y,O_y}{Passing tuples fixing the block and earlier required maps, and their orbit of $y$}{eq:schedule-orbit}
+\Notation{c}{Derived cutoff sufficient for the final choice at one occurrence}{lem:paths-differences-correction}
+\Notation{B_\beta^0}{Paired frame omitted in the high space when the bare address is fixed}{lem:paths-conditional-original}
+\Notation{Z,G}{Supported space and operating group along a history}{def:paths-visibility-history}
+\Notation{S_{s,X}}{Star at stage $s$ and frame $X$ in the inherited source}{def:paths-visibility-star}
+\IndexBlock{The fourth root in the exponent}
+\Notation{I_0,A_y^\perp}{Indices of fixed copies and subgroup modulo which the values at $y$ are prescribed}{def:paths-locality-problem}
+\Notation{E,F}{Common reserve and multiplier for one step of the locality induction}{def:paths-locality-radii}
+\Notation{b_{\mathrm{in}}(d),b_{\mathrm{end}}(d)}{Radii at entry to a block of depth $d$ and at its end}{def:paths-locality-radii}
+\Notation{b_\nu(u)}{Radius with $\nu$ stages left and moving count bounded by $u$}{def:paths-locality-radii}
+\Notation{E_0,\cC_d}{Independent initial reserve and earlier comparisons with a full list required at depth $d$}{def:paths-rates-scale}
+\Notation{B(c),L_d}{Length allowance of an earlier comparison and maximum such allowance at depth $d$}{def:paths-rates-scale}
+\Notation{Y(q),Y_x}{Field quantity $x^{7/2}/\sqrt z$ and uniform integer allowance $\lceil x^{7/2}\rceil$}{def:paths-rates-scale}
+\Notation{b_{\mathrm{root}},a}{First radius and initial paired allowance $2b_{\mathrm{root}}$}{lem:paths-rates-depth}
+\Notation{a_v,\Delta_c}{Paired allowance at the producing comparison and height difference for an earlier one}{thm:paths-entry-rows}
+\Notation{K,K_g,k}{Logarithmic sizes before and after padding, and scale $aK_g$}{def:assembly-scale-parameters}
+\Notation{C_*,J,x}{Final fixed constant, integer part of $\log K$ and largest allowed power of two in the unbounded range}{def:assembly-scale-parameters}
+\IndexBlock{Examples of the rank formula}
+\Notation{C^\epsilon,A^\epsilon}{Space of column indices and a map to the natural space of the indicated sign}{eq:ranks-action}
+\Notation{U^\epsilon,B^\epsilon,X^\epsilon}{Ordinary space, projected space and a lift of the first coordinate modulo the ordinary space}{eq:ranks-graph}
+\Notation{D(W),d(W)}{Perfect terminal fixing the two subspaces and the sum of their dimensions}{prop:ranks-terminal}
+\Notation{\Phi}{Map measuring disagreement of the two conditions on their common inputs}{eq:ranks-disagreement}
+\end{NotationList}

@@ -1,0 +1,21 @@
+\clearpage
+\phantomsection
+\addcontentsline{toc}{part}{Sources and verification}
+\markboth{Sources and verification}{}
+\chapter*{Sources and verification}\label{note:verification}
+
+\section*{Versions of the sources}
+
+The technical references to \citet{HJSub26} use the \href{https://github.com/mahdi-jfri/GraphIsomorphismSubLog2/blob/92320d89e929aa13325a055c362724855e1d1521/paper/paper.pdf}{23 December manuscript}. The comparison with \citet{CL26} in Section~\ref{sec:prior} refers to \href{https://arxiv.org/pdf/2612.39483v1\#page=1}{footnote~1 of the arXiv version} of \citet{HJSub26}. The string algorithm used in Section~\ref{sec:external-strings} is Proposition~7.2 of the \href{https://arxiv.org/pdf/2611.01399v2\#page=24}{10 November revision} of \citet{HJ26}.
+
+The numbering in citations of \citet{YeChuLin} is that of the \href{https://github.com/xuda-ye-math/Graph-Isomorphism/tree/fe51ade3376d0bbd28c91dae0b2f2b1751f22b28/Paper}{24 December manuscript}. Appendix~\ref{app:external} specifies the results used from it.
+
+\section*{Proof materials}
+
+The accompanying files include a shorter proof in modules and a reader showing the dependencies between them. The source of this manuscript gives the corresponding module and statement at the relevant arguments. For example, for the fourth root one can start with the estimate on one block in Lemma~\ref{lem:paths-rates-block}, then read the charge for an earlier word in Lemma~\ref{lem:paths-rates-depth} and the installation of the resulting lengths in Corollary~\ref{cor:paths-entry-operation}. The final conversion to the graph input is in Chapter~\ref{ch:algorithm}.
+
+The proof is mathematical. It uses no graph dataset or experimental running times. Theorem~\ref{thm:main} has not been formally verified.
+
+\section*{Declaration of AI use}
+
+OpenAI Codex was used to develop the arguments, write the manuscript and review the proofs and their presentation. The reviews included separate readings of the chapters by AI agents. These checks do not constitute independent peer review.

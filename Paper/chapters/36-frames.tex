@@ -1,0 +1,570 @@
+\chapter{Signed subspaces and small modules}\label{ch:frames}
+\ifoutline\else
+Suppose a group $G$ acts on several lists. At an entry with stabilizer $D$, we can read the effect of $g$ from the coset $gD$. At two entries with stabilizers $D_1,D_2$ we can use any subgroup $Z\Le D_1\cap D_2$ to make both readings at once, by
+\begin{equation*}
+                     gZ\longmapsto (gD_1,gD_2).
+\end{equation*}
+The choice of $Z$ matters. A small $Z$ can leave far too many cosets to compare. Also, when we lift the two readings from a quotient of $G$, the lifts must agree on whatever they have in common.
+
+We study this problem for a group mapping onto $\SL(V)$ with kernel a $p$-group, where $V$ is a vector space over a finite field of characteristic $p$. We call the matrix group the scalar group, following \citet[Appendix~P]{HJSub26}. The word scalar here refers to the projection to the whole linear action, including the elementary additions.
+
+We first describe the scalar subgroups that occur and their restrictions in a cover. Then we study the modules needed to pass through the kernel. Two results will be particularly useful. We can recognize the relevant modules by restricting to a supported group on just four axes. On a minimal cover of the full special linear group, even the action on an extension of such modules factors through the scalar group. Both assertions will use a splitting argument for modules over the prime field.
+\fi
+
+\section{Vectors, covectors and the middle space}\label{sec:chart-frames}
+\ifoutline\else
+
+Given two pointwise conditions on a matrix, one can keep their common conditions or impose both lists. In the first direction we will need a statement about generation. This is the calculation with pointwise stabilizers in \citet[Appendix~P.3]{HJSub26}. In the second direction we will need to know how much of the natural action remains after imposing both lists.
+
+Take $F=\F_q$, $q=p^f$, and $V$ finite-dimensional over $F$. The action on $V^\vee$ is contragredient. Products act right to left. Write $[a,b]=aba^{-1}b^{-1}$ and $[A,B]$ for the group these commutators generate.
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::def::frame
+\begin{definition}\label{def:chart-frames-frame}
+A signed mark is a pair $(U,L)$ with $U\Le V$ and $L\Le V^\vee$. Write $\ker L=\bigcap_{\lambda\in L}\ker\lambda$ and use the same convention with the signs interchanged. Its ordinary size is $\dim U+\dim L$. Its pointwise stabilizer is
+\begin{equation*}
+    T(U,L)=\{g\in\SL(V):gu=u,\ \lambda g=\lambda
+                      \text{ for all }u\in U,\ \lambda\in L\}.
+\end{equation*}
+A full paired frame $X=(X^+,X^-)$ has a perfect pairing between the two spaces. Its rank is $\dim X^+$. Inclusion of frames or marks means inclusion in each sign. The support complementary to $X$ has spaces $\ker X^-$ and $\ker X^+$. These are paired perfectly. The supported group $S_X=T(X^+,X^-)$ acts as the full special linear group on $\ker X^-$ and fixes $X^+$ pointwise. Its support dimension is $\dim\ker X^-$. We project onto the two complementary spaces along the respective frame spaces. A completion of a mark is a full paired frame containing it.
+\end{definition}
+
+For instance, a nonzero $v$ and nonzero $\lambda$ with $\lambda(v)=0$ give a mark $(Fv,F\lambda)$ of ordinary size two. A paired frame containing it needs a mate for each entry. If instead $\lambda(v)\ne0$, the same two lines already form a paired frame of rank one. In the first example a suitable pair of additional entries is $w,\mu$ with
+\begin{equation*}
+                 \lambda(w)=\mu(v)=1,\qquad \mu(w)=0.
+\end{equation*}
+Thus ordinary size two can correspond to minimum paired rank either one or two.
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::lem::completion
+\begin{lemma}\label{lem:chart-frames-completion}
+A mark of dimensions $r,s$ and pairing rank $c$ has a completion of rank $r+s-c$, and this is minimal. Every full frame containing it contains such a completion. If a full frame $B$ is already fixed, these conclusions apply inside its complement to the two projected spaces. If $B\Le C$ are full frames, projecting off $B$ and then off the part of $C$ in its complement gives projection off $C$.
+\end{lemma}
+
+\begin{proof}
+Split off a nonsingular pairing of rank $c$ within the mark. Work in its paired complement, with the two remaining spaces $U_0,L_0$ annihilating each other. Choose dual mates to a basis of $U_0$. These form a dual subspace disjoint from $L_0$. Hence on the common kernel of the chosen mates the forms of a basis of $L_0$ remain independent.
+Choose their primal mates in that kernel. The three paired parts together have the asserted rank. All choices work in any given larger full frame. Minimality follows since the kernel of restriction to $U$ inside $L$ has dimension $s-c$ and must pair with at least that many new axes.
+
+For a full frame containing $B$, each sign splits as its part in $B$ and its projection to the paired complement. This proves the relative assertion. In each sign the decomposition into the space of $B$, the relative part of $C$, and the complement of $C$ is direct. The two successive projections delete the first and second summands, respectively.
+\end{proof}
+
+In the next lemma the middle space is intrinsic as a quotient, though we will frequently choose a copy of it in $V$. With a choice of splitting as in Figure~\ref{fig:paired-frame}, the group on this copy fixes both the mark and all the additional mates.
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/frame}
+    \caption{The solid boxes outside the middle give $U=B\oplus X$ and $L=B^\vee\oplus Z^\vee$. The dashed spaces supply the missing mates. The paired dimensions use $r=\dim U$ and $s=\dim L$.}
+    \label{fig:paired-frame}
+\end{figure}
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::lem::structure
+\begin{lemma}\label{lem:chart-frames-structure}
+Let $r=\dim U$, $s=\dim L$ and $n=\dim V-r-s+c\Ge3$, where $c$ is the pairing rank. There is a decomposition $V=B\oplus X\oplus W\oplus Z$ with
+\begin{equation*}
+    U=B\oplus X,\qquad L=B^\vee\oplus Z^\vee,\qquad
+    X=U\cap\ker L,\qquad \dim W=n,
+\end{equation*}
+using the dual summands of this decomposition. The spaces $B,X,W,Z$ have dimensions $c,r-c,n,s-c$, respectively. The group $T(U,L)$ fixes $B$ pointwise and acts on the sum of the other three summands by
+\begin{equation*}
+    \begin{pmatrix}1&u&z\\0&g&v\\0&0&1\end{pmatrix},
+    \qquad g\in\SL(W),\quad
+    u\in\Hom_F(W,X),\quad
+    v\in\Hom_F(Z,W),\quad z\in\Hom_F(Z,X).
+\end{equation*}
+All entries are independent. We call $\SL(W)$ a full middle group. Its natural module $W$ represents $\ker L/X$. The kernel of the projection to $\SL(\ker L/X)$ is a $p$-group. The group $T(U,L)$ is generated by roots $1+w\lambda$ with
+\begin{equation*}
+    w\in\ker L,\qquad \lambda(U)=0,\qquad \lambda(w)=0.
+\end{equation*}
+Its pointwise fixed spaces in the two signs are exactly $U,L$.
+\end{lemma}
+
+\begin{proof}
+Use the choices in Lemma~\ref{lem:chart-frames-completion} with the original paired part $B$, the fixed residual vectors $X$ and the mates $Z$ of the residual covectors. The remaining paired complement supplies $W$. Fixing the prescribed columns and rows gives the matrix form. Its strictly upper block subgroup has order a power of $p$. The allowed roots include all middle elementary matrices as well as elementary additions in each rectangular block. They generate the displayed matrices by elimination. Conversely each stated root fixes both signs of the mark and has determinant $1+\lambda(w)=1$.
+
+If $v_0\notin U$, choose a form killing $U$ and nonzero at $v_0$, and a nonzero vector in $\ker L$ killed by that form. The corresponding root moves $v_0$. Swapping signs gives the dual assertion.
+\end{proof}
+
+Imposing both sets of pointwise conditions amounts to adding their spaces in each sign. In the other direction we claim that intersecting the spaces gives exactly the group generated by the two stabilizers. We need room for one auxiliary vector and its mate.
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::lem::join
+\begin{lemma}\label{lem:chart-frames-join}
+For two marks $(U_i,L_i)$ suppose that
+\begin{equation*}
+    \dim(U_1+U_2)+\dim(L_1+L_2)+3\Le\dim V.
+\end{equation*}
+Then
+\begin{equation*}
+    \langle T(U_1,L_1),T(U_2,L_2)\rangle
+          = T(U_1\cap U_2,L_1\cap L_2).
+\end{equation*}
+The conclusion also holds whenever one full paired frame of complementary rank at least three contains both $U_1+U_2$ on the positive side and $L_1+L_2$ on the negative side.
+\end{lemma}
+
+\begin{proof}
+In the dimension range displayed above, Lemma~\ref{lem:chart-frames-completion} supplies just such a full frame by completing the pair of sums. Use its complementary primal space $W$, of dimension at least three, in both cases. It misses $U_1+U_2$ and lies in $\ker(L_1+L_2)$.
+
+The forward inclusion is immediate. Take an allowed root $1+w\lambda$ on the right. The space $W\cap\ker\lambda$ has dimension at least two, while $W\cap(U_1+U_2+Fw)$ has dimension at most one. Choose $e$ in the first space outside the second. Choose $\epsilon$ vanishing on $U_1+U_2+Fw$ with $\epsilon(e)=1$.
+
+Write $w=w_1+w_2$ with $w_i\in\ker L_i$ and $\lambda=\lambda_1+\lambda_2$ with $\lambda_i(U_i)=0$. Project each $w_i$ off $e$ using $\epsilon$, and each $\lambda_i$ off $\epsilon$ using $e$. More explicitly replace the two components of each sign by
+\begin{equation*}
+       w_i-\epsilon(w_i)e,\qquad
+       \lambda_i-\lambda_i(e)\epsilon.
+\end{equation*}
+These replacements keep $w_i$ in $\ker L_i$ and $\lambda_i$ in the annihilator of $U_i$. The sums are unchanged since $\epsilon(w)=\lambda(e)=0$.
+The groups on the left generate $1+w\epsilon$ and $1+e\lambda$ by multiplying the two corresponding elementary additions. Their commutator is $1+w\lambda$, since $(w\epsilon)(e\lambda)=w\lambda$ and $(e\lambda)(w\epsilon)=0$. The reverse inclusion follows from Lemma~\ref{lem:chart-frames-structure}.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::cor::minimal_mark
+\begin{corollary}\label{cor:chart-frames-minimal-mark}
+Consider a subgroup $R\Le\SL(V)$ and prescribed columns on each sign. Suppose some mark $(U,L)$ of ordinary size at most $d$ contains the columns and satisfies $T(U,L)\Le R$, with $2d+3\Le\dim V$. There is a largest such stabilizer among these candidates. Its two fixed spaces are unique, transform by conjugation, and can only grow when the group $R$ shrinks or further columns are prescribed, provided a candidate remains.
+\end{corollary}
+
+\begin{proof}
+Iterate Lemma~\ref{lem:chart-frames-join} on the finite set of eligible stabilizers. Each successive intersection of marks has size at most $d$ and contains the prescribed columns. The fixed spaces follow from Lemma~\ref{lem:chart-frames-structure}. The eligible sets give the asserted monotonicity.
+\end{proof}
+\fi
+
+\section{Restriction in a cover}\label{sec:frames-cover}
+\ifoutline\else
+
+Fixing the pointwise conditions in the scalar leaves a choice of lifts through the kernel. There is a natural largest perfect subgroup among the permitted lifts when the conditions define a perfect scalar subgroup. It behaves well under successive restrictions.
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::def::cover
+\begin{definition}\label{def:chart-frames-cover}
+For a finite group $G$ let $G^{[0]}=G$, $G^{[i+1]}=[G^{[i]},G^{[i]}]$, and $G^\infty$ be the eventual value. It is called the perfect terminal. A finite $p$-cover of a scalar group $T$ is a surjection $\pi:G\to T$ with $p$-group kernel $P$. For a subgroup $D\Le G$ put $P_D=D\cap P$. Whenever $T_0\Le\pi(D)$ is perfect, put
+\begin{equation*}
+    D[T_0]=(D\cap\pi^{-1}T_0)^\infty.
+\end{equation*}
+For a full paired frame $X$ the notation $D[X]$ stands for $D[S_X]$ when defined. First take the full preimage in $D$, including every lift in $D$ of each member of $T_0$. Then take its perfect terminal. We say that a subgroup covers $T_0$ when its image contains $T_0$. Intersecting it with $\pi^{-1}T_0$ gives a $p$-cover with image exactly $T_0$.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::lem::restriction
+\begin{lemma}\label{lem:chart-frames-restriction}
+In a finite group the terminal is characteristic and contains every perfect subgroup. Surjections map terminals onto terminals. In a finite $p$-cover, $D[T_0]$ maps onto $T_0$, is normalized by $P_D$ and satisfies
+\begin{equation*}
+    [P_D,D[T_0]]\Le P_{D[T_0]},\qquad
+    D[T_0][T_1]=D[T_1]\quad(T_1\Le T_0\text{ perfect}).
+\end{equation*}
+If $Y$ is a set acted on by $G$ and $T_0\Le\pi(G_y)$ is perfect, then
+\begin{equation*}
+    (G[T_0]\cap G_y)^\infty=G_y[T_0].
+\end{equation*}
+If $E\Le G$ and $B$ is a perfect subgroup of $N_G(E)$ with $\pi(B)\Le\pi(E)$, then $B\Le E$.
+\end{lemma}
+
+\begin{proof}
+Each derived group is characteristic and contains every perfect subgroup by induction. A surjection carries each derived group onto its counterpart, giving the same assertion at stabilization. Thus the terminal in $D\cap\pi^{-1}T_0$ surjects onto $T_0$. The commutator inclusion uses normality of the kernel and the characteristic property in the preimage. The perfect subgroups of $D\cap\pi^{-1}T_1$ are all contained in $D[T_0]$, and those of $G_y\cap\pi^{-1}T_0$ are all contained in $G[T_0]$. Taking the largest of these groups gives the two equalities. Finally
+\begin{equation*}
+    N_G(E)\cap\pi^{-1}\pi(E)=E(N_G(E)\cap P),
+\end{equation*}
+since one can remove an element of $E$ with the same projection. The quotient by $E$ is a $p$-group. Its perfect subgroups are trivial.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::lem::normal_generation
+\begin{lemma}\label{lem:chart-frames-normal-generation}
+Suppose the middle dimension of $T=T(U,L)$ is at least three. It is perfect and normally generated by any supported special linear group of dimension at least two contained in a full middle. In particular the complement of a full frame containing the mark works if its dimension is at least two. If a perfect $p$-cover $D$ of $T$ has a subgroup whose image normally generates $T$, that subgroup normally generates $D$. The same conclusion holds with any perfect scalar group in place of $T$ in the last assertion.
+\end{lemma}
+
+\begin{proof}
+Inside the full middle, conjugates of a supported elementary addition generate all the elementary matrices by basis change, with a spare determinant axis. They also exhibit perfection by the three-index commutator relation. Commuting them with the two adjacent rectangular blocks in Lemma~\ref{lem:chart-frames-structure} gives those blocks, and commuting the blocks with each other gives the central rectangle. For instance, with $i$ an axis of $X$, $a,b$ distinct axes of $W$ and $j$ an axis of $Z$, we have
+\begin{equation*}
+    {}[1+tE_{ia},1+E_{ab}]=1+tE_{ib},\qquad [1+E_{ba},1+tE_{aj}]=1+tE_{bj},\qquad {}[1+tE_{ia},1+E_{aj}]=1+tE_{ij}.
+\end{equation*}
+Each formula uses only the indicated axes, so it applies whenever the corresponding rectangle is present. All generators thus lie both in the normal closure and in the derived group. One can complete the given mark inside a prescribed full frame by Lemma~\ref{lem:chart-frames-completion}, so its large outside space is contained in a full middle.
+
+The quotient of $D$ by the normal closure of the subgroup is both perfect and an image of the $p$-kernel. It is trivial.
+\end{proof}
+
+A sufficiently short invariant list thus consists of fixed entries. The first-row estimate applies to every perfect $p$-cover as below, even when the kernel acts on the list.
+
+% PP Pseudo-Proofs/8_chart/1_frames.md#8_chart/1_frames::lem::small_permutation
+\begin{lemma}\label{lem:chart-frames-small-permutation}
+Let $D$ be a perfect $p$-cover of a group $T$ normally generated by one supported $S=\SL_m(q)$ with $m\Ge3$. Every action of $D$ on fewer than $q^{m-1}$ letters is trivial.
+\end{lemma}
+
+\begin{proof}
+A proper subgroup of $S$ has index at least $q^{m-1}$. Consider the first-row group
+\begin{equation*}
+          R=\{1+e_1\lambda:\lambda(e_1)=0\}.
+\end{equation*}
+This group acts nontrivially on the cosets of any proper subgroup, since its conjugates generate $S$. On complexifying, a nontrivial additive character occurs, as this row group is abelian. The complementary $\SL_{m-1}(q)$ permutes all $q^{m-1}-1$ nontrivial characters transitively by the trace pairing, so each occurs. The constants supply a further dimension for the trivial character.
+
+Take a subgroup of the preimage of $S$ minimal by inclusion among those mapping onto $S$. Every proper subgroup of it has image proper in $S$. A nontrivial orbit would have length at least the index in $S$ of the image of a letter stabilizer, hence at least $q^{m-1}$. Thus this minimal subgroup fixes each letter. It normally generates $D$ by Lemma~\ref{lem:chart-frames-normal-generation}.
+\end{proof}
+\fi
+
+\section{Highest weights and elementary matrices}\label{sec:chart-literature}
+\ifoutline\else
+
+We give the two classical inputs in the forms we use. The first deals with the actual matrix group $\SL_n(q)$, including its center. Besides the list of simple modules we will use an explicit matrix coefficient. It allows the contributions of vectors and covectors to be tested together in Chapter~\ref{ch:arrays}. The second input is a presentation. We include the short argument from the presentation to the assertion about central extensions.
+
+Let $n\Ge3$. A twist $M^{[s]}$ with index $s$ means precomposition by entrywise $p^s$-th power. A rational representation of the algebraic special linear group here is one whose matrix entries are regular functions on that group. Its weights refer to the action of the full diagonal torus over the algebraically closed field. For instance the character of a weight $\lambda$ sends $\diag(t_1,\ldots,t_n)$ to $\prod_i t_i^{\lambda_i}$. The relation $\prod_i t_i=1$ allows simultaneous translation of all exponents. We keep these integer weights even when two of their characters agree on the finite diagonal group.
+
+% PP Pseudo-Proofs/8_chart/2_literature.md#8_chart/2_literature::prop::Steinberg_weights
+\begin{proposition}\label{prop:chart-literature-Steinberg-weights}
+Over an algebraically closed field $K$ of characteristic $p$, the simple modules of $S=\SL_n(q)$ are indexed without repetitions by tuples $\lambda$ of weakly decreasing integers modulo simultaneous translation, with
+\begin{equation*}
+    0\Le \lambda_i-\lambda_{i+1}<q\qquad(1\Le i<n).
+\end{equation*}
+Write $L(\mu)$ for the rational simple module of the algebraic special linear group with highest weight $\mu$. The simple indexed by $\lambda$ is the restriction of $L(\lambda)$. If $\lambda^{(s)}$ is specified by taking the $s$-th base-$p$ digit of each successive difference of $\lambda$, the tensor formula reads
+\begin{equation*}
+    L(\lambda)\cong\bigotimes_{s=0}^{f-1} L(\lambda^{(s)})^{[s]}.
+\end{equation*}
+The rational highest weight space is a line fixed pointwise by the upper unitriangular group. For a nonzero vector $v$ on that line let $\varphi$ be the functional equal to one at $v$ and zero on all other rational weight spaces. For each lower unitriangular $u_-$ we have $\varphi(u_-w)=\varphi(w)$ for every $w$. Both statements hold for the corresponding finite subgroups.
+
+There is a choice of exterior powers for each $1\Le h\Le n$. For $a_i=\lambda_i-\lambda_{i+1}$ write $a_i=\sum_s a_{is}p^s$. Use $a_{is}$ copies at twist $s$ of $\bigwedge^i K^n$ for $i<h$ and of $\bigwedge^{n-i}((K^n)^\vee)$ for $i\Ge h$. Then $L(\lambda)$ is a subquotient of their tensor product. For the highest coefficient one has
+\begin{equation}\label{eq:signed-highest-coefficient}
+    \varphi(gv)=\prod_{i<h}\Delta_i(g)^{a_i}
+           \prod_{h\Le i<n}\nabla_{n-i}(g^{-\mathsf T})^{a_i}.
+\end{equation}
+Here $\Delta_i$ and $\nabla_i$ are the leading and trailing principal minors of order $i$. This formula holds on the algebraic group and on its finite subgroup.
+
+Every permutation of any rational weight is again a weight. If $\lambda^{(s)}_i-\lambda^{(s)}_{i+1}>0$, write $\alpha_i=e_i-e_{i+1}$. Then $\lambda^{(s)}-\alpha_i$ is a weight of $L(\lambda^{(s)})$, so $\lambda-p^s\alpha_i$ is a weight of $L(\lambda)$.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The two classification results.} Apply \citet[Theorems~6.1 and~7.4]{Steinberg63} to the simply connected group in type A for the tensor formula and the finite simple list. Characters of the diagonal torus are exponent tuples modulo the all-ones vector. The simple coroot pairings are exactly their successive differences. The finite theorem there is for the group denoted $\Gamma_q$. By the identification following Corollary~7.6 there, this is $\SL_n(q)$ in our case. The rational theorem uses an infinite perfect field. Apply both over a common algebraically closed universal coefficient field containing the field under consideration. They give the displayed range with $f$ digits.
+
+\textup{(2)}\enspace \emph{An exterior power realization.} To realize the simples over $K$, take the indicated tensor of twisted exterior powers. Let $v$ be the tensor of initial primal wedges and final dual wedges, in increasing order in each factor. At the $i$-th cut the weight before twisting is one of
+\begin{equation*}
+   (1,\ldots,1,0,\ldots,0),\qquad (0,\ldots,0,-1,\ldots,-1),
+\end{equation*}
+with the first segment of length $i$. They differ by a constant tuple. Either choice adds $p^s$ to the $i$-th successive difference at twist $s$ and contributes zero to the others. Thus $v$ has weight $\lambda$ up to translation. It is fixed by the upper unitriangular group. Every other basis monomial has weight obtained from $\lambda$ by subtracting a nonzero sum of positive roots. Indeed a change of an initial primal wedge moves at least one index to the right, and a change of a final dual wedge moves at least one index to the left with negative sign. Thus $v$ spans the weight space of $\lambda$. The coefficient at $v$ is preserved by lower unitriangular matrices.
+
+Take the $K$-span $Y$ of the $\SL_n(K)$-orbit of $v$, and the subspace $Z$ of $y\in Y$ such that every translate has zero coefficient at $v$. More explicitly, with $\psi$ the coordinate of this tensor monomial in the product basis,
+\begin{equation*}
+  Y=\Span_K\{gv:g\in\SL_n(K)\},\qquad
+  Z=\{y\in Y:\psi(gy)=0\ \text{for all }g\in\SL_n(K)\}.
+\end{equation*}
+Both are invariant and $v\notin Z$.
+
+\textup{(3)}\enspace \emph{Passage between fields.} These spaces commute with extension of $K$.
+
+Indeed one can test both spans and linear equations on the products of lower unitriangular, diagonal of determinant one, and upper unitriangular matrices. These products form a dense open set by elimination, since they include every matrix with nonzero leading minors. The special linear group is irreducible, for example as the image of the irreducible general linear group under scaling the first row by the inverse determinant.
+On determinant-one matrices the entries of the inverse are signed minors. Thus each entry of the action matrix on these products is a Laurent polynomial in the parameters with coefficients in the prime field. Since $K$ is infinite, vanishing of a linear functional on all translates of $v$ amounts to vanishing on every coefficient vector. The corresponding equations defining $Z$ are obtained in the same way.
+
+Every proper submodule of $Y$ is contained in $Z$. Otherwise it contains a translate with nonzero highest coefficient, hence contains $v$ by projection to the torus weight space, and so equals $Y$. The projection is available by linear combinations of diagonal elements because distinct Laurent monomials are independent functions on the torus. Thus $Y/Z$ is simple with highest weight $\lambda$, and by the highest weight classification over the universal field it realizes the required module there.
+
+The rational tensor isomorphism descends as well. Intertwining is a system of linear equations obtained by testing the same polynomial coefficients. A nonzero solution therefore exists over the smaller algebraically closed field. Its source is simple and the dimensions agree, so it is an isomorphism. The finite simple list descends because the radical of the finite group algebra stays nilpotent under extension and the split semisimple quotient stays a product of matrix algebras.
+
+\textup{(4)}\enspace \emph{The highest coefficient.} The vector and its coefficient descend to $Y/Z$, since the coefficient vanishes on $Z$. In the initial $i$-fold wedge the coefficient is the determinant of the leading $i$ rows and columns of $g$. In the final dual wedge it is the trailing principal minor of order $n-i$ in $g^{-\mathsf T}$. Multiplication of the coefficients in the twisted factors gives the displayed formula. This proves both triangular assertions as well.
+
+\textup{(5)}\enspace \emph{Other weights.} Monomial matrices of determinant one implement all permutations, since we may correct a determinant by a diagonal factor. Suppose a digit module has positive $i$-th successive difference $d$. At $g=(1+uE_{i,i+1})(1+tE_{i+1,i})$ formula~\eqref{eq:signed-highest-coefficient} with $h=n$ gives $(1+ut)^d$. The coefficient of $t$ is nonzero since $d<p$. Thus the coefficient of $t$ in $(1+tE_{i+1,i})v$ is nonzero. Conjugating the lower addition by $\diag(z_1,\ldots,z_n)$ scales $t$ by $z_{i+1}/z_i$. The coefficient has weight the original weight minus the indicated simple root.
+\end{proof}
+
+For example let $q=4$, $n=5$ and $\lambda=(2,1,0,0,-3)$. Taking $h=3$ in \eqref{eq:signed-highest-coefficient} gives
+\begin{equation*}
+                        \varphi(gv)=g_{11}\Delta_2(g)\bigl((g^{-\mathsf T})_{55}\bigr)^3.
+\end{equation*}
+The last factor uses one ordinary covector and one covector with the square twist. In this example the two primal exterior factors take three copies of the natural space in total and the two dual factors take two copies. The choice of $h$ can change this count. It leaves the coefficient on the special linear group unchanged.
+
+% PP Pseudo-Proofs/8_chart/2_literature.md#8_chart/2_literature::prop::elementary
+\begin{proposition}\label{prop:chart-literature-elementary}
+With $[a,b]=aba^{-1}b^{-1}$, the matrices $x_{ij}(t)=1+tE_{ij}$, for $i\ne j$ and $t\in\F_q$, present $\SL_n(q)$ subject to
+\begin{equation*}
+    x_{ij}(t)x_{ij}(u)=x_{ij}(t+u),\quad {}[x_{ij}(t),x_{jk}(u)]=x_{ik}(tu)\ (i,j,k\text{ distinct}),
+    \quad {}[x_{ij}(t),x_{kl}(u)]=1\ (j\ne k,\ i\ne l).
+\end{equation*}
+For $n\Ge 5$ every central extension of this group has a unique splitting, even for an infinite central kernel.
+\end{proposition}
+
+\begin{proof}
+The presentation is the finite field example following Theorem~9 at the end of Section~6 of \citet{Steinberg68}. For the splitting see also Corollary~2 in Section~7 there. The right side of the three-index commutator relation commutes with both input roots by the last relation. Thus the convention using $a^{-1}b^{-1}ab$ would give the same presentation. Here is a deduction of the splitting in the range used. Let lifts in a central extension be chosen arbitrarily at first. Lifts of roots from the last displayed relation commute. In fact, write the first root as a commutator through a fifth axis avoiding $i,j,k,l$. Conjugating the two factors by a lift of the other root only multiplies each by a central element. Their commutator is unchanged and gives the first root up to a central factor.
+
+Write $K_m(t,u)$ for the commutator of lifts of $x_{im}(t)$ and $x_{mj}(u)$ through $m\notin\{i,j\}$, keeping the endpoints $i,j$ implicit. It is independent of the lifts by centrality. For distinct $i,a,b,j$, use lifts $A,B,C$ of $x_{ia}(t),x_{ab}(u),x_{bj}(v)$ respectively. We have $[A,C]=[[A,B],[B,C]]=[[B,C],C]=1$, by the preceding commutation rule. Computing $[AB,C]$ first directly and then using $AB=[A,B]BA$ gives, with $X=[A,B]$ and $Y=[B,C]$,
+\begin{equation*}
+    [A,Y]Y=[AB,C]=XYCX^{-1}C^{-1}=[X,C]Y.
+\end{equation*}
+Thus
+\begin{equation*}
+    [[A,B],C]=[A,[B,C]].
+\end{equation*}
+In other words
+\begin{equation*}
+                 K_b(tu,v)=K_a(t,uv).
+\end{equation*}
+Taking $u=v=1$ shows that $K_a(t,1)$ is independent of $a$. Use it as the new lift of $x_{ij}(t)$. Taking just $v=1$ then gives the middle relation for these lifts. Each commutator through $a$ commutes with both input root groups by the first paragraph. Thus $K_a(t,1)$ is additive in $t$, since a product of lifts can be used to lift a sum of parameters. This gives the first relation. The presentation gives a splitting. Two splittings differ by a homomorphism into the central kernel, necessarily zero since the middle relation proves perfection.
+\end{proof}
+\fi
+
+\section{The two moving modules}\label{sec:chart-thin}
+\ifoutline\else
+
+We now take $V=F^n$, $S=\SL(V)$ and $n\Ge15$ through the end of this chapter. Put $k=\F_p$ and $E=\overline k$. Here $k$ denotes a field, independently of the numerical scale in the algorithm. A prime module will mean a finite-dimensional module over $k$. We use prime-linear and prime-bilinear for the linearity conditions over $k$.
+
+We will need the small module result of \citet[Appendix~N.8]{HJSub26}. The motivating example is a module for a cover of $S$. The kernel over $S$ acts trivially on every simple factor. It could still act on the module through entries above the diagonal. We will show that on a minimal cover this cannot happen if only three particular simple modules occur. To do so we prove a statement about cocycles on \emph{all quotients} of certain spaces of linear maps. We will also use the resulting splittings in the study of pointwise stabilizers of \citet[Appendix~P.1]{HJSub26}.
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::def::thin
+\begin{definition}\label{def:chart-thin-thin}
+Write $V^+$ for the additive natural module, viewed over $k$, and $V^-$ for the additive $F$-dual with contragredient action. A moving simple of sign $+$ or $-$ means one of these two. A static group or module has trivial action. A thin elementary module is a direct sum of a static space and copies of moving simples of either sign. A thin abelian coefficient is a finite abelian $p$-group with a direct decomposition of the same kind, allowing the static summand to have arbitrary exponent. When a group acts through $S$ we use the same terms for the inflated action.
+
+For a supported group $S'$ as in Definition~\ref{def:chart-frames-frame} with at least three complementary axes, use these definitions on the paired complement over the same field. In this range the two signs remain distinct. Each moving simple then restricts to one moving simple of the same sign and a static part. The two moving multiplicities count the copies of the two signs. Their sum is the moving count.
+\end{definition}
+
+For example, on restricting $V^+$ to the complement of a paired frame of rank $b$ with at least three complementary axes, the fixed summand has prime dimension $fb$. There is still just one moving summand. The dimension of the fixed summand will often be immaterial to us.
+
+A finite abelian group in a discussion of bilinear maps below is written additively. A map on two prime modules into such a group that is additive in both variables lands in the subgroup killed by $p$. This gives the meaning of prime-bilinearity also for this target.
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::signed_maps
+\begin{lemma}\label{lem:chart-thin-signed-maps}
+The two moving simples are irreducible, nonisomorphic and have endomorphism field $F$. The prime algebra generated by $S$ on either one is $\Mat_n(F)$. On the direct sum of the two it is the direct product of these matrix algebras. These linear assertions hold already for $n\Ge3$. In the standing range $n\Ge15$ the following assertions hold for any prime-bilinear equivariant map on a pair of moving simples.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item With moving simple target the map vanishes.
+\item With static target the map vanishes on equal signs. On opposite signs it has the form $(v,\lambda)\mapsto\psi(\lambda(v))$ after ordering the signs, with $\psi$ additive.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Transitivity on nonzero vectors gives simplicity on both signs. The difference from the identity of a root addition has image one $F$-axis. An endomorphism of $V^+$ preserves each such axis. Its restrictions satisfy $\phi_i(a t)=a\phi_j(t)$ for all distinct $i,j$ and all $a,t\in F$, hence they are one field multiplication.
+An intertwiner from $V^+$ to $V^-$ has to carry the $i$-axis into every dual $j$-axis with $j\ne i$, so it is zero. Interchange signs for the reverse assertions. Root differences give all $aE_{ij}$, $i\ne j$ in the generated algebra, and their products give the remaining matrix units with field multiples.
+
+On both signs together a root difference gives $(a E_{ij},-a E_{ji})$. Products through a third index give $(a E_{i\ell},0)$ or $(0,a E_{\ell i})$ according to the order. These elements generate the product algebra. Three axes suffice so far. The bilinear assertions also use fixed spaces of pointwise stabilizers.
+
+\textup{(1)}\enspace \emph{Moving targets.} For two natural inputs and a moving target, the stabilizer of an independent pair fixes just their span in the natural and fixes zero in the dual by Lemma~\ref{lem:chart-frames-structure}. All independent ordered pairs are conjugate, by extending bases with a spare determinant axis. Thus in a natural target the output is $av+bw$ with constants independent of the pair. Add two independent first inputs using a third independent second input to obtain $b=0$, and interchange variables for $a=0$. For dependent inputs $v,w$ with $w\ne0$, choose $z$ outside the span of $w$. Subtract the result on $(z,w)$ from the one on $(v+z,w)$. This gives vanishing also on $(v,w)$. The dual argument covers two dual inputs.
+
+For nonzero opposite inputs, the same stabilizer argument gives natural output $c_t v$ with $t=\lambda(v)$. Indeed ordered pairs with the same $t$ are conjugate. For $t\ne0$ complete $v$ by a basis of $\ker\lambda$, and for $t=0$ complete it there before adding a last mate. A spare axis adjusts the determinant. For fixed $\lambda\ne0$ choose independent vectors taking arbitrary values $t,t'$ under $\lambda$. For these vectors $v,v'$ additivity gives
+\begin{equation*}
+                  c_{t+t'}(v+v')=c_t v+c_{t'}v'.
+\end{equation*}
+Independence gives $c_t=c_{t+t'}=c_{t'}$. Additivity in $\lambda$ on a pair with nonzero sum now gives zero. Duality handles the dual output.
+
+\textup{(2)}\enspace \emph{Static targets.} For a static target the image lies in its exponent-$p$ subgroup. Test by linear functionals on this subgroup. The field trace identifies the two moving simples as prime duals. The computation of intertwiners shows that the only scalar-valued maps have opposite signs and are $\Tr_{F/k}(a\lambda(v))$ for $a\in F$. Combining coordinates proves the result.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::fixed_terms
+\begin{lemma}\label{lem:chart-thin-fixed-terms}
+In a thin abelian coefficient each invariant subgroup splits into its static and moving parts. It has additive generators each of which is fixed by the whole scalar or by the complement of a single paired axis. The same choice works for all images of a generator under equivariant maps.
+\end{lemma}
+
+\begin{proof}
+Project to the sum of the moving simples. The subgroup image is semisimple with no static constituents. Its scalar differences span it, since the quotient by the differences would be static. Lift each such difference to a difference inside the subgroup. The static coordinates cancel, proving the direct decomposition.
+
+For each simple moving summand in the subgroup, Lemma~\ref{lem:chart-thin-signed-maps} gives its embedding by fixed field multiples of a single signed vector across the like-signed coordinates. Choose an additive basis in the source and complete each basis vector to a paired axis by Lemma~\ref{lem:chart-frames-completion}. The supported complement fixes that generator. Static generators require no axis. Equivariance preserves each fixing assertion.
+\end{proof}
+\fi
+
+\section{Cocycles and the characters of three blocks}\label{sec:frames-cocycle}
+\ifoutline\else
+
+Our aim is to split a module with factors of the three kinds just described. In a short exact sequence the failure of a chosen section to intertwine the action is recorded by a function on the group. We recall the equations for this function.
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::def::cocycle
+\begin{definition}\label{def:chart-thin-cocycle}
+For an additive module $M$ of a group $A$, a cocycle is a function $c:A\to M$ with
+$c(ab)=c(a)+a c(b)$. A coboundary has form $c(a)=m-am$. Write $H^1(A,M)$ for cocycles modulo coboundaries. Its vanishing says that all actions $a:x\mapsto ax+c(a)$ with this linear part have a fixed point.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::cocycle_rules
+\begin{lemma}\label{lem:chart-thin-cocycle-rules}
+Vanishing of $H^1$ passes from the submodule and quotient to the whole module. For finite groups and vector space coefficients, cocycles and coboundaries commute with scalar extension. If $H^1(A,\Hom_k(B,D))=0$, then every $kA$-module extension of $B$ by $D$ splits. On a finite subgroup of order invertible on $M$ a cocycle can always be made zero by subtracting a coboundary on $A$.
+\end{lemma}
+
+\begin{proof}
+Kill the projected cocycle by lifting a primitive of that coboundary. The resulting cocycle lies in the submodule, where one can kill it again. Formation of the kernels and images of the finite cochain matrices commutes with field extension. For an extension $0\to D\to M\to B\to0$ choose a linear section $s:B\to M$ of the projection. For $a\in A$ put
+\begin{equation*}
+               c(a)=a s a^{-1}-s.
+\end{equation*}
+This difference lands in $D$ and defines a cocycle with values in $\Hom_k(B,D)$ under the action $a\cdot u=a u a^{-1}$. If $c(a)=u-a\cdot u$, then $s+u$ is an invariant section. Finally average the orbit of zero for the affine action of the subgroup to obtain a fixed point.
+\end{proof}
+
+We choose three blocks. Two are needed for an individual rectangular shear, and using a third lets us multiply matrices by taking commutators. On each block we use a cyclic group of order prime to $p$. On a single axis the multiplicative group can even be trivial. On these larger blocks the cyclic groups will distinguish all the signed powers that occur.
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::def::blocks
+\begin{definition}\label{def:chart-thin-blocks}
+Decompose $V$ into three coordinate blocks $W_i$ of dimensions $d_i\Ge5$. On $W_i$ use the norm-one multiplication group $T_i$ of $\F_{q^{d_i}}$ over $F$, by any $F$-linear identification with the extension field. These multiplications have determinant one because the determinant of multiplication is the field norm. Put $T_*=\prod_iT_i$. Write
+\begin{equation*}
+    X_{ij}=\Hom_F(W_j,W_i),\qquad i\ne j,
+\end{equation*}
+also for the shear group with elements $1+x$, $x\in X_{ij}$. View each $X_{ij}$ as a prime module for $T_*$ by conjugation. On extending coefficients from $k$ to $E$, a weight of this torus is described by its exponents on the three cyclic factors. The digit $s$, with $0\Le s<f$, designates the embedding $a\mapsto a^{p^s}$ of $F$ in $E$. A twist at digit $s$ applies this embedding to the entries of the action matrices.
+\end{definition}
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::weights
+\begin{lemma}\label{lem:chart-thin-weights}
+For characters of $T_*$ over $E$ take exponents modulo the orders of the respective factors. Positive and negative describe the sign in the given representation of an exponent.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item In the $s$-th twist of the natural over $E$, $0\Le s<f$, the $i$-block has exponents $p^{s+rf}$, $0\Le r<d_i$, on $T_i$ alone. The dual has their negatives. These signed exponents over all digits are distinct and nonzero on each block.
+\item Each weight of $X_{ij}$ has a positive $i$-exponent and negative $j$-exponent with the same digit. All combinations with this condition occur once.
+\item For two shears $X_{ij},X_{ab}$ with $(a,b)\ne(j,i)$, the weights of their prime tensor product are nontrivial on at least two factors. This includes equal shears.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Weights on one block.} The torus order on a block of size $d$ is $N=(p^{fd}-1)/(p^f-1)$. We have
+\begin{equation*}
+        p^{fd/2}+1=q^{d/2}+1< 1+q^{d-1}\Le N,
+\end{equation*}
+since $d\Ge5$. Thus the order of $p$ modulo $N$ is $fd$, since a proper divisor would be at most $fd/2$. No power of $p$ is $-1$ modulo $N$, since then there would be an element of order two in this cyclic subgroup, attained at exponent $fd/2$. The torus order is prime to $p$, so its weight spaces give a direct decomposition over $E$.
+
+The embeddings of $\F_{q^d}$ over $F$ are the $q^r$-powers. They give the eigenvalues of multiplication. Applying the embedding at digit $s$ gives $p^{s+rf}$, and contragredience negates this exponent. Distinct pairs $(s,r)$ give distinct residues by the order calculation, even after allowing both signs.
+
+\textup{(2)}\enspace \emph{Weights on a shear.} Similarly $F\otimes_k E$ is the product over the $p^s$-embeddings, and the extension of $X_{ij}$ splits as the corresponding single-digit matrix spaces. Each matrix unit in weight bases gives one row exponent minus one column exponent. They determine their row, column and common digit uniquely by the first calculation.
+
+\textup{(3)}\enspace \emph{Weights on two shears.} In two shears with just one common block the remaining two endpoints already suffice. The additive exponents there come from one shear each and are nonzero. For equal ordered pairs neither sum of two like signs can vanish, by the signed separation.
+\end{proof}
+
+In particular, a single signed twist has no character in common with a shear. An ordered pair of signed twists can have the character of a shear in their tensor product only when their signs are opposite and the digits agree. This includes a copy of the action by conjugation on matrices. We handle it first.
+\fi
+
+\section{Quotients of spaces of linear maps}\label{sec:frames-adjoint}
+\ifoutline\else
+
+For a shear group $X$ write $I$ for the augmentation ideal in $E[X]$, spanned by the differences $[x]-[0]$ when $x$ denotes the additive parameter. On a module $M$ we have
+\begin{equation*}
+              IM=\Span_E\{(1+x)m-m:x\in X,\ m\in M\}.
+\end{equation*}
+Here $1+x$ acts by the given action of the shear. The subspaces $I^jM$ are stable under $T_*$ because $T_*$ normalizes $X$. If a cocycle vanishes on $T_*$, its restriction to $X$ commutes with this torus. Once its values on $X$ lie in $I^jM$, its reduction modulo $I^{j+1}M$ is additive. Indeed the action of $X$ on the intervening quotient is trivial. Thus the reduction defines an equivariant map
+\begin{equation*}
+                   X\otimes_k E\longrightarrow I^jM/I^{j+1}M.
+\end{equation*}
+If no character of $X\otimes_k E$ occurs on the right, the values on $X$ lie in the next power. We shall use this observation both when all the characters are excluded and when just one matrix block can remain.
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::adjoint
+\begin{lemma}\label{lem:chart-thin-adjoint}
+For $A=\End_E(E^n)$ under conjugation, $H^1(S,A/Y)=0$ for every invariant $E$-subspace $Y$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The restriction to one shear.} First take $Y=0$. By Lemma~\ref{lem:chart-thin-cocycle-rules} choose a cocycle $c$ vanishing on $T_*$. For $X=X_{ij}$, conjugating a shear by $t\in T_*$ now gives
+\begin{equation*}
+    c(t(1+x)t^{-1})=t\cdot c(1+x).
+\end{equation*}
+Let $A_{ij}$ denote the $(i,j)$ block over $E$. The key identity is $I^2 A=A_{ij}$. To see it, use $xy=yx=0$ for $x,y\in X$ and write $\delta_x M=(1+x)M(1-x)-M$. Then
+\begin{equation*}
+      \delta_x M=xM-Mx-xMx,\qquad
+      \delta_x\delta_y M=-xMy-yMx\in A_{ij}.
+\end{equation*}
+
+To get the reverse inclusion, for a matrix unit in position $(a,b)$ of the block use $x=E_{a,b'}$, $y=E_{a',b}$, $M=E_{b',a'}$ with $a'\ne a$ and $b'\ne b$. The resulting difference is $-E_{a,b}$ even in characteristic two, since the second term vanishes. The action of $X$ on this block is trivial.
+
+By Lemma~\ref{lem:chart-thin-weights} the only weights of $A$ shared with $X$ lie in that block. Each such weight occurs there just once. Modulo $IA$ the restriction of $c$ to $X$ is additive as $X$ acts trivially on the quotient. It is therefore zero there by the weight exclusion. Repeat in $IA/I^2A$. Thus the values lie in the $(i,j)$ block itself and are additive. The distinct weights show that the extension of this prime-linear map to $E$ uses only the digit zero summand of $X\otimes_k E$, and is diagonal in the matrix units of torus eigenbases. Denote that $E$-linear map by $F_{ij}$. In this statement the matrix units refer to torus eigenbases, whereas the original $F$-matrices may have entries in $E$ in these bases. The digit zero projection of $x\otimes1$ gives exactly the original map extended to $E$. Thus $c(1+x)=F_{ij}(x)$ for $x\in X_{ij}$.
+
+\textup{(2)}\enspace \emph{Three blocks.} Over $E[\eps]/(\eps^2)$ consider the map
+\begin{equation*}
+                    g\longmapsto(1+\eps c(g))g.
+\end{equation*}
+The cocycle identity makes this a homomorphism. On a shear it gives $1+x+\eps F_{ij}(x)$. The ordinary three-block commutator formula implies
+\begin{equation*}
+    F_{i\ell}(xy)=F_{ij}(x)y+xF_{j\ell}(y)
+    \qquad(i,j,\ell\text{ distinct}).
+\end{equation*}
+This identity is bilinear, so it remains valid for all $E$-matrices of those shapes. On matrix units in the eigenbases it says that the multipliers satisfy $c_{ac}=c_{ab}+c_{bc}$ whenever the three indices are in distinct blocks. Indeed take the product of the $(a,b)$ and $(b,c)$ units. Reversing the first pair gives $c_{bc}=c_{ba}+c_{ac}$ and hence $c_{ab}=-c_{ba}$.
+
+\textup{(3)}\enspace \emph{Recovering a coboundary.} Fix $a_0$ in the first block. Set $r_a=c_{a a_0}$ outside that block. Then $c_{ab}=r_a-r_b$ for pairs in the other two blocks. For $a$ in the first block set $r_a=c_{at}+r_t$ with $t$ outside. The expression is independent of $t$ by the three-block rule, comparing two indices of the same block through an index in the remaining block. This proves the difference formula for every cross-block pair.
+
+For $D=\diag(r_a)$ in these bases, the coboundary $D-gDg^{-1}$ takes the value $Dx-xD$ at $g=1+x$. This agrees with $c$ on all shears. They generate $S$ by Proposition~\ref{prop:chart-literature-elementary}, using an outside axis to obtain each within-block root as a commutator. This proves the full-module assertion.
+
+\textup{(4)}\enspace \emph{The possible quotients.} If an element of $Y$ has a nonzero off-block part, the torus isolates a nonzero matrix in one ordered off-block space. The support and signs of the character distinguish that space by Lemma~\ref{lem:chart-thin-weights}. Acting independently by the two block groups on rows and columns gives the whole space, since their $E$-linear spans contain the full matrix algebras by elementary differences and products.
+
+If $Y$ has a nonscalar block-diagonal element $\diag(M_i)$, a conjugation difference gives a nonzero off-block element $xM_j-M_i x$ for some $x\in X_{ij}$. Otherwise intertwining all matrix units forces every $M_i$ to be the same scalar. From one off-block space, determinant-one monomial conjugations give all off-diagonal units. For example the difference on $E_{ab}$ from conjugation by $1+E_{ba}$ is $E_{bb}-E_{aa}-E_{ba}$. We already have $E_{ba}$, so we also have all diagonal differences. Thus a nonscalar submodule contains the full trace-zero space.
+
+It remains to consider the quotient by scalars and the quotient by the trace-zero space, besides the full and zero modules. The quotient by the trace-zero space is static and $S$ perfect. This list holds also if $p$ divides $n$, when the scalar matrices lie inside the trace-zero space. For scalars, pull a cocycle $\bar c$ back to the subgroup of $A\rtimes S$ consisting of $(a,g)$ with $a$ projecting to $\bar c(g)$. It is a central extension of $S$ by the scalars, hence splits by Proposition~\ref{prop:chart-literature-elementary}. Its section gives a cocycle in $A$ lifting $\bar c$. Vanishing for $A$ finishes the proof.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::hom_quotient
+\begin{lemma}\label{lem:chart-thin-hom-quotient}
+Let $B,D$ be thin elementary $S$-modules and $Y$ a submodule of $M=\Hom_k(B,D)$. Then
+\begin{equation*}
+    H^1(S,M/Y)=0.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Extend scalars to $E$. The single-sign modules split into all $f$ twists by the decomposition of $F\otimes_k E$ in Lemma~\ref{lem:chart-thin-weights}. Using $\Hom(B,D)\cong B^\vee\otimes D$ over the coefficient field, the Hom space becomes a sum of static lines, single signed twists and tensors of two signed twists. The sign in the first tensor factor accounts for this dualization. For example, the $k$-linear endomorphisms of $V^+$ give all ordered pairs of digits, including distinct ones, since the maps are allowed to be merely prime-linear. Write these summands as $M_1,\ldots,M_l$. Filter the quotient by the images of the partial sums. Thus the $i$-th factor is isomorphic to
+\begin{equation*}
+              M_i\big/\bigl(M_i\cap(Y_E+M_1+\cdots+M_{i-1})\bigr),
+\end{equation*}
+where $Y_E=Y\otimes_k E$. Each successive quotient is an image of one listed module, so Lemma~\ref{lem:chart-thin-cocycle-rules} reduces the claim to all quotients of individual summands.
+
+Opposite signs with equal digit give an adjoint module, up to switching factors and precomposing the group action by a field automorphism. Precomposition preserves $H^1$ by change of variables, so Lemma~\ref{lem:chart-thin-adjoint} treats these terms. For every remaining summand the characters of any $X_{ij}$ are absent by Lemma~\ref{lem:chart-thin-weights}. Indeed to involve two blocks and match a shear they must have opposite signs and the same digit. Absence passes to all subquotients by the torus decomposition.
+
+Normalize the cocycle to vanish on $T_*$ by Lemma~\ref{lem:chart-thin-cocycle-rules}. On any $X_{ij}$ the cocycle is then torus-equivariant. Modulo the augmentation ideal of $E[X_{ij}]$ on its value module it is additive, hence zero by absence of the weights. If the values lie in one augmentation power, apply this argument modulo the next power. These powers reach zero since the group algebra of a finite elementary abelian group is generated by commuting differences from a prime basis and each difference has $p$-th power zero. All shears therefore have zero value. They generate $S$ as in Lemma~\ref{lem:chart-thin-adjoint}.
+\end{proof}
+
+When all we want is a splitting over $S$ itself, we can set $Y=0$. The full strength of Lemma~\ref{lem:chart-thin-hom-quotient} will enter at the end of the chapter.
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::thin_split
+\begin{lemma}\label{lem:chart-thin-thin-split}
+A prime $S$-module $M$ with composition factors among the static line and the two moving simples is thin elementary. Every invariant submodule of $M$ has an invariant complement, and $H^1(S,M)=0$.
+\end{lemma}
+
+\begin{proof}
+Induct on a composition series. At each step use Lemma~\ref{lem:chart-thin-cocycle-rules} with Lemma~\ref{lem:chart-thin-hom-quotient} and zero quotient kernel for the Hom between the new simple and the previous sum. This gives a direct sum. Semisimplicity gives the complement assertion. Use the Hom lemma with source the static line for the last assertion.
+\end{proof}
+\fi
+
+\section{Recognizing the moving factors}\label{sec:frames-small-simple}
+\ifoutline\else
+
+There are two ways to see that the list of possible simple factors is short. We can bound their dimensions, or we can test a module on a much smaller special linear group. The same weight calculation will serve both purposes. For the restriction step of \citet[Appendix~P.3]{HJSub26} the second test uses two interchanges and needs room for only four axes in the support.
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::small_simple
+\begin{lemma}\label{lem:chart-thin-small-simple}
+For an absolutely simple $ES$-module take the rational realization of Proposition~\ref{prop:chart-literature-Steinberg-weights}. Unless the module is a static line or a single signed twist, this realization has a weight $\mu$ with
+\begin{equation*}
+            \mu_i\ne\mu_j,\qquad \mu_a\ne\mu_b
+                 \qquad(i,j,a,b\text{ all distinct}).
+\end{equation*} Every absolutely simple $ES$-module of dimension less than $\binom n2$ is a static line or a single signed twist. Every simple $kS$-module of dimension less than $\binom n2$ is static or a moving simple.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Finding two pairs.} A nonconstant tuple without two disjoint unequal pairs has all but one entry equal. Indeed, after deleting any unequal pair, the remaining entries must agree. If both deleted entries differed from the common value, they could each be paired with a separate remaining entry.
+
+Suppose the highest weight itself has no such pairs. A constant tuple gives a static line. Otherwise, up to translation it has $a$ at the first coordinate and zero elsewhere, or $-a$ at the last coordinate and zero elsewhere, with $1\Le a<q$. If $a=p^s$, the module is a single signed twist by its highest weight. In every other case, choose a nonzero digit of $a$ at a place $s$ with $p^s<a$. Write $i=1$ or $i=n-1$ for the index of the nonzero successive difference. By \eqref{eq:signed-highest-coefficient} with $h=n$, the highest coefficient at $(1+uE_{i,i+1})(1+tE_{i+1,i})$ is
+\begin{equation*}
+    (1+ut)^a=\prod_j(1+u^{p^j}t^{p^j})^{a_j},
+\end{equation*}
+where $a_j$ are the digits of $a$. Its coefficient of $t^{p^s}$ is $a_s u^{p^s}\ne0$ as a polynomial. Indeed the factors with $j<s$ together have degree at most $p^s-1$ in $t$. The same power in $(1+tE_{i+1,i})v$ on a highest vector has nonzero vector coefficient. By diagonal conjugation the weight of this coefficient comes from transferring $p^s$ from entry $i$ to entry $i+1$. The two affected entries become $a-p^s,p^s$ in the first case and $-p^s,-a+p^s$ in the second. This gives two nonzero entries of like sign and at least two zeros, as required.
+
+\textup{(2)}\enspace \emph{The size test.} A tuple with two disjoint unequal pairs has largest multiplicity at most $n-2$. Its orbit has size at least $\binom n2$, since the product of multiplicity factorials is at most $(n-2)!\,2!$ by moving entries to the largest part while possible. Distinct permutations remain distinct modulo simultaneous translation, and the corresponding rational weight spaces are independent. This proves the dimension claim.
+
+\textup{(3)}\enspace \emph{The prime field.} For a prime simple module in the indicated dimension range choose an absolute simple quotient after extension to $E$. Each possibility on the list embeds in the extension of the static prime line or one of the two moving simples, by the field decomposition in Lemma~\ref{lem:chart-thin-weights}. Thus there is a nonzero Hom to the corresponding prime module after extending scalars. The Hom equations are linear over $k$, so such a map exists before extension. Simplicity on both sides by Lemma~\ref{lem:chart-thin-signed-maps} makes it an isomorphism. This argument works in any dimension as soon as one absolute simple quotient belongs to the list.
+\end{proof}
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::promotion
+\begin{lemma}\label{lem:chart-thin-promotion}
+Let $S'\Le S$ be a supported special linear group of dimension at least four, with $n\Ge15$. If a prime $S$-module is thin elementary on $S'$, it is thin elementary on $S$ with the same moving multiplicities.
+\end{lemma}
+
+\begin{proof}
+Use coordinates adapted to the support. On four of its axes let $r$ and $t$ be the determinant-one signed interchanges of the first pair and the second pair, respectively, with plane matrix
+\begin{equation*}
+              \begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\end{equation*}
+Here the order of the interchanges need not be prime to $p$. On every thin elementary module for $S'$,
+\begin{equation*}
+    (r-1)(t-1)=0,
+\end{equation*}
+since the image of $t-1$ is fixed by $r$ on each summand. The identity passes to every absolute simple constituent for $S$ after scalar extension.
+
+In the rational realization of such a constituent, permute any two disjoint unequal pairs of a weight into the four chosen positions. This is possible by Proposition~\ref{prop:chart-literature-Steinberg-weights}. For a nonzero vector $v$ of the resulting weight, $v,rv,tv,rtv$ have four distinct rational weights. Each vector is nonzero and the weights are distinct even modulo simultaneous translation, since the permutations preserve the sum of the integer entries. Thus
+\begin{equation*}
+                  rtv-rv-tv+v\ne0,
+\end{equation*}
+even in characteristic two. We use the finite group matrices $r,t$ only to move between rational weight spaces of the simple. The finite diagonal group need not separate those weights.
+
+Thus Lemma~\ref{lem:chart-thin-small-simple} leaves only single signed twists and static lines. Its prime descent argument applies to each prime simple factor, and Lemma~\ref{lem:chart-thin-thin-split} gives thinness on $S$. Restriction preserves the two moving multiplicities by Definition~\ref{def:chart-thin-thin} and the linear calculation in Lemma~\ref{lem:chart-thin-signed-maps}, valid on at least three axes.
+\end{proof}
+
+Here an identity for the action on the module passed to its simple constituents. When we later need to pass a vanishing identity from constituents to extensions, we will use plane rotations of order prime to $p$. In particular, in characteristic two the rotation used there has order three.
+
+For a minimal cover, a split quotient above $S$ with a nonzero kernel is impossible. A first failure of the next assertion gives just such a quotient.
+
+% PP Pseudo-Proofs/8_chart/3_thin.md#8_chart/3_thin::lem::minimal_kernel
+\begin{lemma}\label{lem:chart-thin-minimal-kernel}
+Let $H\to S$ be a finite $p$-cover with kernel $U$, minimal in the sense that no proper subgroup maps onto $S$. Then $U$ acts trivially on every $kH$-module of dimension less than $\binom n2$. More generally this holds whenever its simple factors are inflated static lines or moving simples. Such a module is thin elementary as an $S$-module.
+\end{lemma}
+
+\begin{proof}
+A normal $p$-group acts trivially on every prime simple module. Its fixed space is nonzero by counting vector orbits modulo $p$, and is invariant by normality. Thus all simple factors descend to $S$, and Lemma~\ref{lem:chart-thin-small-simple} gives the stated list in the dimension range.
+
+If $U$ acts nontrivially, take the first step of a composition series where this occurs. The previous submodule $D$ descends to $S$ and is thin elementary by Lemma~\ref{lem:chart-thin-thin-split}, and the quotient $B$ is a simple on the list. For a linear section the defect $c(h)=h s h^{-1}-s$ is a cocycle in $M=\Hom_k(B,D)$ as in Lemma~\ref{lem:chart-thin-cocycle-rules}. On $U$ it is additive with nonzero image $Y$, since the diagonal actions of $U$ are trivial. For $h\in H$, $u\in U$, the cocycle identity gives
+\begin{equation*}
+                      c(huh^{-1})=h\cdot c(u),
+\end{equation*}
+since $huh^{-1}$ acts trivially on $M$. Thus $Y$ is $S$-stable.
+
+Modulo $Y$ the cocycle descends to $S$. By Lemma~\ref{lem:chart-thin-hom-quotient} subtract a coboundary using a lift of a primitive so that the new cocycle has values in $Y$. This does not change its restriction to $U$. Write $c'$ for the new cocycle and $\pi$ for the projection. We obtain the homomorphism
+\begin{equation*}
+              H\longrightarrow Y\rtimes S,\qquad h\longmapsto(c'(h),\pi(h)).
+\end{equation*}
+It is onto since its image projects onto $S$ and contains all of $Y$ over the identity. The preimage of the complement $\{0\}\rtimes S$ is a proper subgroup still mapping onto $S$, a contradiction. Apply Lemma~\ref{lem:chart-thin-thin-split} once more to finish.
+\end{proof}
+\fi

@@ -1,0 +1,376 @@
+\chapter{Growth and the dense comparison}\label{ch:dense}
+\ifoutline\else
+Suppose we have prescribed the images of some letters. If two of them occur in a triple, the third must go to a short list of letters. We would like to use these lists to reach every letter of the alphabet, keeping all possible images at each step as a coset. There are two difficulties. The lists may close up on a small set, and trying a fresh image each time this happens may cost too much.
+
+Let $U$ be the set reached so far, closed under completion of pairs. A triple with one member in $U$ joins its other two members. An entire connected component of such joins can therefore be reached from one of its members. These components will be our units. If marking $r$ units were always to increase the mass already reached by a factor greater than $2^{xr}$, we could afford to try all the images of the marks. Under slower growth we will use the abelian group of Chapter~\ref{ch:operation} to compare many units together.
+
+We give the dense comparisons of \citet[Appendix~D]{HJSub26}. The probability measures and the abelian table tell us which sets to use. The groups returned to us must still act on the vertices and come with the required presentations. For a group on an enlarged set, we will show how to forget the temporary choices of individual vertices without accumulating a loss in the cap. For the simultaneous comparisons at the sites, we will ensure that the local maps all use the same map on $U$. We use small-cap requests as in Definition~\ref{def:alternating-ports-exits} throughout.
+\fi
+
+\section{The sets to be reached}\label{sec:alternating-growth}
+\ifoutline\else
+
+We have a selected table with its current pins and the common palette of Chapter~\ref{ch:axes}. We consider the two local problems which are still open. Both give symmetric relations on triples. In one case we will make extensive use of a different relation on the same points, obtained by the smoothing of Chapter~\ref{ch:sites}. We will call the original triples \emph{raw}. These are the ones with short completion lists.
+
+% PP Pseudo-Proofs/2_alternating/19_growth.md#2_alternating/19_growth::def::input
+\begin{definition}\label{def:alternating-growth-input}
+Write $V$ for the $v=q-O(t)$ remaining letters. Use a symmetric raw triple relation on $V_0\subseteq V$ with at most $J$ positive completions per pair. Use also a set $L_0\subseteq V_0$ with a strictly positive probability measure $\nu$ and a symmetric measure $T$ there, satisfying the pair bounds with row deficit at most $e$ as in Definition~\ref{def:alternating-smoothing-law}.
+\begin{itemize}[leftmargin=1.8em]
+\item In the \emph{exact case} of Proposition~\ref{prop:alternating-palette-stable}, take $V_0=L_0=V$, use the positive support of $w$ as raw relation with the actual weights retained, and set $\nu(i)=1/v$, $T(i,j,k)=w(i,j,k)/v^2$. This gives pair equality and $e=0$. Here one can take $J=3B$.
+\item In the \emph{anchored case} use $V_0,\cR$ from Lemma~\ref{lem:alternating-anchor-prune}, with the indicated anchor $z$ prescribed outside $V_0$. Use $L_0,\nu,T$ from Lemma~\ref{lem:alternating-smoothing-smooth} with $e=2^{-504}$. The raw relation is $\cR$ and the bound $J$ is the one from Definition~\ref{def:alternating-scalar-thresholds}. Prescribe the actual ordered list of smoothing markers, including the center.
+\end{itemize}
+In both cases $\nu(i)\Ge1/(12v)$ on $L_0$. Put $D_0=2^x$. Use $W=W_*=2^{C_W x^4}$ of \eqref{eq:axes-window}. Choose $C_W$ large enough for the bounds in this calculation, all of which depend only on the fixed cuts and numerical constructions. In particular $W$ bounds $\log(J+2)$, the number of smoothing markers plus one, and the number of marked pairs in Lemma~\ref{lem:alternating-anchor-cover} with $W_0=32 bG_0$.
+These bounds follow from the formulas and Lemma~\ref{lem:alternating-ports-sizes}. The list bound $J$ itself may exceed $W$.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/19_growth.md#2_alternating/19_growth::def::units
+\begin{definition}\label{def:alternating-growth-units}
+The \emph{raw closure} of a set of vertices in $V_0$ is obtained by repeatedly adjoining every raw completion of a pair already in the set, allowing repeated inputs. Start with $U$ the raw closure of the smoothing markers and one prescribed point of $L_0$, and at later steps keep $U$ closed and containing these marks.
+
+The \emph{units} at a given $U$ are $U$ and the components on $V_0\setminus U$ with an edge between distinct $i,j$ when $(u,i,j)$ is raw for some $u\in U$. For each unit $C$ let $a_C=\nu(C\cap L_0)$, where weights outside $L_0$ count as zero. Write $m_1=a_U$. The \emph{raw projected relation} on unit names contains precisely the ordered triples of units having a witness in the raw relation.
+It includes repeated names and units of mass zero. Thus even a unit missed by $L_0$ can participate in a raw closure. We distinguish a \emph{unit}, determined by the raw relation at this $U$, from a \emph{site}, which may group several unit names together after applying Theorem~\ref{thm:alternating-sites-sites}.
+\end{definition}
+
+For instance, in the example at the end of Chapter~\ref{ch:axes}, a raw closure is a linear span with zero omitted. For $U$ the nonzero members of a subspace $H$, the exterior units are the cosets of $H$ other than $H$ itself, since any two distinct members of such a coset sum to a member of $U$. Adding one exterior vertex brings in the whole corresponding coset.
+
+The following lemma explains why the new triples introduced by smoothing also give information about these units, even though we cannot generally use them for an enlargement on vertices.
+
+% PP Pseudo-Proofs/2_alternating/19_growth.md#2_alternating/19_growth::lem::witness
+\begin{lemma}\label{lem:alternating-growth-witness}
+Every enlargement of $U$ closed under the raw relation contains every unit it meets. A union of units containing $U$ is closed exactly when its names are closed under the raw projected relation. Every positive triple of $T$ projects to a tuple of unit names in this raw projected relation. In particular, in a positive triple with one entry in $U$ the other two are in the same unit.
+\end{lemma}
+
+\begin{proof}
+If a larger closed set meets an exterior unit, it contains all its vertices by following its edges with the corresponding points of $U$. If a projected tuple has its input units in a chosen union, both input vertices of a raw witness are already present. Closure then forces its output unit. Conversely every actual raw completion is such a witness. This proves the equivalence.
+
+A raw triple with one entry in $U$ has its other entries both in $U$ or both outside $U$, by symmetry and closedness. If outside, they are in one component. This proves the assertion about $T$ in the exact case. In the anchored case start with the unsmoothed law and induct over the moves of Definition~\ref{def:alternating-smoothing-move}. Suppose each present positive triple has a raw witness on its projected units.
+An off-diagonal transition from $i$ to $j$ at marker $c$ requires a current positive triple $(i,c,j)$. Its projected witness has middle entry in $U$. Thus $i,j$ belong to the same unit. Each transition in each role preserves the projected tuple, and every new positive entry arises from an old positive entry by such moves. The final restrictions and clipping only delete support.
+This argument works afresh at every current $U$ containing the markers.
+\end{proof}
+\fi
+
+\section{Choosing units for growth}\label{sec:dense-growth}
+\ifoutline\else
+
+Fix a closed $U$. We can test directly whether adding two units and closing gives a large increase in mass. If this fails, each pair of large units has few large completions in the projected measure. This is where we will use the weighted site theorem. The power of two supplied to that theorem will be $4D_0$, so that even a growth statement in numbers of units will suffice for our estimate in mass.
+
+% PP Pseudo-Proofs/2_alternating/19_growth.md#2_alternating/19_growth::prop::growth
+\begin{proposition}\label{prop:alternating-growth-growth}
+At every $U$ we can make one of the following choices. Every isomorphism of the selected tables respecting the pins and prescribed marks carries the result to the one obtained on the target with the same numerical choices.
+\begin{itemize}[leftmargin=1.8em]
+\item Stop with $m_1\Ge1/4$.
+\item Prescribe $r\Ge1$ additional unit names and obtain a set of at most $W$ units containing those names. The closure $U^+$ of their union with $U$ has mass greater than $m_1D_0^r$.
+\item Stop with a table choice on a set of units containing $U$. Each site contains at most $W$ units. The union $S$ of $U$ and all exterior units in visible sites has mass greater than $3(1-2e)/4$. The number of additional marks is at most $W$.
+\end{itemize}
+In every case an earlier unit mark is retained as an actual subset of the vertices at the visit where it was made. The number of additional unit marks along any sequence of growth steps, excluding a final table choice, is at most $\log_{D_0}(12v)$. Each visit and the corresponding target reproduction with tried images use $q^{O((1+x)^3)}$ work before computing any vertex maps.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Mass on the large units.} If $m_1\Ge1/4$ stop. Otherwise use Lemma~\ref{lem:alternating-growth-witness}. For a unit $C$, using symmetry and extending $T$ by zero outside $L_0$, we have
+\begin{equation*}
+    T(C,U,V_0)=T(C,U,C)\Le a_C\min(m_1,a_C),
+\end{equation*}
+by the pair bounds on $(C,U)$ and on $(C,C)$. The sum over units is at least $(1-e)m_1$. Write $d$ for the combined mass of units of mass below $m_1/2$. Comparing the deficits from $a_C m_1$ gives
+\begin{equation*}
+    d\,m_1/2\Le
+      \sum_C \big(a_C m_1-T(C,U,V_0)\big)
+       =m_1-T(V_0,U,V_0)\Le e m_1.
+\end{equation*}
+Thus $d\Le2e$ as $U$ contains a prescribed point of $L_0$ and $m_1>0$. Keep $U$ and all units of mass at least $m_1/2$.
+
+\textup{(2)}\enspace \emph{The two-unit test.} For every ordered pair of retained units, allowing equal names, compute the raw closure of the pair together with $U$. Use all units in the raw projected relation for this computation. If any such closure has mass greater than $m_1 D_0^2$, use those two names as the additional marks and take just them as the selected set. This gives the growth assertion with $r=2$.
+
+If no pair passes the test, delete the units of mass below $m_1/2$ from $\nu,T$ by Lemma~\ref{lem:alternating-smoothing-delete} and project onto the retained units. The resulting probability and measure have pair domination and row deficit at most $e+2d\Le5e<\epsilon_0$. Every positive completion is in the raw closure of its two input units together with $U$, by Lemma~\ref{lem:alternating-growth-witness}.
+This closure has mass at most $m_1D_0^2$ and each retained unit has mass at least $m_1/2$ before normalization. The projected law therefore has at most $2D_0^2$ positive completions per pair. This bound is obtained on the retained units even when the original smoothed law has long support lists on vertices.
+
+\textup{(3)}\enspace \emph{Use the site reduction.} Apply Theorem~\ref{thm:alternating-sites-sites} with $D=4D_0$ and $L_*=2D_0^2$. A growth choice gives more than $(4D_0)^r$ retained units. Their total mass is greater than $(4D_0)^r m_1/2\Ge m_1D_0^r$ for $r\Ge1$. On a table choice the total mass of visible sites exceeds $3/4$ after normalization. Before normalization it is greater than $3(1-d)/4$.
+Including the global $U$ preserves this lower bound even when its site is invisible. The individual size and additional mark bounds of that theorem are absorbed by $W$. The test on pairs uses at most $q^2$ closures of explicit relations of polynomial size. With the polynomial bit lengths of Lemma~\ref{lem:alternating-smoothing-smooth}, the site computation and reproduction have cost
+\begin{equation*}
+          (q+2)^{O((1+\log(4D_0))^3)}q^{O(1)}
+                  =q^{O((1+x)^3)}.
+\end{equation*}
+
+
+\textup{(4)}\enspace \emph{Growth and correspondence.} A prescribed unit is a particular actual subset at the current visit, specified by its image among the target units. For a growth step the new closed set contains all selected units, so every such permanent mark is available in full there. A later change of partition does not rename these old subsets.
+Isomorphisms respecting the preceding marks send the current closure, units, mass tables and all constructions from the prescribed data to their counterparts. At a final table choice we must still keep any marked unit outside the reached union for the final vertex test.
+
+Initially $m_1\Ge 1/(12v)$. For growth moves with numbers of marks $r_1,\ldots,r_l$, the final mass is at least $D_0^{\sum_i r_i}/(12v)$ and never exceeds one. This gives the stated mark bound.
+\end{proof}
+
+The choice of a unit name and the choice of one vertex inside that unit serve different purposes. For $r$ permanent unit marks we can try up to $q^r$ lists of target names. These choices stay with the comparison and have been counted against the increase in mass. We may also use vertices to begin a search inside a unit. There could be as many as $W$ such vertices even in one growth step. We must eliminate these extra choices before the next step.
+\fi
+
+\section{Temporary roots and the cap of an enlargement}\label{sec:alternating-closure}
+\ifoutline\else
+
+A growth choice gives a set of units from their prescribed marks, with no prescribed correspondence on the unmarked members. We will try all images of one vertex in each exterior unit of the chosen set. We call these vertices roots. The roots generate the whole enlargement from the old set by completion of pairs.
+
+Here and in the rest of this chapter an assertion about the number of small-cap requests assumes that the padding constant $a$ in \eqref{eq:axes-scale} is sufficiently large. We verify a common bound on the sizes of the requests at the end. We count the cost of finding the incoming groups and representatives separately from the cost of the requests. By Definition~\ref{def:alternating-ports-exits} each request includes compression of the answer, so the returned lists have polynomial length in the size of their domain.
+
+% PP Pseudo-Proofs/2_alternating/20_closure.md#2_alternating/20_closure::def::expansion
+\begin{definition}\label{def:alternating-closure-expansion}
+Use $q,J,W$ of Definition~\ref{def:alternating-growth-input} and set
+\begin{equation*}
+    C_{\mathrm{loc}}=(J+5)(1+W\log q)<Q,
+\end{equation*}
+where the inequality holds by Lemma~\ref{lem:alternating-ports-sizes}. This is a local cap for all enlargements in the same comparison. The old data are a literal presentation on a distinguished $U$ with a supplied complete comparison of cap at most $C_{\mathrm{loc}}$. We allow an empty $U$ with the trivial group. The old predicates have arity at most three.
+
+Suppose we are given an enlargement on $V^+\supseteq U$ with $|V^+|\Le q$. It includes all old data on $U$, the distinction of $U$, a symmetric raw triple relation of list bound $J$, and additional explicit relations of arity at most three. Raw entries can carry weights as values. Here the raw relation is precisely the one on $V^+$, possibly a restriction of a relation on a larger set.
+A specified ordered list of at most $W$ distinct new source points together with $U$ generates $V^+$ by raw completion of pairs. These points are the \emph{roots}. The list is a witness of generation. Only explicitly marked roots have to be carried after the temporary prescriptions are removed. For a complete comparison each side has such a generating list, and these two lists need not have the same length. The signatures of the old structures agree on the two sides, and the same holds for the enlargements. All explicit lengths in this section are polynomial in $q$.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/20_closure.md#2_alternating/20_closure::lem::fixed
+\begin{lemma}\label{lem:alternating-closure-fixed}
+For prescribed images of the roots the directed comparison of enlarged structures reduces to polynomially many small-cap requests on presentations of polynomial size in $q$. All group caps in these requests are at most $C_{\mathrm{loc}}$. A target list not generating the target enlargement can be rejected. At each nonempty step one gets the whole group and coset of the data imposed so far. An empty cross ends that directed trial.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Start and grow.} Check distinctness, membership in the new vertices, generation on the target and the existence of a map carrying the old data. In a successful trial give the additional roots separate matching names. On their disjoint union with $U$, the full allowed group acts as the old group on $U$ and fixes the roots individually. Denote the actual reached set by $S$. For every ordered pair of $S$ take its raw completion list inside $V^+$, including all actual weight values.
+All such input addresses are present and transported. Use Lemma~\ref{lem:alternating-encodings-occurrences} to reach the union of $S$ and the outputs.
+
+Its comparisons use the list lengths and the actual output weights and equalities. Before the equalities and weights are imposed, we have independent full permutation groups on the lists of occurrences. The occurrence comparisons have cap at most $\max(C_{\mathrm{loc}},J)=C_{\mathrm{loc}}$. Implement their tests by Lemma~\ref{lem:alternating-encodings-address} and Definition~\ref{def:alternating-ports-exits}.
+There are at most $q^2$ input addresses and at most $q$ outputs per address since these are actual vertices. The occurrence presentation therefore has polynomial size. The direct presentation returned on the enlarged reached set uses arity at most three.
+
+\textup{(2)}\enspace \emph{Finish the data on $V^+$.} A map preserving the last data of the trial, including the prescribed roots, must carry every intermediate reached set and list because they are computed by the raw rule within the prescribed enlargement. Thus an unequal stopping stage or size mismatch excludes the trial. Each nonfinal round strictly enlarges $S$ until all of $V^+$ has been reached, by the generation hypothesis.
+At the end impose the entire raw relation and all other required relations of the enlargement, including the old data and any marked subsets. Read full tuples with distinct symbols for absence, using Lemma~\ref{lem:alternating-encodings-address} on invariant domains, for instance all triples. These tests again use Definition~\ref{def:alternating-ports-exits}.
+
+This gives precisely the coset of isomorphisms of the enlarged structures with prescribed root images. The intermediate reached sets and list records are forced by these structures and roots, so they need not be retained in the output presentation. Use Proposition~\ref{thm:basics-groups-operations} to return generators on $V^+$ itself.
+\end{proof}
+
+We have to show that the cap bound $C_{\mathrm{loc}}$ applies again after removing the temporary names. An index argument for the whole group, of the kind used in Lemma~\ref{lem:alternating-neighborhoods-component}, could give a larger cap each time we remove roots. We use the index estimate only for the kernel on $U$. In this group, fixing the roots pointwise leaves cap at most $J$, independently of how many earlier steps have been taken.
+
+% PP Pseudo-Proofs/2_alternating/20_closure.md#2_alternating/20_closure::lem::release
+\begin{lemma}\label{lem:alternating-closure-release}
+The full comparison of the enlarged objects with no additional root conditions can be computed with at most $q^{W+O(1)}$ small-cap requests and $q^{W+O(1)}$ further bit operations. Its two automorphism groups have cap at most $C_{\mathrm{loc}}$. This last assertion applies to each object having such a generating list and the stated old group bound. The output presentation is just the prescribed literal enlargement.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Exact union.} Use every target image list for the chosen source list, with the directed procedure of Lemma~\ref{lem:alternating-closure-fixed}. Every map of the enlarged objects transports the root-generated closure to the entire target and occurs in its trial. Conversely each success has passed all the specified data.
+After forgetting only temporary root prescriptions, Lemma~\ref{lem:alternating-encodings-union} gives the full answer. Keep permanent predicates, including any given permanent names. Compute the two independent self-comparisons as well, with lists generating their respective objects. There are at most $q^W$ trials for each directed comparison, including the case of the empty generating list.
+Updating and compressing the cumulative list of generators on $V^+$ after each success is polynomial in $q$ per trial.
+
+\textup{(2)}\enspace \emph{Cap of the new kernel.} Let $G^+$ be the full group on one enlargement and $N_U$ its kernel on $U$. The quotient is a subgroup of the old group. Inside $N_U$ let $H$ fix all the roots pointwise. Then $[N_U:H]\Le q^W$. The cap of $H$ is at most $J$. Indeed successively fix each reached set pointwise, starting with $U$ and the roots. The current pointwise stabilizer acts on the lists of completions from pairs in that set.
+More explicitly, write $S_i$ for the reached sets after $i$ rounds from $U$ and the roots, $H_i$ for their pointwise stabilizers in $H$, and $L(u)$ for the completion list at $u\in S_i^2$. Then $H_0=H$ and
+\begin{equation*}
+    H_i/H_{i+1}\ \hookrightarrow\
+          \prod_{u\in S_i^2}\Sym(L(u)).
+\end{equation*}
+Indeed an element of $H_i$ fixes every list entry if and only if it fixes $S_{i+1}$ pointwise, so the kernel is $H_{i+1}$. Each list has degree at most $J$, and the final kernel is trivial. Use Lemma~\ref{lem:alternating-encodings-cap} for all these extensions.
+
+Apply the index bound of the same lemma \emph{inside $N_U$} with $s=J+5$. We get
+\begin{equation*}
+    \operatorname{cap}(N_U)<(J+5)(1+\log_{J+5}(q^W))
+                            \Le C_{\mathrm{loc}}.
+\end{equation*}
+The cap of $G^+$ is at most the maximum of the cap of $N_U$ and that of the image on $U$. Both are at most $C_{\mathrm{loc}}$, which proves the claim.
+\end{proof}
+\fi
+
+\section{The three enlargements}\label{sec:dense-stages}
+\ifoutline\else
+
+We specify the literal objects for the initial closure, a growth choice and a site at a table choice. At a growth step a temporary root starts an entire component. At a table stop we can do the same thing inside a single site, even though the union of that site and $U$ need not be closed.
+
+% PP Pseudo-Proofs/2_alternating/20_closure.md#2_alternating/20_closure::prop::stages
+\begin{proposition}\label{prop:alternating-closure-stages}
+The following comparisons meet the hypotheses and conclusion of Lemma~\ref{lem:alternating-closure-release}. In each case retain the entire new literal data indicated below.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item Form the initial closed set $U$ with the actual marked points and the raw relation on $U$.
+\item At a growth step, compare the new closure $U^+$ with all old data on $U$, the raw relation on $U^+$, the selected unit union, the partition of its exterior portion into units and every prescribed unit mark as an actual subset.
+\item At a site choice, let $X_s$ be the union of the exterior units in a site $s$. Compare the local objects on $U\sqcup X_s$, with the old data on $U$, the raw relation induced on $U\sqcup X_s$, the distinction of the two parts, and the unit partition of $X_s$. Use as a type tag whether $s$ contains the unit $U$. This applies between any two such sites in either object, including when $X_s$ is empty.
+\end{enumerate}
+The cost bound is per comparison. A previous directed failure in the old data excludes the whole corresponding directed run.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Initial set.} Take the empty old set. Use the smoothing markers and the one chosen point of $L_0$ as roots, merging repeated positions only after checking their exact equality pattern. The earlier pins and the anchor when present are outside $V_0$. The roots generate $U$ by Definition~\ref{def:alternating-growth-units}. Their closure inside $U$ is the same since $U$ is closed. Give the at most $W$ distinct roots permanent names.
+
+\textup{(2)}\enspace \emph{Growth.} Take one temporary root in each selected exterior unit, at most $W$ by Proposition~\ref{prop:alternating-growth-growth}. Within $U^+$ the roots and $U$ reach every selected unit along its paths using pairs $(u,x)$ with $u\in U$. Their closure therefore gives all of $U^+$. The procedure of Lemma~\ref{lem:alternating-closure-release} applies. Only the completed comparison on $U^+$ is used at the next visit.
+The old distinguished subset, unary marks and unit relations are preserved. The new group need not induce the entire previous group on $U$.
+
+\textup{(3)}\enspace \emph{A site.} Use the same temporary root choice for the exterior units in the site, again at most $W$. Their anchored paths lie wholly in $U\sqcup X_s$. They therefore generate that entire domain even under the induced relation. An isomorphism of the original data respecting the choices and carrying the sites induces an isomorphism of these local objects. On the copies of $U$ use the full old comparison for the relevant pair of sides.
+In particular for two sites on one side use the old homogeneous group on that side. The comparison of the induced raw data is exact by the preceding lemmas including when there is no exterior root. It uses only the raw triples all of whose vertices lie in the local object. Attach the tag about $U$ by respecting its value when comparing types.
+
+In all three uses the permanent data have arity at most three. Each growth step keeps the old data once and adds a constant number of raw tables, unit relations and at most $W$ unary marks. There are at most $O(\log q)$ growth steps. All bounds on $W$ imply $W\Le q$ at the standing scale. Replacing temporary records by the completed presentation at each step keeps the explicit size polynomial in $q$.
+\end{proof}
+\fi
+
+\section{One map on the old vertices}\label{sec:alternating-host}
+\ifoutline\else
+
+At a table stop two visible sites can both require information about the old set $U$. Even when each local comparison succeeds, their maps on $U$ may be incompatible. For instance an unmarked letter might have two possible images under the old comparison, with one local comparison requiring the first image and another requiring the second. We will give each site a separate copy of $U$ and then make one joint comparison to impose agreement.
+
+We keep the whole abelian table of Chapter~\ref{ch:operation}. This will let us work in a concrete group containing all the required permutations of site names, even when different table maps act identically on those names.
+
+% PP Pseudo-Proofs/2_alternating/21_host.md#2_alternating/21_host::def::copies
+\begin{definition}\label{def:alternating-host-copies}
+Use the table output of Proposition~\ref{prop:alternating-growth-growth}. Keep a global $U$ with its entire old data. At each visible site $s$ keep a disjoint copy $U_s$ of that object, and the exterior part $X_s$ of the site, with the local data of Proposition~\ref{prop:alternating-closure-stages}. Only $U$ is copied. In the disjoint union the actual reached vertex set is
+\begin{equation*}
+    S=U\sqcup\bigsqcup_s X_s.
+\end{equation*}
+Every copy $U_s$ is auxiliary, as are the table and the site names. If the site containing the unit $U$ is visible, its tag distinguishes it. Otherwise no site of the family has this tag. Each private point in $U_s$ has a prescribed global counterpart in $U$.
+\end{definition}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/sites}
+    \caption{Selected elements of the group table $E$ and three visible sites with their local objects in dashed boxes. Filled points carry site names. The arrows indicate the links from the three private copies to $U$.}
+    \label{fig:sites}
+\end{figure}
+
+There are three different sets of maps in Figure~\ref{fig:sites}. We first compare the tables with the indicated fibers of occupied elements and the isomorphism types of the boxes. We then attach the local objects, allowing independent maps in different boxes. Finally we test the links to the old vertices.
+
+% PP Pseudo-Proofs/2_alternating/21_host.md#2_alternating/21_host::lem::top
+\begin{lemma}\label{lem:alternating-host-top}
+Given all pair comparisons of the visible local objects on the two sides, the full table transports preserving the local types, including the tag about $U$, can be computed with one small-cap comparison and polynomial work. Each homogeneous group acts faithfully on the full table and has cap less than $Q$. Its presentation with the visible site names uses arity at most three and is polynomial in $q$.
+\end{lemma}
+
+\begin{proof}
+Classify the objects by the supplied isomorphisms, using one collection of names on both sides. First construct all abelian table isomorphisms by Lemma~\ref{lem:alternating-sites-abelian}. Each table has $m\Le2q^2$ elements since the number of sites is at most $q$. Its automorphism group has log order at most $(\log m)^2=O(K_g^2)$.
+Since $d!/2\Ge 2^d$ for $d\Ge5$, the degree of every nonabelian simple alternating section is at most the binary logarithm of the group order. Hence the cap is $O(K_g^2)<Q$ by Lemma~\ref{lem:alternating-ports-sizes}. The full graph of addition, including the output coordinate, presents this group.
+
+On the table elements read membership in the occupied set and, for occupied elements, the type at their visible site. On ordered pairs read the relation that both are occupied and have the same site. Retain these unary and binary data directly.
+
+If the underlying tables admit an isomorphism, use it to align them. One joint test by Lemma~\ref{lem:alternating-encodings-address} and Definition~\ref{def:alternating-ports-exits} gives a complete comparison, including both homogeneous groups. Otherwise the cross is empty. In this case use the one request for a self-comparison of the disjoint union, using different sorts for the two tables and the same tests. The initial group is the direct product by the sort distinctions and its cap stays below $Q$ by Lemma~\ref{lem:alternating-encodings-cap}. The projections of this answer are the required groups.
+
+The nonempty classes of occupied elements now define precisely the visible site names. Adjoin one point per class in a new sort, with a binary link from each occupied element to its class. Write $E_s$ for the nonempty set of elements linked to $s$. If a tested table map is $h$, the only possible image of $s$ is the class $s'$ with $hE_s=E_{s'}$. Such a class exists by the pair test. The resulting action on the site points is therefore forced, including on the generators we have just computed.
+Keep the entire action on the table even if two maps induce the same site permutation.
+\end{proof}
+
+% PP Pseudo-Proofs/2_alternating/21_host.md#2_alternating/21_host::prop::host
+\begin{proposition}\label{prop:alternating-host-host}
+On the disjoint domain of Definition~\ref{def:alternating-host-copies} one can compute the complete comparison imposing all of the following.
+\begin{itemize}[leftmargin=1.8em]
+\item A table transport with its visible site action.
+\item An isomorphism of the old data on $U$ and local object maps over each indicated site image.
+\item Agreement of every private $U_s$-map with the same global $U$-map.
+\end{itemize}
+The resulting literal domain has polynomial size in $q$, arity at most three and cap less than $Q$. The comparison needs $q^{W+O(1)}$ small-cap requests and $q^{W+O(1)}$ other operations. Every isomorphism of the original selected tables consistent with the earlier transport and the site construction lifts to this answer. The comparison can be continued on this whole domain with $S$ as its distinguished subset of actual vertices.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Compare the pieces.} Compute the local map table by Proposition~\ref{prop:alternating-closure-stages} on every ordered pair of visible sites within and across the two sides. This takes only a polynomial number of such comparisons and returns actual maps, including their restrictions to the old object. It is meaningful to compare all these structures because the allowed maps on $U$ are exactly its old literal isomorphisms.
+They compose and invert in the shared family. Apply Lemma~\ref{lem:alternating-host-top} using the resulting local types. If either the old sets or the typed tables have no map between them, there is no map of the combined data. In that case continue for each self-comparison within its own family.
+
+\textup{(2)}\enspace \emph{The full group before identification.} Keep the table and site predicates, a separate copy of every old relation on global $U$, and the local predicates on each attached object. Link every attached point to its visible site. Distinguish global points, private old points and actual exterior points. Use the same symbol for each corresponding predicate on all local objects, supported on tuples within a single object, and separate symbols on the global data.
+No predicate here yet links a private point to its global counterpart.
+
+For every local type fix a reference and isomorphisms $d_s$ from it to the corresponding objects, including both sides in one catalogue. For a table generator carrying $s$ to $s'$ take $d_{s'}d_s^{-1}$ on the attached object, independently at every site, with identity on global $U$. Use the same construction on a cross-representative, taking one allowed old cross on global $U$.
+Over the identity on the table take the independent product of the full local groups together with the old global group. A local map need not fix its private $U_s$ pointwise.
+
+These lifts and kernel generators generate the full group of the described data on either side and give a representative whenever the two sides can be matched. For example, on one side let $A$ be the table group computed in Lemma~\ref{lem:alternating-host-top}, $L_s$ the full group on $U_s\sqcup X_s$, and $L$ the full group on the global $U$. The group $P$ before the joint test satisfies
+\begin{equation*}
+    1\longrightarrow L\times\prod_s L_s
+           \longrightarrow P\longrightarrow A
+           \longrightarrow 1.
+\end{equation*}
+Indeed a map projects to a table map transporting types, and after its chosen lift is removed it is exactly a tuple in the indicated product. Conversely all these choices preserve the displayed predicates. Only the table generators and a cross-representative need to be lifted explicitly.
+The cap is less than $Q$ by Lemma~\ref{lem:alternating-encodings-cap}, since the table action has that bound and each kernel factor has cap at most $C_{\mathrm{loc}}$. This argument computes a literal group before any agreement is assumed.
+
+\textup{(3)}\enspace \emph{The joint test.} Read the binary relation linking each point of each $U_s$ to its actual global counterpart. Use the small-cap comparison on all these links at once by Lemma~\ref{lem:alternating-encodings-address}. In any map over $s\mapsto s'$ the link for $u_s$ forces its image to be the private copy of the global image of $u$. This is exactly the condition that all the private restriction maps agree with the one global map.
+To write this condition explicitly let $\iota_s:U\to U_s$ and $\iota'_{s'}:U'\to U'_{s'}$ be the prescribed copy bijections. For a global map $g$ and local maps $g_s$ over a site bijection $h$, we require
+\begin{equation*}
+    g_s\iota_s=\iota'_{h s} g \qquad\text{for every visible }s.
+\end{equation*}
+These equations are exactly preservation of the displayed links. In particular the full solution is tested for one $g$ common to every $s$. Retain the links in the literal presentation. If the two sides already failed to match before the joint test, make one self-comparison on their disjoint union with different sorts for the two sides. The allowed group is the product of the two groups before the link test. As in Lemma~\ref{lem:alternating-host-top}, the two projections of the answer give the required homogeneous groups.
+
+Every original isomorphism respecting the marks carries the table by Theorem~\ref{thm:alternating-sites-sites}, including the induced site images. Its actual restrictions transport all the local objects, and all agree on the old object. This proves the asserted inclusion. No other identifications are required at this stage because the $X_s$ are disjoint and the old object was copied in its entirety.
+We have used the measures to choose sites. We need no additional predicate imposing their values here. Any remaining interaction on actual vertices, including agreement with marks outside the visible sites, remains subject to the final original tests.
+
+\textup{(4)}\enspace \emph{Size and use.} There are at most $q$ visible sites, with at most $q$ vertices in each local object. The old data are copied at most $q$ times at this single stop. The table has at most $2q^2$ elements. This gives the asserted polynomial size, and the time follows from the local comparison count and the two joint comparisons. The returned actions on the whole domain have cap less than $Q$ by restriction.
+We may keep all auxiliary points and predicates during subsequent vertex tests. Only at the end do we project to the requested vertices.
+\end{proof}
+
+Consider the case where the site of $U$ is visible and has no exterior vertices. Its local object contains a copy of $U$ alone. This site still has a name and occupied elements in the table. It also has its own test of the links. If the site of $U$ is invisible, we still have the global $U$, and we test the links for all the other visible sites. In both cases the actions returned are on the entire enlarged set and are faithful there. They need not act faithfully on $S$.
+\fi
+
+\section{From a large set to the full alphabet}\label{sec:alternating-dense}
+\ifoutline\else
+
+We have reached a set of mass at least $1/4$ and have a literal presentation with a cap bound on its group. We now return to the completion lists. In the exact case the weights themselves give the necessary coverage estimate. In the anchored case the relation on triples at a single anchor may miss many of the vertices at this point. As in Lemma~\ref{lem:alternating-anchor-cover}, we use the full relation on quartets.
+
+% PP Pseudo-Proofs/2_alternating/22_dense.md#2_alternating/22_dense::def::state
+\begin{definition}\label{def:alternating-dense-state}
+Fix the choices on the source and a trial of their images on the target. Assume the preceding comparisons in this trial have succeeded. If growth stops at $m_1\Ge1/4$, take $S=U$ on the literal object of Proposition~\ref{prop:alternating-closure-stages}. At a table stop take $S$ on the larger object of Proposition~\ref{prop:alternating-host-host}. In both cases the actual reached vertices $S$ are distinguished. The other points of the presentation are auxiliary and are disjoint from the entire $V$.
+The group has cap less than $Q$.
+
+Keep as prescriptions the earlier pins, the anchor if present, the actual point marks and the unit marks as subsets of their actual domains. Include all additional final choices when made. Repetitions and overlaps within these data retain their equality. An original isomorphism in the trial must carry the full selected table and these prescriptions.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/22_dense.md#2_alternating/22_dense::lem::read
+\begin{lemma}\label{lem:alternating-dense-read}
+At a trial one may prescribe additional vertices with their images and read the lists of all actual completions at pairs or triples of reached vertices. Suppose the list of addresses is transported by the current allowed maps after the point prescriptions, each address has at most $J$ completions, and the sets and completion tables are polynomial in $q$.
+Each read takes at most two small-cap requests. The resulting full presentation on the reached vertices and all old auxiliary points has arity at most four and cap less than $Q$.
+\end{lemma}
+
+\begin{proof}
+Impose point prescriptions on vertices already present by the ordered point stabilizers and transporters of Proposition~\ref{thm:basics-groups-operations}. Add new prescribed vertices as uniquely marked points. Check the equality patterns, including membership in the previous reached set, before doing this. Remember the previous set as a distinguished subset when needed.
+We keep the prescribed points as individually named points. This gives the full literal group after each prescription and does not increase the cap.
+
+Apply Lemma~\ref{lem:alternating-encodings-occurrences} on the current whole domain using Lemma~\ref{lem:alternating-encodings-address} and Definition~\ref{def:alternating-ports-exits} for its two comparisons. In the list tests use all actual completions and their values, keeping the output equalities to all old vertices, including held vertices outside any analytic set.
+The old auxiliary points are retained with their full data. The direct presentation of the readback adds at most four-operand predicates. Its cap is at most the maximum of the old cap and $J$, hence less than $Q$ by Lemma~\ref{lem:alternating-ports-sizes}. The group and coset so obtained are the full ones for the old data and the prescribed read. Size and list tests on the target use the same actual scopes.
+\end{proof}
+
+% PP Pseudo-Proofs/2_alternating/22_dense.md#2_alternating/22_dense::lem::finish
+\begin{lemma}\label{lem:alternating-dense-finish}
+In a trial on either input of Definition~\ref{def:alternating-growth-input}, all actual vertices of $V$ can be reached in at most two more completion reads after prescribing $O(W)$ further source vertices. Try all their eligible images, with at most $q^{O(W)}$ trials. These steps and an exact final test give precisely the original maps of the trial on projection, including all earlier point and unit prescriptions.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Exact weights.} At a table stop the reached set has $|S|>3v/4$ by Proposition~\ref{prop:alternating-growth-growth} and $e=0$. At a mass stop $S=U$ has $|U|\Ge v/4$. In this latter case only, if $U\ne V$, choose one $y\notin U$ and try its images. Read all weight lists at $(u,y)$ for $u\in U$ by Lemma~\ref{lem:alternating-dense-read}. Every positive completion lies outside $U\cup\{y\}$.
+A completion in $U$ would force $y$ into the raw closure of $U$ by symmetry, and a completion at $y$ would be a forbidden repetition. The total weight is $|U|$, and each output $z$ receives at most $\sum_{u\in V}w(u,y,z)=1$. Thus there are at least $|U|$ distinct new outputs and the next reached set has size at least $2|U|+1>v/2$.
+
+In either case a reached set $S'$ of size greater than $v/2$ suffices. If needed read all pairs from $(S')^2$. For any missing $z$, the table $w(i,j,z)/v$ on $(i,j)$ has mass one and both marginals uniform by symmetry and the pair sums. In particular
+\begin{equation*}
+    \sum_{(i,j)\in(S')^2}w(i,j,z)/v
+          \Ge 1-2(v-|S'|)/v>0.
+\end{equation*}
+Thus at least one of the read lists contains $z$.
+
+\textup{(2)}\enspace \emph{Anchored relation.} From Proposition~\ref{prop:alternating-growth-growth} the reached set has $\nu$-mass at least $1/4$. The upper bound $\nu(i)\Le8bG_0/v$ of Lemma~\ref{lem:alternating-smoothing-smooth} gives $|S|\Ge v/(32bG_0)$. Apply Lemma~\ref{lem:alternating-anchor-cover} with $S_0=S$, $W_0=32bG_0$. Use its actual chosen pairs and try their ordered images. Keep the anchor $z$ with its prescribed image as a held vertex. It is outside $V_0$.
+The anchor is thus available in the equality comparisons. We continue to use $S_0$ for the set in the coverage argument. If the anchor is also one of the pair marks, the prescriptions must coincide.
+
+The first read uses the triples $(y,a,c)$ with $y\in S_0$ and $(a,c)$ a chosen pair. Distinguish $S_0$ and the pair marks. In particular if the prescribed anchor occurs as an output, its occurrence must be linked to this same held point. The second read uses the entire cube of the resulting set of actual vertices, which contains the $S_1$ of Lemma~\ref{lem:alternating-anchor-cover}. Including the held anchor can only enlarge that cube.
+Both reads use the full relation $\cH$ and are exact by Lemma~\ref{lem:alternating-dense-read}. The coverage lemma guarantees all source vertices. In either input, failure to cover all target vertices excludes a true global map in this trial, since a true map transports the same scopes and all their outputs.
+
+\textup{(3)}\enspace \emph{All the original data.} Now keep all auxiliary sorts. Restore the original pins as named vertices, with the chosen images. Read the complete selected table on the original alphabet including those pins. Include also every prescribed point and every prescribed unit as a unary relation on its actual vertices, including units absent from the visible sites.
+The addresses for the selected table are all the injective $t$-tuples, transported before testing the values. Use Lemma~\ref{lem:alternating-encodings-address} for these and the additional tests. This joint small-cap comparison is on at most $q^{O(t+1)}$ points, with the same cap because the record images are forced.
+
+Every solution of the enlarged comparison projects to an original isomorphism carrying its prescribed marks. Conversely an original isomorphism with those marks preserves the palette and both choices of raw relations when applicable. It transports every growth step by Proposition~\ref{prop:alternating-growth-growth}, since all earlier point and unit images and numerical choices are respected.
+All its intermediate restrictions therefore belong to the full returned cosets by Proposition~\ref{prop:alternating-closure-stages}. At a table stop it lifts to a single joint map by Proposition~\ref{prop:alternating-host-host}. Its images of actual vertices carry all the final completion lists in the prescribed trials, so it extends on every addressed copy and passes the joint test.
+This proves equality on projection, regardless of whether the action on unoccupied elements of the abelian table was determined by the vertices. Restrict the representative and generators to the actual alphabet, using Proposition~\ref{thm:basics-groups-operations}.
+\end{proof}
+\fi
+
+\section{Cost of the dense comparisons}\label{sec:dense-dense}
+\ifoutline\else
+
+We distinguish two counts. The permanent choices lead to different continuations. The temporary trials for images of roots take place inside a single computation of a coset. A successful temporary trial contributes generators or a representative to that answer, and subsequent steps use only the combined answer.
+
+% PP Pseudo-Proofs/2_alternating/22_dense.md#2_alternating/22_dense::prop::dense
+\begin{proposition}\label{prop:alternating-dense-dense}
+Assuming the small-cap operation of Definition~\ref{def:alternating-ports-exits}, we can make the complete comparison of the selected tables with their prescribed pins in either case of Definition~\ref{def:alternating-growth-input} in $2^{O(K^2/x)}$ bit operations. Neither comparison makes any fresh request. Every enlarged presentation submitted to the small-cap operation has at most $q^{O(t+1)}$ bits with an absolute exponent and arity at most four.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Directed search.} In the anchored case choose the source anchor and smoothing markers. In both cases choose the initial point in $L_0$. Try all actual target images in those roles, using the same moves in the same order. In particular the target need not prefer these markers among the choices in Lemma~\ref{lem:alternating-smoothing-energy}. Test that the required estimates and sizes hold on the target. At a growth step use Proposition~\ref{prop:alternating-growth-growth} for the source choice. Enumerate all corresponding target unit lists and reproduce the numerical rules on those images.
+Check all size and mass requirements used to justify a successful branch, for instance matching the masses of the prescribed units and the sizes of the selected sets. On the other units we may compare the multisets of masses. These checks hold for every genuine map. The other units need no prescribed order. Complete the actual vertex comparison at each stage by Proposition~\ref{prop:alternating-closure-stages} before resuming growth.
+
+At a table choice use Proposition~\ref{prop:alternating-host-host} for the indicated site action. Use Lemma~\ref{lem:alternating-dense-finish} in both stopping cases. Every original isomorphism lifts in its trials, and every projected success has passed the original test. Merge by Lemma~\ref{lem:alternating-encodings-union}, including the two independent self-comparisons.
+
+\textup{(2)}\enspace \emph{Number of choices.} A sweep of temporary root images uses $q^{W+O(1)}$ requests and additional operations per enlargement. By Lemma~\ref{lem:alternating-closure-release} it returns one complete coset or failure for that scope. Each later visit receives that combined result. Hence a sweep contributes to the work per visit and creates no separate history for each of its successful trials. The number of permanent growth marks along a branch is at most $\log_{D_0}(12v)=O(k_q/x)$. The initial, smoothing, site and final marks together use $O(W)$ further images on that branch.
+At each prescription there are at most $q$ possible target names or vertices. Given the answers to previous choices, the algorithm determines the next source choice by fixed rules. The possible histories, including partial ones, therefore number at most $q^{O(W+k_q/x)}$, allowing delimiters for lists. This also bounds the total number of visits times a polynomial in $q$.
+Each site stop has at most polynomially many pairwise local objects to compare. The extra computation of Proposition~\ref{prop:alternating-growth-growth} per visit, $q^{O((1+x)^3)}$, is within $q^{O(W)}$.
+
+\textup{(3)}\enspace \emph{Individual calls and total cost.} Before the final table test each presentation has size polynomial in $q$. In particular the old history has only one copy per visible site at the single table stop, and a root sweep is compressed to the direct presentation before new conditions are imposed. Every comparison uses the actual explicit data and generators on its domain, with no extra domain indexed by trials.
+The final addressed positions cost $q^{O(t+1)}$ bits, with an absolute exponent, by Lemma~\ref{lem:alternating-encodings-address} and the rational length bounds in the construction. Arity is at most four. By Lemma~\ref{lem:alternating-ports-sizes} this is an absolute polynomial in $N$, so the common $a$ can include all these lengths. Caps are strictly below $Q$ throughout.
+
+The logarithms of the number of requests and of the additional work are bounded by
+\begin{equation*}
+    O\big((t+1+W)k_q+k_q^2/x\big)=O(K^2/x),
+\end{equation*}
+by Lemma~\ref{lem:alternating-ports-sizes}. Adding the log time for one small-cap request gives the same order.
+\end{proof}
+
+This completes the local comparisons arising from the first nonconstant table. We used two different changes of size. A small neighborhood gave fresh questions with cap at most $q/B$, to which we must apply the outer algorithm again. The completion lists in this chapter led directly to small-cap questions at the fixed threshold $Q$. In the next chapter we account for both kinds of calls, together with the shorter lists of addresses from Chapter~\ref{ch:tests}.
+\fi

@@ -1,0 +1,378 @@
+\documentclass[oneside,openany]{report}
+
+% Set \outlinetrue for the compact contents. A positive \LastChapter
+% less than 62 selects a reading copy ending with that chapter.
+\newif\ifoutline
+\outlinefalse
+\providecommand{\LastChapter}{62}
+\input{preamble}
+\ifoutline\input{outline}\fi
+
+% Comments beginning with PP locate the corresponding source arguments.
+% All mathematics is contained in the included files.
+\title{A Faster Deterministic Algorithm\\for Graph Isomorphism}
+\author[1]{Xuda Ye\thanks{\href{mailto:ye481@purdue.edu}{\texttt{ye481@purdue.edu}}}}
+\affil[1]{Department of Mathematics, Purdue University, West Lafayette, IN 47907, USA}
+\date{\today}
+
+\begin{document}
+\ifoutline\else
+  \ifnum\LastChapter<62\relax\input{reading}\fi
+\fi
+\hypersetup{pageanchor=false}
+\maketitle
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\ifoutline\else
+  \pagestyle{fancy}
+  \begingroup
+    \linespread{1.065}\selectfont
+    \input{preface}
+    \clearpage
+  \endgroup
+  \pagestyle{plain}
+  \setcounter{tocdepth}{1}
+\fi
+\begingroup
+  \hypersetup{linkcolor=black}
+  \pdfbookmark[-1]{Contents}{contents}
+  \tableofcontents
+\endgroup
+\clearpage
+\pagenumbering{arabic}
+\ifoutline\else\linespread{1.065}\selectfont\fi
+
+\ifnum\LastChapter>0
+  \part{The graph problem and permutation groups}\label{part:problem}
+  \input{chapters/01-intro}
+\fi
+
+\ifnum\LastChapter>1
+  \input{chapters/02-actions}
+\fi
+
+\ifnum\LastChapter>2
+  \input{chapters/03-classical}
+\fi
+
+\ifnum\LastChapter>3
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{The graph problem and permutation groups}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/04-width}
+\fi
+
+\ifnum\LastChapter>4
+  \input{chapters/05-quotients}
+\fi
+
+\ifnum\LastChapter>5
+  \input{chapters/06-residual}
+\fi
+
+\ifnum\LastChapter>6
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{Large alternating sections}\label{part:alternating}
+  \input{chapters/07-axes}
+\fi
+
+\ifnum\LastChapter>7
+  \input{chapters/08-tests}
+\fi
+
+\ifnum\LastChapter>8
+  \input{chapters/09-neighbors}
+\fi
+
+\ifnum\LastChapter>9
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{Large alternating sections}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/10-sites}
+\fi
+
+\ifnum\LastChapter>10
+  \input{chapters/11-operation}
+\fi
+
+\ifnum\LastChapter>11
+  \input{chapters/12-dense}
+\fi
+
+\ifnum\LastChapter>12
+  \input{chapters/13-outer}
+\fi
+
+\ifnum\LastChapter>13
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{The comparison on a prescribed action}\label{part:comparison}
+  \input{chapters/14-readings}
+\fi
+
+\ifnum\LastChapter>14
+  \input{chapters/15-private}
+\fi
+
+\ifnum\LastChapter>15
+  \input{chapters/16-matrices}
+\fi
+
+\ifnum\LastChapter>16
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{The comparison on a prescribed action}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/17-dimension}
+\fi
+
+\ifnum\LastChapter>17
+  \input{chapters/18-orbits}
+\fi
+
+\ifnum\LastChapter>18
+  \input{chapters/19-density}
+\fi
+
+\ifnum\LastChapter>19
+  \input{chapters/20-phases}
+\fi
+
+\ifnum\LastChapter>20
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{Lifting permutation actions}\label{part:extension}
+  \input{chapters/21-core}
+\fi
+
+\ifnum\LastChapter>21
+  \input{chapters/22-series}
+\fi
+
+\ifnum\LastChapter>22
+  \input{chapters/23-links}
+\fi
+
+\ifnum\LastChapter>23
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{Lifting permutation actions}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/24-prefix}
+\fi
+
+\ifnum\LastChapter>24
+  \input{chapters/25-packets}
+\fi
+
+\ifnum\LastChapter>25
+  \input{chapters/26-simple}
+\fi
+
+\ifnum\LastChapter>26
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{Keeping the original permutations}\label{part:history}
+  \input{chapters/27-state}
+\fi
+
+\ifnum\LastChapter>27
+  \input{chapters/28-entrance}
+\fi
+
+\ifnum\LastChapter>28
+  \input{chapters/29-tree}
+\fi
+
+\ifnum\LastChapter>29
+  \input{chapters/30-kernel}
+\fi
+
+\ifnum\LastChapter>30
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{The linear comparisons}\label{part:coefficients}
+  \input{chapters/31-products}
+\fi
+
+\ifnum\LastChapter>31
+  \input{chapters/32-weights}
+\fi
+
+\ifnum\LastChapter>32
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{The linear comparisons}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/33-tensors}
+\fi
+
+\ifnum\LastChapter>33
+  \input{chapters/34-affine}
+\fi
+
+\ifnum\LastChapter>34
+  \input{chapters/35-medium}
+\fi
+
+\ifnum\LastChapter>35
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{Restrictions of a special linear action}\label{part:chart}
+  \input{chapters/36-frames}
+\fi
+
+\ifnum\LastChapter>36
+  \input{chapters/37-extensions}
+\fi
+
+\ifnum\LastChapter>37
+  \input{chapters/38-nodes}
+\fi
+
+\ifnum\LastChapter>38
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{Restrictions of a special linear action}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/39-boundary}
+\fi
+
+\ifnum\LastChapter>39
+  \input{chapters/40-congruences}
+\fi
+
+\ifnum\LastChapter>40
+  \input{chapters/41-chains}
+\fi
+
+\ifnum\LastChapter>41
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{Linear relations on subspaces}\label{part:relations}
+  \input{chapters/42-moments}
+\fi
+
+\ifnum\LastChapter>42
+  \input{chapters/43-names}
+\fi
+
+\ifnum\LastChapter>43
+  \input{chapters/44-arrays}
+\fi
+
+\ifnum\LastChapter>44
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{Linear relations on subspaces}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/45-support}
+\fi
+
+\ifnum\LastChapter>45
+  \input{chapters/46-probes}
+\fi
+
+\ifnum\LastChapter>46
+  \input{chapters/47-coinvariants}
+\fi
+
+\ifnum\LastChapter>47
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{Extending local prescriptions}\label{part:locality}
+  \input{chapters/48-placements}
+\fi
+
+\ifnum\LastChapter>48
+  \input{chapters/49-normalizers}
+\fi
+
+\ifnum\LastChapter>49
+  \input{chapters/50-homology}
+\fi
+
+\ifnum\LastChapter>50
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{Extending local prescriptions}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/51-flags}
+\fi
+
+\ifnum\LastChapter>51
+  \input{chapters/52-activation}
+\fi
+
+\ifnum\LastChapter>52
+  \input{chapters/53-exposure}
+\fi
+
+\ifnum\LastChapter>53
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{Returning to the action on the equations}\label{part:return}
+  \input{chapters/54-groups}
+\fi
+
+\ifnum\LastChapter>54
+  \input{chapters/55-measurements}
+\fi
+
+\ifnum\LastChapter>55
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{Returning to the action on the equations}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/56-marks}
+\fi
+
+\ifnum\LastChapter>56
+  \input{chapters/57-earlier}
+\fi
+
+\ifnum\LastChapter>57
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \part{The order of the comparisons}\label{part:paths}
+  \input{chapters/58-schedule}
+\fi
+
+\ifnum\LastChapter>58
+  \input{chapters/59-differences}
+\fi
+
+\ifnum\LastChapter>59
+  \input{chapters/60-radii}
+\fi
+
+\ifnum\LastChapter>60
+  \ifoutline
+    \clearpage\OutlineHeading{Part \thepart\ (continued)}{The order of the comparisons}
+  \else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \input{chapters/61-recovery}
+\fi
+
+\ifnum\LastChapter>61
+  \input{chapters/62-algorithm}
+\fi
+
+\ifnum\LastChapter>61
+  \clearpage
+  \appendix
+  \ifoutline\else\addtocontents{toc}{\protect\NextContentsPage}\fi
+  \phantomsection
+  \addcontentsline{toc}{part}{Appendices and end matter}
+  \ifoutline\OutlineHeading{Supplement}{Appendices and end matter}\fi
+  \input{appendices/a-ranks}
+  \input{appendices/b-external}
+  \ifoutline
+    \OutlineEndMatter{Sources and verification}
+    \OutlineEndMatter{References}
+    \OutlineEndMatter{Index of notation}
+    \OutlineEndMatter{Index of algorithms}
+    \OutlineEndMatter{Subject index}
+  \else
+    \input{verification}
+  \fi
+\fi
+
+\ifoutline\else
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{part}{References}
+  \renewcommand{\bibname}{References}
+  \bibliographystyle{plainnat}
+  \bibliography{references}
+  \ifnum\LastChapter>61
+    \input{indexes/layout}
+    \input{indexes/notation}
+    \input{indexes/algorithms}
+    \input{indexes/subject}
+  \fi
+\fi
+\end{document}

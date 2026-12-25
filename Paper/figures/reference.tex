@@ -1,0 +1,21 @@
+\begin{tikzpicture}[gi label,x=1cm,y=1cm,
+     both/.style={draw=Ink!27,fill=Ink!2,rounded corners=2pt,
+                 minimum width=2.34cm,minimum height=1.33cm},
+     onto/.style={gi arrow,-{Stealth[length=4.1pt,width=4pt] Stealth[length=4.1pt,width=4pt]}},
+     edge note/.style={font=\footnotesize,inner sep=2.4pt,text=Ink}]
+   \node[anchor=east] at (-1.4,3) {current test};
+   \node[anchor=east] at (-1.4,0) {old groups};
+   \node[both] (new) at (0,3) {$\begin{matrix}F\\ U_*\end{matrix}$};
+   \node[both] (old) at (0,0) {$\begin{matrix}E_q\\ E_p\end{matrix}$};
+   \node[both] (compact) at (4.57,3) {$\begin{matrix}\widehat L_q\\\widehat S_0\end{matrix}$};
+   \node[both] (image) at (4.57,0) {$\begin{matrix}L_q^0\\S_0\end{matrix}$};
+   \node[both,fill=Accent!5,draw=Accent!65] (field) at (9.02,1.5)
+        {$\begin{matrix}S_q\\S_p\end{matrix}$};
+   \draw[onto] (new)--node[edge note,above] {compact} (compact);
+   \draw[onto] (old)--node[edge note,above] {$\pi_b$}node[edge note,below] {kernel $T^+$} (image);
+   \draw[onto] (compact)--node[edge note,right] {modulo $Z$} (image);
+   \draw[gi arrow,draw=Ink] (new)--node[edge note,right] {reference} (old);
+   \draw[onto] (compact)--(field);
+   \draw[onto] (image)--(field);
+\end{tikzpicture}
+

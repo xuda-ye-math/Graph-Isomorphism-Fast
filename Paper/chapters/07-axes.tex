@@ -1,0 +1,487 @@
+\chapter{Permutations of the letters of a section}\label{ch:axes}
+\ifoutline\else
+Consider first the adjacency table of a graph. A permutation of the vertices prescribes the image of every ordered pair, and each pair carries a single bit. At a later stage we will have a similar table on longer tuples. Its group may be specified on the vertices of a different structure, with only some of these vertices occurring in the tuples. Even the letters of an alternating quotient may be absent from the structure.
+
+We want to put such letters into the table. As an example, let $\Sym(q)$ act on the edges of the complete graph on $q$ vertices. In the edge action a point stabilizer leaves a \emph{pair} of letters distinguished. For two incident edges the two pairs have exactly one letter in common. We can recognize the image of a vertex from the images of these two edges and record this rule by a ternary relation.
+
+Whenever a large alternating section occurs we will find a chief factor of the group and recover its letters from pairs of triples. We obtain the triples from Chapter~\ref{ch:quotients} and bound the number of letters distinguished by each triple using Chapter~\ref{ch:width}. The resulting relation has arity seven. We retain the action on the original points, so we can use the same arity again when another section occurs.
+
+This part follows \citet[Section~4 and Appendices~C and~D]{HJSub26}. In this chapter we construct the letter actions, deal with the signs of the permutations on different alphabets and specify the comparisons on these alphabets which we need. In Chapter~\ref{ch:tests} we construct the tables to be compared. Chapters~\ref{ch:neighbors}--\ref{ch:dense} solve the resulting local problems, and Chapter~\ref{ch:outer} counts the calls.
+\fi
+
+\section{The size of a test}\label{sec:alternating-ports}
+\ifoutline\else
+
+When the degree $q$ of an alternating group is large we can afford to test only a few letters at a time. When $q$ is smaller we will test longer tuples. We arrange that $q$ raised to the tuple length is always bounded by a fixed power of the original input size.
+
+For the remainder of this part the integer $N$ refers to the original problem. Every logarithm is binary. We take $x$ as in Definition~\ref{def:basics-model-scale}, with the final choice in Chapter~\ref{ch:algorithm}. The dependence on $x$ of the constants in the exponents will matter.
+
+% PP Pseudo-Proofs/2_alternating/1_ports.md#2_alternating/1_ports::def::scale
+\begin{definition}\label{def:alternating-ports-scale}
+For graphs of larger order $n\Ge2$, put
+\begin{equation*}
+ K=\lceil\log(2n+2)\rceil,\qquad N=4n,\qquad K_g=\lceil\log(N+2)\rceil .
+\end{equation*}
+Fix an integer $\kappa>\max\{\mu_*,12\}$, with $\mu_*$ as in Definition~\ref{def:basics-triples-factor}, and a sufficiently large absolute integer $a$. For a power of two $x\Ge2$ take positive rational numbers $\delta,\eta$ of order $x^{-3}$ with $\delta\Le a\eta$. Their numerators and denominators are polynomially bounded in $x$. Define
+\begin{equation}\label{eq:axes-scale}
+    k=aK_g,\qquad Q=\lceil N^\delta\rceil,\qquad B=2^{\lceil x/\delta\rceil}.
+\end{equation}
+For $Q\Le q\Le N$ write $k_q=\lceil\log(q+2)\rceil$ and put
+\begin{equation}\label{eq:axes-lengths}
+    r=1+\lceil8\log N/\log q\rceil,\quad h=6+\lceil18\log N/\log q\rceil,\quad m=\max\{2h,h-2+4r\},
+    \quad t=\kappa m.
+\end{equation}
+We use $L=\lceil1000\kappa(1+\delta^{-1})\rceil$ as an upper bound on the number of operands of an address.
+\end{definition}
+
+The integer $Q$ is the least alternating degree to which this part applies. The required factor of decrease at a change of alphabet is $B$. We use $k$ for the padded scale in a comparison leaving this part of the algorithm. We keep $k,Q,B$ throughout the recursion. The lengths $r,h,m,t$ refer to the \emph{current} $q$. We will use tests on $\kappa$ letters, collecting as many as $m$ disjoint tests in a tuple of length $t$.
+
+All ceilings can be computed exactly. For instance the integer following $1+$ in the formula for $r$ is the least $e$ with $q^e\Ge N^8$. Similarly, for $\delta=u/v$ we compare $Q^v$ with $N^u$ in a binary search. These operations have polynomial cost in the bit lengths of the results, $x$ and $K$.
+
+We specify the order in which constants for this part are chosen. We can take $a$ above an absolute threshold independent of the constant multipliers in the cuts. Having fixed the constants in the cuts, tests and numerical constructions, choose an integer $C_W$ large enough for the bounds of order $2^{O(x^4)}$ used for scale separation. Put
+\begin{equation}\label{eq:axes-window}
+        W_*=2^{C_W x^4},\qquad C_{\mathrm{out}}>2C_W+2,\qquad
+        K\Ge 2^{C_{\mathrm{out}}x^4}.
+\end{equation}
+For a doubly exponential list bound $J$ it is $\log(J+2)$ which we bound by $W_*$. We include the fixed products and powers needed in these estimates. We shall prove the required bounds with constants independent of $C_{\mathrm{out}}$. We assume $x$ sufficiently large throughout this part.
+
+% PP Pseudo-Proofs/2_alternating/1_ports.md#2_alternating/1_ports::lem::sizes
+\begin{lemma}\label{lem:alternating-ports-sizes}
+Under \eqref{eq:axes-window}, uniformly for $Q\Le q\Le N$ we have
+\begin{equation*}
+    k_q\Ge\delta\log N,\quad \log B=O(x^4),\quad t+3\Le L,\quad (t+3) k_q=O(\kappa K_g),
+    \quad q^{t+1}\Le N^{65\kappa+1},\quad W_*^2=o(k_q),
+\end{equation*}
+as $x$ tends to infinity. For positive integers $W,J$ with $W\Le W_*$ and $\log(J+2)\Le W_*$ one has
+\begin{equation*}
+    (1+W\log q)(J+5)<Q,\qquad
+    K_g^2=o(Q),\quad W k_q=o(k_q^2/x),\quad q^{W}=2^{o(K^2/x)}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+The bounds on $\log B$ and $k_q$ follow from their definitions. Since $1\Le\log N/\log q\Le1/\delta$, we have $r\Le10\log N/\log q$, $h\Le25\log N/\log q$, $m\Le65\log N/\log q$. This gives the two estimates for $t+3$ and the bound $q^{t+1}\Le N^{65\kappa+1}$.
+Using $\log N\Ge K-1$, we obtain
+\begin{equation*}
+    \frac{W_*^2}{\delta\log N}
+      \Le O\Bigl(x^3\,2^{(2C_W-C_{\mathrm{out}})x^4}\Bigr)=o(1).
+\end{equation*}
+For the product involving the list length we have
+\begin{equation*}
+    \log((1+W\log q)(J+5))\Le O(1)+\log K_g+\log W+\log(J+5).
+\end{equation*}
+The right side is $o(\delta\log N)$, since $x^3\log K_g/K_g=o(1)$. This also proves $K_g^2=o(Q)$. Since $xW_*=o(\delta\log N)$, we have $W k_q=o(k_q^2/x)$. Finally $k_q\Le K_g\Le K+1$, giving the estimate on $q^W$.
+\end{proof}
+\fi
+
+\section{The question passed to the recursion}\label{sec:axes-literal}
+\ifoutline\else
+
+A comparison already has a known group and a set of allowed maps. The distinction we need is between the data defining this group and the data which we still have to match. We first make this distinction precise.
+
+% PP Pseudo-Proofs/2_alternating/1_ports.md#2_alternating/1_ports::def::literal
+\begin{definition}\label{def:alternating-ports-literal}
+A \emph{literal presentation} consists of explicit finite sets, with distinguished sorts and relations or fixed colors on tuples from them. We allow a fixed blank outside any displayed list. The allowed group must be the \emph{full} group of all permutations preserving these data. We require its generators as part of the input. For two such presentations with a nonempty allowed coset we also supply one isomorphism of the presentations.
+It identifies both sides and all subsequent comparisons can be done on the same sets, with the second query pulled back by this map. The arity of a presentation is the maximum number of operands of a single relation or color.
+\end{definition}
+
+We call $a(G)$ of Definition~\ref{def:basics-primitive-mixed} the \emph{cap} of $G$ and also write it as $\operatorname{cap}(G)$. It bounds the degrees of all nonabelian simple alternating sections of $G$. A cap for a coset means the cap of its source group. Counting sections allows us to pass this bound to arbitrary subgroups, including the stabilizers of successful tests.
+
+For a \emph{directed} comparison it suffices to give the empty set on failure, and otherwise a representative and generators of the entire homogeneous source group of solutions. The homogeneous target group then follows by conjugation. A \emph{complete} comparison gives both homogeneous groups even on failure. A directed algorithm gives a complete one by including the two directed self-comparisons on failure.
+
+For example, the full group on an uncolored set of size $q\Ge3$ has the empty list of relations as a literal presentation. The even permutations on this same set do not have a literal presentation by relations of arity at most $q-2$ on the set alone. On tuples of such arity we can adjust the parity of any prescribed permutation by exchanging two unused images. Thus every relation preserved by the alternating group is preserved by the whole symmetric group. We will use auxiliary points and keep the group which acts on them.
+
+% PP Pseudo-Proofs/2_alternating/1_ports.md#2_alternating/1_ports::def::instance
+\begin{definition}\label{def:alternating-ports-instance}
+For an outer question designate an \emph{active set} $X$ of at most $N^2$ points of a literal presentation. This invariant set carries a faithful action of the allowed group $G$, of cap at most $N$. The full presentation can have auxiliary points. Every allowed map is determined by its action on $X$, and we give the actual generators and correspondences on the entire presentation. We use arity at most seven for the presentation.
+
+The pending question is to compare fixed colors on an invariant list $\Omega$ of distinct ordered addresses. Preservation of this coloring is the new test. Earlier predicates may already constrain the same addresses or even imply some of their values. Each address consists of a fixed tag and a tuple of at most $L$ points of $X$, allowing repetitions. A moving qualifier must occur as an operand of the tuple. In particular, for a tag $c$ the address action is
+\begin{equation*}
+    g(c;x_1,\ldots,x_b)=(c;gx_1,\ldots,gx_b),
+        \qquad 0\Le b\Le L.
+\end{equation*}
+The order used to store the addresses has no further significance. There are at most $N^{c_0}$ addresses, for a sufficiently large fixed absolute $c_0$. The task is directed. An empty list asks for the whole current coset.
+In the initial question and when starting on a new alphabet the presentation size is bounded by a fixed power of $N$. In bounding later lengths we count any retained additions to those presentations explicitly.
+\end{definition}
+
+For the graph problem on equal numbers of vertices take the vertex set for $X$, its full symmetric group for $G$, and the ordered pairs for $\Omega$. Give each address its adjacency bit. We have to recover the entire coset carrying one such table to the other.
+
+There are three ways of proceeding. We can keep the question and restrict the group, ask a question on fewer addresses, or start on an alphabet with a smaller bound on the alternating degrees. In the first case we shall need a \emph{single} continuation and a rule restoring the answer. Only in the other two cases do we allow branching. When the cap is small we will call the following operation. We specify the required time here and prove the bound in the later parts.
+
+% PP Pseudo-Proofs/2_alternating/1_ports.md#2_alternating/1_ports::def::exits
+\begin{definition}\label{def:alternating-ports-exits}
+A \emph{small-cap request} is the following operation at scale $k=aK_g$, for sufficiently large absolute $a$. We are given a literal presentation on at most $2^k$ points, of arity at most seven. The cap of the supplied group is less than $Q$. The query consists of ordinary unary colors on its points, with a blank allowed. Return a complete comparison in $2^{O(K^2/x)}$ bit operations.
+We require a total input length of at most $2^k$ bits, including the query and generating list. On a domain of size $b$ each output group is given by at most $b^2$ generators. We include compression in the request. By Proposition~\ref{thm:basics-groups-operations} it takes a fixed polynomial in the original running time, which preserves the bound.
+
+\end{definition}
+
+To see how this operation fits the later comparisons, write $G$ for the supplied group. Whenever an action on a quotient is required we can take that quotient to be trivial. Its kernel is therefore all of $G$, exactly the group defined by the relations. The query domain is the presentation itself, so the identity map decodes its positions. The required alternating bound follows from
+\begin{equation*}
+    \operatorname{cap}(G)\Le Q-1<N^\delta
+        \Le 2^{a\eta K_g}=2^{\eta k}.
+\end{equation*}
+The next construction allows us to pass from a list of addresses to this unary format.
+\fi
+
+\section{Adding records and output vertices}\label{sec:alternating-encodings}
+\ifoutline\else
+
+There are two ways to add points to a presentation. A record for an address is forced by the old permutation. A list of outputs at that address may be permuted. We first allow all permutations within such lists, then test which occurrences denote the same vertex.
+
+For example, suppose an address $u$ has outputs $a,b$ and another address $v$ has outputs $b,c$. There are four occurrences. Exchanging the two entries of the first list alone preserves both lists as sets of occurrences. But one occurrence of $b$ now represents $a$ and the other still represents $b$. A single relation on pairs of occurrences will impose precisely the identifications we need.
+
+We first give a bound on the alternating groups which can appear when we allow additional permutations.
+
+% PP Pseudo-Proofs/2_alternating/2_encodings.md#2_alternating/2_encodings::lem::cap
+\begin{lemma}\label{lem:alternating-encodings-cap}
+Caps do not increase on taking sections. The cap of an extension is the maximum of the caps on the kernel and quotient. A group acting faithfully on $b$ points has cap at most $b$. A subgroup of a direct product has cap at most the maximum of the individual caps. Finally if $H\Le G$ has index at most $I$ and cap less than $s$ with $s\Ge5$ an integer, then
+\begin{equation*}
+    \operatorname{cap}(G)<s(1+\log_s I).
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Sections of sections are sections by taking preimages. If $G$ has normal subgroup $M$ and $V/U$ is a simple section of $G$, the image of $M\cap V$ in $V/U$ is trivial or full. In the first case the section occurs in $G/M$ and in the second it occurs in $M$. This proves the extension and product assertions.
+The minimum index in $\Alt(d)$ is $d$ for $d\Ge5$, by the order bound on a smaller faithful action and simplicity. Now use Lemma~\ref{lem:basics-triples-projection} for the degree assertion.
+
+In $V/U\cong\Alt(d)$ the image $T$ of $H\cap V$ has index at most $I$. Indeed the cosets of $V\cap H$ in $V$ inject into the cosets of $H$ in $G$, and passage to the quotient by $U$ can only decrease their number.
+Inside $\Alt(d)$ take the product $P$ of $\lfloor d/s\rfloor$ alternating groups on disjoint $s$-sets. The intersection $P\cap T$ projects properly on each factor, since every section of $T$ is a section of $H$. Each projection therefore has index at least $s$ in its factor. Bounding the order of the intersection by the product of the projection orders gives
+\begin{equation*}
+    I\Ge [P:P\cap T]\Ge s^{\lfloor d/s\rfloor}.
+\end{equation*}
+Now $d/s<1+\lfloor d/s\rfloor\Le1+\log_s I$, as desired.
+\end{proof}
+
+% PP Pseudo-Proofs/2_alternating/2_encodings.md#2_alternating/2_encodings::lem::address
+\begin{lemma}\label{lem:alternating-encodings-address}
+Suppose the allowed coset of a literal presentation transports a list of distinct addresses, each consisting of a fixed tag and an ordered tuple of points in the presentation. The queries may have variable arity. Comparing the values on all addresses reduces to a unary comparison on the old presentation with one new point per address and additional relations of arity at most two. Restriction to the old points is an isomorphism of the old-data stabilizer on the enlarged presentation onto the original group.
+Once tested, the values can remain as unary predicates in the presentation.
+
+In particular a call to the operation of Definition~\ref{def:alternating-ports-exits} implements this comparison if the previous arity, resulting lengths and cap are within its limits.
+\end{lemma}
+
+\begin{proof}
+Use a separate sort of records. A record $r_u$ for $u=(c;x_1,\ldots,x_b)$ carries the fixed tag and length $(c,b)$ and, for each $i$, a binary link of type $i$ to $x_i$. These predicates omit the pending value. The unique possible extension of an old map $g$ is
+\begin{equation*}
+    g r_{(c;x_1,\ldots,x_b)}
+            =r_{(c;g x_1,\ldots,g x_b)}.
+\end{equation*}
+It exists because the lists are transported, and it is unique by distinctness of the addresses, including when $b=0$. Conversely every extension restricts to a previous map. This gives the generators and the allowed coset on the enlarged set.
+
+The unary value on $r_u$ is the desired query at $u$, with blank on the old sorts. Retaining it after a successful comparison makes the answer the full literal group of the enlarged presentation. To read a group back to the old points restrict each generator to them. The construction and both readings are polynomial in the supplied data.
+\end{proof}
+
+% PP Pseudo-Proofs/2_alternating/2_encodings.md#2_alternating/2_encodings::def::outputs
+\begin{definition}\label{def:alternating-encodings-outputs}
+After identifying the two presentations, let $Z$ be their common point set with a designated set of vertices $S\subseteq Z$ in distinguished sorts. Use a list of distinct old addresses transported by the old coset as in Lemma~\ref{lem:alternating-encodings-address}. For each address $u$ there are at most $J$ distinct output vertices $y$, with values $c(u,y)$. Empty lists are allowed. Outputs may repeat across addresses or belong to $S$. New vertices lie outside $Z$. Let $S'$ be $S$ together with all outputs.
+The desired maps on $Z\cup S'$ preserve $Z$ and $S$, the old presentation and every list, including the values. We may also prescribe further tests on $Z\cup S'$ after this step.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/2_encodings.md#2_alternating/2_encodings::lem::occurrences
+\begin{lemma}\label{lem:alternating-encodings-occurrences}
+For an old group of cap at most $c$ the complete comparison with lists of outputs reduces to two complete literal comparisons of cap at most $\max\{c,J\}$. Apart from forced address records, the first acts on $Z$ and tests the list sizes, and the second acts on $Z$ with one additional point per occurrence. Its queries have arity at most two. The resulting group on $Z\cup S'$ also has this cap.
+If the addresses have length at most $b$, the resulting literal presentation can use the old relations, sort distinctions and new relations of arity at most $b+1$. Each comparison includes the original incidence constraints. Apart from the comparisons the cost is polynomial in the data.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Lists before coincidences.} Test sizes on the old addresses, using Lemma~\ref{lem:alternating-encodings-address} if necessary. Keep the size table with the old predicates, on the forced records or directly on the addresses when the arity allows. The induced group on $Z$ preserves both. For each list make a new point for each of its entries. Give it the occurrence sort and a link to the address record. If we retained sizes directly, give the occurrence the tag, length and ordered position links of its address instead. At this stage we give no link to $y$ as an output. An old generator or representative has a lift by arbitrary list bijections.
+Together with independent full symmetric groups on the fibers, the lifts give every map preserving these links. Indeed any two maps over the same old action differ only by list permutations. This proves fullness of the presentation and the bound by Lemma~\ref{lem:alternating-encodings-cap}.
+
+\textup{(2)}\enspace \emph{The test.} On occurrences use the unary values, the binary equality of their outputs and the binary relation to $S$ specifying equality to old vertices. Equivalently, color pairs in the disjoint union of occurrences and $S$ according to whether they have the same actual output, where each element of $S$ denotes itself.
+Require exact preservation of this coloring in both directions. If there are $M$ occurrences, we need at most $M+(M+|S|)^2$ additional records to make all these queries unary. At this stage the value and equality tests together form one unary query by Lemma~\ref{lem:alternating-encodings-address}, using different tags for singletons and pairs. Every successful map induces a bijection on output vertices consistent with the one on $S$. It thus gives a bijection on $Z\cup S'$ carrying precisely the old data and all output lists.
+Conversely any such bijection extends on occurrences by
+\begin{equation*}
+    (u,y)\longmapsto(gu,gy).
+\end{equation*}
+Uniqueness uses distinct outputs at a fixed address. Empty lists were already tested and require no added points. This proves equality of the solution sets, with all lifts.
+
+\textup{(3)}\enspace \emph{Reading back.} Compute the induced generator and representative actions on actual vertices. This is a group image, so the cap persists. Directly on $Z\cup S'$ the output table on $(u,y)$, with a symbol for no output and the old sort distinguished, presents exactly these maps. Every extension satisfying that table also preserves the size test. This permits dropping the temporary copies and intermediate size records before the next layer.
+Any further constraint is tested in the returned whole coset. If a cross fails at the size test, perform the second comparison on the disjoint union of the two sides with different sorts, as a single self-comparison. The group is then a direct product with the same cap bound and the two projections return the homogeneous groups. If only a directed answer was requested, we may of course stop at the first cross failure.
+\end{proof}
+
+A different use of auxiliary points is to prescribe a temporary choice. For instance we may try all images of a marked letter. We will recover the answer after forgetting the letter, so the final presentation need contain none of its temporary predicates.
+
+% PP Pseudo-Proofs/2_alternating/2_encodings.md#2_alternating/2_encodings::lem::union
+\begin{lemma}\label{lem:alternating-encodings-union}
+Suppose a directed literal comparison is divided into a covering family of directed comparisons with extra marks. Each branch returns, on projection to the original points, exactly the maps carrying the original data and its prescribed marks. Then the directed answer on the original data can be computed with the sum of the branch costs and an additional polynomial in the total size of their answers.
+For a complete comparison apply the same hypothesis to both self-comparisons and include their branch costs and answers in these totals. The temporary marks need no place in the returned presentation.
+\end{lemma}
+
+\begin{proof}
+An empty union gives an empty directed answer. Otherwise every success preserves all the permanent data and all their solutions occur. Only the projected cosets matter, so a kernel acting solely on auxiliary points causes no change. In the left-action convention, let $a$ be the first successful representative and $b$ any other one. The difference $a^{-1}b$ preserves the source. If a branch returns $bH_b$, its solutions all lie in $a\langle a^{-1}b,H_b\rangle$. Thus the successful source generators and all these differences generate the entire source group by Proposition~\ref{thm:basics-model-answer}. Compress it by Proposition~\ref{thm:basics-groups-operations}.
+On cross failure the separate coverings on the two self-comparisons yield both full homogeneous groups even in this case. During each run only the compressed source generators and one successful representative need to be kept between branches.
+\end{proof}
+\fi
+
+\section{Recovering the letters from triples}\label{sec:alternating-axes}
+\ifoutline\else
+
+We turn to a group with a large alternating section. We will find such a section in a chief factor. This gives a family of alphabets of the same size, permuted transitively. On these alphabets we have all the independent even permutations. Other permutations in the group may couple the destinations and the signs.
+
+Let us quantify the observation about incident edges in the introduction. If we distinguish an ordered triple of active points, its stabilizer in any subgroup has index at most $|X|^3\Le N^6$. The following consequence of the index bound of Chapter~\ref{ch:width} will enable us to mark a short list of letters from that information.
+
+% PP Pseudo-Proofs/2_alternating/3_axes.md#2_alternating/3_axes::lem::small_index
+\begin{lemma}\label{lem:alternating-axes-small-index}
+If $Q\Le q\Le N$ and $D<\Alt(q)$ has index at most $N^6$, it has a unique orbit larger than $q/2$. Its complement is nonempty and has size at most $12\log N/\log q$.
+\end{lemma}
+
+\begin{proof}
+We have $[\Sym(q):D]\Le 2N^6$. By Lemma~\ref{lem:basics-primitive-index} there is an alternating support $U$ with
+\begin{equation*}
+                       b=q-|U|=O(1+\log N).
+\end{equation*}
+Indeed the alternative $U=\varnothing$ is excluded by $K_g^2=o(Q)$ in Lemma~\ref{lem:alternating-ports-sizes}. Take the maximal such support. It is invariant under $D$ and transitive under $\Alt(U)\Le D$. Thus $U$ is the unique orbit of size greater than $q/2$. Since $D$ is proper we have $0<b<\sqrt q$ for sufficiently large $x$. The $b$-sets form one orbit of $\Alt(q)$, since a permutation taking one $b$-set to another can be adjusted in sign on its complement. The complement of $U$ is preserved by $D$, giving
+\begin{equation*}
+        N^6\Ge[\Alt(q):D]\Ge\binom qb\Ge(q/b)^b\Ge q^{b/2}.
+\end{equation*}
+Taking logarithms proves the assertion.
+\end{proof}
+
+% PP Pseudo-Proofs/2_alternating/3_axes.md#2_alternating/3_axes::def::axes
+\begin{definition}\label{def:alternating-axes-axes}
+In a group $G$ of an outer question, consider a chief factor
+\begin{equation*}
+    G_1/G_0=\prod_{i\in I}\Alt(A_i),
+       \qquad |A_i|=q\Ge Q.
+\end{equation*}
+We call $i$ an \emph{axis} and $A_i$ its \emph{alphabet}. Use disjoint alphabets, each with a chart from $\{1,\ldots,q\}$. Conjugation permutes the factors and gives bijections of the alphabets. Let $\lambda$ be this action on their disjoint union. An \emph{oriented axis} is a pair of an axis and a sign. Write $C$ for the image of $G$ on these pairs under
+\begin{equation*}
+    (i,\epsilon)\longmapsto (g i,e_i(g)\epsilon),\qquad
+     \epsilon\in\{+1,-1\},
+\end{equation*}
+where $g i$ is the destination axis and $e_i(g)$ is the sign of the alphabet bijection in the charts of $i$ and $g i$. The identity $e_i(hg)=e_{g i}(h)e_i(g)$ gives an action. Write $\pi:G\to C$ for its homomorphism. Thus $\ker\lambda$ fixes every letter. The kernel of $\pi$ may move letters by even permutations within each alphabet. After aligning the two copies by an allowed map, all these definitions use the same group, charts and factors on both sides.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/3_axes.md#2_alternating/3_axes::lem::chart
+\begin{lemma}\label{lem:alternating-axes-chart}
+If $\operatorname{cap}(G)\Ge Q$ we can find a chief factor as in Definition~\ref{def:alternating-axes-axes}. For the highest such factor in a chief series, meaning the one nearest $G$, $C$ has cap less than $Q$. More generally, if a specified normal subgroup $R$ has cap at least $Q$, one can use a chief factor of $G$ within $R$, with $G_1\Le R$.
+
+For each chosen factor the action $\lambda$ and the map $\pi$ can be computed. The image $\lambda(G_1)$ consists of all independent even permutations of the alphabets. For $c\in C$ any assignment of letter bijections with the destinations and signs given by $c$ lifts to an element of $G$. One can adjoin the alphabets and axes as forced points to the literal presentation using relations of arity at most seven. The letter images are determined by the action on $X$ alone. All constructions are polynomial in the supplied data and $N$.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Chief factors.} Compute a chief series, through $R$ when required, and the simple coordinates of its nonabelian factors by Proposition~\ref{thm:basics-groups-operations}. In a nonabelian chief factor the simple subgroups that are minimal normal in that factor form one conjugacy class under the ambient group. Indeed the product of the distinct conjugates of a minimal normal subgroup is the entire factor.
+They commute, and the nonabelian factor has trivial center. Hence the product is direct and each member is simple. An abelian chief factor has no nonabelian section.
+
+An alternating section of degree at least $Q$ occurs in a simple coordinate by Lemma~\ref{lem:alternating-encodings-cap}. Use the faithful action on $X$. A nonalternating simple coordinate has least index at most $N^2$ by Lemma~\ref{lem:basics-triples-projection}. Its log order is $O(\log^2 N)$ by Lemma~\ref{lem:basics-classical-minimum}. This is less than $\log(Q!/2)$ by Lemma~\ref{lem:alternating-ports-sizes}.
+An alternating coordinate containing such a section has degree at least $Q$ by the same cap bound. Thus the required factor exists. For the highest such factor $G/G_1$ has cap less than $Q$.
+
+\textup{(2)}\enspace \emph{The actions.} The factor degree is at most $N$ by the cap assumption. Its simple coordinates have order greater than $(N^2)^{128}$ and log order exceeding any fixed multiple of $\log^2 N$ at this scale. We obtain the natural alternating representations by Lemma~\ref{lem:basics-classical-alternating}.
+Each isomorphism of two such coordinates is induced by a unique bijection of the alphabets by Lemma~\ref{lem:basics-classical-outer}. To compute it, send generators of each point stabilizer over by the isomorphism and find their common fixed letter. This is unique as the stabilizer is transitive on all other letters.
+
+Conjugation therefore gives $\lambda$ on generators. The $G_1$-action is the whole inner group of the product. In particular $G_1\Le\ker\pi$, so $C$ is a quotient of $G/G_1$ and has the asserted cap for the highest choice. Over every attained oriented action one may prescribe any alphabet bijections with exactly its destinations and signs. After lifting that oriented action the discrepancy is a tuple of even permutations.
+It lifts through $G_1$ by Proposition~\ref{thm:basics-groups-operations}.
+
+\textup{(3)}\enspace \emph{Forced points.} For $v\in X^3$ project $(G_1)_v$ to each simple coordinate by the given quotient map. The index in each is at most $|X|^3\Le N^6$. Mark in that alphabet the complement of the largest orbit if the projection is proper, and mark nothing if full. Use Lemma~\ref{lem:alternating-axes-small-index} and write $M(v)$ for the union of marks. The assignment is equivariant under $G$.
+For every axis some triple gives a proper projection by Corollary~\ref{cor:basics-triples-single}, applied to $G_1$ and that coordinate. Indeed the least index of $\Alt(A_i)$ is $q>\mu_*$ as in Lemma~\ref{lem:alternating-encodings-cap}, and $G_1$ acts faithfully on $X$. For $K_i$ the kernel in $G_1$ of projection to that coordinate, the stabilizer in $G_1$ of $K_i v$ is $K_i(G_1)_v$. The orbit $K_i v$ moves precisely when the triple stabilizer has proper projection.
+
+Every letter can therefore be marked, by the independent even motions. For a prescribed marked letter in $M(v)$ choose a tuple of even motions fixing it and making every other mark avoid the old marks. In each coordinate this is possible since each alphabet has fewer than $(q-2)/2$ marks. We can choose fresh images for the other marks, then adjust parity by exchanging two unused images. Apply a lift to get $w$. The intersection $M(v)\cap M(w)$ consists of the prescribed letter.
+
+Define the partial map
+\begin{equation*}
+    X^3\times X^3\rightharpoonup \bigsqcup_{i\in I}A_i,
+       \qquad (v,w)\longmapsto a
+         \quad\text{if }M(v)\cap M(w)=\{a\}.
+\end{equation*}
+This map is equivariant and onto. Record its graph as a relation on \emph{six active inputs and one letter}. Add a binary link from each letter to its axis. Given the action on $X$, the graph forces every letter image, and the links force every axis image since each alphabet is nonempty. Conversely every old map preserves these relations with exactly these images.
+
+We obtain the projected stabilizers by applying the quotient maps to generators. Since $|\Alt(q)|^{|I|}\Le |X|!$, we have $|I|\Le\log(|X|!)$. In particular the total number of letters is polynomial in $N$. Searching all pairs of triples and writing the graph and links takes polynomial time. Later charts use the same $X$, so their inputs never depend on the arities of earlier chart relations.
+\end{proof}
+\fi
+
+\section{Signs on different alphabets}\label{sec:axes-oriented}
+\ifoutline\else
+
+An oriented axis distinguishes the two parity classes of orderings of its alphabet. To keep just these two choices we shall give the letters temporary names. In an alphabet with five letters the list of names could be
+\begin{equation*}
+                     *,\ *,\ 3,\ 4,\ 5.
+\end{equation*}
+A map preserving these names is completely determined by its sign. For a large alphabet we use the same rule. We will also have to ensure that after imposing the names the remaining group has small cap. Other large sections may still be acting on the original points.
+
+% PP Pseudo-Proofs/2_alternating/3_axes.md#2_alternating/3_axes::lem::oriented
+\begin{lemma}\label{lem:alternating-axes-oriented}
+Use a factor as in Lemma~\ref{lem:alternating-axes-chart} with $\operatorname{cap}(C)<Q$. Comparing unary or binary tables on the oriented axes under $C$ reduces to one small-cap request and polynomial work on the presentation, provided the size bound for the request holds. It gives the actual coset on $C$, with preimages available in the original $G$. The intermediate presentation adds at most an absolute polynomial in $N$ to the old one.
+Here and below a small-cap request uses Definition~\ref{def:alternating-ports-exits} with the lengths there.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Keep the whole image.} Adjoin the chart from Lemma~\ref{lem:alternating-axes-chart} and give letters with the same number in every axis the same name, using one common name for $1,2$ together. Over each $c\in C$ there is exactly one tuple of alphabet bijections preserving these names. In the given charts its maps are the identity or $(1\,2)$ according to the sign. This tuple lifts as in the chart proof.
+The new group is generated by such lifts for generators of $C$ and the old kernel of $\lambda$. Indeed, after removing a word in the lifts with the same oriented action, the alphabet action is trivial. Thus it is the full literal group with the names imposed and still covers $C$. Its action on the two letters named together in each axis realizes $\pi$ literally. The group is strictly smaller since it loses the independent even motions.
+
+\textup{(2)}\enspace \emph{Remove other large factors.} At any stage let $G'$ be the current group mapping onto $C$. If it has cap at least $Q$, then $R=G'\cap\ker\pi$ has such cap by Lemma~\ref{lem:alternating-encodings-cap}. Take a chief factor in $R$ and impose the same names on its charts. Compute the group by lifting generators of its own oriented image, whether or not that image has small cap. The corrections needed for these new names can all be chosen in $R$.
+Explicitly, if $g\in G'$ and the new names require bijections $b_i$ on the new alphabets, let $a_i$ be the bijections currently induced by $g$. Choose $b_i$ with the same destinations and signs as $a_i$. Then $(a_i^{-1}b_i)_i$ is a tuple of even permutations. A lift $r$ belongs to the new chief subgroup inside $R$, so $gr$ respects the new names and $\pi(gr)=\pi(g)$.
+The new group still covers $C$. Each strict drop costs one new chart on the original $X$, and there are at most $\log(|X|!)$ drops. These charts and names are temporary.
+
+\textup{(3)}\enspace \emph{Read the answer.} At cap less than $Q$ use Lemma~\ref{lem:alternating-encodings-address} on the table, represented on the original chart's distinguished pairs. Surjectivity shows that the projected answer is precisely the requested comparison in $C$. Every lift of a successful $C$-map satisfies the table condition, so the whole original preimage can also be recovered by Proposition~\ref{thm:basics-model-answer}.
+This conclusion concerns the oriented table only. For instance an arbitrary original lift of a successful $C$-map may move earlier unnamed letters and change the pending query. We use the full preimage only to impose the oriented test.
+\end{proof}
+
+For example, suppose we have two axes. Give the first axis the same tag in the two aligned copies and the second a different common tag. Thus each axis must go to itself. Suppose the elements fixing both axes permit exactly the two sign patterns $(+,+)$ and $(-,-)$. On the first alphabet a local comparison may admit only even maps, and on the second only odd maps. There is then no joint solution, although both local comparisons succeed. We use the two orientations of each axis to impose the sign conditions simultaneously, before lifting any answers.
+
+% PP Pseudo-Proofs/2_alternating/3_axes.md#2_alternating/3_axes::lem::join
+\begin{lemma}\label{lem:alternating-axes-join}
+Let each axis in each copy carry a structure on its $q$ letters. Suppose we know all pairwise isomorphism cosets of these structures, without a sign condition, together with their automorphism groups. A local structure may include fixed tags, unary colors, an equivalence relation or a coloring on injective tuples of length $t$ from Definition~\ref{def:alternating-ports-scale}.
+
+For the highest choice of factor one can restrict the original allowed coset to maps carrying all the local structures, with one comparison on oriented axes and polynomial work in the supplied data and $N$. The restricted group is literal when the local structures are adjoined using their actual relations and forced records. Whenever a source structure excludes some even permutation, the restriction is proper on the source side.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Tests on $C$.} In each isomorphism class choose a reference $o$ with group $U$ and maps $g_i:o\to i$. All maps $i\to j$ in this class are $g_j U g_i^{-1}$ by Proposition~\ref{thm:basics-model-answer}. Give $(i,\epsilon)$ the class name and the label
+\begin{equation*}
+    \epsilon\,\sgn(g_i)\sgn(U).
+\end{equation*}
+This is a coset in the two-element sign group. With matching class names, equality with the label of $(j,e\epsilon)$ is equivalent to
+\begin{equation*}
+    e\in\sgn(g_j)\sgn(U)\sgn(g_i)^{-1}
+     =\sgn(g_j U g_i^{-1}).
+\end{equation*}
+It therefore tests existence of a local map of exactly the prescribed sign. If $U$ contains an odd permutation both signs occur, and otherwise exactly one sign occurs. Read the labels on all axes at once by Lemma~\ref{lem:alternating-axes-oriented}.
+
+\textup{(2)}\enspace \emph{Lift and complete the local tests.} For each successful representative and each homogeneous generator in $C$, choose in each axis a map of the required sign. This takes at most a sign correction in the actual reference group. The alphabet tuple lifts in $G$ by Lemma~\ref{lem:alternating-axes-chart}. Over the identity in $C$ use the product of the even parts of the local automorphism groups.
+Lift generators of this product and include the whole old kernel of $\lambda$. For any solution remove the chosen representative and the word for its $C$-image, then remove its even tuple. What remains is in that kernel. The same construction on either side gives the two groups independently on a failed cross.
+
+\textup{(3)}\enspace \emph{The permanent presentation.} On each axis retain its type tag. Keep unary colors by name and a component partition by its equivalence relation. For tables of values on injective tuples, use the same list of addresses on every axis, putting the same reserved blank at every address of an absent table. This list is transported by all parent maps. Use Lemma~\ref{lem:alternating-encodings-address} to record the values. The resulting predicates require exactly that the induced bijections be local isomorphisms. Thus they present the computed group. The sign labels and temporary names need not be retained.
+The old group induces every even permutation of one alphabet while fixing the other alphabets pointwise, which proves the strictness assertion.
+\end{proof}
+\fi
+
+\section{A common refinement of the tuple colors}\label{sec:alternating-palette}
+\ifoutline\else
+
+We now specify the local structures to which we will apply Lemma~\ref{lem:alternating-axes-join}. We will have a nonconstant coloring on an alphabet. A partition preserved by all isomorphisms of these tables could already suffice, since it can exclude some even permutations. If the first useful partition appears only after fixing points, it may depend on those points. In this case we try their possible images and must compare the entire table within each trial.
+
+Following \citet[Appendix~D]{HJSub26}, we refine the colors simultaneously over all the alphabets. In particular, all choices of a distinguished letter use one common palette. This permits counting at one letter and using the same counts at another without assuming that an isomorphism sending one to the other exists.
+
+% PP Pseudo-Proofs/2_alternating/4_palette.md#2_alternating/4_palette::def::local
+\begin{definition}\label{def:alternating-palette-local}
+We have a collection of alphabets of size $q$, with a coloring by fixed colors of the injective ordered $t$-tuples on each alphabet, where $t=\kappa m$ is from \eqref{eq:axes-lengths}. We call the coloring the \emph{selected table}. Only a nonconstant such table needs a local restriction. A local comparison ignores all restrictions on the sign of the alphabet bijection.
+
+A \emph{fresh request} for this comparison is an outer question with a new active set of at most $q^2$ points and cap at most $q/B$. Its presentation, groups and query together have size $q^{O(t+1)}$ with an absolute exponent, using integer color names shared within the comparison. It has just these data, with no other part of the enclosing presentation.
+We ask for the exact directed answer on this new problem, including the full source stabilizer on success.
+
+In an exact local comparison, prescribing an ordered list of distinct source points means trying all their possible images, respecting the order, and keeping the prescription until the whole colored table has passed. Such points are called \emph{pins}. Further prescriptions must be consistent with earlier ones.
+We may use a fixed point for each prescribed pair, or keep only unpinned vertices and use fixed labels for pin occurrences in an address.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/4_palette.md#2_alternating/4_palette::def::stable
+\begin{definition}\label{def:alternating-palette-stable}
+The \emph{stable palette} is obtained as follows. Use all ordered tuples of lengths $0$ through $t+3$ on each alphabet, allowing repetitions. Start with the length and the equality pattern, and the given value for an injective $t$-tuple. Refine simultaneously by retaining the old color and adding the following two records.
+\begin{itemize}[leftmargin=1.8em]
+\item For every choice of an ordered list of coordinates, possibly with repetitions, of length at most $t+3$, record the old color of the tuple read in those coordinates.
+\item For length less than $t+3$, record the counts of the old colors obtained by adjoining one more letter.
+\end{itemize}
+Use the same ordered color names on the whole collection, sorting distinct signatures at each round. Stop when two tuples have the same new color exactly when they had the same old color, across the entire collection. Use the final names and their order for all subsequent choices. The pins in a tuple are its indicated prefix. A pair color at that prefix means the color with the two entries appended, on the remaining letters.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/4_palette.md#2_alternating/4_palette::lem::pointed
+\begin{lemma}\label{lem:alternating-palette-pointed}
+For colors given by their ranks among all occurring values in the collection, the stable palette can be computed with $q^{O(t+1)}$ work times an absolute polynomial in the number of alphabets. Every isomorphism of the given colored tables carries the palette. Equal colors give equal counts of continuations of every specified longer color within the length bound. Restrictions on equality, other ordered reads within that bound and exclusion of pins may be included in these counts.
+
+At a prefix of at most $t$ distinct pins, the real span of the indicator matrices of the pair colors on the remaining letters contains the identity and the all-ones matrix and is closed under transposition and matrix multiplication. We call it the pair algebra. Equal-colored prefixes have identical lists of nonempty colors and multiplication constants.
+If the diagonal is a single color, every matrix in this algebra has constant row and column sums, equal to each other.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Refinement.} For $A$ alphabets there are at most $Aq^t$ original values. We charge any initial sorting of longer names to the explicit input size. In each subsequent round a rank is at most the total number of tuples. The number of tuples on one alphabet is at most $(t+4)q^{t+3}$. Each signature needs at most $(t+4)^{t+4}$ coordinate lists and $q$ extensions. These bounds are $q^{O(t+1)}$ by Lemma~\ref{lem:alternating-ports-sizes}. Every nonterminal round increases the number of colors. Thus direct sorting and repeated scans suffice. A table isomorphism preserves every signature by induction, so it preserves the final names.
+
+At stability write $n(c,d)$ for the number of one-letter extensions of a tuple of color $c$ with resulting color $d$. This depends only on $c,d$. For example the number of two-letter extensions ending at color $e$ is $\sum_d n(c,d)n(d,e)$. Iteration gives the longer extension counts. The final color of the longer tuple determines all specified coordinate reads and equality tests, so one may sum just the allowed colors.
+
+\textup{(2)}\enspace \emph{Pair algebra.} Equality gives the diagonal as a union of colors, and the full sum is the all-ones matrix. Transposition reads a permutation of coordinates. For the prefix $p$ let $A_c$ be the indicator matrix of pair color $c$. Write $\chi$ for the stable color. For remaining letters $i,j$ we have
+\begin{equation*}
+          (A_c A_d)_{ij}
+          =|\{w:\chi(p,i,w)=c,\ \chi(p,w,j)=d,\ w\notin p\}|.
+\end{equation*}
+This cardinality is a sum of extension counts from $(p,i,j)$, using the colors of $(p,i,j,w)$. Here $w\notin p$ excludes the letters of $p$. These tuples have length at most $t+3$.
+Hence it depends only on that pair color and is the same for equally colored prefixes. We obtain the list of nonempty colors by two extensions from the prefix itself. With a single diagonal color the diagonal of $A\mathbf 1\mathbf 1^{\mathsf T}$ is constant for each matrix $A$ in the algebra. This gives the row sums. Transposition gives the column sums, and the total sum shows they agree.
+\end{proof}
+
+Thus, with a prefix fixed, we can calculate a common-neighbor count without knowing the points of a representative pair. The same holds for the number of walks of any length in a graph given by a union of pair colors, by taking powers of its adjacency matrix.
+
+% PP Pseudo-Proofs/2_alternating/4_palette.md#2_alternating/4_palette::def::primitive
+\begin{definition}\label{def:alternating-palette-primitive}
+Use the stable pair coloring at a prefix of at most $t$ distinct pins. With a single diagonal color, call the coloring \emph{primitive} if for every nonempty off-diagonal color the graph of that color together with its transpose is connected. This includes a single color on all distinct pairs. Valency of a color means its row sum. An \emph{endpoint cell} at a fixed letter $z$ is the set of remaining letters $y\ne z$ of a given color on $(z,y)$.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/4_palette.md#2_alternating/4_palette::lem::components
+\begin{lemma}\label{lem:alternating-palette-components}
+For a nonempty off-diagonal color in a pair coloring with one diagonal color, the components of its symmetrization are given by a union of pair colors. They have constant size. The union of color names and the component size are identical for equal-colored prefixes. In a primitive pair coloring every nonempty union of off-diagonal colors gives a strongly connected directed graph.
+\end{lemma}
+
+\begin{proof}
+On the $v$ remaining points let $A$ be the adjacency matrix of the symmetrization. The support of $I+A+\dots+A^{v-1}$ is the component equivalence. By Lemma~\ref{lem:alternating-palette-pointed} its set of color names depends only on the prefix color. The row sum of its indicator matrix is constant and gives the component size. For the last assertion the directed union has the same in-degree and out-degree at each point.
+In the acyclic graph of its strongly connected components a source can have no outgoing edges by summing these equalities over that component. Iterating shows there are no edges between components. The symmetrization is connected, proving the claim.
+\end{proof}
+\fi
+
+\section{The first nonconstant color}\label{sec:axes-regimes}
+\ifoutline\else
+
+A nonconstant selected table gives at least one unequal pair of colors on injective $t$-tuples. We ask how many entries a tuple needs before we can distinguish two such colors. Before giving the reduction, we specify two cases which need further analysis in Chapter~\ref{ch:neighbors}. There we will compare rows of a matrix by scalar products, and we will refer to these as the \emph{scalar cases}.
+
+% PP Pseudo-Proofs/2_alternating/4_palette.md#2_alternating/4_palette::def::regimes
+\begin{definition}\label{def:alternating-palette-regimes}
+Fix a prefix of at most $t-2$ distinct letters. Write $V$ for the remaining $v=q-O(t)$ letters. The following are the two scalar cases.
+\begin{itemize}[leftmargin=1.8em]
+\item The pair coloring is primitive, with at least two off-diagonal colors.
+\item The pair coloring has a single off-diagonal color. Its diagonal color is then also constant by repeating the first coordinate. At each $z\in V$ there is a prescribed equivalence $E_z$ on $V\setminus\{z\}$ given by a common union of pair colors at the extended prefix. It has $b_0\Ge2$ classes of size $u>q/B$, with $b_0 u=v-1$. For every distinct $y,y'$ there are exactly $u-1$ centers $z$ away from them with $yE_z y'$.
+\end{itemize}
+In both cases the matrices used are those on $V$ with the current prefix. We have all the colors through five further entries beyond it. In the second case, the unpointed pair algebra on $V$ and the equivalences at the separate centers $z$ serve different purposes. The former controls averages over $V$, while the latter distinguish subsets within the alphabet.
+\end{definition}
+
+% PP Pseudo-Proofs/2_alternating/4_palette.md#2_alternating/4_palette::prop::stable
+\begin{proposition}\label{prop:alternating-palette-stable}
+For each nonconstant selected table the common palette gives one of the following.
+\begin{itemize}[leftmargin=1.8em]
+\item A unary coloring with at least two colors, or an equivalence with at least two classes of size at least two. These are obtained without pins and must be transported by any isomorphism.
+\item The problem of comparing the full table. After at most $t-2$ pins, the available data give either a fresh request for that table, one of the scalar cases of Definition~\ref{def:alternating-palette-regimes}, or a symmetric nonnegative rational weight $w$ on triples of the remaining $v=q-O(t)$ letters, with
+\begin{equation*}
+    \sum_z w(i,j,z)=1,\qquad w(i,i,i)=1.
+\end{equation*}
+The weight vanishes for repetitions other than all equal and has at most $3B$ positive completions per pair.
+\end{itemize}
+In the first case the local automorphism group omits some even permutation. The choice between the alternatives, and all rules except the prescribed point choices, are invariant under true table isomorphism. Comparing two operands in the second case takes at most $q^{O(t+1)}$ pin trials before the indicated subproblems.
+\end{proposition}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The first split.} On the given alphabet write $s<t$ for the greatest length with constant stable color on injective tuples. The empty tuple is unique on each side, and the selected $t$-table is nonconstant. Constancy propagates to shorter tuples by ordered reads and extension to an injective tuple. If $s=0$, take the unary colors.
+
+If $s=1$, the pair coloring has one diagonal color and at least two off-diagonal colors.
+If some nonempty off-diagonal color on this alphabet has disconnected symmetrization, take the first such nonempty color in the common order and use its component equivalence. Every class has size at least two by positive valency. In either partition case the transitivity of the alternating group on letters and on distinct ordered pairs proves the strict exclusion.
+The full partition groups and maps are immediate from matching color names or component sizes, with all within-class permutations and all permitted class swaps.
+
+If $s=1$ and no such split is possible, this is the first scalar case with no pin. In making comparisons one may first require equal empty-tuple colors of the two operands. These colors give the same counts at each length by Lemma~\ref{lem:alternating-palette-pointed}, and thus the same $s$ and relevant palette names.
+
+\textup{(2)}\enspace \emph{Pointing when $s\Ge2$.} Prescribe an ordered prefix of length $s-2$ and let $V$ be the remaining set. Its distinct ordered pairs have one color. At every further point $z$ the pair coloring on $V\setminus\{z\}$ has a single diagonal color, because all injective $s$-tuples have one color and the last letter can be repeated. There are at least two off-diagonal colors.
+Indeed every injective $(s-1)$-prefix has the same extension counts, and at least two injective $(s+1)$-colors occur.
+
+If these pointed pair colorings are primitive, prescribe $z$ as well and use the first scalar case on the new remainder. Otherwise take the first nonempty off-diagonal color whose symmetrization is disconnected. By Lemma~\ref{lem:alternating-palette-components} the component rule gives for each $z$ an actual equivalence $E_z$ on $V\setminus\{z\}$ with $b_0\Ge2$ classes of size $u\Ge2$, $b_0u=v-1$, in the same colors and sizes at every $z$.
+For distinct $y,y'$ the number $\lambda_0$ of centers $z$ with $yE_z y'$ is independent of that ordered pair. This is an extension count of their single unpointed color. With $y$ fixed, counting first $y'$ and then $z$, or in reverse order, gives
+\begin{equation*}
+    (v-1)\lambda_0
+       =\sum_{z\ne y}|\{y'\notin\{y,z\}:yE_z y'\}|
+       =(v-1)(u-1).
+\end{equation*}
+Thus $\lambda_0=u-1$.
+
+\textup{(3)}\enspace \emph{The sizes of the classes.} When $u,b_0\Le q/B$, prescribe one center $z$ and use the full class wreath group on $V\setminus\{z\}$ with the pins fixed. This is the literal group preserving the equivalence and fixing each pin. It has a normal subgroup $\Sym(u)^{b_0}$ of permutations within the classes, with quotient $\Sym(b_0)$. Pair the classes arbitrarily across copies, then use all internal permutations and class swaps. The cap is at most $q/B$ by Lemma~\ref{lem:alternating-encodings-cap}. Compare the original selected table by a fresh request.
+
+At most one of $u,b_0$ exceeds $q/B$, since $\log q\Ge\delta\log N>2\log B$ by Lemma~\ref{lem:alternating-ports-sizes} and $ub_0<q$. If $u>q/B$ keep $V$ at the current prefix, without prescribing the additional center $z$. Its equivalences give the second scalar case.
+
+The remaining possibility $b_0>q/B$ forces $u<B$. The many classes exclude using arbitrary class permutations in a fresh request at this stage. Instead use their small size to bound the number of completions of any pair. For distinct $i,j,z$ put
+\begin{equation*}
+    w(i,j,z)=
+     \frac{\mathbf 1_{jE_i z}+\mathbf 1_{iE_j z}
+                    +\mathbf 1_{iE_z j}}{3(u-1)}.
+\end{equation*}
+Set equal triples to one and all other repetitions to zero. The expression is symmetric. For distinct fixed $i,j$ each numerator term occurs for exactly $u-1$ values of $z$, by the class sizes and the center count. This gives the stated sums and support bound.
+
+\textup{(4)}\enspace \emph{Choices.} The same palette rules work across the collection by Lemma~\ref{lem:alternating-palette-pointed}. At each trial compare the colors of the two chosen prefixes, discarding the trial if these differ. Every pin list is chosen on the source and all possible target images are tried. Its length is at most $s-1\Le t-2$ when pins are used. A genuine map occurs in a trial, with exactly the same induced data. The number of trials is bounded by $q^t$.
+Only the partition alternative supplies a restriction without a whole table comparison. In all other cases we retain the original table in the trial. We recover the coset by Lemma~\ref{lem:alternating-encodings-union}.
+\end{proof}
+
+Here is an instance of the last construction. Take the $q=2^d-1$ nonzero vectors of $\F_2^d$ for $d$ large, with $3\Le t\Le q$. Give an injective tuple the bit saying whether its first three entries sum to zero. Every invertible linear map preserves the table. Since any two distinct nonzero vectors are linearly independent, these maps are transitive on ordered pairs of distinct letters. The stable palette therefore has one color on such pairs. On triples both values are detected by extending to length $t$. Thus $s=2$.
+
+After fixing $z$, two distinct remaining letters $y,y'$ have one color if $y'=y+z$, and another otherwise. Indeed in the second case the ordered triples $z,y,y'$ are linearly independent and are all equivalent under invertible linear maps fixing $z$, and in the first case the images of $z,y$ determine the image of $y'$. The disconnected color is a perfect matching. The classes have size two and every pair $i,j$ of distinct letters has the unique center $i+j$. For $B$ sufficiently large we are in the case $b_0>q/B$. The resulting weight on a triple of distinct letters is one if its entries sum to zero and zero otherwise. This is one way a table on long tuples leads to a relation with just one completion per pair.
+
+In the next chapter we return to the original action on $X$. We have so far assumed the availability of a nonconstant selected table. We must either produce such a table or use the agreement of all the tests to reduce the original comparison.
+\fi

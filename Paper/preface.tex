@@ -1,0 +1,31 @@
+\chapter*{Preface}
+\addcontentsline{toc}{part}{Preface}
+\markboth{Preface}{}
+
+Choose three bits, not all zero. There are seven choices. Write them down twice, once down the side of a square and once across the top. Put a dot in a cell if the two strings have a common $1$ in an even number of places. Permute rows and columns separately. How many pairs of permutations preserve the dots?
+
+\begin{center}
+  \input{figures/planes}
+\end{center}
+
+The picture on the right uses each row label once. Read the three labels along a side of the triangle, along a median or around the circle. Each triple gives the dots in one column. For example, the circle consists of the labels of weight two, exactly the neighbors of $111$ in the table. Treating the rows and columns as two sorts of vertices and the dots as edges gives a graph with fourteen vertices.
+
+To move the rows we can start by sending $100$ anywhere. There are six choices left for $010$. Once we have made these two choices, the image of $110$ is forced. The two chosen rows have a unique common column, and exactly one other row meets that column. This leaves four choices for $001$. Every later choice is forced by triples of the same kind. The columns are determined by their neighborhoods.
+
+All $7\cdot6\cdot4=168$ choices work. Add the bits modulo two. The three rows meeting any one column sum to zero, and two distinct rows determine such a triple by addition. The three images we chose form a basis. The linear map between the two bases permutes the triples and gives the required pair of permutations.
+
+We can play the same game with $d$ bits. Use nonzero vectors for rows, nonzero linear forms for columns and a dot for zero evaluation. Each invertible linear change of the rows acts on the columns by the inverse transpose. If $m=2^d-1$, the number of pairs obtained this way is
+\begin{equation*}
+             \prod_{j=0}^{d-1}(2^d-2^j).
+\end{equation*}
+For $d\Ge2$ this lies between $2^{d(d-1)}$ and $2^{d^2}$. Even if we were handed the coordinates of the vertices, trying the possible images of a basis one at a time would take $m^{\Theta(\log m)}$ trials.
+
+We do not have to list these permutations to describe them. Row additions and interchanges suffice by elimination. Now put a second color on some dots and ask which changes of coordinates carry one coloring to another. The generators still describe the choices before the comparison. Most of them may fail the color test. We have to find generators for the remaining group and, for two different colorings, decide whether there is a match at all.
+
+A similar difficulty arises even if we start with two ordinary graphs and no field coordinates. When we compare parts of the graphs, a successful match of the parts may have many extensions to the vertices they contain. Two extensions can prescribe different maps on data which the parts share. If we record only that each comparison succeeded, we can miss the discrepancy and accept incompatible maps.
+
+Our starting point is the method of Hajiaghayi and JafariRaviz \citep{HJSub26}. Their algorithm retains the action on the shared data and extracts equations for the possible changes of a map. To see why the size of an equation matters, consider testing a proposed change in the table of dots. It is easy to confine one dot to a small number of coordinates by a change of basis. An equation can involve many dots. We need one choice of coordinates for all the terms of that equation at once. We can also replace the equation by a sum of others, each with its own choice of coordinates.
+
+Much of the work below goes into estimating how many coordinates are needed after such replacements. We will keep track of what the earlier choices on the way to a single comparison have already determined. A coordinate introduced to describe an earlier choice may still be in use when a later comparison is made. The cost depends on whether it is still free to move there.
+
+Chapter~\ref{ch:intro} begins with two graphs for which the obstruction to a common choice is a sum of three bits. The same chapter gives the running time and describes where the fourth root enters the proof. The reader interested first in the group theory can start with the two kinds of coordinates in Part~\ref{part:chart}. Appendix~\ref{app:ranks} works out their contributions to the rank in an affine group. The three indexes at the end give the notation, the inputs and outputs of the algorithms, and the main constructions.

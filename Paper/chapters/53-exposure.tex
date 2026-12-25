@@ -1,0 +1,350 @@
+\chapter{Locality for one abelian quotient}\label{ch:exposure}
+\ifoutline\else
+Suppose two witnesses on intersecting stars give the required readings modulo a subgroup. Their readings need not agree before we take the residue. In this chapter we give a rank at which the existence of local witnesses implies the existence of one choice of exact values that works on every smaller star within the range for complete locality. Complete locality will then give a global witness.
+
+In Chapter~\ref{ch:homology} we reduced the problem to filling one-cycles in $F=M/D$. We now finish that calculation. We follow the comparison on first lists of \citet[Appendix~S.5]{HJSub26}. Two observations will shorten the rank calculation. After decomposing the rows we can project each lifted term to the fixed part of its own orbit span. This preserves its output and fixes all auxiliary entries of the term. When lifting a horizontal cycle of cohomology classes, we can lift its representatives and witnesses together. We will need one rank increase for each of the two kernels in the comparison.
+
+The estimate involves the cost $a$ of fixing one row and the rank $b$ for complete locality. To get $a$ we use only problems with smaller moving count at this same step. For $b$ we pass to the next step, with the current readings given exactly. We keep these two inputs separate throughout the estimate.
+\fi
+
+\section{A solution with fixed output}\label{sec:horizontal-affine}
+\ifoutline\else
+
+Fix a first germ $\gamma$. For the source with one representative fixed, recall the comparison in Proposition~\ref{thm:horizontal-germs-first-lists} and the actions of Lemma~\ref{lem:horizontal-systems-first-diagrams},
+\begin{equation}\label{eq:two-comparisons}
+    J_\gamma^\bullet\longrightarrow J_{\gamma,\mathrm{first}}^\bullet
+       \longleftarrow (B^\circ)^\bullet\longrightarrow B^\bullet.
+\end{equation}
+The first map induces an isomorphism on cohomology. We know how to fill cycles in the image $I^v$ of the last map on cohomology. There are two difficulties in using this to fill cycles in $\cH_\gamma^v$. The middle map can lose an active entry through a larger denominator. For the last map a primitive of an active cocycle in the literal complex can use inactive entries.
+
+In both cases the assertion that a class vanishes leads to a system of equations on rows and auxiliary entries. To apply the row condition we keep the entire rows. It will suffice to find, for each generated term, one vertex at which all the entries of the corresponding solution become available. The fixed output will then give vanishing at every vertex we need.
+
+% PP Pseudo-Proofs/10_horizontal/9_affine.md#10_horizontal/9_affine::lem::solutions
+\begin{lemma}\label{lem:horizontal-affine-solutions}
+Work at $x=(X,A_x)$ in the anchored source of a first germ $\gamma$. Use the active system of Definition~\ref{def:horizontal-obstruction-active} with parameters $a,D_0$ and at least $D_0$ axes exterior to $X$. Take a group of solutions in fixed copies of the rows $D_X$ and in auxiliary copies of the thin position coefficients with fixed indices. Let the output be an array given by equivariant homomorphisms at the individual positions, supported on active positions with entries fixed by $A_x$. The output copy indices are also fixed at each position by its stabilizer in $A_x$. All constraints and maps are homogeneous, imposed at individual positions and transported by $A_x$.
+
+Suppose each output $z$ gives a class $c_x(z)$ in a covariant system $C(x)$, additively in $z$ and independently of the auxiliary choices. Require the class to be fixed by $A_x$ and the assignment and incidences to be $A_x$-equivariant. Suppose the output class of each solution maps to zero at any upper vertex where all occupied positions of the \emph{entire solution} are active and all its values are fixed by the new terminal. This condition includes the full rows and the auxiliary entries, even at positions with zero output. Then
+\begin{equation*}
+    C(x\Le y)c_x(z)=0
+    \qquad\text{whenever }\rank y-\rank x\Ge a.
+\end{equation*}
+Use only the range with sufficient exterior axes at those vertices.
+\end{lemma}
+
+\begin{proof}
+The subgroup $A_x$ covers the full scalar off $X$. Each output has fixed values on fixed positions by hypothesis. By the fixed-output assertion of Lemma~\ref{lem:flags-rows-auxiliary} the output is a sum of outputs of actual solutions in which all entries and positions are simultaneously fixed by a perfect subgroup of $A_x$ off at most $a$ additional paired axes. The projection to the static part there acts on the \emph{whole} tuple of entries at these positions, preserving the output. By part 2 of Lemma~\ref{lem:horizontal-obstruction-activation} each resulting solution becomes active and fixed at one upper vertex of gap $a$ if such a rank is in use. This includes $a=0$, when the upper vertex is $x$ itself.
+
+For a summand with output $z_i$ write $y_i$ for that upper vertex. Its class maps to zero there. For $t\in A_x$, equivariance and fixation give
+\begin{equation*}
+    C(x\Le t y_i)c_x(z_i)
+        =t\, C(x\Le y_i)c_x(z_i)=0.
+\end{equation*}
+By part 4 of Proposition~\ref{thm:flags-lifts-retention} this orbit comprises all upper vertices at gap $a$. For a larger gap use an intermediate decorated vertex at gap $a$ and compose. Now sum the classes. The vertices $y_i$ chosen for individual summands need not agree.
+\end{proof}
+
+Consider a lifted term with an auxiliary value in one copy of the natural module and a static output. A preimage may carry an arbitrary vector in that copy. The solution equations may also involve that vector. The projection in Lemma~\ref{lem:flags-rows-auxiliary} acts within the group generated by translates of this term under the subgroup fixing its occupied positions. It therefore preserves every homogeneous equation on the whole tuple while removing the moving part. Simply erasing the auxiliary entries would have no such justification.
+\fi
+
+\section{Two kernels}\label{sec:exposure-kernels}
+\ifoutline\else
+
+All positions in what follows are positions of the original source. For $x=(X,A_x)$ use the notation of Chapter~\ref{ch:activation}. In particular
+\begin{equation*}
+       Z_{X,T}=J_X\cap Y_X(\gamma(T)),\qquad
+       D'_X=\bigl(\operatorname{pr}_{Y_X(\gamma)}D_X\bigr)[J_X].
+\end{equation*}
+Here $J_X$ is the literal set and the brackets prescribe support. The order of support restriction and projection in this formula will be important.
+
+% PP Pseudo-Proofs/10_horizontal/9_affine.md#10_horizontal/9_affine::lem::kernels
+\begin{lemma}\label{lem:horizontal-affine-kernels}
+For a first germ $\gamma$ in its anchored source, under the row condition and required exterior room, the following kernels of maps from \eqref{eq:two-comparisons} vanish across gap $a$ in the sense of Definition~\ref{def:flags-chains-transition}. In particular when $a=0$ both maps are injective already at each vertex.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.15em]
+\item In any cochain degree, the kernel of $B^\circ\to J_{\gamma,\mathrm{first}}$.
+\item In any cohomology degree $v$, the kernel of $H^v(B^\circ)\to H^v(B)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{The first denominator.} Fix a flag of first lists ending at $T$ at $x=(X,A_x)$. An element of $B_x^\circ(T)$ is represented by
+\begin{equation*}
+    z\in M(x)[Z_{X,T}].
+\end{equation*}
+By the coefficient formula in Definition~\ref{def:horizontal-systems-projected}, its class maps to zero exactly when some $d\in D_X$ satisfies
+\begin{equation*}
+    d_\eta=
+     \begin{cases}
+        z_\eta,&\eta\in Z_{X,T},\\
+        0,&\eta\in Y_X(\gamma(T))\setminus Z_{X,T}.
+     \end{cases}
+\end{equation*}
+In particular the test includes all inactive positions carrying $\gamma(T)$, even those outside the literal set. The other coordinates of $d$ are unrestricted. These conditions are imposed at individual positions, and $A_x\Le H_X$ preserves them because it fixes the first-list flags and their germs.
+
+The output $z$ determines an $A_x$-fixed class in $B^\circ_x(T)$. Consider a solution that has become active with fixed values at an upper vertex $y$ over $Y'$. The old $d$ still belongs to $D_{Y'}$ by zero extension. Every occupied position of $d$ carrying $\gamma$ is now active, hence literal in $J_{Y'}$ by Lemma~\ref{lem:horizontal-systems-first-diagrams}.
+
+Consequently its projection to $Y_{Y'}(\gamma)$ belongs to $D'_{Y'}$. On $Z_{Y',T'}$, where $T'$ is the restricted list at the new frame, its projection equals the extended $z$. Indeed $\gamma(T')=\gamma(T)$, so an old position in this new set already carried $\gamma(T)$, and at genuinely new positions both extensions are zero.
+Thus the class is zero in $B^\circ_y(T')$. Apply Lemma~\ref{lem:horizontal-affine-solutions} to the original active representative as output, taking zero on other flags. This proves the gap assertion flag by flag.
+
+\textup{(2)}\enspace \emph{The cohomology kernel.} Choose representatives $z_\sigma$ in the active arrays of degree $v$, where $\sigma$ runs through the first-list flags and $T_\sigma$ denotes the last list. An active class whose image is a literal coboundary admits the equations
+\begin{equation*}
+    z_\sigma=(\delta u)_\sigma+
+       \operatorname{pr}_{Z_{X,T_\sigma}} d_\sigma,\qquad
+    d_\sigma\in D_X,\qquad
+    d_\sigma|_{Y_X(\gamma)\setminus J_X}=0.
+\end{equation*}
+Here $u$ consists of unquotiented literal entries in degree $v-1$, or zero for $v=0$. The coboundary on arrays uses signed incidences and last projections before quotienting. Thus for $\sigma=(0=T_0<\cdots<T_v)$ and $v>0$ its entry on $\eta\in Z_{X,T_v}$ is
+\begin{equation*}
+    (\delta u)_{\sigma,\eta}
+        =\sum_{j=1}^v(-1)^j u_{\sigma\setminus T_j,\eta}.
+\end{equation*}
+For the last deletion this uses $Z_{X,T_v}\subseteq Z_{X,T_{v-1}}$. All summands refer to the same original position.
+
+To see necessity, lift the primitive in $B_X^{v-1}$ to an array $u$ on the literal sets. In each component the difference $z_\sigma-(\delta u)_\sigma$ belongs to the projection of $D'_X$. First lift it to $D'_X$ and then take a preimage in $D_X$. This gives exactly the prescribed zeros. The entries of $d_\sigma$ off $Y_X(\gamma)$ are still allowed to be nonzero.
+
+Conversely, every solution gives a cocycle in $B^\circ$. Its image in $B$ is a coboundary, so its differential has zero image in $B$, and $B^\circ\to B$ is termwise injective. This applies to each summand in the solution argument and makes the class assignment additive on the outputs.
+
+The indices of $u$ and the $d_\sigma$ are fixed by $A_x$ since they are first-list flags. Thus these equations, including the indicated zero tests, are allowed local conditions on fixed copies of rows and on auxiliary values. The output is the entire tuple $z$ of array entries before taking quotients. It is active with values fixed by $A_x$, so its cohomology class is fixed too.
+
+At a vertex where the entire solution is active and fixed, the extended $u$ is represented by active entries. The $d_\sigma$ extend by zero and their projections on the carriers of $\gamma$ are still supported in the literal set. Under this extension no new flag receives an extra term in the differential by Lemma~\ref{lem:horizontal-systems-first-diagrams}. Indeed a new last list cannot be carried by an old literal position, and an old last list has only old predecessors.
+The equation therefore gives a coboundary in $B^\circ$ at this vertex, including zero in degree $v=0$. Apply Lemma~\ref{lem:horizontal-affine-solutions} to conclude.
+\end{proof}
+
+For $v=1$ the equation on the flag $(0<T)$ reads
+\begin{equation*}
+        z_{(0<T),\eta}=-u_{(0),\eta}+d_{(0<T),\eta}
+                   \qquad(\eta\in Z_{X,T}).
+\end{equation*}
+The same unknown $u_{(0),\eta}$ occurs for every such $T$ at this position. Keep this as one system. Choosing a primitive separately for each last list would not establish that the given cochain is a boundary.
+\fi
+
+\section{From one germ to all active rows}\label{sec:exposure-cost}
+\ifoutline\else
+
+There are now two orders of flags in the proof. The first begins with a germ $\gamma$ of rank at most $m$. The ordinary comparison applied to $I^v$ uses an order beginning with a mark of signed size at most $\rho=2r+m$. Thus to fill horizontal cycles of degree at most $j$ we shall use degrees through $j+m$ at the first comparison and through $j+m+\rho$ at the second. This explains the index on the exterior spare below.
+
+% PP Pseudo-Proofs/10_horizontal/9_affine.md#10_horizontal/9_affine::def::cost
+\begin{definition}\label{def:horizontal-affine-cost}
+Let $j\Ge1$ be the highest requested positive degree and $R$ the entering rank. Use the point, row and reserve parameters of Definition~\ref{def:horizontal-obstruction-active}, including $D_0\Ge n_*+a+4$. Write $n=\dim_E V$. With $\rho,L_1$ as in \eqref{eq:literal-bounds} set
+\begin{equation}\label{eq:affine-factor}
+    h=j+m,\quad L=2+h+\rho,\quad P_0=1+L+n_*+E_*+a+D_0+L_1,\quad \Lambda=C L(Cq)^{C(\rho+1)},
+\end{equation}
+where $C$ is a sufficiently large absolute integer. The scalar floor $n_*$ is the one of Section~\ref{sec:flags-names}.
+
+For a working rank $w\Ge r$ in the unrestricted decorated source put
+\begin{equation}\label{eq:working-dimension}
+    N(w)=9w+3m+2+E_*+D_0+e_{h+\rho}.
+\end{equation}
+\end{definition}
+
+The condition $n\Ge N(w)$ permits the comparisons through $w$ of Definition~\ref{def:horizontal-germs-germ}. These use ordinary restrictions of auxiliary groups, even at larger ranks. They do not ask for rows on these larger frames. For the lower frame in the arriving image estimate of Corollary~\ref{cor:horizontal-systems-both-bounds}, the rank difference supplies the $L_1$ axes. The exterior spare in \eqref{eq:interval-spare} already includes $n_*$. In particular it is independent of the number of germs present through $w$.
+
+% PP Pseudo-Proofs/10_horizontal/9_affine.md#10_horizontal/9_affine::lem::one_germ
+\begin{lemma}\label{lem:horizontal-affine-one-germ}
+For a sufficiently large absolute integer $C_3$ and an entering rank $R^\prime$ put
+\begin{equation}\label{eq:germ-cutoff}
+    T_*(R')=\bigl\lceil \Lambda^{C_3(\rho+1)}(R'+P_0)\bigr\rceil.
+\end{equation}
+Use a working rank $w\Ge T_*(R')$ and ambient dimension at least $N(w)$. Every $\cH_\gamma^v=H^v(J_\gamma)$ has zero transitions from $R'$ in positive degrees through $h$ at rank $T_*(R')$. The exposure and row hypotheses are required over the original frames in use, including any extra room stipulated by the inherited source.
+\end{lemma}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{A single representative.} If there are no contributing entries through the entering rank the claim is immediate. Otherwise choose a representative $H$ at a frame $C'$ of rank at most $R'$ where the germ contributes. Indeed a nonzero coefficient implies an active carrying position. Its germ interval provides a representative containing the pointing $A_x$ by Lemma~\ref{lem:horizontal-germs-order}. All nonzero chain entries thus start in the upward closed order $\cD_\gamma$ of Lemma~\ref{lem:horizontal-germs-anchor}.
+
+The anchored shift of Lemma~\ref{lem:horizontal-germs-anchor} moves an entering cycle, homologously in the original source, to the relative source $\cY(H,C')$ through original rank
+\begin{equation*}
+    R'+2c+s,\qquad c=\rank C',\quad s=\rank\gamma.
+\end{equation*}
+This carrier operation respects incidences, so it applies to vertical cohomology. The anchored source is a suborder of the original one. Use relative entering rank $u=R'+c+s$. At the end we restore $c$ once.
+
+\textup{(2)}\enspace \emph{The two comparisons.} On this source use Lemma~\ref{lem:horizontal-systems-first-diagrams}. Identify the cohomology system of the first-list restriction in \eqref{eq:two-comparisons} with $\cH_\gamma^v$. Use Corollary~\ref{cor:flags-lifts-transport} with a rank increase of $a$ from each first vertex and top rank $S(t)=t+a$. When $a=0$ use the identity.
+
+The surjection of cochain systems from $(B^\circ)^\bullet$ to the first-list restriction has kernel vanishing across gap $a$ by part 1 of Lemma~\ref{lem:horizontal-affine-kernels}. Part 3 of Lemma~\ref{lem:flags-chains-shift-error} thus gives a single shift to lift an entering cycle to $H^v(B^\circ)$, by lifting both the representatives and the witnesses for their horizontal boundary before shifting.
+
+The surjection from $H^v(B^\circ)$ to $I^v$ has kernel vanishing across the same gap by part 2 of Lemma~\ref{lem:horizontal-affine-kernels}. Write $T$ for a transition bound for $I^v$. Part 2 of Lemma~\ref{lem:flags-chains-shift-error} uses one shift after lifting the filling. The filling itself may have horizontal degree $h+1$. After lifting it we shift only the remaining kernel cycle, of degree at most $h$. The two operations are shown in Figure~\ref{fig:two-shifts}. In original ranks the cutoff is
+\begin{equation}\label{eq:one-germ}
+    c+S\bigl(T(S(u))\bigr)=c+T(u+a)+a.
+\end{equation}
+
+\textup{(3)}\enspace \emph{The ordinary transfer.} The hypotheses on $I^v$ are exactly Corollary~\ref{cor:horizontal-systems-both-bounds}, with $d=1$, $d_1=L_1$ and $b_0=L_1$. Thus Proposition~\ref{thm:horizontal-ordinary-ordinary-transfer} gives
+\begin{equation*}
+    T(v')\Le
+      \bigl[C_2(2+h+\rho)(C_2q)^{C_2(\rho+1)}\bigr]^{C_2(\rho+1)}
+               (1+v'+b_0+1+d_1),
+\end{equation*}
+at any needed relative rank $v'$. For $v'=u+a$ we have, by $c\Le R'$, $s\Le m$ and \eqref{eq:affine-factor},
+\begin{equation*}
+   2+u+a+2L_1\Le 2(R'+P_0),\qquad c+a\Le R'+P_0.
+\end{equation*}
+Substituting in \eqref{eq:one-germ} gives a cutoff at most $T_*(R')$ on increasing $C_3$. Passing to the relative frame subtracts $c$ from both the available dimension and the cutoff. Hence $N(w)$ provides the required spare $e_{h+\rho}$ as well.
+\end{proof}
+
+\begin{figure}[htbp]
+    \centering
+    \input{figures/two-shifts}
+    \caption{Filling an entering cycle of classes. The ranks are relative to the anchor. Here $t=T(u+a)$, and the last shift acts on the difference between a cycle and the boundary of a lifted filling.}
+    \label{fig:two-shifts}
+\end{figure}
+
+There can be many more germs than there are ranks. The weight \eqref{eq:support-weight} lets us handle all first germs of equal rank and equal cochain degree at a single cutoff. We must specify the entire range of germ comparisons in advance, since a filling may involve a new first germ.
+
+% PP Pseudo-Proofs/10_horizontal/9_affine.md#10_horizontal/9_affine::thm::positive_transfer
+\begin{proposition}\label{thm:horizontal-affine-positive-transfer}
+Under the active row and point hypotheses, the system $F=M/D$ has zero transitions from rank $R$ in positive degrees through $j$ at a cutoff $w$. The cutoff and a sufficient ambient floor, including all exterior requirements, are bounded by
+\begin{equation*}
+    \Lambda^{C(m+1)(\rho+1)}(R+P_0).
+\end{equation*}
+This conclusion requires sufficient ambient dimension. The point and row hypotheses are needed only for the working ranks with the indicated exterior spare.
+\end{proposition}
+
+\begin{proof}
+With \eqref{eq:working-dimension} and \eqref{eq:germ-cutoff} fixed, choose in advance the integers
+\begin{equation*}
+    W_0=R,\qquad W_{i+1}=T_*(W_i)\quad(0\Le i\Le 2m),\qquad
+    w=W_{2m+1}.
+\end{equation*}
+Assume ambient dimension at least $N(w)$. This fixes a \emph{single} order of germs, with all occurrences through rank $w$. By Lemma~\ref{lem:horizontal-systems-initial} the augmented vertical system at germs recovers $F$ as its initial coefficient. Apply Lemma~\ref{lem:flags-chains-sweep} at size bound $m$. In the notation of that lemma $s(\gamma)+v\Le m$, and the horizontal degrees in the comparison are at most $j+m=h$. At rank $W_i$ every first label and cohomology degree uses the common cutoff $W_{i+1}$ by Lemma~\ref{lem:horizontal-affine-one-germ}.
+
+In particular the working order and its incidence maps are fixed even for a first label seen only after a previous filling. There are at most $2m+1$ updates, one per weight. They satisfy
+\begin{equation*}
+    W_{i+1}+P_0\Le 3\Lambda^{C_3(\rho+1)}(W_i+P_0).
+\end{equation*}
+The maximum ambient requirement is $N(w)=O(w+P_0)$ since $e_{h+\rho}=n_*+2(h+\rho+1)$. This proves the estimate after increasing the absolute constant. No cost is summed over individual germs or positions.
+\end{proof}
+\fi
+
+\section{Prescribing residues at one exposure}\label{sec:horizontal-exposure}
+\ifoutline\else
+
+We turn back to an exposure as in Definition~\ref{def:flags-rows-exposure}. Here are the two inputs we will need for the argument of \citet[Appendix~S.2]{HJSub26}.
+\begin{itemize}[leftmargin=1.8em]
+\item Locality after fixing the exact current values will supply complete locality on this source.
+\item Locality at the same step with a strictly smaller moving count will supply generators for the homogeneous rows by Proposition~\ref{thm:flags-rows-hereditary}.
+\end{itemize}
+In this section we first leave the row parameters free. We will measure rank by a sum of two contributions before we multiply by the cost of the horizontal transitions. This way a large earlier radius enters linearly even if several families of equations have already been exposed.
+
+% PP Pseudo-Proofs/10_horizontal/10_exposure.md#10_horizontal/10_exposure::def::rate
+\begin{definition}\label{def:horizontal-exposure-rate}
+For point completion bound $r$, moving bound $m$ and field size $q$, use
+\begin{equation*}
+    \rho=2r+m,\qquad z=\log_2(2q),
+\end{equation*}
+and the logarithmic allowances
+\begin{equation}\label{eq:exposure-logs}
+    \Gamma= C(m+1)(\rho+1) \bigl((\rho+1)z+\log_2(2+\rho+m)\bigr),\qquad \sigma= C(m+1)\log_2(2q(m+2)).
+\end{equation}
+The absolute constant $C$ may be increased uniformly. In base-two logarithms $\Gamma$ accounts for the successive horizontal transitions, and $\sigma$ for the degree and floor used on literal positions. An already imposed reserve is denoted by $E_*$. It is measured relative to all frames kept fixed before this exposure.
+It includes the stable scalar threshold, all current basis and site requirements, and any lower range where the smaller stars themselves are unavailable. One can still have a locality radius much larger than $E_*$. In that case, between $E_*$ and that radius the small stars remain available. The conclusion about feasibility follows from the full star, and any separate request on a smaller star keeps its own group and relative floor.
+\end{definition}
+
+We first record what it takes to use a later step of the witness problem. The stars may change with the step. When going forward we need a restriction of witnesses in the indicated direction. At the full frame the two tests with the same exact prescriptions must agree.
+
+% PP Pseudo-Proofs/10_horizontal/10_exposure.md#10_horizontal/10_exposure::lem::next
+\begin{lemma}\label{lem:horizontal-exposure-next}
+Suppose that after the exact current values of an abelian exposure are specified, the resulting witness problem on the same inherited source has locality at rank $b$ for its preceding prescription. This includes equality of the witness tests on the whole source, with the specified current values now included in the preceding prescription. Suppose also that a witness with these exact current values on any current star restricts to a witness on the next star of the same frame with the induced prescription. Then complete locality holds at $b$ at this exposure.
+\end{lemma}
+
+\begin{proof}
+Take the given witnesses on the current stars of ranks through $b$ and restrict each of them. This supplies the hypotheses of next-step locality with one common prescribed prefix. The resulting whole-source witness is a witness at the present step with all the exact prescribed values. This argument applies separately to each fixed copy.
+\end{proof}
+
+The next result permits an arbitrary translate at each position. Only the group of admissible differences there must respect transport. The operating group hypotheses concern homogeneous rows.
+
+% PP Pseudo-Proofs/10_horizontal/10_exposure.md#10_horizontal/10_exposure::thm::one_step
+\begin{theorem}\label{thm:horizontal-exposure-one-step}
+Take one abelian exposure as in Definition~\ref{def:flags-rows-exposure}. Use the parameters of \eqref{eq:exposure-logs}. Suppose complete locality holds at rank $b$ and the row condition holds with paired cost $a$ and relative floor $D_0$ on the required stars. Then locality holds for every finite set of independent fixed copies with transported residue subgroups at individual positions, permitting separate earlier prescriptions and arbitrary prescribed translates. One sufficient rank $b'$ and the sufficient ambient dimension for the proof are both bounded by
+\begin{equation*}
+    \bigl\lceil C2^\Gamma
+       \bigl(1+b+r+E_*+2^\sigma(1+a+D_0)\bigr)\bigr\rceil.
+\end{equation*}
+Only the large-ambient case needs the group, point and row hypotheses. They must hold through the ranks used, with the stated room and the support restrictions in the row condition. One may use the displayed common bound and require the hypotheses for all ranks through that bound with sufficient exterior room. Below the large-ambient threshold the full inherited source is itself a star within the allowance.
+\end{theorem}
+
+\begin{proof}
+\textup{(1)}\enspace \emph{Working ranks.} Increase $b$ to at least $r$ if needed, which preserves the complete-locality implication. Increase $D_0$ to at least $n_*+a+4$ as in Definition~\ref{def:horizontal-affine-cost}. For the first-homology input take
+\begin{equation*}
+    R=\max(b+a,r+2),\qquad j=1.
+\end{equation*}
+With these choices Proposition~\ref{thm:horizontal-affine-positive-transfer} needs a cutoff and ambient dimension at most
+\begin{equation*}
+    \bigl[C_2(3+m+\rho)(C_2q)^{C_2(\rho+1)}\bigr]^{C_2(m+1)(\rho+1)}
+                  (R+P_0),
+\end{equation*}
+using $P_0$ from \eqref{eq:affine-factor}. The base-two logarithm of the first factor is
+\begin{equation*}
+    C_2(m+1)(\rho+1)
+       \bigl(\log_2\bigl(C_2(3+m+\rho)\bigr)
+             +C_2(\rho+1)\log_2(C_2q)\bigr)
+       \Le \Gamma,
+\end{equation*}
+after increasing the absolute constant. Also
+\begin{equation*}
+    R+P_0\Le C_3\bigl(1+b+r+E_*+2^\sigma(1+a+D_0)\bigr).
+\end{equation*}
+Here the right side may use the original $b,D_0$ because the increases were additive and $\sigma$ covers the separate degree and floor for the first-list system. The same estimate permits all exterior room for Proposition~\ref{thm:horizontal-obstruction-compatibility}. Choose $b'$ at the common bound, increasing $C$ once to include this room.
+
+\textup{(2)}\enspace \emph{Small ambient.} If $\dim_E V\Le b'$, the full frame lies among the hypothesis stars. By the definition of an exposure this is the whole inherited source with every earlier constraint and its original witness test. Its witness gives the conclusion directly. This case gives no row generation assertion at a small scalar.
+
+\textup{(3)}\enspace \emph{Residual rows.} Otherwise fix the prescriptions and suppose every star through $b'$ has a witness. Choose the common references in the specified translates. Each position has a star of rank through $b$, so a reference requiring a local earlier origin can use such a witness. Use Lemma~\ref{lem:flags-rows-residual} to obtain $R_\eta=(A_\eta^\perp)^*$ and the restricted groups $D_X^{\mathrm{res}}$ for the copies. They inherit all the homogeneous row conditions and point actions. The group $G$ and the position grades stay unchanged. These are precisely the data of Definition~\ref{def:horizontal-obstruction-active}.
+
+The witnesses give compatible characters $\chi_X$ on the residual rows. Apply Proposition~\ref{thm:horizontal-affine-positive-transfer} to the homogeneous data and Proposition~\ref{thm:horizontal-obstruction-compatibility} to the characters. For any rows $d_X\in D_X^{\mathrm{res}}$ through rank $b$ this gives
+\begin{equation*}
+    \sum_X\operatorname{ext}_{Y_X}d_X=0
+                \quad\Longrightarrow\quad
+    \sum_X\chi_X(d_X)=0.
+\end{equation*}
+This defines a single character on the sum of the extended residual groups through rank $b$, given by
+\begin{equation*}
+         \sum_X\operatorname{ext}_{Y_X}d_X
+                  \longmapsto \sum_X\chi_X(d_X).
+\end{equation*}
+Thus part 3 of Lemma~\ref{lem:flags-rows-residual} provides one exact current prescription in the given translates with witnesses on every star of rank at most $b$. Complete locality independently in each copy gives the desired whole-source witnesses. Necessity follows by restriction.
+\end{proof}
+\fi
+
+\section{The induction on the moving count}\label{sec:exposure-update}
+\ifoutline\else
+
+The rank calculation has so far used rows at a cost $a$ given in advance. We now derive this cost. The moving count is used in two ways. A bound $m$ valid for the entire family gives uniform estimates in \eqref{eq:exposure-logs}. A possibly smaller integer $u$ bounds the count on the current source and indexes the induction.
+
+% PP Pseudo-Proofs/10_horizontal/10_exposure.md#10_horizontal/10_exposure::cor::update
+\begin{corollary}\label{cor:horizontal-exposure-update}
+On a family with the inheritance required in Proposition~\ref{thm:flags-rows-hereditary}, let $u\Le m$ bound the current maximum moving count. Suppose complete locality is available at rank $b$ with ambient floor $L_{\mathrm{comp}}$. At every strictly smaller count $w<u$ on this same exposure suppose fixed-copy locality is available on the inherited sources at rank $b_w$ with floor $L_w$. Define
+\begin{equation*}
+    B=\max\bigl(1+E_*+r,\ 1+b+L_{\mathrm{comp}},\
+               \max_{0\Le w<u}(1+b_w+L_w)\bigr),
+\end{equation*}
+with the last maximum zero if empty. Then one can take the current rank and floor both at most
+\begin{equation*}
+    C_4\,2^{\Gamma+\sigma}(1+u)B,
+\end{equation*}
+where $C_4$ includes the fixed relative room margins. All large-ambient hypotheses need hold only over these working ranks. The same conclusion is valid using the complete-locality input supplied by Lemma~\ref{lem:horizontal-exposure-next}.
+\end{corollary}
+
+\begin{proof}
+Use Proposition~\ref{thm:flags-rows-hereditary} first. Its paired cost and relative floor satisfy
+\begin{equation*}
+    a_u=1+\sum_{w<u} b_w,\qquad
+    D_u=C_5(1+E_*+a_u+\max_{w<u}L_w),
+    \qquad 1+a_u+D_u\Le C_6(1+u)B.
+\end{equation*}
+There are $u$ smaller counts, each with $b_w\Le B$. The first two expressions are those of \eqref{eq:exposure-cost}. They use only smaller counts at this exposure. Apply Theorem~\ref{thm:horizontal-exposure-one-step} with $a_u,D_u$ and absorb $L_{\mathrm{comp}}$ in the same bound. Below the combined floor the full star again suffices for locality.
+\end{proof}
+
+For example, at $u=0$ the sum of smaller radii is empty. We have $a_0=1$ since a value in a moving coefficient can still use an axis even when the point grades have no moving constituent. The only locality input at this stage is complete locality.
+
+Finally we state the consequence for the homogeneous rows on the full source. Obtaining fixed generators for those rows requires enough dimensions beyond the locality radius itself.
+
+% PP Pseudo-Proofs/10_horizontal/10_exposure.md#10_horizontal/10_exposure::cor::total_output
+\begin{corollary}\label{cor:horizontal-exposure-total-output}
+Let locality hold at rank $b'$ for the homogeneous earlier prescription and every allowed current prescription. Let $U$ be the attainable group of current differences on the whole source with the earlier readings homogeneous. If the raw rows on stars through $b'$ satisfy the row condition with $a,D_0$ and $\dim V\Ge b'+D_0$, then for every current fixed copy set $I$ and transported $A_y\Le (V_y^*)^I$ consider the group
+\begin{equation*}
+    (U^\perp)^I\cap\bigoplus_{y\in Y} A_y.
+\end{equation*}
+It is generated by terms fixed individually in all positions and values by one perfect subgroup per term over the scalar off a paired frame of rank at most $b'+a$. The result passes through the allowed positionwise operations. For an assertion inside a prescribed smaller operating group, the hypotheses must be supplied in that group on its own inherited source.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:flags-rows-dual-generation} the displayed group is the sum of the extended constrained row groups on the small stars. At each such star the full complementary scalar has at least $D_0$ axes. Use the row condition there with $B=\pi^{-1}S_X$, the full preimage of the complementary scalar. It gives at most $a$ additional axes in the complement of $X$ for each term. Extending by zero does not add occupied positions. For a succession of local operations, first concatenate the copy indices and pull all constraints back to the inputs at each position of the \emph{whole} source as in Lemma~\ref{lem:flags-rows-derived}. Apply the argument to these transported subgroups and only then map the generating terms to the outputs. An extra support restriction need not distribute over a sum of groups.
+\end{proof}
+
+Everything in the proof of Theorem~\ref{thm:horizontal-exposure-one-step} is a statement about existence. In particular the fillings, representatives of germs and groups generated by translates need never be listed by an algorithm. We now return to the comparison that led to the equations. To use the theorem there we must identify the actual positions of each problem, the attainable differences, and the stars on which witnesses restrict. We will also need the cost of finding the witnesses themselves.
+\fi

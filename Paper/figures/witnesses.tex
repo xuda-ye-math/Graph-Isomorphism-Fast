@@ -1,0 +1,27 @@
+\begin{tikzpicture}[x=1cm,y=1cm,gi label,
+    base/.style={minimum height=.61cm,minimum width=1.06cm,rounded corners=2pt,
+                 inner sep=1.8pt,draw=Ink!56,fill=white},
+    ext/.style={base,draw=Accent,fill=Accent!7},
+    edge/.style={draw=Ink!68,semithick},
+    tag/.style={fill=white,text=Accent,inner sep=1.5pt},
+    head/.style={font=\small\bfseries,text=Ink}]
+    \node[head] at (3.25,4.61) {Open at $w$};
+    \node[ext] (root) at (3.25,3.66) {$z_{\Le a}$};
+    \node[base] (ref) at (.25,2.13) {$z_0$};
+    \draw[edge] (root) -- (ref);
+    \node[ext] (eb) at (2.14,2.13) {$z_b$};
+    \node[ext] (ec) at (5.46,2.13) {$z_c$};
+    \draw[edge] (root) -- node[tag] {$b$} (eb) (root) -- node[tag] {$c$} (ec);
+    \foreach \x/\i/\dest in {1/1/eb,3.28/2/eb,5.46/3/ec}{
+       \node[base] (o\i) at (\x,.32) {$\beta_{\i}$};
+       \draw[edge] (\dest) --node[tag] {$F_{\i}$} (o\i);
+    }
+    \draw[Ink!22] (7,-.15)--(7,4.85);
+    \node[head] at (10.75,4.61) {Completed at $w$};
+    \node[ext] (all) at (10.75,3.66) {$z$};
+    \foreach \x/\i in {8.35/1,10.75/2,13.15/3}{
+       \node[base] (f\i) at (\x,.32) {$\beta_{\i}$};
+       \draw[edge] (all) -- node[tag] {$F_{\i}$} (f\i);
+    }
+\end{tikzpicture}
+

@@ -1,0 +1,13 @@
+\begin{tikzpicture}[gi label,x=1cm,y=1cm,
+    cell/.style={draw=Ink!33,rounded corners=2pt,fill=Ink!2,minimum width=3.13cm,minimum height=0.94cm},
+    step note/.style={font=\footnotesize,text=Ink,inner sep=3pt}]
+    \node[anchor=east] at (-1.96,0) {actual lift $U_a$};
+    \node[anchor=east] at (-1.96,-2.1) {auxiliary lift $H_a$};
+    \node[cell] (au) at (0,0) {$W_j\quad(p_j=p)$};
+    \node[cell] (ah) at (0,-2.1) {$W_j\quad(p_j=p)$};
+    \node[cell] (bh) at (6.42,-2.1) {$D_a/D'_a$};
+    \node[cell,draw=Accent!70,fill=Accent!6] (bu) at (6.42,0) {$D_a/D'_a$};
+    \draw[gi arrow] (au)--node[step note,right] {first change} (ah);
+    \draw[gi arrow] (ah)--node[step note,above] {dual layers}node[step note,below] {maximum} (bh);
+    \draw[gi arrow] (bh)--node[step note,left] {second change} (bu);
+\end{tikzpicture}

@@ -1,0 +1,24 @@
+\begin{tikzpicture}[gi label,x=1cm,y=1cm,
+    unit/.style={draw=Ink!55,rounded corners=2pt,align=center,minimum width=3.05cm,
+                  minimum height=1.05cm,inner sep=3pt,fill=Ink!2},
+    reduction/.style={unit,draw=Accent!90,fill=Accent!6},
+    gi dependency/.style={gi arrow,draw=Ink!82}]
+  \node[unit] (fine) at (0,0) {Fine\\comparisons};
+  \node[unit] (gen) at (3.85,0) {Generated\\terminal};
+  \node[reduction] (med) at (7.70,0) {Medium strings\\$u=\gamma$};
+  \node[unit] (coeff) at (11.55,0) {General affine\\comparison};
+  \node[unit] (field) at (11.55,-3.6) {Field equations\\and support};
+  \node[unit] (lit) at (11.55,-1.8) {Literal\\terminal};
+  \node[reduction] (cap) at (7.70,-1.8) {Literal strings\\$u=\rho$};
+  \node[unit] (exit) at (3.85,-1.8) {Small-cap\\request};
+  \node[unit] (graphs) at (0,-1.8) {Graphs};
+  \draw[gi dependency] (fine)--(gen);
+  \draw[gi dependency] (gen)--(med);
+  \draw[gi dependency] (med)--(coeff);
+  \draw[gi dependency] (coeff)--(lit);
+  \draw[gi dependency] (field)--(lit);
+  \draw[gi dependency] (lit)--(cap);
+  \draw[gi dependency] (cap)--(exit);
+  \draw[gi dependency] (exit)--(graphs);
+\end{tikzpicture}
+

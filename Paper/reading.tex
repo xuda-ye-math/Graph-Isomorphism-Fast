@@ -1,0 +1,57 @@
+% Reading copies only. A reference to omitted material retains the number
+% in the full manuscript, in plain text. Internal links still use hyperref.
+% Entries give the first chapter containing the target, its key, and number.
+\makeatletter
+\newcommand{\OmittedTarget}[3]{%
+  \ifnum\LastChapter<#1\relax\@namedef{omitted@#2}{#3}\fi}
+\OmittedTarget{3}{lem:basics-classical-minimum}{3.4}
+\OmittedTarget{7}{part:alternating}{II}
+\OmittedTarget{8}{ch:tests}{8}
+\OmittedTarget{9}{ch:neighbors}{9}
+\OmittedTarget{11}{ch:operation}{11}
+\OmittedTarget{11}{thm:alternating-sites-sites}{11.14}
+\OmittedTarget{12}{ch:dense}{12}
+\OmittedTarget{13}{ch:outer}{13}
+\OmittedTarget{14}{part:comparison}{III}
+\OmittedTarget{18}{ch:orbits}{18}
+\OmittedTarget{19}{ch:density}{19}
+\OmittedTarget{19}{def:matrix-density-spectra}{19.7}
+\OmittedTarget{20}{ch:phases}{20}
+\OmittedTarget{20}{thm:matrix-matrix-strings}{20.23}
+\OmittedTarget{21}{ch:core}{21}
+\OmittedTarget{22}{ch:series}{22}
+\OmittedTarget{29}{ch:tree}{29}
+\OmittedTarget{30}{ch:kernel}{30}
+\OmittedTarget{31}{part:coefficients}{VI}
+\OmittedTarget{35}{ch:medium}{35}
+\OmittedTarget{36}{part:chart}{VII}
+\OmittedTarget{41}{ch:chains}{41}
+\OmittedTarget{42}{ch:moments}{42}
+\OmittedTarget{44}{ch:arrays}{44}
+\OmittedTarget{46}{ch:probes}{46}
+\OmittedTarget{47}{ch:coinvariants}{47}
+\OmittedTarget{48}{ch:placements}{48}
+\OmittedTarget{48}{part:locality}{IX}
+\OmittedTarget{49}{ch:normalizers}{49}
+\OmittedTarget{52}{ch:activation}{52}
+\OmittedTarget{53}{ch:exposure}{53}
+\OmittedTarget{54}{ch:groups}{54}
+\OmittedTarget{54}{part:return}{X}
+\OmittedTarget{57}{ch:earlier}{57}
+\OmittedTarget{58}{ch:schedule}{58}
+\OmittedTarget{58}{part:paths}{XI}
+\OmittedTarget{59}{ch:differences}{59}
+\OmittedTarget{60}{ch:radii}{60}
+\OmittedTarget{61}{ch:recovery}{61}
+\OmittedTarget{62}{ch:algorithm}{62}
+\OmittedTarget{62}{sec:assembly-theorem}{62.5}
+\OmittedTarget{63}{app:ranks}{A}
+\OmittedTarget{64}{app:external}{B}
+\NewCommandCopy{\InternalReference}{\ref}
+\RenewDocumentCommand{\ref}{s m}{%
+  \ifcsname omitted@#2\endcsname
+    \csname omitted@#2\endcsname
+  \else
+    \IfBooleanTF{#1}{\InternalReference*{#2}}{\InternalReference{#2}}%
+  \fi}
+\makeatother
